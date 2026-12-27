@@ -18,9 +18,14 @@ jobs:
         with: { node-version: 20, cache: npm }
       - run: npm ci
       - name: Add the public intermediate certificate the menu site forgets to send (keeps TLS verification ON)
-        run: curl -fsSL http://crt.sectigo.com/InCommonECCOVSSLCA3.crt -o ca.crt && openssl x509 -inform DER -in ca.crt -out ca.pem || touch ca.pem
+        shell: bash
+        run: |
+          # Only trust the downloaded intermediate if it chains to a root this machine already trusts.
+          touch ca.pem
+          curl -fsSL http://crt.sectigo.com/InCommonECCOVSSLCA3.crt -o ca.der && openssl x509 -inform DER -in ca.der -out ca.tmp && openssl verify ca.tmp && mv ca.tmp ca.pem || echo "Intermediate certificate not added; menus may fail"
       - name: Fetch feeds
         id: run
+        shell: bash
         env: { NODE_EXTRA_CA_CERTS: ca.pem }
         run: |
           if [ "${{ github.event.schedule }}" = "7 */3 * * *" ]; then node scripts/live/run.mjs weather library alerts | tee live.txt; else node scripts/live/run.mjs | tee live.txt; fi
@@ -28,7 +33,7 @@ jobs:
       - name: Commit fresh data
         run: |
           git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/live data/events.json 2>/dev/null; git diff --cached --quiet || (git commit -m "Live data $(date +%F\ %H:%M)" && git pull --rebase -q && git push)
+          git add data; git diff --cached --quiet || (git commit -m "Live data $(date +%F\ %H:%M)" && git pull --rebase -q && git push)
       - name: One issue only if a feed has been down for 2+ days
         if: steps.run.outcome == 'failure'
         env: { GH_TOKEN: '${{ github.token }}' }

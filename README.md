@@ -1,5 +1,7 @@
 # Slug Secrets
 
+> **Private testing beta.** Not officially launched. Pages carry `noindex, nofollow`. Remove those tags from `index.html` and `status.html` at launch.
+
 **Everything I wish someone told me when I got here. No gatekeeping. Just Slugs helping Slugs.**
 
 Slug Secrets is a student-made guide to everything UC Santa Cruz offers that students miss: free equipment, money and deadlines, clubs, hidden classes, help when things go wrong, and a plan for your quarter. It was built by Bereket Woldemichael, a first-generation UCSC computer science student, as the guide he wishes someone had handed him on day one.

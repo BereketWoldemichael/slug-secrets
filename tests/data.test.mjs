@@ -31,3 +31,8 @@ test('class communities are moderated, dated and never invented', () => {
   for (const l of D.classLinks) { assert.equal(typeof l.official, 'boolean'); assert.match(l.ends, /^\d{4}-\d{2}-\d{2}$/); assert.match(l.approved, /^\d{4}-\d{2}-\d{2}$/); }
   for (const d of D.directories) assert.doesNotMatch(d.url, /discord\.(gg|com\/invite)|groupme\.com\/join|chat\.whatsapp/, 'directories never hold invites');
 });
+
+test('testing beta stays out of search engines', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const f of ['index.html', 'status.html']) assert.match(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), /<meta name="robots" content="noindex, nofollow/, f);
+});

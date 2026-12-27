@@ -4,6 +4,11 @@ name: Test and deploy to GitHub Pages
 on:
   push: { branches: [main] }
   workflow_dispatch:
+  # Commits made by the data-sync bot don't trigger 'push', so redeploy when those workflows finish.
+  workflow_run:
+    workflows: ['Live at UCSC (data sync)', 'Class schedule sync (off by default)', 'Weekly link check']
+    types: [completed]
+    branches: [main]
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
@@ -11,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
@@ -22,6 +28,7 @@ jobs:
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: '.' }
