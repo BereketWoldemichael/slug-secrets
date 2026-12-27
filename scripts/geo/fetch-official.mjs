@@ -44,5 +44,26 @@ for (const u of ['https://studentsuccess.ucsc.edu/community/spaces/', 'https://i
   if (sheet) try { pages[u].sheet = (await (await get(`https://docs.google.com/spreadsheets/d/${sheet.match(/\/d\/([\w-]+)/)[1]}/export?format=csv`)).text()).slice(0, 40000); pages[u].sheetUrl = sheet; } catch (e) { pages[u].sheetError = e.message; }
 }
 writeFileSync(new URL('pages.json', DIR), JSON.stringify(pages, null, 1));
+// UCSC's Accessibility Map (ADA Compliance Office): find the web map it uses, then its public layers
+const ada = { links: [], layers: [] };
+try {
+  for (const pg of ['https://ada.ucsc.edu/accessibility-map/', 'https://ada.ucsc.edu/additional-resources/']) {
+    const h = await (await get(pg).catch(() => ({ text: async () => '' }))).text();
+    ada.links.push(...[...h.matchAll(/(?:href|src)=["'](https?:\/\/[^"']*(?:arcgis|maps\.ucsc|google\.com\/maps|arcg\.is|concept3d|vicinia)[^"']*)["']/gi)].map(m => m[1].replace(/&#0?38;|&amp;/g, '&')));
+  }
+  ada.links = [...new Set(ada.links)];
+  const ids = new Set(); 
+  for (const u of ada.links) { let f = u; try { const r = await get(u); f = r.url; const t = await r.text(); (f + ' ' + t.slice(0, 200000)).replace(/\b(?:id|webmap|appid|map)=?["':= ]+([0-9a-f]{32})/gi, (_, i) => ids.add(i)); } catch (e) { ada.links.push('ERR ' + e.message); } (f.match(/[0-9a-f]{32}/g) || []).forEach(i => ids.add(i)); }
+  const todo = [...ids], done = new Set();
+  while (todo.length && done.size < 12) { const id = todo.shift(); if (done.has(id)) continue; done.add(id);
+    const it = await (await get(`https://www.arcgis.com/sharing/rest/content/items/${id}?f=json`)).json().catch(() => ({})); ada.layers.push({ id, title: it.title, type: it.type, modified: it.modified ? new Date(it.modified).toISOString().slice(0, 10) : null, url: it.url });
+    const data = await (await get(`https://www.arcgis.com/sharing/rest/content/items/${id}/data?f=json`)).json().catch(() => null); if (!data) continue;
+    const walk = l => { if (l.url) ada.layers.push({ title: l.title, url: l.url }); (l.layers || []).forEach(walk); }; (data.operationalLayers || []).forEach(walk);
+    (JSON.stringify(data).match(/"(?:webmap|itemId|mapItemId)":"([0-9a-f]{32})"/g) || []).forEach(m => todo.push(m.match(/[0-9a-f]{32}/)[0]));
+  }
+  let k = 0; for (const l of ada.layers.filter(l => l.url && /(Feature|Map)Server\/\d+$/.test(l.url)).slice(0, 30)) {
+    try { const gj = await (await get(`${l.url}/query?where=1%3D1&outFields=*&outSR=4326&geometryPrecision=6&f=geojson`)).json(); l.n = gj.features?.length; l.fields = Object.keys(gj.features?.[0]?.properties || {}); const m = await (await get(l.url + '?f=json')).json(); l.edited = m.editingInfo?.lastEditDate ? new Date(m.editingInfo.lastEditDate).toISOString().slice(0, 10) : null; l.file = `ada_${k++}_${(l.title || '').replace(/[^\w]+/g, '_').slice(0, 40)}.json`; if (l.n && JSON.stringify(gj).length < 3e6) writeFileSync(new URL(l.file, DIR), JSON.stringify(gj)); } catch (e) { l.error = e.message; } await sleep(300); }
+} catch (e) { ada.error = e.message; }
+writeFileSync(new URL('ada.json', DIR), JSON.stringify(ada, null, 1));
 writeFileSync(new URL('index.json', DIR), JSON.stringify({ fetched: new Date().toISOString(), found: [...found], log, index }, null, 1));
 console.log(index.map(i => `${i.name}/${i.layer ?? ''} ${i.n ?? i.error}`).join('\n'));
