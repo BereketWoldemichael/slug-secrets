@@ -1,0 +1,716 @@
+{
+ "checked": "2026-12-27",
+ "total": 957,
+ "bad": [
+  {
+   "url": "https://slugworks.engineering.ucsc.edu/certification/",
+   "status": "404",
+   "where": "slugworks, into: startup, into: robotics"
+  },
+  {
+   "url": "https://its.ucsc.edu/laptop-kiosk/index",
+   "status": "404",
+   "where": "laptop, funding: ITS laptop checkout kiosks, survival: phone-or-laptop-lost-or-stolen, survival: no-laptop-or-internet"
+  },
+  {
+   "url": "https://taps.ucsc.edu/buses-shuttles/id-card-stickers.html",
+   "status": "404",
+   "where": "metro"
+  },
+  {
+   "url": "https://recreation.ucsc.edu/adventure/kayak-tours.html",
+   "status": "404",
+   "where": "kayak"
+  },
+  {
+   "url": "https://careers.ucsc.edu/student/coaching/drop-in-advising.html",
+   "status": "404",
+   "where": "resume"
+  },
+  {
+   "url": "https://writingcenter.ucsc.edu/appointments",
+   "status": "404",
+   "where": "writing"
+  },
+  {
+   "url": "https://arboretum.ucsc.edu/visit/admission-and-hours/index.html",
+   "status": "404",
+   "where": "arb, hours: UCSC Arboretum"
+  },
+  {
+   "url": "https://recreation.ucsc.edu/adventure/surfing.html",
+   "status": "404",
+   "where": "surf"
+  },
+  {
+   "url": "https://merrill.ucsc.edu/programs/studentinvolvement/COOP/index.html",
+   "status": "404",
+   "where": "pottery"
+  },
+  {
+   "url": "https://registrar.ucsc.edu/faqs/students/wait-list",
+   "status": "404",
+   "where": "waitlist, deadline: Waitlists stop running (about day 7)"
+  },
+  {
+   "url": "https://senate.ucsc.edu/committees/cci-committee-on-courses-of-instruction/petitions/types_of_cci_petitions.html",
+   "status": "404",
+   "where": "petition"
+  },
+  {
+   "url": "https://stevenson.ucsc.edu/activities/facilities/fireside-lounge.html",
+   "status": "404",
+   "where": "fireside, hours: Stevenson Fireside Lounge"
+  },
+  {
+   "url": "https://taps.ucsc.edu/commute-options/zipcar.html",
+   "status": "404",
+   "where": "zipcar"
+  },
+  {
+   "url": "https://limeworks.ucsc.edu/take-our-tour/index.html",
+   "status": "404",
+   "where": "lime"
+  },
+  {
+   "url": "https://seymourcenter.ucsc.edu/visit/younger-lagoon-tours/",
+   "status": "404",
+   "where": "younger"
+  },
+  {
+   "url": "https://stemdiv.ucsc.edu/research-opportunities/summer-research-funding/",
+   "status": "404",
+   "where": "stemdiv, deadline: Paid summer research application due (MARC, UC LEADS, CAMP)"
+  },
+  {
+   "url": "https://guides.library.ucsc.edu/DS/Equipment/HTCVIVE",
+   "status": "400",
+   "where": "vr"
+  },
+  {
+   "url": "https://norriscenter.ucsc.edu/get-involved/natural-history-classes/natural-history-field-quarter.html",
+   "status": "404",
+   "where": "nhfq, class: Natural History Field Quarter"
+  },
+  {
+   "url": "https://financialaid.ucsc.edu/types-of-aid/loans/ucsc-financial-aid-emergency-advance-program.html",
+   "status": "404",
+   "where": "faadvance, funding: Financial Aid Emergency Advance, survival: out-of-food-money-before-aid, survival: aid-late-or-surprise-expense"
+  },
+  {
+   "url": "https://recreation.ucsc.edu/boating/kayak/pe.html",
+   "status": "404",
+   "where": "class: Sailing, scuba, kayaking and surfing PE"
+  },
+  {
+   "url": "https://eeb.ucsc.edu/academics/undergrad/field-experience/field-experience-quarters.html",
+   "status": "404",
+   "where": "class: Ecology field quarter (\"Supercourse\")"
+  },
+  {
+   "url": "https://cowell.ucsc.edu/academics/cw-related-programs/cowell-press/index.html",
+   "status": "404",
+   "where": "class: Letterpress printing and bookbinding"
+  },
+  {
+   "url": "https://merrill.ucsc.edu/academics/student_opportunities/index.html",
+   "status": "404",
+   "where": "class: Field study for internships or your own project, college: Merrill"
+  },
+  {
+   "url": "https://music.ucsc.edu/ensembles",
+   "status": "404",
+   "where": "class: Play in a gamelan, mariachi or jazz ensemble"
+  },
+  {
+   "url": "https://aarcc.ucsc.edu/get-involved/arts-and-enrichment.html",
+   "status": "404",
+   "where": "class: Rainbow Theater"
+  },
+  {
+   "url": "https://kresge.ucsc.edu/activities/coops/index.html",
+   "status": "404",
+   "where": "college: Kresge"
+  },
+  {
+   "url": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid.html",
+   "status": "404",
+   "where": "funding: Financial Aid Office emergency funds"
+  },
+  {
+   "url": "https://basicneeds.ucsc.edu/finance/index.html",
+   "status": "404",
+   "where": "funding: Miller Scholarship (education-related emergency)"
+  },
+  {
+   "url": "https://basicneeds.ucsc.edu/tech/index.html",
+   "status": "404",
+   "where": "funding: Library circulation desk laptops and Chromebooks, survival: no-laptop-or-internet"
+  },
+  {
+   "url": "https://careers.ucsc.edu/student/jobs-internships/cdofhome/index.html",
+   "status": "404",
+   "where": "funding: Career Development Opportunity Fund (CDOF)"
+  },
+  {
+   "url": "https://studentsuccess.ucsc.edu/request-funds/",
+   "status": "404",
+   "where": "funding: DSAS Student Funding Request (individuals)"
+  },
+  {
+   "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html#foley",
+   "status": "404",
+   "where": "funding: Foley-Mendelssohn Travel Scholarship (Porter)"
+  },
+  {
+   "url": "https://ugr.ue.ucsc.edu/node/830",
+   "status": "404",
+   "where": "funding: UCSC Blum Scholar Grant"
+  },
+  {
+   "url": "https://globallearning.ucsc.edu/finances/gl-scholarships/iie-american-passport-project/",
+   "status": "404",
+   "where": "funding: Free Passport Grant (American Passport Project)"
+  },
+  {
+   "url": "https://honors.ucsc.edu/scholarships/koretscholars/index.html",
+   "status": "404",
+   "where": "funding: Koret Scholarship (undergraduate research)"
+  },
+  {
+   "url": "https://stemdiv.ucsc.edu/research-opportunities/camp/",
+   "status": "404",
+   "where": "funding: Chancellor's Opportunity for Research Experience (CORE)"
+  },
+  {
+   "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+   "status": "404",
+   "where": "funding: Porter College Undergraduate Fellowships / Student Project Funds, funding: Porter Research Fellowship, funding: Porter Creative & Innovative (C&I) and Student Senate Grants, funding: Hitchcock Modern Poetry Fund, into: photo, into: research, into: art, into: writing"
+  },
+  {
+   "url": "https://basicneeds.ucsc.edu/calfresh/index.html",
+   "status": "404",
+   "where": "funding: CalFresh help (CalFresh Outreach Program)"
+  },
+  {
+   "url": "https://agroecology.ucsc.edu/farm-to-college/basic-needs.html",
+   "status": "404",
+   "where": "funding: Produce Pop-Up"
+  },
+  {
+   "url": "https://childcare.ucsc.edu/rates/index.html",
+   "status": "404",
+   "where": "funding: Early Education Services (campus childcare)"
+  },
+  {
+   "url": "https://eop.ucsc.edu/undocumented_student_services/financial-aid/ab540undocumented-student-emergency-fund.html",
+   "status": "404",
+   "where": "funding: AB540/Undocumented Student Emergency Fund"
+  },
+  {
+   "url": "https://writingcenter.ucsc.edu/",
+   "status": "404",
+   "where": "contact: Writing Center, into: writing"
+  },
+  {
+   "url": "https://shop.ucsc.edu/alcohol-other-drugs/naloxone-and-fentanyl-testing-strips-distribution-program",
+   "status": "404",
+   "where": "survival: get-free-narcan"
+  },
+  {
+   "url": "https://titleix.ucsc.edu/reporting/index.html",
+   "status": "404",
+   "where": "survival: relationship-violence-or-stalking"
+  },
+  {
+   "url": "https://sbs.ucsc.edu/payments_billing/payment_agreements.html",
+   "status": "404",
+   "where": "survival: registration-hold-cant-pay"
+  },
+  {
+   "url": "https://its.ucsc.edu/security/scams.html",
+   "status": "404",
+   "where": "survival: got-scammed"
+  },
+  {
+   "url": "https://ombuds.ucsc.edu/contact.html",
+   "status": "404",
+   "where": "survival: roommate-conflict, survival: grade-dispute, survival: accommodation-not-honored, survival: report-discrimination-or-bias"
+  },
+  {
+   "url": "https://housing.ucsc.edu/quarter-breaks",
+   "status": "404",
+   "where": "survival: housing-over-break"
+  },
+  {
+   "url": "https://police.ucsc.edu/quick-start/faqs.html",
+   "status": "404",
+   "where": "survival: unsafe-walking-at-night, survival: car-broke-down, survival: phone-or-laptop-lost-or-stolen"
+  },
+  {
+   "url": "https://senate.ucsc.edu/manual/santacruz-division-manual/part-three-appendices/appendix-c/index.html",
+   "status": "404",
+   "where": "survival: grade-dispute"
+  },
+  {
+   "url": "https://ada.ucsc.edu/about/grievance.html",
+   "status": "404",
+   "where": "survival: accommodation-not-honored"
+  },
+  {
+   "url": "https://police.ucsc.edu/services/lost-and-found.html",
+   "status": "404",
+   "where": "survival: lost-id-card, survival: phone-or-laptop-lost-or-stolen"
+  },
+  {
+   "url": "https://dining.ucsc.edu/lost-card/index.html",
+   "status": "404",
+   "where": "survival: lost-id-card"
+  },
+  {
+   "url": "https://recreation.ucsc.edu/intramuralsports/register.html",
+   "status": "404",
+   "where": "into: sports, into: sports"
+  },
+  {
+   "url": "https://recreation.ucsc.edu/memberships",
+   "status": "404",
+   "where": "into: fitness"
+  },
+  {
+   "url": "https://recreation.ucsc.edu/facilities/policies.html",
+   "status": "404",
+   "where": "into: fitness, into: fitness"
+  },
+  {
+   "url": "https://honors.ucsc.edu/scholarships/",
+   "status": "404",
+   "where": "into: leadership, into: leadership, into: volunteer, into: law, into: law"
+  },
+  {
+   "url": "https://someca.ucsc.edu/resources/funding-sources.html",
+   "status": "404",
+   "where": "into: leadership, into: volunteer, into: environment"
+  },
+  {
+   "url": "https://johnrlewis.ucsc.edu/hacer/about-hacer.html",
+   "status": "404",
+   "where": "into: volunteer"
+  },
+  {
+   "url": "https://agroecology.ucsc.edu/get-involved/index.html",
+   "status": "404",
+   "where": "into: environment, into: environment"
+  },
+  {
+   "url": "https://gch.ucsc.edu/contact-us",
+   "status": "404",
+   "where": "into: prehealth"
+  },
+  {
+   "url": "https://recreation.ucsc.edu/aquatics/employment.html",
+   "status": "404",
+   "where": "jobs: Athletics & Recreation"
+  },
+  {
+   "url": "https://writingcenter.ucsc.edu/employment/index.html",
+   "status": "404",
+   "where": "jobs: Writing Center"
+  },
+  {
+   "url": "https://arboretum.ucsc.edu/education/index.html",
+   "status": "404",
+   "where": "jobs: UCSC Arboretum"
+  },
+  {
+   "url": "https://nutrition.sa.ucsc.edu/",
+   "status": "network error (UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
+   "where": "data.js"
+  },
+  {
+   "url": "https://its.ucsc.edu/security/job-offer-scam.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://ada.ucsc.edu/program-access/undergrad-accommodations.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://its.ucsc.edu/cruzid-manager/passwords/pwrecovery.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://careers.ucsc.edu/student/jobs-internships/student-employment/laep.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://careers.ucsc.edu/staff/general-employment-information1.pdf",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/anth-anthropology/upper-division/anth-110a",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-10d",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-10e",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-10f",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-20i",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-20j",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-20k",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-80d",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-80t",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/artg-art-and-design-games-and-playable-media/upper-division/artg-120",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/lower-division/astr-1",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/lower-division/astr-2",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/lower-division/astr-3",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/lower-division/astr-19",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bioe-biology-ecology-and-evolutionary/upper-division/bioe-107",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bioe-biology-ecology-and-evolutionary/upper-division/bioe-109",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/lower-division/biol-20a",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/lower-division/biol-20l",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-100",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-100k",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-101",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-105",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-110",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-115",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-130",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering/upper-division/bme-110",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering/upper-division/bme-160",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering/upper-division/bme-163",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-3a",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-3b",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-3c",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-8a",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-8b",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-8l",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-8m",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/upper-division/chem-103",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://eop.ucsc.edu/eop_services/tll/index.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/{dept-slug}/{level}/{subject-lowercase}-{number-lowercase}  (e.g. .../courses/cse-computer-science-and-engineering/lower-division/cse-12)",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://github.com/ethanent/ucscio-pub",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://its.ucsc.edu/laptop-kiosk/faq.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://ucsc-advocate.symplicity.com/care_report/index.php/pid429061?",
+   "status": "network error",
+   "where": "data.js"
+  },
+  {
+   "url": "https://writingcenter.ucsc.edu/about/contact.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://recreation.ucsc.edu/about/contact.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://taps.ucsc.edu/about/contact-taps.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://www.cruzmetro.com/map/",
+   "status": "network error (UND_ERR_SOCKET)",
+   "where": "app.js"
+  }
+ ],
+ "persistent": [],
+ "blocked": [
+  {
+   "url": "https://library.ucsc.edu/news/new-browse-feature-for-finding-streaming-videos",
+   "status": 403
+  },
+  {
+   "url": "https://events.ucsc.edu/events/tag/care/",
+   "status": 403
+  },
+  {
+   "url": "https://kzsc.org/volunteer/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2023/08/empire-cave/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2025/09/slug-start-2025/",
+   "status": 403
+  },
+  {
+   "url": "https://events.ucsc.edu/",
+   "status": 403
+  },
+  {
+   "url": "https://events.ucsc.edu/?p=10014972",
+   "status": 403
+  },
+  {
+   "url": "https://admissions.ucsc.edu/apply/dates-and-deadlines.html",
+   "status": 403
+  },
+  {
+   "url": "https://www.canva.com/login/sso/09d0596d-7421-4579-98fd-909ad89a3bc4",
+   "status": 403
+  },
+  {
+   "url": "https://learning.oreilly.com/home/",
+   "status": 403
+  },
+  {
+   "url": "https://www.figma.com/education/apply",
+   "status": 403
+  },
+  {
+   "url": "https://www.perplexity.ai/students",
+   "status": 403
+  },
+  {
+   "url": "https://helpcenter.washingtonpost.com/hc/en-us/articles/115002035092-Academic-Rate-for-the-All-Access-Digital-subscription",
+   "status": 403
+  },
+  {
+   "url": "https://www.adidas.com/us/students",
+   "status": 403
+  },
+  {
+   "url": "https://help.comptia.org/hc/en-us/articles/37766012947604-Do-You-Offer-Discounts-for-Students-and-How-Can-I-Get-One",
+   "status": 403
+  },
+  {
+   "url": "https://forms.gle/UToAGwyyQkZJuuTa6",
+   "status": 401
+  },
+  {
+   "url": "https://news.ucsc.edu/2025/03/eep-support/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2023/10/slugworks-launch/",
+   "status": 403
+  },
+  {
+   "url": "https://ucsc.joinhandshake.com/job-search/",
+   "status": 403
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/oakes-cafe/",
+   "status": 429
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/global-village/",
+   "status": 429
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/ucen-cafe/",
+   "status": 429
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/stevenson-coffee/",
+   "status": 429
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/perk-baskin/",
+   "status": 429
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/porter-market/",
+   "status": 429
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/merrill-market/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/2026/02/cantu-pantry-donations/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2023/10/recent-increase-in-bike-thefts/",
+   "status": 403
+  },
+  {
+   "url": "https://support.joinhandshake.com/hc/en-us/articles/218693388",
+   "status": 403
+  },
+  {
+   "url": "https://support.discord.com/hc/articles/4406046651927",
+   "status": 403
+  },
+  {
+   "url": "https://www.reddit.com/r/UCSC/",
+   "status": 403
+  },
+  {
+   "url": "https://www.canva.com/newsroom/news/all-new-affinity/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2026/01/five-student-projects-funded-by-2025-26-citris-tech-for-social-good-program/",
+   "status": 403
+  }
+ ]
+}
