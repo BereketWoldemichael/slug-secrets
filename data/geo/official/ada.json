@@ -1,4 +1,218 @@
 {
- "links": [],
- "layers": []
+ "links": [
+  "https://ucsc-admin.maps.arcgis.com/apps/instant/basic/index.html?appid=d4797307c9004461a79177a579f272bf"
+ ],
+ "layers": [
+  {
+   "id": "d4797307c9004461a79177a579f272bf",
+   "title": "Accessibility Viewer",
+   "type": "Web Mapping Application",
+   "modified": "2025-05-22",
+   "url": "https://ucsc-admin.maps.arcgis.com/apps/instant/basic/index.html?appid=d4797307c9004461a79177a579f272bf"
+  },
+  {
+   "id": "a14de388b6f94fbf93f3cf0b5748c35b",
+   "title": "Accessibility Resources Public",
+   "type": "Web Map",
+   "modified": "2025-06-17",
+   "url": ""
+  },
+  {
+   "title": "Facilities",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/facilities_view/FeatureServer/0",
+   "n": 508,
+   "fields": [
+    "OBJECTID",
+    "DEPARTMENTS",
+    "LABELNAME",
+    "ASSETNUM",
+    "BUILDINGURL",
+    "ALIAS",
+    "LONGITUDE",
+    "LATITUDE",
+    "HIDE",
+    "Shape__Length_1",
+    "Shape__Area_1",
+    "BUILDINGNAME",
+    "REGION",
+    "CATEGORY",
+    "PRIMARYUSE",
+    "ADDRESS",
+    "CITY",
+    "COUNTY",
+    "STATE",
+    "ZIPCODE",
+    "FLOORS",
+    "CONSTRUCTIONYEAR",
+    "temp_alias",
+    "RECOVER_ALIAS",
+    "Shape__Area",
+    "Shape__Length"
+   ],
+   "edited": "2024-11-04",
+   "file": "ada_0_Facilities.json"
+  },
+  {
+   "title": "Accessible Routes",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/Accessibility_Paths_(public)/FeatureServer/1",
+   "n": 578,
+   "fields": [
+    "OBJECTID",
+    "BUILDING_NAME",
+    "PATH_TYPES",
+    "PATH_MATERIAL",
+    "GlobalID",
+    "created_user",
+    "created_date",
+    "last_edited_user",
+    "last_edited_date",
+    "PATH_ID",
+    "Shape__Length",
+    "ReviewStatus"
+   ],
+   "edited": "2026-11-25",
+   "file": "ada_1_Accessible_Routes.json"
+  },
+  {
+   "title": "Doors",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/Accessibility_Doors_(public)/FeatureServer/0",
+   "n": 239,
+   "fields": [
+    "GlobalID",
+    "created_user",
+    "created_date",
+    "last_edited_user",
+    "last_edited_date",
+    "OBJECTID",
+    "BUILDING_NAME",
+    "MARKED_AS_ACCESSIBLE",
+    "POWERED_DOOR",
+    "BUTTON_TYPE",
+    "POWERED_DOOR_OPENS",
+    "DOOR_ID",
+    "Accessible"
+   ],
+   "edited": "2026-01-08",
+   "file": "ada_2_Doors.json"
+  },
+  {
+   "title": "ADA Parking Spaces",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/Medical_and_ADA_Spaces_for_Web_Map/FeatureServer/0",
+   "n": 239,
+   "fields": [
+    "OBJECTID",
+    "CODE",
+    "NAME",
+    "NUMBER",
+    "Location",
+    "NUM",
+    "Permit_Days",
+    "Permit_Period",
+    "Permit_Type",
+    "Comments",
+    "Space_Type",
+    "Space_ID",
+    "Duration_Limit",
+    "ORIG_FID"
+   ],
+   "edited": "2023-12-14",
+   "file": "ada_3_ADA_Parking_Spaces.json"
+  },
+  {
+   "title": "Bus Stops",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/BusStops/FeatureServer/0",
+   "n": 44,
+   "fields": [
+    "OBJECTID_1",
+    "NAME",
+    "STOPTYPE",
+    "stopId"
+   ],
+   "edited": "2023-11-16",
+   "file": "ada_4_Bus_Stops.json"
+  },
+  {
+   "title": "Transit Stops",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/BusStops/FeatureServer/0",
+   "n": 44,
+   "fields": [
+    "OBJECTID_1",
+    "NAME",
+    "STOPTYPE",
+    "stopId"
+   ],
+   "edited": "2023-11-16",
+   "file": "ada_5_Transit_Stops.json"
+  },
+  {
+   "title": "Additional Accessibility Information",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/Accessibility_info/FeatureServer/28",
+   "n": 3,
+   "fields": [
+    "OBJECTID",
+    "Type",
+    "Description"
+   ],
+   "edited": "2025-11-04",
+   "file": "ada_6_Additional_Accessibility_Information.json"
+  },
+  {
+   "id": "a43b01589535427ca068ac7896950b0e",
+   "title": "simple Fall 2023",
+   "type": "Vector Tile Service",
+   "modified": "2024-04-08",
+   "url": "https://tiles.arcgis.com/tiles/21H3muniXm83m5hZ/arcgis/rest/services/simple_Fall_2023/VectorTileServer"
+  },
+  {
+   "id": "55af7b0445c54a6db28eac731529ee61",
+   "title": "Campus Details",
+   "type": "Vector Tile Service",
+   "modified": "2024-10-25",
+   "url": "https://vectortileservices1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/CampusPolyline_1128/VectorTileServer"
+  },
+  {
+   "id": "d1e430555ab24da4b3abeb141fcc3092",
+   "title": "facilities view",
+   "type": "Feature Service",
+   "modified": "2024-11-20",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/facilities_view/FeatureServer"
+  },
+  {
+   "id": "45684938e8ff447696b719b41b612793",
+   "title": "Accessibility Paths (public)",
+   "type": "Feature Service",
+   "modified": "2025-07-18",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/Accessibility_Paths_(public)/FeatureServer"
+  },
+  {
+   "id": "bbfc05dc36cd4c7eb84ef3fdf00760fb",
+   "title": "Accessibility Doors (public)",
+   "type": "Feature Service",
+   "modified": "2026-01-02",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/Accessibility_Doors_(public)/FeatureServer"
+  },
+  {
+   "id": "282ac7c9bc3b431a820744709eb513ba",
+   "title": "ADA Spaces",
+   "type": "Feature Service",
+   "modified": "2023-12-14",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/Medical_and_ADA_Spaces_for_Web_Map/FeatureServer"
+  },
+  {
+   "id": "bf33fca2ebbe4044b43feaeaf9bcb718",
+   "title": "Bus Stops",
+   "type": "Feature Service",
+   "modified": "2023-11-16",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/BusStops/FeatureServer"
+  },
+  {
+   "id": "2e63891fb2de4c8cbe9bec6dec467aca",
+   "title": "Accessibility_info",
+   "type": "Feature Service",
+   "modified": "2025-02-12",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/Accessibility_info/FeatureServer"
+  }
+ ],
+ "https://ada.ucsc.edu/accessibility-map/": 85695,
+ "https://ada.ucsc.edu/additional-resources/": 97213
 }
