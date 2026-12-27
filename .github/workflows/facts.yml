@@ -1,0 +1,20 @@
+name: Fact check (hidden places and history)
+on:
+  schedule: [{ cron: '47 15 1 * *' }]   # first of the month
+  workflow_dispatch:
+  push: { branches: [main, facts-check], paths: ['scripts/check-facts.mjs', '.github/workflows/facts.yml'] }
+permissions: { contents: write }
+concurrency: { group: facts, cancel-in-progress: true }
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 20 }
+      - run: node scripts/check-facts.mjs
+      - name: Save the report
+        run: |
+          git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/fact-report.json && git commit -m "Fact report $(date +%F)" && git pull --rebase -q && git push || echo "no change"
