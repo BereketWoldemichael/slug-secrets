@@ -1,5 +1,14 @@
 # Changelog
 
+## v11.0.0 (Dec 2026, private testing beta): Easy to find, easy to ask
+
+- **Everything page**, search bar and Back button on every page, shortcuts you choose, recent pages, related links, an optional 30-second tour and "Show me something I didn't know". All of it comes from one list, `features.js`.
+- **Search** answers plain questions with steps and buttons, fixes common typos, understands "from Kresge to Stevenson in 15 minutes", and never ends on an empty page. 341 test questions.
+- **New tools:** Can I make it to class, study spot finder, Slug Points calculator, between-classes ideas.
+- **New guides:** 17 everyday problems, 12 first times, ways to make friends (newcomer labels only when the group's own page says so), and Life Admin with exact Registrar dates.
+- **Fixed:** ID Card Services moved to Hahn 190, Atrium replaced the GET app, exact drop and Pass/No Pass dates, LSS and STARRS addresses, 9 more print locations, 4 more microwaves.
+- **Upkeep:** the official pages our guides quote are fingerprinted weekly. If one that a guide quotes changes, a single GitHub issue lists it.
+
 ## v10.0.0 (Dec 2026, private testing beta): Map and parking
 
 - **Campus map:** 334 buildings, 87 classrooms, dining, free food, study spaces, 132 water stations, all-gender restrooms, bus and shuttle stops, AEDs, emergency phones, offices, accessible entrances and 577 accessible route lines, all from UCSC's public map layers. Search by name, nickname or abbreviation. Uses your location only when you ask. Walking directions in Google or Apple Maps, "open now" only where hours are confirmed, full screen, and a list with everything on the map.

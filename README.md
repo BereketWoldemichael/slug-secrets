@@ -49,6 +49,10 @@ npm test           # 26 test files, including 117 real searches: data checks (in
 
 GitHub Pages, free, no server. See [docs/DEPLOY.md](docs/DEPLOY.md). After deploying, put your public address and repo address in `config.js` to turn on share links, offline support, the events feed and the "Suggest a secret" / "Report outdated" buttons.
 
+## Finding things
+
+`features.js` is the one list of features. It builds the Everything page, search, related links and shortcuts. See the full audit in [docs/FEATURES.md](docs/FEATURES.md) and data credits in [docs/THIRD-PARTY.md](docs/THIRD-PARTY.md).
+
 ## Project layout
 
 ```

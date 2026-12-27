@@ -38,6 +38,12 @@
   </div>
 </header>
 
+<div class="gbar" id="gbar" hidden><div class="wrap">
+  <button type="button" class="gb" id="gback" aria-label="Back"></button>
+  <form id="gform" role="search" autocomplete="off"><label class="sr" for="gq">Search Slug Secrets</label><input id="gq" type="search" placeholder="Ask anything" autocomplete="off"></form>
+  <a class="gb" id="gall" href="#all" aria-label="See everything"></a>
+</div></div>
+
 <main id="main" class="wrap">
   <section class="view" id="v-home" aria-label="Home"></section>
   <section class="view" id="v-explore" aria-label="Explore" hidden></section>
@@ -47,6 +53,8 @@
   <section class="view" id="v-map" aria-label="Campus map" hidden></section>
   <section class="view" id="v-parking" aria-label="Parking" hidden></section>
   <section class="view" id="v-me" aria-label="My UCSC" hidden></section>
+  <section class="view" id="v-more" aria-label="Page" hidden></section>
+  <section class="sec" id="rel" aria-label="Related"></section>
 </main>
 
 <footer class="foot">
@@ -68,6 +76,10 @@
 <script src="parking.js"></script>
 <script src="data.js"></script>
 <script src="geo.js"></script>
+<script src="features.js"></script>
+<script src="guides.js"></script>
+<script src="walk.js"></script>
+<script src="more.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

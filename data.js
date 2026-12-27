@@ -3560,11 +3560,22 @@ window.SS={
    "t": "I lost my student ID card",
    "urgent": false,
    "now": [
+    "Deactivate it in Atrium Campus Connect (sign in with your CruzID) so nobody can use it.",
     "Need to eat? Buy a $2 Lost Card Voucher at a dining hall (7 days).",
-    "Check with Lost and Found.",
-    "Get a replacement at ID Card Services with government photo ID."
+    "Check with Lost and Found, then get a replacement at ID Card Services with government photo ID."
    ],
    "options": [
+    {
+     "name": "Atrium Campus Connect",
+     "what": "UCSC’s campus card app and website. Deactivate a lost card, see your balance and add Slug Points or Flexi Dollars. It replaced the GET app in August 2026.",
+     "cost": "Free",
+     "elig": "Students with a CruzID",
+     "where": "Phone app or web browser",
+     "phone": null,
+     "hours": null,
+     "after": null,
+     "url": "https://dining.ucsc.edu/plans-pricing/atrium/"
+    },
     {
      "name": "Campus Lost and Found (Police Dept.)",
      "what": "Ask whether your card was turned in.",
@@ -3581,11 +3592,11 @@ window.SS={
      "what": "Replacement student ID cards.",
      "cost": "$30 (free if stolen with police report)",
      "elig": "UCSC students with government-issued photo ID",
-     "where": "Quarry Plaza, next to the bookstore",
+     "where": "Hahn Student Services, room 190 (inside the Registrar’s Office, third window on the right)",
      "phone": null,
-     "hours": null,
+     "hours": "Listed Mon–Fri 10am–12pm and 1–4pm. Closed Dec 23, 2026 to Jan 3, 2027",
      "after": null,
-     "url": "https://idcards.ucsc.edu/?p=274"
+     "url": "https://idcards.ucsc.edu/location/"
     },
     {
      "name": "Dining Lost Card Voucher",
@@ -3599,16 +3610,17 @@ window.SS={
      "url": "https://dining.ucsc.edu/plans-pricing/"
     }
    ],
-   "backup": "Use the GET Mobile app to pay with Slug Points or Flexi Dollars from your phone while you wait.",
+   "backup": "Atrium Campus Connect can show a scannable card on your phone for dining while you wait.",
    "say": "Hi, I lost my student ID. Can I get a replacement today, and is there a fee?",
    "sources": [
-    "https://idcards.ucsc.edu/?p=274",
+    "https://idcards.ucsc.edu/location/",
+    "https://dining.ucsc.edu/plans-pricing/atrium/",
     "https://dining.ucsc.edu/plans-pricing/",
     "https://police.ucsc.edu/services/lost-and-found/"
    ],
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "conf": "partial",
-   "note": "IDCS hours not published on pages we checked—check before you go. Lost-card fee is billed to your student account."
+   "note": "ID Card Services moved to Hahn 190. Its page warns that hours can change because of short staffing, so check it before you go. The replacement fee is billed to your student account."
   },
   {
    "id": "phone-or-laptop-lost-or-stolen",
@@ -21232,12 +21244,52 @@ window.SS={
    "id": null
   },
   {
-   "d": "2027-01-12",
-   "t": "Waitlists stop running (about day 7)",
+   "d": "2027-01-13",
+   "t": "Waitlists stop running",
    "x": "After this you need a permission number from the instructor.",
-   "u": "https://registrar.ucsc.edu/class-enrollment/how-and-when-to-enroll/enrollment-waitlist-troubleshooting/",
-   "a": 1,
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
    "id": "waitlist"
+  },
+  {
+   "d": "2027-01-25",
+   "t": "Last day to add, drop or swap a class",
+   "x": "After this, adding needs a permission number and dropping leaves a W.",
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
+   "id": null
+  },
+  {
+   "d": "2027-02-24",
+   "t": "Spring enrollment appointments begin",
+   "x": "Check your exact time in MyUCSC under Enrollment Dates. Prep week is Feb 17–23.",
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
+   "id": null
+  },
+  {
+   "d": "2027-03-12",
+   "t": "Spring UC SHIP waiver deadline",
+   "x": "Only if you are newly covered by other insurance. An approved fall or winter waiver already covers the year.",
+   "u": "https://health.ucsc.edu/billing-insurance/uc-ship/premiums-dates/",
+   "a": 0,
+   "id": "ship"
+  },
+  {
+   "d": "2027-03-23",
+   "t": "Spring housing and registration fees due",
+   "x": "Set aid and payments up before this day.",
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
+   "id": null
+  },
+  {
+   "d": "2027-04-16",
+   "t": "Spring: last day to add, drop or swap a class",
+   "x": "After this, dropping leaves a W.",
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
+   "id": null
   },
   {
    "d": "2027-01-15",
@@ -21256,11 +21308,11 @@ window.SS={
    "id": null
   },
   {
-   "d": "2027-02-12",
-   "t": "Last day to drop with a W (end of week 6)",
-   "x": "No approval needed through week 6. After that, the non-punitive NP option in weeks 7–9.",
-   "u": "https://registrar.ucsc.edu/",
-   "a": 1,
+   "d": "2027-02-16",
+   "t": "Last day to drop with a W",
+   "x": "No approval needed through this day. After that, the non-punitive NP option in weeks 7–9.",
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
    "id": "wnp"
   },
   {
@@ -21283,8 +21335,8 @@ window.SS={
    "d": "2027-03-05",
    "t": "Last day to switch to Pass/No Pass (week 9)",
    "x": "Up to 25% of your UCSC credits can be P/NP.",
-   "u": "https://catalog.ucsc.edu/en/current/general-catalog/undergraduate-information/undergraduate-academic-program/evaluating-academic-performance/pass-no-pass-option",
-   "a": 1,
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
    "id": "pnp"
   },
   {
@@ -21331,16 +21383,16 @@ window.SS={
    "d": "2027-05-07",
    "t": "Spring: last day to drop with a W (week 6)",
    "x": "Same rule as every quarter.",
-   "u": "https://registrar.ucsc.edu/",
-   "a": 1,
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
    "id": "wnp"
   },
   {
    "d": "2027-05-28",
    "t": "Spring: last day for Pass/No Pass (week 9)",
    "x": "Same rule as every quarter.",
-   "u": "https://registrar.ucsc.edu/",
-   "a": 1,
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
    "id": "pnp"
   },
   {

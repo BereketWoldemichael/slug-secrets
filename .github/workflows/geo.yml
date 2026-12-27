@@ -1,9 +1,9 @@
-name: Campus map data (monthly)
+name: Campus data and official page watch (weekly)
 on:
-  schedule: [{ cron: '41 15 2 * *' }]
+  schedule: [{ cron: '41 15 * * 2' }]
   workflow_dispatch:
   push: { branches: [main], paths: ['scripts/geo/**'] }
-permissions: { contents: write }
+permissions: { contents: write, issues: write }
 jobs:
   geo:
     runs-on: ubuntu-latest
@@ -13,6 +13,13 @@ jobs:
         with: { node-version: 20 }
       - run: node scripts/geo/fetch-official.mjs
       - run: node scripts/geo/fetch-spaces.mjs
+      - run: node scripts/geo/watch-pages.mjs
       - run: |
           git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
           git add data/geo data/research; git diff --cached --quiet || (git commit -m "Campus map data $(date +%F)" && git pull --rebase -q && git push)
+      - name: Open one issue if an official page we rely on changed
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ -s data/research/changed.md ] || exit 0
+          n=$(gh issue list --state open --search "Official pages changed in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file data/research/changed.md; else gh issue create --title "Official pages changed: re-check these guides" --body-file data/research/changed.md; fi

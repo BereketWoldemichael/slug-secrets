@@ -1,0 +1,38 @@
+// The registry in features.js is the only list of features. These checks fail when something is added to the app but not listed.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const rd = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const w = {}; for (const f of ['data.js', 'geo.js', 'features.js', 'guides.js', 'walk.js']) new Function('window', rd(f))(w);
+const { list, cats, answers } = w.SS_F, G = w.SS_G, D = w.SS, app = rd('app.js'), more = rd('more.js');
+const goes = list.map(f => f.go), has = r => goes.some(g => g === r || g.startsWith(r + '/') || g.startsWith(r + ','));
+test('every tool, tab and page in the app is registered', () => {
+  const keys = n => [...new RegExp(`const ${n} = \\[(.*)\\];`).exec(app)[1].matchAll(/\['([a-z]+)', '/g)].map(m => m[1]);
+  for (const k of keys('TOOLS')) assert.ok(has('tool/' + k), 'tool/' + k);
+  for (const k of keys('MORETABS')) if (k !== 'all') assert.ok(has(k) || has('explore/' + k), k);
+  for (const k of keys('EXTABS')) if (!['more', 'advice'].includes(k)) assert.ok(has('explore/' + k), 'explore/' + k);
+  for (const m of app.matchAll(/data-pt="([a-z]+)"/g)) if (m[1] !== 'tools') assert.ok(has('plan/' + m[1]) || has(m[1]), 'plan/' + m[1]);
+  for (const k of /const pages = \{([^}]*)\}/.exec(more)[1].split(',').map(x => x.split(':')[0].trim())) if (k !== 'all') assert.ok(has(k), k);
+});
+test('registry entries are complete, unique and in known categories', () => {
+  assert.equal(new Set(list.map(f => f.id)).size, list.length); const ck = new Set(cats.map(c => c[0]));
+  for (const f of list) { assert.ok(f.n && f.d && f.go && f.i, f.id); f.c.forEach(c => assert.ok(ck.has(c), f.id + ' ' + c)); assert.ok(app.includes(`  ${f.i}: `) || new RegExp(`\\b${f.i}: ['\`]`).test(app), 'icon ' + f.i); }
+  for (const [k] of cats) assert.ok(list.some(f => f.c.includes(k)), 'empty category ' + k);
+});
+test('every link inside answers and guides opens something real', () => {
+  const S = a => new Set(a.map(x => x.id)); const M = { r: S(D.resources), sos: S(D.survival), say: S(D.templates), into: S(D.into), c: S(D.collections), first: S(G.first), admin: S(G.admin) };
+  const all = [...goes, ...answers.flatMap(a => a.a.map(x => x[1])), ...G.first.flatMap(a => a.links.map(x => x[1])), ...G.admin.flatMap(a => a.links.map(x => x[1])), ...G.friends.map(f => f.to).filter(Boolean)];
+  for (const r of all) { const [a, b] = r.split('/'); if (M[a] && b && !/^https:|^tel:/.test(r)) assert.ok(M[a].has(b), 'dead route ' + r); }
+});
+test('newcomer labels always carry the reason, and spots use real buildings', () => {
+  const B = new Set(w.SS_GEO.buildings.map(b => b[0])); for (const s of G.spots) { assert.ok(s.at || B.has(s.b), s.n); assert.match(s.u, /^https:/); s.tags.forEach(t => assert.ok(G.spotTags.some(x => x[0] === t) || t === 'book', t)); }
+  for (const f of G.friends) assert.ok(f.v === '' || f.v.length > 15, f.t);
+  for (const a of G.admin) for (const [d] of a.d) assert.match(d, /^2027-\d\d-\d\d$/);
+});
+test('walking estimates are sane for every pair of campus classrooms we sample', () => {
+  const net = JSON.parse(rd('walk.json')), W = w.SSWalk, C = w.SS_GEO.places.filter(p => p.c === 'class');
+  for (let i = 0; i < C.length; i += 6) for (let j = 3; j < C.length; j += 11) { const r = W.route(net, C[i], C[j]); assert.ok(r, C[i].n + ' ' + C[j].n); const line = W.metres(C[i].y, C[i].x, C[j].y, C[j].x); assert.ok(r.mins < 45 && (line < 120 || r.m >= line * 0.95), `${C[i].n} ${C[j].n} ${r.mins}`); const f = W.route(net, C[i], C[j], { noStairs: true }); assert.ok(!f || f.stairs === 0); }
+  assert.equal(W.verdict(8, 15).k, 'yes'); assert.equal(W.verdict(11, 15).k, 'tight'); assert.equal(W.verdict(14, 15).k, 'risky'); assert.equal(W.verdict(20, 15).k, 'no');
+});
+test('no outdated GET app instructions are left', () => { for (const f of ['data.js', 'guides.js', 'features.js']) assert.doesNotMatch(rd(f), /Use the GET|GET Mobile|open the GET/i); });
+test('the site stays unlisted', () => { assert.match(rd('index.html'), /noindex, nofollow/); });

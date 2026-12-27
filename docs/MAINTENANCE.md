@@ -122,3 +122,9 @@ To change the source, set the `EVENTS_ICS_URL` variable in the workflow environm
 - `geo.yml` refreshes UCSC's map layers monthly. They reach the site only after `build-geo.mjs` is run.
 - Map tiles come from OpenStreetMap's free servers, which are for light use. Before a real launch, set `tileUrl` and `tileCredit` in `config.js` to a provider with a plan.
 - **Moved links:** add old and new addresses to `scripts/audit/moves.json`, then rebuild `data.js`.
+
+## Official page watch (v11)
+
+Every Tuesday `geo.yml` pulls UCSC's public pages and `scripts/geo/watch-pages.mjs` compares the ones our guides quote with the version last reviewed. If any changed, one issue titled "Official pages changed" lists them. Fix `guides.js` if needed, then run `node scripts/geo/watch-pages.mjs --accept` and push.
+
+**Each summer:** update `admin` dates, `meals` prices and `until` in `guides.js`. Past dates hide themselves, and the Slug Points page warns students once `until` has passed.
