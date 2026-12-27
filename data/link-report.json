@@ -1,13 +1,7 @@
 {
  "checked": "2026-12-27",
- "total": 1024,
- "bad": [
-  {
-   "url": "https://registrar.ucsc.edu/navigator/appendix-d/forms-petitions.html",
-   "status": "404",
-   "where": "data.js"
-  }
- ],
+ "total": 1023,
+ "bad": [],
  "persistent": [],
  "blocked": [
   {
