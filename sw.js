@@ -2,7 +2,7 @@
    Pages: network first, so an update shows up right away; the saved copy is only for offline.
    Files: cache first, and every one carries ?v=VERSION so old and new files never mix.
    Live data (data/*.json): network only, so nothing old is shown as live. */
-const V = '11.0.1', VERSION = 'ss-v' + V;
+const V = '11.0.2', VERSION = 'ss-v' + V;
 const CODE = ['styles.css', 'app.js', 'lib.js', 'parking.js', 'map.js', 'geo.js', 'data.js', 'features.js', 'guides.js', 'walk.js', 'walk.json', 'more.js', 'config.js'];
 const STATIC = ['./', 'index.html', 'access.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg', ...CODE.map(f => f + '?v=' + V)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(STATIC.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
