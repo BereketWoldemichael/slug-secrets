@@ -120,7 +120,10 @@ window.SSDaily = X => {
   }
   function result() {
     const all = pick(), used = new Set(); const take = (f, n) => all.filter(x => !used.has(x.r.id) && f(x.r)).slice(0, n).map(x => (used.add(x.r.id), x));
-    const top = take(() => true, 5), money = take(r => ['Food & money', 'Save on fees', 'Software'].includes(r.c) || r.m, 3), exp = take(r => ['Explore', 'Fitness', 'Create'].includes(r.c), 3), car = take(r => r.c === 'Career', 3);
+    // up to two for each thing they asked for, so one answer can't fill the whole list
+    const cnt = {}, top = []; [...qa.want].forEach(w => { const x = all.find(y => !used.has(y.r.id) && WANT[w](y.r)); if (x && top.length < 5) { used.add(x.r.id); cnt[w] = 1; top.push({ ...x, why: WHY[w] }); } });
+    all.forEach(x => { if (top.length >= 5 || used.has(x.r.id)) return; const w = [...qa.want].find(k => WANT[k](x.r)) || x.why; if ((cnt[w] || 0) >= (qa.want.size > 1 ? 2 : 5)) return; cnt[w] = (cnt[w] || 0) + 1; used.add(x.r.id); top.push(x); });
+    const money = take(r => ['Food & money', 'Save on fees', 'Software'].includes(r.c) || r.m, 3), exp = take(r => ['Explore', 'Fitness', 'Create'].includes(r.c), 3), car = take(r => r.c === 'Career', 3);
     const fall = top.length ? top : ['jobs', 'metro', 'gym', 'spaces', 'laptop'].filter(i => byId[i]).map(i => ({ r: byId[i], why: 'Every student gets this' }));
     const row = ({ r, why }) => `<button type="button" class="wrow" data-open="${esc(r.id)}"><span class="hmain"><b>${esc(r.t)}</b><small>${esc(why || '')}</small></span>${ic('chevron')}</button>`;
     const sec = (t, l) => l.length ? `<section class="sec"><h2>${esc(t)}</h2><div class="panel wlist">${l.map(row).join('')}</div></section>` : '';
