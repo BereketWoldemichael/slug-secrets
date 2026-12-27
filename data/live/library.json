@@ -1,0 +1,18 @@
+{
+ "updated": "2026-12-27T18:47:33.455Z",
+ "source": "https://library.ucsc.edu/hours",
+ "locations": [
+  {
+   "lid": 724,
+   "name": "McHenry Library",
+   "today": "Closed",
+   "open": false
+  },
+  {
+   "lid": 26803,
+   "name": "Science & Engineering Library",
+   "today": "Closed",
+   "open": false
+  }
+ ]
+}

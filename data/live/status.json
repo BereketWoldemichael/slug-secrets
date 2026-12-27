@@ -1,0 +1,35 @@
+{
+ "updated": "2026-12-27T18:48:12.360Z",
+ "feeds": {
+  "weather": {
+   "ok": true,
+   "lastSuccess": "2026-12-27T18:47:32.159Z",
+   "error": null
+  },
+  "library": {
+   "ok": true,
+   "lastSuccess": "2026-12-27T18:47:32.159Z",
+   "error": null
+  },
+  "events": {
+   "ok": true,
+   "lastSuccess": "2026-12-27T18:47:32.159Z",
+   "error": null
+  },
+  "alerts": {
+   "ok": true,
+   "lastSuccess": "2026-12-27T18:47:32.159Z",
+   "error": null
+  },
+  "dining": {
+   "ok": true,
+   "lastSuccess": "2026-12-27T18:47:32.159Z",
+   "error": null
+  },
+  "parking": {
+   "ok": true,
+   "lastSuccess": "2026-12-27T18:47:32.159Z",
+   "error": null
+  }
+ }
+}

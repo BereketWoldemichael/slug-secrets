@@ -1,0 +1,391 @@
+{
+ "fetchedAt": "2026-12-27T18:47:35.501Z",
+ "source": "https://events.ucsc.edu/",
+ "events": [
+  {
+   "uid": "10015795",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2026-12-27T20:00:00Z",
+   "end": "2026-12-28T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2026-12-27/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016094",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2026-12-27T20:00:00Z",
+   "end": "2026-12-28T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2026-12-27/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016365",
+   "title": "Santa Cruz Pickwick Club presents: Christie Mysteries",
+   "start": "2026-12-27T21:00:00Z",
+   "end": "2027-09-26T23:00:00Z",
+   "allDay": false,
+   "location": null,
+   "url": "https://events.ucsc.edu/event/santa-cruz-pickwick-club-presents-christie-mysteries/2026-12-27/",
+   "categories": [
+    "Lectures &amp; Presentations"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10017808",
+   "title": "Plant Keying Workshop at the UCSC Arboretum & Botanic Garden",
+   "start": "2026-12-29T01:30:00Z",
+   "end": "2026-12-29T03:30:00Z",
+   "allDay": false,
+   "location": "Arboretum",
+   "url": "https://events.ucsc.edu/event/plant-keying-workshop-at-the-ucsc-arboretum-botanic-garden/2026-12-28/",
+   "categories": [],
+   "food": false
+  },
+  {
+   "uid": "10015796",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2026-12-30T20:00:00Z",
+   "end": "2026-12-31T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2026-12-30/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016095",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2026-12-30T20:00:00Z",
+   "end": "2026-12-31T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2026-12-30/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10015797",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2026-12-31T20:00:00Z",
+   "end": "2027-01-01T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2026-12-31/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016096",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2026-12-31T20:00:00Z",
+   "end": "2027-01-01T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2026-12-31/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10005666",
+   "title": "First Saturday Tour at the Arboretum",
+   "start": "2027-01-02T19:00:00Z",
+   "end": "2027-01-02T20:00:00Z",
+   "allDay": false,
+   "location": "Arboretum",
+   "url": "https://events.ucsc.edu/event/first-saturday-tour-at-the-arboretum/2027-01-02/",
+   "categories": [
+    "Lectures &amp; Presentations"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10015798",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2027-01-02T20:00:00Z",
+   "end": "2027-01-03T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2027-01-02/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016097",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2027-01-02T20:00:00Z",
+   "end": "2027-01-03T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2027-01-02/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10015799",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2027-01-03T20:00:00Z",
+   "end": "2027-01-04T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2027-01-03/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016098",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2027-01-03T20:00:00Z",
+   "end": "2027-01-04T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2027-01-03/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16000",
+   "title": "Summer 2027 Classes Listed",
+   "start": "2027-01-04T08:00:00Z",
+   "end": "2027-01-05T07:59:59Z",
+   "allDay": true,
+   "location": null,
+   "url": "https://events.ucsc.edu/event/summer-2027-classes-listed/",
+   "categories": [
+    "Undergraduate"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16292",
+   "title": "ECE 290 Seminar: Graph Learning Across Scales: From Theory to Design",
+   "start": "2027-01-04T18:40:00Z",
+   "end": "2027-01-04T19:45:00Z",
+   "allDay": false,
+   "location": "Engineering 2",
+   "url": "https://events.ucsc.edu/event/ece-290-seminar-graph-learning-across-scales-from-theory-to-design/",
+   "categories": [
+    "Seminars"
+   ],
+   "food": false
+  },
+  {
+   "uid": "15974",
+   "title": "CM Seminar: Dr. Benjamin Breen Experiments with LLM-based Historical Simulations",
+   "start": "2027-01-04T20:30:00Z",
+   "end": "2027-01-04T21:30:00Z",
+   "allDay": false,
+   "location": "Engineering 2",
+   "url": "https://events.ucsc.edu/event/cm-seminar-010427/",
+   "categories": [
+    "Lectures &amp; Presentations",
+    "Seminars"
+   ],
+   "food": true
+  },
+  {
+   "uid": "10017031",
+   "title": "Community Tuesday at the UCSC Arboretum",
+   "start": "2027-01-05T17:00:00Z",
+   "end": "2027-01-06T01:00:00Z",
+   "allDay": false,
+   "location": "Arboretum",
+   "url": "https://events.ucsc.edu/event/community-tuesday-at-the-ucsc-arboretum/2027-01-05/",
+   "categories": [
+    "Exhibits",
+    "Social Gathering"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16122",
+   "title": "Winter International Student Orientation",
+   "start": "2027-01-06T02:00:00Z",
+   "end": "2027-01-06T04:00:00Z",
+   "allDay": false,
+   "location": "Namaste Lounge",
+   "url": "https://events.ucsc.edu/event/winter-international-student-orientation/",
+   "categories": [],
+   "food": true
+  },
+  {
+   "uid": "10015800",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2027-01-06T20:00:00Z",
+   "end": "2027-01-07T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2027-01-06/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016099",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2027-01-06T20:00:00Z",
+   "end": "2027-01-07T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2027-01-06/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10017889",
+   "title": "Drop-in Figure Drawing",
+   "start": "2027-01-07T03:00:00Z",
+   "end": "2027-01-07T03:00:00Z",
+   "allDay": false,
+   "location": "Elena Baskin Visual Arts Center",
+   "url": "https://events.ucsc.edu/event/drop-in-figure-drawing-3/2027-01-06/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10018217",
+   "title": "Younger Lagoon Reserve Tours",
+   "start": "2027-01-07T16:00:00Z",
+   "end": "2027-01-08T01:00:00Z",
+   "allDay": false,
+   "location": "Seymour Marine Discovery Center",
+   "url": "https://events.ucsc.edu/event/younger-lagoon-reserve-tours/2027-01-07/",
+   "categories": [],
+   "food": false
+  },
+  {
+   "uid": "16167",
+   "title": "BME 280B Seminar: Speaker Dr. Olena Vaske Applications of RNA genomic approaches to the clinic",
+   "start": "2027-01-07T19:40:00Z",
+   "end": "2027-01-07T21:15:00Z",
+   "allDay": false,
+   "location": "Physical Sciences Building",
+   "url": "https://events.ucsc.edu/event/bme-280b-seminar-010727/",
+   "categories": [
+    "Lectures &amp; Presentations",
+    "Seminars"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10015801",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2027-01-07T20:00:00Z",
+   "end": "2027-01-08T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2027-01-07/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016100",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2027-01-07T20:00:00Z",
+   "end": "2027-01-08T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2027-01-07/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16002",
+   "title": "Redmond, P. (CSE) The Entity-Component-System Machine",
+   "start": "2027-01-08T18:00:00Z",
+   "end": "2027-01-08T20:00:00Z",
+   "allDay": false,
+   "location": "Engineering 2",
+   "url": "https://events.ucsc.edu/event/redmond-p-cse-the-entity-component-system-machine/",
+   "categories": [
+    "Ph.D. Presentations"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16247",
+   "title": "Slugs Go Bowling",
+   "start": "2027-01-09T02:00:00Z",
+   "end": "2027-01-09T05:00:00Z",
+   "allDay": false,
+   "location": "Boardwalk Bowl",
+   "url": "https://events.ucsc.edu/event/slugs-go-bowling-2/",
+   "categories": [
+    "Social Gathering"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10018218",
+   "title": "Younger Lagoon Reserve Tours",
+   "start": "2027-01-09T16:00:00Z",
+   "end": "2027-01-10T01:00:00Z",
+   "allDay": false,
+   "location": "Seymour Marine Discovery Center",
+   "url": "https://events.ucsc.edu/event/younger-lagoon-reserve-tours/2027-01-09/",
+   "categories": [],
+   "food": false
+  },
+  {
+   "uid": "10015802",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2027-01-09T20:00:00Z",
+   "end": "2027-01-10T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2027-01-09/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016101",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2027-01-09T20:00:00Z",
+   "end": "2027-01-10T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2027-01-09/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  }
+ ]
+}
