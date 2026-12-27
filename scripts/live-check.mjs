@@ -1,0 +1,38 @@
+// Opens the real site in Chrome after a deploy and fails if something is off.
+// Run: npm i --no-save playwright-core@1 && node scripts/live-check.mjs
+import { chromium } from 'playwright-core';
+import { readFileSync } from 'node:fs';
+const URL_ = process.env.SITE || 'https://bereketwoldemichael.github.io/slug-secrets/';
+const want = JSON.parse(readFileSync('package.json', 'utf8')).version;
+const bad = [], info = [], wait = ms => new Promise(r => setTimeout(r, ms));
+for (let i = 0; i < 12; i++) { // Pages can take a minute to show the new copy
+  const t = await fetch(URL_ + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).catch(() => '');
+  if (t.includes('app.js?v=' + want)) break;
+  if (i === 11) bad.push('live site is not on ' + want); await wait(15000);
+}
+const b = await chromium.launch({ channel: 'chrome' });
+for (const [name, width, height, colorScheme] of [['phone', 390, 844, 'light'], ['phone dark', 390, 844, 'dark'], ['tablet', 820, 1180, 'light'], ['desktop', 1366, 900, 'dark']]) {
+  const c = await b.newContext({ viewport: { width, height }, colorScheme }), p = await c.newPage(), errs = [];
+  p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+  p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(URL_)) errs.push(r.status() + ' ' + r.url()); });
+  await p.goto(URL_, { waitUntil: 'load' }); await wait(2500);
+  const h = await p.evaluate(() => ({ robots: document.querySelector('meta[name=robots]')?.content || '', beta: /beta/i.test(document.querySelector('header')?.innerText || ''), sky: document.querySelector('[data-sky]')?.dataset.sky || '', live: [...document.querySelectorAll('.lcard')].map(e => e.innerText.replace(/\s+/g, ' ').slice(0, 60)), over: document.documentElement.scrollWidth > innerWidth + 1 }));
+  if (!h.robots.includes('noindex')) bad.push(name + ': noindex missing'); if (!h.beta) bad.push(name + ': beta label missing'); if (!h.sky) bad.push(name + ': scenery missing'); if (h.over) bad.push(name + ': sideways scroll');
+  if (name === 'phone') info.push('scenery ' + h.sky, ...h.live);
+  for (const r of ['all', 'explore/secrets', 'money/finder', 'plan', 'sos', 'parking', 'map', 'walk', 'me/look', 'search/' + encodeURIComponent('im hungry and everything is closed')]) {
+    await p.evaluate(x => { location.hash = x; }, r); await wait(r === 'map' || r === 'parking' ? 2500 : 400);
+    const v = await p.evaluate(() => { const v = [...document.querySelectorAll('.view:not([hidden])')]; return [v.length, v[0]?.innerText.trim().length || 0, document.documentElement.scrollWidth > innerWidth + 1]; });
+    if (v[0] !== 1 || v[1] < 60 || v[2]) bad.push(`${name}: #${r} ${JSON.stringify(v)}`);
+  }
+  if (name === 'phone') { // coming back later, with no signal
+    await p.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 15000))]).then(() => 1)); await wait(1500);
+    await c.setOffline(true); await p.goto(URL_).catch(() => {}); await wait(1000);
+    const off = await p.evaluate(() => document.querySelector('.view:not([hidden])')?.innerText.length || 0).catch(() => 0);
+    info.push('offline ' + (off > 200 ? 'works' : 'FAILED')); if (off <= 200) bad.push('offline copy did not open');
+  }
+  if (errs.length) bad.push(name + ': ' + errs.slice(0, 3).join(' ; '));
+  await c.close();
+}
+await b.close();
+console.log(`::notice title=Live site ${want}::${info.join(' | ')}`);
+if (bad.length) { console.log(`::error title=Live site check::${bad.join(' | ')}`); process.exit(1); }

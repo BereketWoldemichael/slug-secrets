@@ -42,3 +42,15 @@ jobs:
       - id: d2
         if: steps.d.outcome == 'failure'
         uses: actions/deploy-pages@v4
+  live-check:
+    # Opens the real site in Chrome. A failure here emails the owner; it can't undo the deploy.
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright-core@1
+      - run: node scripts/live-check.mjs
