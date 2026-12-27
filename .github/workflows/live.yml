@@ -6,7 +6,7 @@ on:
     - cron: '7 */2 * * *'
     - cron: '23 14,19,0 * * *'
   workflow_dispatch:
-  push: { branches: [main], paths: ['scripts/live/**'] }
+  push: { branches: [main], paths: ['scripts/live/**', '.github/workflows/live.yml'] }
 permissions: { contents: write, issues: write }
 concurrency: { group: live-sync, cancel-in-progress: false }
 jobs:
@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     env: { TZ: America/Los_Angeles }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 20, cache: npm }
       - run: npm ci
       - name: Add the public intermediate certificate the menu site forgets to send (keeps TLS verification ON)

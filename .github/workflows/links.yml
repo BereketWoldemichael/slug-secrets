@@ -2,7 +2,7 @@ name: Weekly link check
 on:
   schedule: [{ cron: '23 15 * * 1' }]   # Mondays
   workflow_dispatch:
-  push: { branches: [main], paths: ['scripts/check-links.mjs'] }
+  push: { branches: [main], paths: ['scripts/check-links.mjs', '.github/workflows/links.yml'] }
 permissions: { contents: write, issues: write }
 concurrency: { group: links, cancel-in-progress: true }
 jobs:
@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 20 }
       - name: Check every official link
         id: check
