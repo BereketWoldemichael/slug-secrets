@@ -1,7 +1,18 @@
 {
  "checked": "2026-12-27",
- "total": 928,
- "bad": [],
+ "total": 1012,
+ "bad": [
+  {
+   "url": "https://police.ucsc.edu/services/lost-and-found.html",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://recreation.ucsc.edu/intramuralsports/register.html",
+   "status": "404",
+   "where": "data.js"
+  }
+ ],
  "persistent": [],
  "blocked": [
   {
@@ -42,10 +53,6 @@
   },
   {
    "url": "https://helpcenter.washingtonpost.com/hc/en-us/articles/115002035092-Academic-Rate-for-the-All-Access-Digital-subscription",
-   "status": 403
-  },
-  {
-   "url": "https://www.bloomberg.com/help/question/student-subscription/",
    "status": 403
   },
   {
@@ -110,6 +117,10 @@
   },
   {
    "url": "https://news.ucsc.edu/2026/01/five-student-projects-funded-by-2025-26-citris-tech-for-social-good-program/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2026/12/new-campus-privacy-pods",
    "status": 403
   }
  ],
