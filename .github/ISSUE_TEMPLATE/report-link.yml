@@ -1,0 +1,19 @@
+name: Report a class listing
+description: Expired, unsafe, spam, sharing answers, or not really a class space.
+title: "Report: "
+labels: [report]
+body:
+  - type: input
+    id: resource
+    attributes: { label: Course code }
+    validations: { required: true }
+  - type: input
+    id: listing
+    attributes: { label: Listing name (don't paste the invite) }
+  - type: dropdown
+    id: reason
+    attributes: { label: Reason, options: [Expired or broken, Harassment or unsafe, Shares answers or exams, Spam, Not a class space, Other] }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: Details (optional), description: "Don't include anyone's personal information. If someone is in danger, call 911." }

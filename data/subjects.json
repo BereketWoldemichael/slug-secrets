@@ -1,0 +1,437 @@
+[
+ {
+  "code": "AM",
+  "name": "Applied Mathematics",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/am-applied-mathematics"
+ },
+ {
+  "code": "ANCS",
+  "name": "Ancient Studies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/ancs-ancient-studies"
+ },
+ {
+  "code": "ANTH",
+  "name": "Anthropology",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/anth-anthropology"
+ },
+ {
+  "code": "APLX",
+  "name": "Applied Linguistics",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/aplx-applied-linguistics"
+ },
+ {
+  "code": "ARBC",
+  "name": "Arabic",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/arbc-arabic"
+ },
+ {
+  "code": "ART",
+  "name": "Art",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art"
+ },
+ {
+  "code": "ARTG",
+  "name": "Art & Design: Games + Playable Media",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/artg-art-and-design-games-and-playable-media"
+ },
+ {
+  "code": "ASTR",
+  "name": "Astronomy and Astrophysics",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics"
+ },
+ {
+  "code": "BIOC",
+  "name": "Biochemistry and Molecular Biology",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bioc-biochemistry-and-molecular-biology"
+ },
+ {
+  "code": "BIOE",
+  "name": "Biology: Ecology and Evolutionary",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bioe-biology-ecology-and-evolutionary"
+ },
+ {
+  "code": "BIOL",
+  "name": "Biology: Molecular, Cell, and Developmental",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental"
+ },
+ {
+  "code": "BME",
+  "name": "Biomolecular Engineering",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering"
+ },
+ {
+  "code": "CHEM",
+  "name": "Chemistry and Biochemistry",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry"
+ },
+ {
+  "code": "CHIN",
+  "name": "Chinese",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chin-chinese"
+ },
+ {
+  "code": "CLNI",
+  "name": "College Nine",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/clni-college-nine"
+ },
+ {
+  "code": "CMMU",
+  "name": "Community Studies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/cmmu-community-studies"
+ },
+ {
+  "code": "CMPM",
+  "name": "Computational Media",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/cmpm-computational-media"
+ },
+ {
+  "code": "COWL",
+  "name": "Cowell College",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/cowl-cowell-college"
+ },
+ {
+  "code": "CRES",
+  "name": "Critical Race and Ethnic Studies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/cres-critical-race-and-ethnic-studies"
+ },
+ {
+  "code": "CRSN",
+  "name": "Carson College",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/crsn-carson-college"
+ },
+ {
+  "code": "CT",
+  "name": "Creative Technologies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/ct-creative-technologies"
+ },
+ {
+  "code": "CRWN",
+  "name": "Crown College",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/crwn-crown-college"
+ },
+ {
+  "code": "CSE",
+  "name": "Computer Science and Engineering",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/cse-computer-science-and-engineering"
+ },
+ {
+  "code": "CSP",
+  "name": "Coastal Science and Policy",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/csp-coastal-science-and-policy"
+ },
+ {
+  "code": "DANM",
+  "name": "Digital Arts and New Media",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/danm-digital-arts-and-new-media"
+ },
+ {
+  "code": "EART",
+  "name": "Earth Sciences",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/eart-earth-sciences"
+ },
+ {
+  "code": "ECE",
+  "name": "Electrical and Computer Engineering",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/ece-electrical-and-computer-engineering"
+ },
+ {
+  "code": "ECON",
+  "name": "Economics",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/econ-economics"
+ },
+ {
+  "code": "EDUC",
+  "name": "Education",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/educ-education"
+ },
+ {
+  "code": "ENVS",
+  "name": "Environmental Studies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/envs-environmental-studies"
+ },
+ {
+  "code": "ESCI",
+  "name": "Environmental Sciences",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/esci-environmental-sciences"
+ },
+ {
+  "code": "FIL",
+  "name": "Filipino",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/fil-filipino"
+ },
+ {
+  "code": "FILM",
+  "name": "Film and Digital Media",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/film-film-and-digital-media"
+ },
+ {
+  "code": "FMST",
+  "name": "Feminist Studies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/fmst-feminist-studies"
+ },
+ {
+  "code": "FREN",
+  "name": "French",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/fren-french"
+ },
+ {
+  "code": "GAME",
+  "name": "Games and Playable Media",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/game-games-and-playable-media"
+ },
+ {
+  "code": "GCH",
+  "name": "Global and Community Health",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/gch-global-community-health"
+ },
+ {
+  "code": "GIST",
+  "name": "Geographic Info Systems, Science, & Technologies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/gist-geographic-info-systems-science-and-technologies"
+ },
+ {
+  "code": "GRAD",
+  "name": "Graduate",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/grad-graduate"
+ },
+ {
+  "code": "GREE",
+  "name": "Greek",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/gree-greek"
+ },
+ {
+  "code": "HAVC",
+  "name": "History of Art and Visual Culture",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/havc-history-of-art-and-visual-culture"
+ },
+ {
+  "code": "HEBR",
+  "name": "Hebrew",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/hebr-hebrew"
+ },
+ {
+  "code": "HISC",
+  "name": "History of Consciousness",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/hisc-history-of-consciousness"
+ },
+ {
+  "code": "HIS",
+  "name": "History",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/his-history"
+ },
+ {
+  "code": "HCI",
+  "name": "Human Computer Interaction",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/hci-human-computer-interaction"
+ },
+ {
+  "code": "HTEC",
+  "name": "Humanizing Technology",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/htec-humanizing-technology-certificate"
+ },
+ {
+  "code": "HUMN",
+  "name": "Humanities",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/humn-humanities"
+ },
+ {
+  "code": "ITAL",
+  "name": "Italian",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/ital-italian"
+ },
+ {
+  "code": "JAPN",
+  "name": "Japanese",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/japn-japanese"
+ },
+ {
+  "code": "JRLC",
+  "name": "John R Lewis College",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/jrlc-john-r-lewis-college"
+ },
+ {
+  "code": "JWST",
+  "name": "Jewish Studies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/jwst-jewish-studies"
+ },
+ {
+  "code": "KRSG",
+  "name": "Kresge College",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/krsg-kresge-college"
+ },
+ {
+  "code": "LAAD",
+  "name": "Languages",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/laad-languages"
+ },
+ {
+  "code": "LALS",
+  "name": "Latin American and Latino Studies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/lals-latin-american-and-latino-studies"
+ },
+ {
+  "code": "LATN",
+  "name": "Latin",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/latn-latin"
+ },
+ {
+  "code": "LGST",
+  "name": "Legal Studies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/lgst-legal-studies"
+ },
+ {
+  "code": "LING",
+  "name": "Linguistics",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/ling-linguistics"
+ },
+ {
+  "code": "LIT",
+  "name": "Literature",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/lit-literature"
+ },
+ {
+  "code": "MATH",
+  "name": "Mathematics",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/math-mathematics"
+ },
+ {
+  "code": "MERR",
+  "name": "Merrill College",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/merr-merrill-college"
+ },
+ {
+  "code": "METX",
+  "name": "Microbiology and Environmental Toxicology",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/metx-microbiology-and-environmental-toxicology"
+ },
+ {
+  "code": "MSE",
+  "name": "Materials Science and Engineering",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/mse-materials-science-and-engineering"
+ },
+ {
+  "code": "MUSC",
+  "name": "Music",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/musc-music"
+ },
+ {
+  "code": "NLP",
+  "name": "Natural Language Processing",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/nlp-natural-language-processing"
+ },
+ {
+  "code": "OAKS",
+  "name": "Oakes College",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/oaks-oakes-college"
+ },
+ {
+  "code": "OCEA",
+  "name": "Ocean Sciences",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/ocea-ocean-sciences"
+ },
+ {
+  "code": "PBS",
+  "name": "Physical Biological Sciences",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/pbs-physical-biological-sciences"
+ },
+ {
+  "code": "PHIL",
+  "name": "Philosophy",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/phil-philosophy"
+ },
+ {
+  "code": "PHYE",
+  "name": "Physical Education",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/phye-physical-education"
+ },
+ {
+  "code": "PHYS",
+  "name": "Physics",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/phys-physics"
+ },
+ {
+  "code": "POLI",
+  "name": "Politics",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/poli-politics"
+ },
+ {
+  "code": "PRTR",
+  "name": "Porter College",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/prtr-porter-college"
+ },
+ {
+  "code": "PSYC",
+  "name": "Psychology",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/psyc-psychology"
+ },
+ {
+  "code": "PUNJ",
+  "name": "Punjabi",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/punj-punjabi"
+ },
+ {
+  "code": "SCIC",
+  "name": "Science Communication",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/scic-science-communication"
+ },
+ {
+  "code": "SOCD",
+  "name": "Social Documentation",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/socd-social-documentation"
+ },
+ {
+  "code": "SOCY",
+  "name": "Sociology",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/socy-sociology"
+ },
+ {
+  "code": "SPAN",
+  "name": "Spanish",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/span-spanish"
+ },
+ {
+  "code": "SPHS",
+  "name": "Spanish for Heritage Speakers",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/sphs-spanish-for-heritage-speakers"
+ },
+ {
+  "code": "STAT",
+  "name": "Statistics",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/stat-statistics"
+ },
+ {
+  "code": "STEV",
+  "name": "Stevenson College",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/stev-stevenson-college"
+ },
+ {
+  "code": "THEA",
+  "name": "Theater Arts",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/thea-theater-arts"
+ },
+ {
+  "code": "TIM",
+  "name": "Technology Information Management",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/tim-technology-information-management"
+ },
+ {
+  "code": "UCDC",
+  "name": "UCDC",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/ucdc-ucdc"
+ },
+ {
+  "code": "VAST",
+  "name": "Visualizing Abolition Studies",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/vast-visualizing-abolition-studies"
+ },
+ {
+  "code": "WRIT",
+  "name": "Writing",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/writ-writing"
+ },
+ {
+  "code": "YIDD",
+  "name": "Yiddish",
+  "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/yidd-yiddish"
+ }
+]

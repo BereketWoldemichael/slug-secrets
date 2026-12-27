@@ -1,0 +1,15 @@
+name: Report outdated info
+description: A link broke, a price changed, or something is wrong.
+title: "Outdated: "
+labels: [correction]
+body:
+  - type: input
+    id: resource
+    attributes: { label: Which secret?, description: Filled in for you when you tap the flag on a card. }
+  - type: textarea
+    id: wrong
+    attributes: { label: What's wrong or changed? }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Where did you see the correct info?, description: A link helps us fix it fast. }

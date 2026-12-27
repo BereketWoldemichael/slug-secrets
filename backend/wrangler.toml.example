@@ -1,0 +1,7 @@
+# Copy to wrangler.toml, then: npx wrangler kv namespace create IMPACT  (paste the id below)  and  npx wrangler deploy
+name = "slug-secrets-impact"
+main = "impact-worker.js"
+compatibility_date = "2026-12-01"
+kv_namespaces = [{ binding = "IMPACT", id = "PASTE_KV_ID_HERE" }]
+[vars]
+ALLOWED_ORIGIN = "https://YOUR-SITE.example"

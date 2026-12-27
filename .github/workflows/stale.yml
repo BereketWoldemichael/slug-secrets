@@ -1,0 +1,20 @@
+name: Monthly upkeep check (one issue, only when something needs a human)
+on:
+  schedule: [{ cron: '0 16 1 * *' }]
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/validate-data.mjs 2> stale.txt || true
+      - name: Open an issue if anything is stale
+        run: |
+          if grep -qE "not checked|runs out soon|have expired|have ended" stale.txt; then
+            n=$(gh issue list --label maintenance --state open --json number -q '.[0].number')
+            if [ -n "$n" ]; then gh issue comment "$n" --body-file stale.txt; else gh issue create --title "Monthly upkeep: a few things to re-check" --body-file stale.txt --label maintenance || true; fi
+          fi
+        env: { GH_TOKEN: '${{ github.token }}' }

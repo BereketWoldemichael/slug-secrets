@@ -1,0 +1,18 @@
+name: Class schedule sync (off by default)
+on:
+  schedule: [{ cron: '0 12 * * 1' }]   # weekly
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  sync:
+    if: vars.CLASSES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/fetch-classes.mjs
+      - run: |
+          git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/classes.json && git commit -m "Update class schedule" || echo "no changes"
+          git push

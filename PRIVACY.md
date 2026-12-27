@@ -1,0 +1,32 @@
+# Privacy
+
+Slug Secrets has no accounts, analytics, ads or trackers.
+
+**What's stored, and where:** your optional profile, saved secrets, "new to me" marks, bucket list, logged savings, application statuses and quarter plans. All of it is in your own browser's localStorage. It never leaves your device. Clear your browser data, or use "Clear my profile," to remove it.
+
+**What's never stored:**
+
+- your searches, including anything about health, money, housing or a crisis
+- numbers you type into the GPA, final grade, rent or budget tools
+
+**Outside requests:**
+
+- the page loads fonts from Google Fonts
+- links you tap go to official sites, which have their own policies
+- if the events feed is on, the site loads a file from this same site
+
+If you suggest a secret or report a problem, that goes to a public GitHub issue. Don't include private information.
+
+## Added in v6
+
+- **Perks wallet, claimed perks and reported savings** are stored only in your browser (`ss_perks`, `ss_perksav`).
+- **"It helped" reports** are stored only in your browser (`ss_impact`). If the site owner turns on the optional anonymous counter, one report per resource is sent with the outcome, the week, and dollars saved rounded to $10. It never includes your name, email, anything you typed, or which resource for health, food, housing or emergency services. Community numbers under 20 are never shown. See `docs/IMPACT.md`.
+- **What Do I Say?** templates: nothing you type into them is saved or sent.
+- **Analytics** are off. If turned on later, only top-level section visits are counted. Never searches, help pages, or anything you type. See `docs/ANALYTICS.md`.
+
+## Added in v7
+
+- **My Classes, the quarter you're taking a class, goals, roadmap progress and hidden listings** are stored only in your browser (`ss_classes`, `ss_goals`, `ss_into`, `ss_hiddenLinks`). Nobody else can see your schedule. Slug Secrets has no way to.
+- **Backups** are text you copy yourself. Slug Secrets never uploads them.
+- **Class community submissions** go through a form reviewed by a moderator. Don't include anyone's personal information. The public GitHub fallback is public immediately, so the private form is preferred.
+- **The schedule sync** (if turned on) stores only course, section, title and the instructor name as listed by the public class search. No enrollment, rooms or student data.

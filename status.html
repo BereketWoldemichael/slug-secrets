@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slug Secrets · Site status</title><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e8,#0b1626);--card:light-dark(#fff,#12233a);--ink:light-dark(#0d1b2e,#eef2f7);--mut:light-dark(#4f5d6e,#a7b4c4);--line:light-dark(#e2dccb,#21364f);--ok:light-dark(#1f6b4a,#7cc4a5);--warn:light-dark(#8a3d0a,#f3b48a);--bad:light-dark(#9a2b2b,#f29a9a)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 60px}h1{margin:0 0 4px;font-size:28px}h2{font-size:19px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.big{font-size:22px;font-weight:800}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.grid div{background:var(--bg);border-radius:12px;padding:10px}
+</style></head><body><main>
+<h1>Site status</h1><p class="mut">For whoever maintains Slug Secrets. Green means there's nothing to do. This page only reads the site's own data, and nothing is sent anywhere.</p>
+<div id="out"><p>Loading…</p></div>
+</main>
+<script src="config.js"></script><script src="data.js"></script>
+<script>
+(async function () {
+  const D = window.SS, C = window.SS_CONFIG || {}, $o = document.getElementById('out');
+  const today = new Date(); const iso = d => d.toISOString().slice(0, 10); const t = iso(today);
+  const age = s => Math.floor((today - new Date(s + 'T12:00:00')) / 864e5);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const STALE = Math.max(60, +C.staleDays || 180);
+  const dated = [...(D.perks || []).map(x => ['Perk', x.name, x.checked, x.src || x.url]), ...(D.funding || []).map(x => ['Funding', x.name, x.checked, x.url]), ...(D.survival || []).map(x => ['Survival', x.t, x.checked, (x.sources || [])[0]]), ...(D.policies || []).map(x => ['Policy', x.rule.slice(0, 60) + '…', x.checked, x.src])];
+  const stale = dated.filter(x => !x[2] || age(x[2]) > STALE);
+  const expiredPerks = (D.perks || []).filter(p => p.expires && p.expires < t);
+  const soonPerks = (D.perks || []).filter(p => p.expires && p.expires >= t && age(p.expires) > -30);
+  const futureDl = D.deadlines.filter(d => d.d >= t), pastDl = D.deadlines.filter(d => d.d < t);
+  const lastQ = D.quarters[D.quarters.length - 1]; const qLeft = -age(lastQ.start);
+  const endedLinks = (D.classLinks || []).filter(l => l.ends < t);
+  let links = null, classes = null, events = null;
+  const j = async p => { try { const r = await fetch(p, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  [links, classes, events] = await Promise.all([j('data/link-report.json'), j('data/classes.json'), j('data/events.json')]);
+  const row = (ok, title, body) => `<div class="card"><h2 class="${ok === true ? 'ok' : ok === 'warn' ? 'warn' : 'bad'}">${ok === true ? '✓' : ok === 'warn' ? '!' : '✕'} ${title}</h2>${body}</div>`;
+  let h = `<div class="card"><div class="grid"><div><div class="big">${D.resources.length}</div>resources</div><div><div class="big">${(D.perks || []).length}</div>perks</div><div><div class="big">${(D.funding || []).length}</div>funding</div><div><div class="big">${(D.survival || []).length}</div>survival guides</div><div><div class="big">${(D.courses || []).length}</div>courses</div><div><div class="big">${futureDl.length}</div>upcoming deadlines</div></div></div>`;
+  h += row(qLeft > 120 ? true : 'warn', 'Academic calendar', `<p>Quarter dates run through <b>${esc(lastQ.n)}</b> (starts ${esc(lastQ.start)}).${qLeft > 120 ? '' : ' <b>Add next year’s quarter and deadline dates</b> from the official academic calendar. This takes about 15 minutes once a year.'}</p>`);
+  h += row(futureDl.length >= 3 ? true : 'warn', 'Deadlines', `<p>${futureDl.length} upcoming. ${pastDl.length} past ones are hidden automatically. ${futureDl.length < 3 ? 'Add the next round of dates (FAFSA, CUIP, research programs).' : ''}</p>`);
+  h += row(stale.length ? 'warn' : true, `Information older than ${STALE} days`, stale.length ? `<p>These show a “may be out of date” label to students until someone re-checks them on the official page. A working link alone doesn’t count as checked.</p><ul>${stale.slice(0, 60).map(x => `<li>${esc(x[0])}: ${esc(x[1])} (${esc(x[2] || 'never')}) ${x[3] ? `<a href="${esc(x[3])}" target="_blank" rel="noopener">source</a>` : ''}</li>`).join('')}</ul>${stale.length > 60 ? `<p class="mut">…and ${stale.length - 60} more</p>` : ''}` : '<p>Everything was checked recently.</p>');
+  h += row(expiredPerks.length ? 'warn' : true, 'Time-limited offers', `<p>${expiredPerks.length} expired and hidden automatically${expiredPerks.length ? ': ' + expiredPerks.map(p => esc(p.name)).join(', ') + '. Delete them from data.js when convenient.' : '.'} ${soonPerks.length ? soonPerks.length + ' expire within 30 days.' : ''}</p>`);
+  h += row(links ? (links.persistent?.length ? false : true) : 'warn', 'Weekly link check', links ? `<p>Last run ${esc(links.checked)}: ${links.total} links. ${links.persistent?.length ? `<b>${links.persistent.length} failed two weeks in a row:</b></p><ul>${links.persistent.map(b => `<li>${esc(b.status)} <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url)}</a> (${esc(b.where)})</li>`).join('')}</ul>` : `${links.bad?.length ? links.bad.length + ' failed once. They’re only flagged if they fail again next week.' : 'All working.'}</p>`}` : '<p>No report yet. It appears after the weekly link-check workflow runs on GitHub.</p>');
+  h += row(endedLinks.length ? 'warn' : true, 'Class communities', `<p>${(D.classLinks || []).length} listed, ${endedLinks.length} ended (hidden automatically). ${C.classLinkFormUrl ? 'Submissions open (private form).' : 'Submissions are off until a moderator sets up the private form.'}</p>`);
+  h += row(true, 'Optional services', `<ul><li>Class schedule sync: ${classes ? `on, ${esc(classes.term)} updated ${esc(classes.updated)}` : 'off'}</li><li>Events feed: ${events ? 'on' : 'off'}</li><li>Anonymous “it helped” counter: ${C.impactUrl ? 'on' : 'off'}</li><li>Analytics: ${C.analytics?.provider || 'off'}</li><li>Advice and story submissions: ${C.passItForwardUrl || C.repoUrl ? 'open' : 'off'} / ${C.storiesFormUrl ? 'open' : 'off'}</li></ul>`);
+  $o.innerHTML = h;
+})();
+</script></body></html>

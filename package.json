@@ -1,0 +1,21 @@
+{
+  "name": "slug-secrets",
+  "version": "3.0.0",
+  "private": true,
+  "description": "A student-made guide to everything UC Santa Cruz offers that students miss.",
+  "scripts": {
+    "start": "npx --yes serve -l 8080 .",
+    "test": "node --test",
+    "validate": "node scripts/validate-data.mjs",
+    "links": "node scripts/check-links.mjs",
+    "events": "node scripts/fetch-events.mjs",
+    "qr": "node scripts/make-qr.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0",
+    "qrcode": "^1.5.4"
+  }
+}

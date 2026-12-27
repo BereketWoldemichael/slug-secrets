@@ -1,0 +1,25 @@
+name: Pass it forward
+description: Advice, a lesson, or an opportunity you wish you'd found earlier at UCSC.
+title: "Advice: "
+labels: [pass-it-forward]
+body:
+  - type: markdown
+    attributes:
+      value: "This form is public. Share advice, not private details about you or anyone else. For a personal story, use the private story form linked in the app."
+  - type: textarea
+    id: advice
+    attributes: { label: Your advice, description: "One or two sentences you'd tell a younger Slug." }
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes: { label: Official link (if it's about a resource), description: We only publish facts we can verify. }
+  - type: input
+    id: name
+    attributes: { label: How should we credit you?, description: "First name and year (e.g. Maya, 4th year), or leave blank for Anonymous." }
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Permission
+      options:
+        - label: Slug Secrets can publish this (edited only for length or typos).
+          required: true

@@ -1,0 +1,111 @@
+# Maintaining Slug Secrets
+
+## How much work is this, really?
+
+| What | How often | Time | Who tells you |
+|---|---|---|---|
+| Glance at `status.html` | Monthly | 2 min | Nobody. It's just there. |
+| Fix links broken two weeks in a row | When an issue opens | 5–20 min | A GitHub issue (only if needed) |
+| Re-check info older than 6 months (open the source, confirm, update `checked`) | About twice a year, in batches | 1–2 hours per batch | Monthly upkeep issue |
+| Add next academic year's quarter dates and big deadlines (FAFSA, CUIP, research programs) | Once a year, in late spring | 15–30 min | Upkeep issue 120 days before the calendar runs out |
+| Delete expired offers and ended class listings | When convenient (they're already hidden) | 5 min | Upkeep issue |
+| Moderate class Discords, advice and stories | Only if you turn these on | 15–30 min a week during the quarter | Your private form's sheet |
+
+**Realistic total with moderation off: about 1 to 2 hours a month on average, mostly in two or three short sessions a year.** If you turn on moderated submissions, add 15 to 30 minutes a week during the quarter, or hand that job to a club or campus office.
+
+**What runs by itself:**
+- Past deadlines and expired offers disappear.
+- Ended class listings hide their links.
+- The current quarter and week are worked out from the calendar data.
+- Anything not re-checked in 180 days shows a "may be out of date" label to students. A link that still works is **not** treated as re-checked; only a person updating `checked` counts.
+- Optional feeds (events, class schedule) fail quietly: the app just doesn't show them.
+
+**Passing it on:** before you graduate, add a co-maintainer on GitHub (a club, the next you, or a campus office). Everything they need is in these docs.
+
+
+Trust is the product. Students stop using a guide the first time it sends them to a closed office or a dead link. Each quarter takes about an hour.
+
+## Every quarter (before week 1)
+
+1. **Quarter dates:** update `quarters` in `data.js`. The Today banner, week tags, Build My Quarter and countdowns all use them.
+2. **Deadlines:** add the new quarter's dates to `deadlines`. Use `a: 1` ("approx.") for anything worked out from a pattern rather than read from an official page.
+3. **Hours and closures:** check each entry in `hours` against its linked page. Add break closures to `closed` (for example Slug Support's winter closure, Safe Ride's pause between quarters).
+4. **Clubs:** the official directory changes weekly. Refresh `clubs` from getinvolved.ucsc.edu. Drop suspended or dismissed organizations.
+5. **Checked date:** update `checked` in `data.js` only after you've actually rechecked the resources.
+6. Run `npm test`, then push.
+
+## Every week (automatic)
+
+The **Weekly link check** workflow visits every official link and opens an issue listing the ones that failed. Fix or remove each one. Some university sites block automated checks; open those by hand before deleting anything.
+
+## Suggestions and corrections
+
+They arrive as GitHub issues from the in-app forms.
+
+- Verify against an official source before publishing. If you can't verify it, don't publish it.
+- Never publish anything that identifies a private person.
+- Close the issue with a note saying what changed.
+
+## Pass It Forward and Student Stories
+
+These sections only ever show what real students submitted and agreed to publish. They start empty on purpose.
+
+**Pass It Forward (advice):**
+
+- Arrives through the public GitHub issue form, or `passItForwardUrl` if you set one.
+- Check any facts against an official link.
+- Keep the writer's words, editing only for length or typos.
+- Add it to `advice` in `data.js` as `{ "t": "...", "by": "Maya", "year": "4th year", "topic": "Career" }`. Use `"Anonymous"` if they asked.
+
+**Student stories:**
+
+- Must come through a **private** form. Set `storiesFormUrl` in `config.js` to, for example, a Google Form with:
+  - title
+  - story
+  - how to credit you (name and year, or anonymous)
+  - a required consent checkbox: "I agree to have this published on Slug Secrets."
+  - an optional contact email for follow-up questions
+- Never route stories through public GitHub issues.
+- Only publish with explicit consent. Add `{ "title", "body", "by", "year", "consent": true }`; the tests fail if `consent` isn't `true`.
+- Fix typos only. Never rewrite a story to sound better.
+- Remove anything that identifies another person.
+- If someone asks to take their story down, remove it right away.
+- If a submission describes someone in danger, don't publish it. Reach out with CAPS (831-459-2628, 24/7) and 911 for emergencies.
+
+## Class communities (weekly during the quarter)
+
+Follow the moderation workflow in docs/BACKEND-PLAN.md. Never add an invite you didn't get through the form with the owner's permission. Never mark something "official" unless an instructor or department runs it. At the end of each quarter, delete expired listings (`npm run validate` lists them).
+
+## Perks and funding (monthly)
+
+Offers change more than anything else in the app.
+- `npm run validate` warns about any perk or funding entry not checked in 120+ days (set `STALE_DAYS` to change this). The monthly GitHub Action opens an issue listing them.
+- To re-check one, open its `src`, confirm the price, eligibility and steps, then update `checked` (YYYY-MM-DD). If you can't confirm a term, set `conf: "partial"` and add a `note`. If the offer ended, delete it.
+- Time-limited promos (for example, an AI tool that's free if claimed by a date) need a `renew` or `note` with the date, and must be removed once it passes.
+- Never add a price, eligibility rule or link you didn't see on the official page.
+
+## Put Me On
+
+Picks rotate weekly by themselves from verified resources, deadlines, the bucket list and Things I Wish I Knew. To feature something specific, add it to `weekly`. It appears in This Week at UCSC and expires on its own.
+
+## Events feed
+
+`scripts/fetch-events.mjs` reads the public iCalendar export of the UCSC events calendar (`https://events.ucsc.edu/events/list/?ical=1`), keeps events in the next 14 days, flags free food from wording like "pizza will be provided," and writes `data/events.json`. The site:
+
+- shows events only while the file is under 3 days old,
+- hides each event once it ends,
+- links every listing to its official event page.
+
+**Before turning it on:**
+
+1. Read events.ucsc.edu's robots.txt and terms of use. The iCal export is the calendar's subscription feed, but respect any restrictions.
+2. Consider emailing UCSC Communications to say what you're doing and ask for permission. It also builds a relationship with the people who run the calendar.
+3. Then set the repository variable `EVENTS_ENABLED` to `true`. The job runs every 6 hours in Pacific time and commits only when the file changes.
+
+To change the source, set the `EVENTS_ICS_URL` variable in the workflow environment.
+
+## Privacy rules (don't break these)
+
+- No analytics, trackers or third-party scripts beyond Google Fonts.
+- Never log or send searches. That especially covers searches about crisis, health, money or housing.
+- Tools (GPA, budget, rent) must not save what people type.

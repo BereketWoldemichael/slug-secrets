@@ -1,0 +1,39 @@
+name: Submit a class Discord or group chat
+description: Public fallback form. Prefer the private form linked in the app.
+title: "Class community: "
+labels: [class-community, needs-review]
+body:
+  - type: markdown
+    attributes:
+      value: "**This form is public.** Only submit an invite that's already meant to be shared with the whole class. Never include anyone's personal info. A moderator reviews every submission before it appears."
+  - type: input
+    id: course
+    attributes: { label: Course code, placeholder: "CSE 20" }
+    validations: { required: true }
+  - type: input
+    id: term
+    attributes: { label: Quarter, placeholder: "Winter 2027" }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes: { label: Platform, options: [Discord, GroupMe, WhatsApp, Study group, Other] }
+    validations: { required: true }
+  - type: dropdown
+    id: official
+    attributes: { label: Who runs it?, options: [Students, "The instructor, TA or department (official)"] }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: Invite link }
+    validations: { required: true }
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Confirm
+      options:
+        - label: I run it, or its moderators said it can be listed.
+          required: true
+        - label: It has rules against sharing graded work, and someone moderates it.
+          required: true
+        - label: It follows UCSC's Principles of Community and the instructor's collaboration rules.
+          required: true

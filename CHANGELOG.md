@@ -1,0 +1,96 @@
+# Changelog
+
+## v8.0.0 (Dec 2026): Launch candidate
+
+- **Student Survival Center** (Help): 59 situations across 16 topics: after-hours food (including the Cantú Center outdoor pantry, listed as open 24/7), care without UC SHIP, after-hours illness, pharmacy, mental health, money, housing, transportation, academics, family and grief, disability, discrimination and harassment, lost items, tech, belonging, international students and parenting. Each has steps, free-first options with tap-to-call numbers, hours, after-hours alternatives, directions, a Plan B, what to say, sources and a checked date. Crisis lines stay one tap away. Searches are never saved.
+- **Find a Job** (Money → Find a job): Handshake search and work-study links, how to set up job alerts, work-study explained, 14 departments that hire students, resume and interview help, internships, and hiring rules. Links only: Handshake's terms don't allow copying listings.
+- **Home:** a shorter banner, and the eight essentials: What's free?, Find a job, I need food, Find money, Meet people, Academic help, What's open?, I need help now.
+- **Low maintenance:**
+  - expired offers, past deadlines and ended class listings hide themselves
+  - "may be out of date" labels after 180 days
+  - the academic calendar warns 120 days before it runs out
+  - weekly link check that alerts only on links broken two weeks running
+  - a monthly upkeep issue only when something needs a human
+  - automatic test-then-deploy
+  - `status.html` maintenance dashboard
+
+## v7.0.0 (Dec 2026): Connection, classes, and somewhere to start
+
+- **Class Connect** (Explore → Classes): search 249 courses from the 2026–27 catalog by code, name or department. Any course code opens a page, even ones not in the list. Each page has:
+  - official info and catalog links
+  - moderated class communities, labeled official or student-run, archived automatically when the quarter ends
+  - free help matched to the department (LSS group tutoring and SI, Study Buddies, library reserves and UC Library Search, affordable course materials, department tutoring)
+  - advice from students who took it (moderated, starts empty)
+  - Save to My Classes, Share, Submit (with five consent checks and an academic-integrity notice), Report, and Hide for me
+- **Professor and quarter search:** ready, but off until the weekly schedule sync (`scripts/fetch-classes.mjs`) is turned on. See docs/BACKEND-PLAN.md.
+- **I want to get into…:** 20 roadmaps (music production, film, photography, entrepreneurship, software, AI, robotics, research, sports, fitness, art, design, leadership, volunteering, writing, performance, game dev, environment, pre-health, law and policy). Each has a start-from-zero path, free gear and software, real courses, matching clubs, who to contact, funding, a first project and a 30-day checklist.
+- **My UCSC** (the person icon): goals, my classes, upcoming deadlines, tracked applications, saved items, perks wallet, graduation progress, plus copy-a-backup, restore and clear-everything. All device-only.
+- No invented servers, users, advice or activity. Class community and advice lists start empty.
+
+## v6.0.0 (Dec 2026): You shouldn't have to know the right people
+
+- **What your @ucsc.edu unlocks:** the flagship, linked from the home page. Verified perks (UCSC licenses, GitHub Student Pack, cloud credits, AI tools, creative software, streaming, travel, tech and clothing discounts, career tools), each labeled *Included in your fees*, *Free for students*, *Free trial* or *Student discount*. Every card has the regular vs student price, eligibility, steps, renewal rules, last-checked date and source.
+- **Perks Wallet:** claimed, saved, and left-to-discover counts. Estimated value (from listed prices) is kept separate from savings the student reported. Device-only.
+- **Can UCSC pay for this?:** type a need (laptop, rent, a conference, study abroad, an unpaid internship…) to get verified grants, aid, loaners and scholarships, grouped into "help now" and "apply for", plus who to ask if nothing fits.
+- **What do I say?:** 14 editable message templates (research, rec letters, extensions, financial aid, alumni, mentors, clubs, recruiters, follow-ups) with when-to-use notes, fill-in blanks, copy, and open-in-email.
+- **The Unwritten Rules:** official policy (sourced) and advice (labeled), by topic.
+- **Before you graduate:** checklists for first years through seniors and transfers, "use it before you lose it" perks, and the bucket list.
+- **Plan B on every resource:** who to contact, what to ask, and alternatives.
+- **It helped:** private outcome reporting, with an optional anonymous counter (prepared, not connected; see docs/IMPACT.md).
+- **Design:** simpler home page (search, flagship perks, Before you buy, 8 actions, Put me on), Explore down to six tabs, search shows perks, templates and rules too, smoother motion that respects reduced-motion.
+- **Collections:** ten shareable guides, including "Everything your student email unlocks" and "Things I wish I knew freshman year", with story cards.
+- **Launch:** QR code script, analytics options (off by default), monthly re-check workflow, launch checklist.
+- **Fix:** 831-459-7003 is the Basic Needs crisis line (urgent food or housing), not Slug Support. Labels corrected.
+
+## v5.0.0 (Dec 2026): Slugs helping Slugs
+
+- **Put Me On:** five weekly picks on the homepage: a hidden opportunity, something free and yours, an application closing soon, something to try, and big sibling advice. Shareable as a story card.
+- **Things I Wish I Knew Freshman Year:** 20 practical lessons, each linked to the verified resource behind it.
+- **It's Not Too Late:** recovery guides for feeling behind academically, socially, financially or professionally, adjusted for early vs. later years.
+- **If I Were You:** pick what sounds like you, or describe it in your own words, and get a this-week / this-month / this-quarter plan. Nothing is saved. Crisis language brings up crisis lines first.
+- **Pass It Forward and Student Stories:** moderated submissions. Both start empty; nothing is ever invented. Stories go through a private form only, and only publish with consent.
+- **Collections:** eight shareable guides, each with a link and an Instagram Story–size card made on the device.
+- **Voice and mascot:**
+  - a warmer, conversational voice throughout
+  - the mascot now talks you through key screens
+  - the About page centers the founder's mission
+  - closing line: "Learn the secrets. Share the knowledge. Help the next Slug."
+
+## v4.0.0 (Dec 2026)
+
+- **New identity:**
+  - original banana slug mascot (backpack and magnifying glass)
+  - app icons, favicon, link-preview image
+  - redwood and coastline scenery
+  - golden yellow, redwood green and ocean palette
+  - mascot empty states
+- **Homepage redesign:**
+  - "Everything UCSC has to offer. All in one place."
+  - "What can UCSC do for you today?" search with suggestions
+  - eight actions
+  - Did You Know, This Week at UCSC, Opportunities Closing Soon, Recommended, Saved
+  - setup and tracking moved lower and collapsed
+- **Before You Buy:** type what you're about to spend money on and get free, borrowable, included or discounted UCSC options. Tolerates typos, slang and abbreviations, and says honestly when there's no verified option.
+- **I Feel Lost:** nine situations, each with three next steps, beginner-friendly ways in, and real people to talk to. Nothing is saved.
+- **What's Open:** usual hours plus official links for library hours, dining, study rooms, floor plans and the campus map.
+- **Footer credit** updated. All earlier features kept; 14 automated tests.
+
+## v3.0.0 (Dec 2026)
+
+- **Today page:** "usually open now" for 11 places with break closures, free food radar (turns on with the events feed), quick actions, saved items, progressive disclosure for picks.
+- **Student tools:** GPA calculator (UCSC grade points, retake note), final grade calculator, rent splitter, monthly budget, countdowns. Nothing typed is saved.
+- **New features:** Find Your People (12 interests matched to clubs and low-pressure ways in), and I'm Bored with date and weekend planner modes.
+- **Sharing:** share links for every secret (`#r/<id>`) and tool (`#tool/<name>`); My Wrapped summary from real activity.
+- **About page:** founder story, privacy promise, roadmap, changelog. Suggest and Report forms (GitHub issue forms).
+- **Production:** installable phone app (manifest and service worker), 13 automated tests, data validator, weekly link checker, optional events workflow, documentation.
+- **Cards:** simpler footer; the share button replaces copy; money saved logged with one tap.
+
+## v2.0.0 (Dec 2026)
+
+- Rebuilt into five sections: Today, Explore, Money, Plan, Help.
+- Personalization, smart search, cost-type labels on every resource.
+- Free Money Finder with tracker, Build My Quarter, roadmaps, hidden classes, college explorer, bucket list badges, step-by-step help.
+
+## v1.0.0 (Dec 2026)
+
+- First version: verified secrets, all clubs, deadlines, bucket list, crisis help.
