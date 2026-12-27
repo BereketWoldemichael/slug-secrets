@@ -146,7 +146,7 @@ function card(r) {
     <button type="button" class="star" data-act="star" aria-pressed="${!!saved[r.id]}" aria-label="Save ${esc(r.t)}">${ic('star')}</button>
     <div class="tags">${typeTag(r)}<span class="tag">${esc(r.c)}</span>${hot ? '<span class="tag t-now">Good this week</span>' : ''}</div>
     <h3>${esc(r.t)}</h3>
-    <p>${esc(r.d)}</p>${impactStats?.byResource?.[r.id] >= IMPACT_MIN() ? `<p class="helpedn">${impactStats.byResource[r.id].toLocaleString('en-US')} Slugs said this helped</p>` : ''}
+    <p>${esc(r.d)}</p>${r.uv ? '<span class="tag t-stale">Some details couldn’t be confirmed. Check the official page.</span>' : staleTag(r.ck || '2026-12-01')}${impactStats?.byResource?.[r.id] >= IMPACT_MIN() ? `<p class="helpedn">${impactStats.byResource[r.id].toLocaleString('en-US')} Slugs said this helped</p>` : ''}
     <p class="how"><b>How:</b> ${esc(r.h)}</p>
     <div class="golink"><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a>${r.nv ? '' : `<span class="checked">Checked ${esc(D.checked.split(' ')[0].slice(0, 3))} ${esc(D.checked.split(' ')[1])}</span>`}</div>
     <div class="cfoot">
@@ -235,9 +235,11 @@ function route() {
   if (view === 'ifi') { planTab = 'ifi'; }
   if (view === 'class') { exState.tab = 'classes'; classOpen = sub || null; }
   if (view === 'into') { exState.tab = 'into'; intoOpen = sub || null; }
+  if (view === 'search') { exState.tab = 'search'; exState.sq = decodeURIComponent(sub || ''); }
+  if (view === 'food') { exState.tab = 'food'; }
   if (view === 'lost') { lostOpen = sub || null; }
   if (view === 'sos') { survOpen = sub || null; }
-  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into'].includes(view) ? 'explore' : view === 'me' ? 'me' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) ? view : 'home';
+  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' ? 'me' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) ? view : 'home';
   [...NAV.map(n => n[0]), 'me'].forEach(k => { $('v-' + k).hidden = k !== v; }); analyticsHit(v === 'me' ? 'other' : v);
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'home') renderHome();
@@ -249,6 +251,7 @@ function route() {
   if (!sub) window.scrollTo?.(0, 0);
 }
 addEventListener('hashchange', route);
+setTimeout(() => { loadLive().then(() => { if (!$('v-home').hidden && $('liveBox')) $('liveBox').innerHTML = liveHTML(); }); }, 0);
 setTimeout(() => { if (CFG.siteUrl) loadOfferings().then(() => { if (offerings && exState.tab === 'classes' && !$('v-explore').hidden) renderExplore(); }); }, 0);
 
 /* ---------- header tools ---------- */
@@ -391,64 +394,29 @@ function closingSoon() {
 }
 const rowHTML = x => { const attrs = x.id ? `data-open="${esc(x.id)}"` : x.to ? `data-to="${esc(x.to)}"` : ''; const tag = x.u ? 'a' : 'button'; return `<${tag} class="wrow" ${x.u ? `href="${esc(x.u)}" target="_blank" rel="noopener"` : 'type="button"'} ${attrs}><span class="wk k-${esc(x.kind.toLowerCase().replace(/[^a-z]+/g, '-'))}">${esc(x.kind)}</span><span class="hmain"><b>${esc(x.t)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>${ic(x.u ? 'ext' : 'chevron')}</${tag}>`; };
 
+const SHORTCUTS = [['free', 'Free stuff', 'coin'], ['food', 'Food', 'bowl'], ['job', 'Jobs', 'brief'], ['classes', 'Classes', 'cap'], ['people', 'Meet people', 'people'], ['support', 'Get help', 'buoy']];
 function renderHome() {
-  const savedList = [...R.filter(r => saved[r.id]).map(r => ({ id: r.id, t: r.t, sub: r.c })), ...PK.filter(p => saved['p:' + p.id]).map(p => ({ perk: p.id, t: p.name, sub: 'Perk · ' + p.student }))];
-  const pk = picks(6); const pmo = putMeOn(); const tw = thisWeek(); const cs = closingSoon();
-  const claimedN = PK.filter(p => perkState[p.id]).length;
+  const pmo = putMeOn(); const t = today();
+  const dl = D.deadlines.map(e => ({ ...e, date: Dt(e.d) })).filter(e => e.date >= t).slice(0, 3);
   $('v-home').innerHTML = `
-  <div class="hero2">
-    ${SCENE}
-    <div class="hero-in">
-      <div class="hero-copy">
-        <span class="qstat"><i></i>${esc(quarterLine())}</span>
-        <h1>Everything UCSC has to offer. <span>All in one place.</span></h1>
-        <p class="hero-sub">Everything I wish someone told me when I got here. No gatekeeping. Just Slugs helping Slugs.</p>
-        <form class="search2" id="homeSearch" role="search" autocomplete="off"><label for="hq">What can UCSC do for you today?</label>
-          <div class="sbox">${ic('search')}<input id="hq" type="search" placeholder="Try “borrow a camera” or “pay for a laptop”" autocomplete="off"><button type="submit" class="btn gold">Search</button></div></form>
-        <div class="examples">${['I’m broke and need food', 'Can UCSC pay for a laptop?', 'Something fun tonight'].map(x => `<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-      </div>
-      <div class="hero-art">${slug('slug hero-slug', 'Slug Secrets mascot: a banana slug with a backpack and magnifying glass')}</div>
-    </div>
-  </div>
-  <div class="flagrow sec">
-    <a class="flagcard" href="#money/perks"><span class="kick">${ic('star')} Start here</span><h2>What your @ucsc.edu unlocks</h2><p>${PK.length ? PK.length + ' verified perks: software, AI tools, streaming, travel, gear and more. Each one checked against its official page.' : 'Software, AI tools, streaming, travel and more.'}</p><span class="fcta">See what you get ${ic('chevron')}</span>${claimedN ? `<span class="fmini">${ic('check')} ${claimedN} claimed</span>` : ''}</a>
-    <div class="buymini"><h2>Before you buy it, borrow it.</h2><p>UCSC might already have it free.</p>
-      <form class="bb-form" id="bbForm" autocomplete="off"><label class="sr" for="bbq">What are you about to buy?</label><input id="bbq" type="search" placeholder="Camera, textbook, Photoshop…" autocomplete="off"><button class="btn" type="submit">Check</button></form>
-      <div class="bb-chips">${['Camera', 'Laptop', 'Textbook', 'Photoshop', 'Interview suit'].map(x => `<button type="button" data-bb="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
-  </div>
-  ${meStrip()}
-  <div class="actions" role="group" aria-label="What do you need?">${ACTIONS.map(([k, t, i]) => `<button type="button" class="act8${k === 'support' ? ' sos' : ''}" data-act8="${k}"><span class="ai">${ic(i)}</span><span>${esc(t)}</span></button>`).join('')}</div>
-
-  <div class="sec"><div class="sechead"><h2>Put me on</h2><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></div>
-    ${buddy('Here’s what I’d want you to know this week.', 'small')}
-    <div class="panel wlist pmo">${pmo.map(rowHTML).join('')}</div></div>
-  <div class="sib sec" role="group" aria-label="Advice from an older Slug">
-    <a class="sibcard s1" href="#rules"><b>The unwritten rules</b><span>What people learn too late</span></a>
-    <a class="sibcard s2" href="#say"><b>What do I say?</b><span>Copy-ready messages for professors, recruiters and more</span></a>
-    <a class="sibcard s3" href="#ifi"><b>If I were you</b><span>Tell me what’s up, get a plan</span></a>
-  </div>
-
-  <div class="sec"><div class="sechead"><h2>This week at UCSC</h2><a href="#money/dates">All dates</a></div>
-    <div class="panel wlist">${tw.map(rowHTML).join('') || '<p class="mut">Nothing dated this week. Check back soon.</p>'}</div></div>
-
-  ${cs.length ? `<div class="sec"><div class="sechead"><h2>Opportunities closing soon</h2><a href="#money/pay">Find money</a></div>
-    <div class="closing">${cs.map(e => { const d = days(today(), e.date); return `<button type="button" class="cs" data-open="${esc(e.r.id)}"><span class="cs-d"><b>${d}</b><small>day${d === 1 ? '' : 's'}</small></span><span class="hmain"><b>${esc(e.r.m ? e.r.m.amt : TYPES[e.r.$][0])}</b><span>${esc(e.t)}</span><small>${fmt(e.date)}${e.a ? ' · approx.' : ''}</small></span></button>`; }).join('')}</div></div>` : ''}
-
-  ${savedList.length ? `<div class="sec"><div class="sechead"><h2>Your saved</h2><button type="button" class="linkbtn" id="seeSaved">See all</button></div>
-    <div class="mini">${savedList.slice(0, 4).map(x => `<button type="button" ${x.perk ? `data-perk="${esc(x.perk)}"` : `data-open="${esc(x.id)}"`}><span><b>${esc(x.t)}</b><br><small>${esc(x.sub)}</small></span>${ic('chevron')}</button>`).join('')}</div></div>` : ''}
-
-  <nav class="quicklinks sec" aria-label="Your stuff"><a href="#me">${ic('user')} My UCSC</a><a href="#explore/classes">${ic('cap')} Class Connect</a><a href="#explore/into">${ic('compass')} I want to get into…</a><a href="#money/perks">${ic('wallet')} Perks wallet</a><a href="#plan/grad">${ic('check')} Before you graduate</a><a href="#plan/wrapped">${ic('star')} My Wrapped</a></nav>`;
+  <section class="hero3" aria-label="Welcome">
+    ${slug('slug h3-slug', 'Slug Secrets mascot')}
+    <div class="h3-in"><span class="qstat"><i></i>${esc(quarterLine())}</span>
+      <h1>Everything UCSC has for you, <span>in one search.</span></h1>
+      <form class="search2" id="homeSearch" role="search" autocomplete="off"><label class="sr" for="hq">Search Slug Secrets</label>
+        <div class="sbox">${ic('search')}<input id="hq" type="search" placeholder="Try “burger”, “job”, “laptop” or “CSE 20”" autocomplete="off"><button type="submit" class="btn gold">Search</button></div></form></div>
+  </section>
+  <nav class="short6" aria-label="Shortcuts">${SHORTCUTS.map(([k, tx, i]) => `<button type="button" class="sc6${k === 'support' ? ' sos' : ''}" data-act8="${k}"><span class="ai">${ic(i)}</span><span>${esc(tx)}</span></button>`).join('')}</nav>
+  <section class="sec" aria-labelledby="liveh"><div class="sechead"><h2 id="liveh">Live at UCSC</h2></div><div id="liveBox">${liveHTML()}</div></section>
+  <section class="sec"><div class="sechead"><h2>Put me on</h2><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></div>
+    <div class="panel wlist pmo">${pmo.map(rowHTML).join('')}</div></section>
+  <section class="sec"><div class="sechead"><h2>Upcoming deadlines</h2><a href="#money/dates">All dates</a></div>
+    <div class="panel wlist">${dl.map(e => { const d = days(t, e.date); return `<a class="wrow" href="${esc(e.u)}" target="_blank" rel="noopener"><span class="wk ${d <= 14 ? 'k-apply-soon' : 'k-try-this-week'}">${d === 0 ? 'Today' : d + ' days'}</span><span class="hmain"><b>${esc(e.t)}</b><small>${fmt(e.date)}${e.a ? ' · approx.' : ''}</small></span>${ic('ext')}</a>`; }).join('') || '<p class="mut">No dated deadlines in the next few months. <a href="#money/dates">See all dates</a>.</p>'}</div></section>`;
   const v = $('v-home');
-  $('homeSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('hq').value.trim(); if (!q) return; if (CODE_RE.test(q)) return go('class/' + codeSlug(q)); const nd = needsFrom(q); if (nd.length && /pay for|afford|money for|cover|can ucsc pay|help paying|fund/i.test(q)) return openPay(q); const b = L.rankBuy(q, D.buy); if (b.length && b[0].s >= 2 && !matchIntent(q)) openBuy(q); else runSearch(q); });
-  attachSuggest($('hq'));
-  v.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { const x = b.dataset.ex; if (/pay for/i.test(x)) openPay(x); else runSearch(x); }));
-  v.querySelector('.actions').addEventListener('click', e => { const b = e.target.closest('[data-act8]'); if (b) doAction(b.dataset.act8); });
-  $('bbForm').addEventListener('submit', e => { e.preventDefault(); openBuy($('bbq').value); });
-  v.querySelectorAll('[data-bb]').forEach(b => b.addEventListener('click', () => openBuy(b.dataset.bb)));
-  v.onclick = e => { const o = e.target.closest('[data-open]'); if (o && !o.closest('.card')) openResource(o.dataset.open); const t = e.target.closest('[data-to]'); if (t) go(t.dataset.to); };
+  $('homeSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('hq').value.trim(); if (!q) return; if (CODE_RE.test(q)) return go('class/' + codeSlug(q)); go('search/' + encodeURIComponent(q)); });
+  v.querySelector('.short6').addEventListener('click', e => { const b = e.target.closest('[data-act8]'); if (!b) return; const k = b.dataset.act8; if (k === 'food') go('food'); else if (k === 'classes') go('explore/classes'); else doAction(k); });
+  v.onclick = e => { const o = e.target.closest('[data-open]'); if (o && !o.closest('.card')) openResource(o.dataset.open); const t2 = e.target.closest('[data-to]'); if (t2) go(t2.dataset.to); };
   $('pmoShare').addEventListener('click', () => openStory({ kicker: 'Put me on · this week', title: 'What I’d want you to know this week', items: pmo.map(x => x.t) }, 'Put me on: this week’s UCSC finds from Slug Secrets.', 'home'));
-  $('seeSaved')?.addEventListener('click', () => { exState = { ...exState, tab: 'secrets', saved: true, q: '', goal: null }; go('explore/secrets'); renderExplore(); });
-  $('obStart')?.addEventListener('click', () => openOnboard()); $('obStart2')?.addEventListener('click', () => openOnboard()); $('editProf')?.addEventListener('click', () => openOnboard());
 }
 
 /* ---------- Before You Buy ---------- */
@@ -1331,7 +1299,132 @@ function renderJobs() {
 /* ---------- Maintenance-free helpers ---------- */
 function liveDeadlines() { const t = today(); return D.deadlines.filter(e => Dt(e.d) >= t); }
 
-function runSearch(q) { q = (q || '').trim(); exState = { ...exState, tab: 'secrets', q, goal: null, cat: 'All', who: 'all', type: 'all', saved: false }; go('explore/secrets'); renderExplore(); }
+
+/* ======================= v9: one search, Food, Live at UCSC ======================= */
+const DINING = D.dining || { locations: [] };
+const LIVE = {};          // feed -> json (loaded from data/live/*.json, built by GitHub Actions)
+const LIVE_MAX_AGE_H = { weather: 4, library: 30, dining: 14, events: 30, alerts: 2, gym: 1 };
+function loadLive() {
+  if (typeof fetch !== 'function') return Promise.resolve();
+  const feeds = ['weather', 'library', 'dining', 'alerts', 'gym'];
+  return Promise.all(feeds.map(f => fetch('data/live/' + f + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.updated) LIVE[f] = j; }).catch(() => {}))).then(() => { SEARCH_DOCS = null; });
+}
+const liveAgeH = j => j ? (Date.now() - Date.parse(j.updated)) / 36e5 : Infinity;
+const liveFresh = f => LIVE[f] && liveAgeH(LIVE[f]) <= (LIVE_MAX_AGE_H[f] || 24);
+function agoText(iso) { const m = Math.round((Date.now() - Date.parse(iso)) / 6e4); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' hr ago' : Math.round(m / 1440) + ' days ago'; }
+const liveStamp = f => LIVE[f] ? `<span class="stamp${liveFresh(f) ? '' : ' old'}">${liveFresh(f) ? 'Updated ' : 'Last updated '}${esc(agoText(LIVE[f].updated))}</span>` : '';
+
+/* ---------- menu helpers ---------- */
+const todayStr = () => L.ymd(today());
+function menuToday() { const d = LIVE.dining; if (!d || !liveFresh('dining')) return null; return (d.days || []).find(x => x.date === todayStr()) || null; }
+function diningLoc(id) { return (DINING.locations || []).find(l => l.id === id) || { id, name: id }; }
+function mealHours(locId, meal) { const loc = diningLoc(locId); const dow = today().getDay(); const h = (loc.hours || []).find(x => x.meal.toLowerCase() === String(meal).toLowerCase() && x.days.includes(dow)); return h ? h : null; }
+function openNow(h) { if (!h) return null; const n = new Date(); const m = n.getHours() * 60 + n.getMinutes(); const [oh, om] = h.open.split(':').map(Number), [ch, cm] = h.close.split(':').map(Number); return m >= oh * 60 + om && m < ch * 60 + cm; }
+const dirLink = loc => loc.map_query ? `<a class="btn ghost small" href="${esc('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc.map_query))}" target="_blank" rel="noopener">Directions ${ic('ext')}</a>` : '';
+
+/* ---------- unified search index ---------- */
+let SEARCH_DOCS = null;
+const FOODR = new Set(['pantries', 'swipes', 'rfm', 'calfresh', 'cowell', 'popup', 'farm', 'upick', 'slugsupport']);
+function searchDocs() {
+  if (SEARCH_DOCS) return SEARCH_DOCS;
+  const docs = [];
+  const A = (o) => docs.push(o);
+  // actionable answers
+  A({ type: 'action', id: 'food', title: 'Where to eat right now', kw: 'food eat hungry dining hall menu meal breakfast lunch dinner late night cafe ' + L.FOOD_WORDS.filter(w => !/pantry|swipe|grocer|food bank/.test(w)).join(' '), text: 'Dining halls, menus, hours, free food and pantries', food: true, boost: 6, go: 'food' });
+  A({ type: 'action', id: 'freefood', title: 'Free food when you’re short on money', kw: 'free food broke hungry pantry pantries groceries cantu swipes swipe meal swipes calfresh food bank', text: 'Pantries including the Cantú Center outdoor pantry, free meal swipes and CalFresh', food: true, money: true, boost: 9, go: 'sos/hungry-midnight-dining-closed' });
+  A({ type: 'action', id: 'jobs', title: 'Find a campus job', kw: 'job jobs work hiring handshake work study part time employment paid', text: 'Handshake, work-study and who hires students', job: true, boost: 8, go: 'money/jobs' });
+  A({ type: 'action', id: 'perks', title: 'What your @ucsc.edu unlocks', kw: 'free software discount student discount spotify adobe github perks email', text: 'Verified free and discounted perks', boost: 2, go: 'money/perks' });
+  A({ type: 'action', id: 'pay', title: 'Can UCSC pay for this?', kw: 'money pay afford grant scholarship emergency funds laptop rent conference', text: 'Grants, aid, loaners and scholarships for a specific cost', money: true, boost: 3, go: 'money/pay' });
+  A({ type: 'action', id: 'crisis', title: 'Talk to someone right now', kw: 'crisis suicide suicidal kill myself want to die self harm emergency danger 988 caps counseling panic attack', text: 'CAPS 24/7, 988 and 911', urgent: true, boost: 0, go: 'help' });
+  A({ type: 'action', id: 'classes', title: 'Class Connect: find a class', kw: 'class classes course courses catalog professor ge', text: 'Class pages with tutoring, textbooks and class groups', boost: 1, go: 'explore/classes' });
+  A({ type: 'action', id: 'people', title: 'Meet people', kw: 'friends lonely meet people clubs community social belong', text: 'Clubs and groups by interest and identity', boost: 2, go: 'explore/people' });
+  A({ type: 'action', id: 'open', title: 'What’s open right now', kw: 'open now hours closed tonight late night library hours', text: 'Usually-open hours plus official links', boost: 2, act: 'open' });
+  A({ type: 'action', id: 'fun', title: 'Things to do this week', kw: 'things to do fun bored weekend tonight hang out events date ideas', text: 'Events, free fun and ideas for this week', boost: 4, go: 'explore/collections' });
+  A({ type: 'action', id: 'free', title: 'Everything free at UCSC', kw: 'free stuff free things no cost', text: 'Free, or already paid for by your fees', boost: 3, go: 'c/free' });
+  (DINING.locations || []).forEach(l => A({ type: 'dining', id: l.id, title: l.name, kw: 'dining hall food eat menu ' + (l.kw || '') + ' ' + (l.building || ''), text: l.what || '', food: true, boost: 5, loc: l }));
+  const mt = menuToday();
+  if (mt) mt.locations.forEach(loc => (loc.meals || []).forEach(m => (m.items || []).forEach(it => A({ type: 'menu', id: loc.id + '|' + m.meal + '|' + it, title: it, kw: m.meal + ' ' + diningLoc(loc.id).name + ' ' + ((m.tags || {})[it] || []).join(' ').replace('veggie', 'vegetarian'), text: '', food: true, boost: 14, item: it, loc: loc.id, meal: m.meal }))));
+  R.forEach(r => A({ type: 'resource', id: r.id, title: r.t, kw: (r.k || '') + ' ' + r.c, text: r.d, food: FOODR.has(r.id), job: ['jobs', 'cuip', 'econlab'].includes(r.id), money: !!r.m, boost: r.top ? 1 : 0 }));
+  (D.survival || []).forEach(s => A({ type: 'situation', id: s.id, title: s.t, kw: s.cat + ' ' + (s.options || []).map(o => o.name).join(' '), text: (s.now || []).join(' '), urgent: !!s.urgent, food: s.cat === 'Food', boost: s.urgent ? 1 : 0 }));
+  PK.forEach(p => A({ type: 'perk', id: p.id, title: p.name, kw: p.cat + ' ' + (p.verify || '') + ' student discount', text: p.what }));
+  FUND.forEach(f => A({ type: 'funding', id: f.id, title: f.name, kw: f.needs.join(' ') + ' ' + f.kind, text: f.elig, money: true }));
+  COURSES.forEach(c => A({ type: 'course', id: c.code, title: c.code + ' ' + c.title, kw: c.dept + ' ' + (SUBJ[c.dept]?.name || ''), text: c.desc || '' }));
+  D.clubs.forEach(c => A({ type: 'club', id: c.n, title: c.n, kw: c.c || '', text: c.d || '', club: c }));
+  (D.into || []).forEach(i => A({ type: 'into', id: i.id, title: 'Get into ' + i.name.toLowerCase(), kw: (i.org_keywords || []).join(' ') + ' ' + (i.tag || ''), text: i.hi || '' }));
+  (D.templates || []).forEach(t => A({ type: 'template', id: t.id, title: t.t, kw: t.cat + ' email message template', text: t.when }));
+  ((D.jobs || {}).departments || []).forEach(d => A({ type: 'jobdept', id: d.id, title: d.name + ' jobs', kw: 'job jobs work hiring ' + (d.jobs || ''), text: d.how || '', job: true, url: d.url }));
+  (D.lost || []).forEach(l => A({ type: 'lost', id: l.id, title: l.t, kw: 'feel lost help', text: l.hi || '' }));
+  return (SEARCH_DOCS = docs);
+}
+const TYPELBL = { action: 'Answer', dining: 'Dining', menu: 'On the menu', resource: 'Secret', situation: 'Help guide', perk: 'Perk', funding: 'Money', course: 'Class', club: 'Club', into: 'Get into', template: 'Message', jobdept: 'Jobs', lost: 'Guide' };
+function openDoc(d) {
+  if (d.go) return go(d.go); if (d.act === 'open') return openOpen();
+  if (d.type === 'resource') return showResource(d.id); if (d.type === 'perk') return showPerk(d.id);
+  if (d.type === 'situation') return go('sos/' + d.id); if (d.type === 'course') return go('class/' + codeSlug(d.id));
+  if (d.type === 'into') return go('into/' + d.id); if (d.type === 'template') return go('say/' + d.id); if (d.type === 'lost') return go('lost/' + d.id);
+  if (d.type === 'funding') { openPay(d.doc?.needs?.[0] || ''); return; }
+  if (d.type === 'club') { exState.cq = d.id; exState.ccat = 'All'; return go('explore/clubs'); }
+  if (d.type === 'jobdept' && d.url) return window.open(d.url, '_blank', 'noopener');
+  if (d.type === 'dining' || d.type === 'menu') return go('food');
+}
+function rowFor(r, i) {
+  const d = r.doc; const sub = d.type === 'menu' ? `${diningLoc(d.loc).name} · ${d.meal}${(() => { const h = mealHours(d.loc, d.meal); return h ? ' · ' + L.fmtTime(h.open) + '–' + L.fmtTime(h.close) : ''; })()}` : d.type === 'course' ? (d.text || '').slice(0, 80) : (d.text || '').slice(0, 90);
+  return `<button type="button" class="wrow srow" data-sr="${i}"><span class="wk ${d.urgent ? 'k-apply-soon' : d.food ? 'k-free-and-yours' : 'k-try-this-week'}">${esc(TYPELBL[d.type] || d.type)}</span><span class="hmain"><b>${esc(d.title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${ic('chevron')}</button>`;
+}
+let lastResults = [];
+function renderSearch(q) {
+  const b = $('exBody'); const out = L.searchDocs(searchDocs(), q, { limit: 30 }); const intent = out.intent; let results = out.results;
+  if (CODE_RE.test(q)) { const ALIAS = { PSYCH: 'PSYC', BIO: 'BIOL', CS: 'CSE', COMPSCI: 'CSE', STATS: 'STAT', PHYSICS: 'PHYS', SOC: 'SOCY', HIST: 'HIS', ECO: 'ECON', CHEMISTRY: 'CHEM' }; let code = normCode(q); const dp = code.split(' '); if (!courseBy[code] && ALIAS[dp[0]]) code = ALIAS[dp[0]] + ' ' + dp[1]; const c = courseBy[code]; results = [{ doc: c ? { type: 'course', id: c.code, title: c.code + ' ' + c.title, text: c.desc || '' } : { type: 'action', id: 'cls', title: 'Open the class page for ' + code, text: 'Official info, free help and class groups', go: 'class/' + codeSlug(code) }, score: 999 }, ...results.filter(r => r.doc.id !== code)]; }
+  if (intent.selfharm && !(results[0] && results[0].doc.id === 'crisis')) { const cr = searchDocs().find(d => d.id === 'crisis'); results = [{ doc: cr, score: 999 }, ...results.filter(r => r.doc !== cr)]; }
+  lastResults = results;
+  const top = results[0];
+  const foodNoMenu = intent.food && !results.some(r => r.doc.type === 'menu');
+  const dineRows = foodNoMenu ? (DINING.locations || []).slice(0, 6) : [];
+  b.innerHTML = `<form class="paybox" id="gsForm" role="search" autocomplete="off"><label class="sr" for="gsq">Search Slug Secrets</label><input id="gsq" class="field" type="search" value="${esc(q)}" placeholder="Search anything"><button class="btn gold" type="submit">Search</button></form>
+  ${intent.urgent ? `<div class="crisis mini"><b>If you might hurt yourself or someone else, or you’re in danger, reach out now.</b> <a class="btn small" href="tel:+18314592628">${ic('phone')} CAPS 24/7</a> <a class="btn small" href="tel:988">${ic('phone')} 988</a> <a class="btn small" href="tel:911">${ic('phone')} 911</a></div>` : ''}
+  ${top ? `<p class="lbl">Best answer</p><div class="best" data-sr="0"><span class="wk ${top.doc.food ? 'k-free-and-yours' : 'k-try-this-week'}">${esc(TYPELBL[top.doc.type])}</span><h2>${esc(top.doc.title)}</h2><p>${esc(top.doc.type === 'menu' ? diningLoc(top.doc.loc).name + ' · ' + top.doc.meal + ' · today' : top.doc.text || '')}</p><span class="fcta">Open ${ic('chevron')}</span></div>` : `<div class="empty2 slim">${slug('slug es-slug')}<p><b>No match yet.</b> Try a simpler word (“food”, “job”, “laptop”), or browse the shortcuts on the home page.</p></div>`}
+  ${foodNoMenu ? `<div class="panel note2"><p><b>${intent.food && !LIVE.dining ? 'Live menus aren’t connected yet,' : liveFresh('dining') ? `“${esc(q)}” isn’t on today’s posted menus,` : 'Today’s menus aren’t available right now,'}</b> so I can’t confirm where it’s served. Check the official menus, or see what’s open:</p><div class="row"><a class="btn small gold" href="${esc(DINING.menuUrl || 'https://nutrition.sa.ucsc.edu/')}" target="_blank" rel="noopener">Official menus ${ic('ext')}</a><button type="button" class="btn ghost small" data-to="food">Food at UCSC</button></div></div>` : ''}
+  ${results.length > 1 ? `<p class="lbl">More results</p><div class="panel wlist">${results.slice(1, 16).map((r, i) => rowFor(r, i + 1)).join('')}</div>` : ''}`;
+  $('gsForm').onsubmit = e => { e.preventDefault(); const v = $('gsq').value.trim(); if (v) go('search/' + encodeURIComponent(v)); };
+  b.onclick = e => { const x = e.target.closest('[data-sr]'); if (x && lastResults[+x.dataset.sr]) openDoc({ ...lastResults[+x.dataset.sr].doc, doc: lastResults[+x.dataset.sr].doc }); };
+}
+
+/* ---------- Food page ---------- */
+function renderFood() {
+  const b = $('exBody'); const mt = menuToday(); const L2 = DINING.locations || [];
+  const rowLoc = l => { const mealsToday = (l.hours || []).filter(h => h.days.includes(today().getDay())); const on = mealsToday.find(h => openNow(h));
+    const menu = mt?.locations.find(x => x.id === l.id);
+    return `<article class="dloc"><div class="sotop"><b>${esc(l.name)}</b>${!inQuarterNow() ? '<span class="tag t-stale">Break: special hours</span>' : mealsToday.length ? `<span class="tag ${on ? 't-free' : 't-cost'}">${on ? 'Usually open now: ' + esc(on.meal) : 'Usually closed now'}</span>` : '<span class="tag t-cost">Check hours</span>'}</div>
+      ${mealsToday.length ? `<p class="small mut">${inQuarterNow() ? 'Usual hours today' : 'Usual quarter hours'}: ${mealsToday.map(h => esc(h.meal) + ' ' + L.fmtTime(h.open) + '–' + L.fmtTime(h.close)).join(' · ')}</p>` : ''}
+      ${menu ? `<details class="howto"><summary>Today’s menu</summary>${menu.meals.map(m => `<p class="lbl">${esc(m.meal)}</p><p class="small">${m.items.slice(0, 40).map(esc).join(', ')}</p>`).join('')}</details>` : ''}
+      <div class="row">${l.menu_url ? `<a class="btn small" href="${esc(l.menu_url)}" target="_blank" rel="noopener">Official menu ${ic('ext')}</a>` : ''}${dirLink(l)}</div></article>`; };
+  b.innerHTML = `<div class="foodhead">${buddy('Hungry? Here’s what’s usually open, today’s menus when they’re posted, and free food if you’re short on money.', 'small')}</div>
+  <form class="paybox" id="fdForm" role="search" autocomplete="off"><label class="sr" for="fdq">Search food</label><input id="fdq" class="field" type="search" placeholder="Pizza, burger, vegan, breakfast…"><button class="btn gold" type="submit">Find</button></form>
+  <section class="csec"><h3>Dining halls ${liveStamp('dining')}</h3>${!inQuarterNow() ? `<p class="note"><b>It’s a break between quarters.</b> Dining runs special hours or is closed. <a href="${esc(DINING.hoursUrl)}" target="_blank" rel="noopener">See break hours</a>. Hungry now? The Cantú Center outdoor pantry is listed as open 24/7.</p>` : ''}${mt ? '' : `<p class="mut small">${LIVE.dining ? 'Today’s menus aren’t posted or couldn’t be loaded. Dining is often closed during breaks.' : 'Live menus will appear here once the menu sync is turned on.'} Hours below are the usual quarter schedule. <a href="${esc(DINING.hoursUrl || 'https://dining.ucsc.edu/')}" target="_blank" rel="noopener">Confirm today’s hours</a>.</p>`}
+    <div class="dgrid">${L2.map(rowLoc).join('') || `<p class="mut">See <a href="https://dining.ucsc.edu/" target="_blank" rel="noopener">dining.ucsc.edu</a> for locations and hours.</p>`}</div></section>
+  <section class="csec"><h3>Free food</h3><div class="panel wlist">${['hungry-midnight-dining-closed'].filter(id => (D.survival || []).some(s => s.id === id)).map(id => `<button type="button" class="wrow" data-to="sos/${id}"><span class="wk k-apply-soon">24/7</span><span class="hmain"><b>Hungry and dining is closed?</b><small>Cantú Center outdoor pantry and other options</small></span>${ic('chevron')}</button>`).join('')}${['pantries', 'swipes', 'rfm', 'calfresh', 'popup'].filter(i => byId[i]).map(i => `<button type="button" class="wrow" data-show="${i}"><span class="hmain"><b>${esc(byId[i].t)}</b><small>${esc(byId[i].d.slice(0, 90))}</small></span>${ic('chevron')}</button>`).join('')}</div>
+    <button type="button" class="linkbtn" data-to="sos">All food help guides →</button></section>`;
+  $('fdForm').onsubmit = e => { e.preventDefault(); const v = $('fdq').value.trim(); if (v) go('search/' + encodeURIComponent(v)); };
+  b.querySelectorAll('.linkbtn[data-to="sos"]').forEach(x => x.onclick = () => { survCat = 'Food'; survOpen = null; go('sos'); });
+  wireLinks(b);
+}
+
+/* ---------- Live at UCSC (home) ---------- */
+function liveHTML() {
+  const cards = [];
+  const W = LIVE.weather; if (W && liveFresh('weather') && W.now) cards.push(`<a class="lcard" href="${esc(W.source || 'https://forecast.weather.gov/')}" target="_blank" rel="noopener"><small>Weather</small><b>${esc(W.now.temp)}°F</b><span>${esc(W.now.short || '')}</span>${liveStamp('weather')}</a>`);
+  const Lb = LIVE.library; if (Lb && liveFresh('library') && (Lb.locations || []).length) cards.push(`<a class="lcard" href="${esc(Lb.source || 'https://library.ucsc.edu/hours')}" target="_blank" rel="noopener"><small>Library today</small>${Lb.locations.slice(0, 2).map(l => `<span><b>${esc(l.name.replace(/ Library/, ''))}</b> ${esc(l.today || 'Closed')}</span>`).join('')}${liveStamp('library')}</a>`);
+  const mt = menuToday(); const nOpen = (DINING.locations || []).filter(l => (l.hours || []).some(h => h.days.includes(today().getDay()) && openNow(h))).length;
+  cards.push(`<button type="button" class="lcard" data-to="food"><small>Food</small><b>${mt ? 'Today’s menus' : !inQuarterNow() ? 'Break hours' : (DINING.locations || []).length ? nOpen + ' usually open' : 'Where to eat'}</b><span>${mt ? 'Search any dish' : 'Hours, menus, free food'}</span>${liveStamp('dining')}</button>`);
+  const G = LIVE.gym; if (G && liveFresh('gym') && G.locations) cards.push(`<a class="lcard" href="${esc(G.source)}" target="_blank" rel="noopener"><small>Gym right now</small>${G.locations.slice(0, 2).map(l => `<span><b>${esc(l.name)}</b> ${esc(l.level)}</span>`).join('')}${liveStamp('gym')}</a>`);
+  const tw = thisWeek(); cards.push(`<button type="button" class="lcard" data-to="explore/secrets"><small>This week</small><b>${esc((tw[0] && tw[0].t) || 'Things to do')}</b><span>${tw.length > 1 ? '+' + (tw.length - 1) + ' more this week' : 'Free and cheap ideas'}</span>${events && events.fetchedAt ? `<span class="stamp">Events updated ${esc(agoText(events.fetchedAt))}</span>` : ''}</button>`);
+  const Al = LIVE.alerts; const alert = Al && liveFresh('alerts') && (Al.items || [])[0];
+  const links = [['Gym crowd right now', 'https://campusrec.ucsc.edu/FacilityOccupancy'], ['Book a study room', 'https://calendar.library.ucsc.edu/spaces?lid=16577'], ['Live bus map', 'https://www.cruzmetro.com/map/'], ['Campus shuttles', 'https://transportation.ucsc.edu/buses-shuttles/campus-shuttles/']];
+  const W2 = LIVE.weather; const walert = W2 && liveFresh('weather') && (W2.alerts || [])[0];
+  return `${walert ? `<a class="alertbar" href="${esc(W2.source)}" target="_blank" rel="noopener">${ic('info')} <b>Weather alert:</b> ${esc(walert.title)}</a>` : ''}${alert ? `<a class="alertbar" href="${esc(alert.url)}" target="_blank" rel="noopener">${ic('info')} <b>Campus alert:</b> ${esc(alert.title)} <span class="stamp">${esc(agoText(alert.date || Al.updated))}</span></a>` : ''}<div class="lrow">${cards.join('')}</div><div class="livelinks">${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ${ic('ext')}</a>`).join('')}</div>`;
+}
+
+function runSearch(q) { go('search/' + encodeURIComponent((q || '').trim())); }
 
 /* ---------- EXPLORE ---------- */
 let exState = { tab: 'secrets', q: '', cat: 'All', who: 'all', type: 'all', goal: null, hideKnown: false, saved: false, ccat: 'All', cq: '' };
@@ -1339,11 +1432,12 @@ const EXTABS = [['secrets', 'All secrets'], ['classes', 'Classes'], ['into', 'Ge
 const isMore = t => MORETABS.some(m => m[0] === t);
 function renderExplore() {
   const el = $('v-explore');
-  el.innerHTML = `<div class="pagehead"><h1>Explore UCSC</h1><p>${R.length} things I found, checked and linked, every class page, all ${D.clubs.length} clubs and advice from older Slugs.</p></div>
-  <div class="seg" role="group" aria-label="Explore sections">${EXTABS.map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${exState.tab === k || (k === 'more' && isMore(exState.tab)) || (k === 'clubs' && exState.tab === 'people')}">${t}</button>`).join('')}</div>
+  const solo = exState.tab === 'search' || exState.tab === 'food';
+  el.innerHTML = `${solo ? `<div class="pagehead"><h1>${exState.tab === 'food' ? 'Food at UCSC' : 'Search'}</h1></div>` : `<div class="pagehead"><h1>Explore UCSC</h1><p>${R.length} things I found, checked and linked, every class page, all ${D.clubs.length} clubs and advice from older Slugs.</p></div>`}
+  <div class="seg${solo ? ' hidden-seg' : ''}" role="group" aria-label="Explore sections">${EXTABS.map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${exState.tab === k || (k === 'more' && isMore(exState.tab)) || (k === 'clubs' && exState.tab === 'people')}">${t}</button>`).join('')}</div>
   <div id="exBody"></div>`;
   el.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; go('explore/' + b.dataset.tab); });
-  ({ buy: renderBuy, secrets: renderSecrets, collections: renderCollections, advice: renderAdvice, people: renderPeople, clubs: renderClubs, classes: renderClassConnect, into: renderInto, colleges: renderColleges, apps: renderApps, more: renderMore }[exState.tab] || renderSecrets)();
+  ({ buy: renderBuy, secrets: renderSecrets, collections: renderCollections, advice: renderAdvice, people: renderPeople, clubs: renderClubs, classes: renderClassConnect, into: renderInto, search: () => renderSearch(exState.sq || ''), food: renderFood, colleges: renderColleges, apps: renderApps, more: renderMore }[exState.tab] || renderSecrets)();
 }
 function renderSecrets() {
   const b = $('exBody');

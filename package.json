@@ -15,6 +15,7 @@
     "node": ">=20"
   },
   "devDependencies": {
+    "gtfs-realtime-bindings": "^1.1.1",
     "jsdom": "^25.0.0",
     "qrcode": "^1.5.4"
   }

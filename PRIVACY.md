@@ -30,3 +30,8 @@ If you suggest a secret or report a problem, that goes to a public GitHub issue.
 - **Backups** are text you copy yourself. Slug Secrets never uploads them.
 - **Class community submissions** go through a form reviewed by a moderator. Don't include anyone's personal information. The public GitHub fallback is public immediately, so the private form is preferred.
 - **The schedule sync** (if turned on) stores only course, section, title and the instructor name as listed by the public class search. No enrollment, rooms or student data.
+
+## Added in v9
+
+- **Search** runs entirely in your browser. What you type is never saved or sent anywhere, including searches about food, health or money.
+- **Live data** is fetched by GitHub on a schedule, not by your device, except for loading the site's own small JSON files.

@@ -7,6 +7,7 @@
 | Glance at `status.html` | Monthly | 2 min | Nobody. It's just there. |
 | Fix links broken two weeks in a row | When an issue opens | 5–20 min | A GitHub issue (only if needed) |
 | Re-check info older than 6 months (open the source, confirm, update `checked`) | About twice a year, in batches | 1–2 hours per batch | Monthly upkeep issue |
+| Re-check dining hall hours (they change by quarter) | Each quarter | 10 min | Stale label after 180 days |
 | Add next academic year's quarter dates and big deadlines (FAFSA, CUIP, research programs) | Once a year, in late spring | 15–30 min | Upkeep issue 120 days before the calendar runs out |
 | Delete expired offers and ended class listings | When convenient (they're already hidden) | 5 min | Upkeep issue |
 | Moderate class Discords, advice and stories | Only if you turn these on | 15–30 min a week during the quarter | Your private form's sheet |
@@ -14,6 +15,8 @@
 **Realistic total with moderation off: about 1 to 2 hours a month on average, mostly in two or three short sessions a year.** If you turn on moderated submissions, add 15 to 30 minutes a week during the quarter, or hand that job to a club or campus office.
 
 **What runs by itself:**
+- Live data (menus, library hours, weather, events, alerts) refreshes several times a day. One issue opens only if a feed is down 2+ days. See docs/LIVE-DATA.md.
+- Search quality is tested on every push (117 real queries).
 - Past deadlines and expired offers disappear.
 - Ended class listings hide their links.
 - The current quarter and week are worked out from the calendar data.

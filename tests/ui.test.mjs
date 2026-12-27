@@ -13,9 +13,9 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   await new Promise(r => setTimeout(r, 100));
   const w = dom.window, $ = s => w.document.querySelector(s), $$ = s => w.document.querySelectorAll(s);
   const go = h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); };
-  assert.ok($$('.flagcard').length === 1 && $$('.pmo .wrow').length === 5, 'Today shows the flagship and weekly picks');
-  assert.match($('.hero-copy h1').textContent, /^Everything UCSC has to offer/);
-  assert.equal($$('.act8').length, 8, 'eight actions'); assert.deepEqual([...$$('.act8')].map(b => b.dataset.act8), ['free', 'job', 'food', 'money', 'people', 'academic', 'open', 'support'], 'the eight essential actions');
+  assert.ok($$('.sc6').length === 6 && $$('.pmo .wrow').length === 5 && $('#liveBox'), 'Today: one search, six shortcuts, Live at UCSC, Put Me On');
+  assert.match($('.hero3 h1').textContent, /^Everything UCSC has for you/); go('#search/burger'); assert.ok(/eat|dining|menu/i.test($('.best h2').textContent), 'burger finds food, not courses'); go('#home');
+  assert.deepEqual([...$$('.sc6')].map(b => b.dataset.act8), ['free', 'food', 'job', 'classes', 'people', 'support'], 'the six essential shortcuts');
   go('#buy'); $('#buyq').value = 'camra'; $('#buyForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
   assert.ok($$('#buyOut .card').length > 0, 'Before You Buy finds a camera from a typo');
   assert.equal($$('.pmo .wrow').length, 5, 'Put Me On has five picks');

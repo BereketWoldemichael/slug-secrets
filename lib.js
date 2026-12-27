@@ -150,5 +150,85 @@
     return entries.map(e => ({ e, s: fuzzyScore(query, [...e.kw, ...norm(e.k).split(' ')]) })).filter(x => x.s >= 2).sort((a, b) => b.s - a.s);
   }
 
-  return { norm, tokens, editDistance, fuzzyScore, rankBuy, GRADE_POINTS, gpa, finalNeeded, rentSplit, budget, hoursStatus, fmtTime, parseICS, isFreeFood, ymd };
+
+  /* ---------- v9 search: intent + synonyms + typo tolerance ---------- */
+  const FOOD_WORDS = ['food','eat','eating','hungry','starving','meal','meals','breakfast','brunch','lunch','dinner','late night','snack','snacks','menu','menus','dining','dining hall','cafe','café','coffee','boba','tea','pizza','burger','burgers','hamburger','cheeseburger','fries','chicken','tenders','wings','pasta','spaghetti','noodles','ramen','pho','sushi','rice','tacos','taco','burrito','burritos','quesadilla','salad','sandwich','sandwiches','wrap','soup','curry','stir fry','dumplings','bagel','pancakes','waffles','eggs','omelet','oatmeal','cereal','smoothie','dessert','cookies','ice cream','vegan','vegetarian','halal','kosher','gluten free','gluten-free','dairy free','plant based','plant-based','tofu','fish','beef','pork','turkey','bbq','fruit','groceries','grocery','swipes','pantry','food bank'];
+  const COURSE_CUES = /\b(class|classes|course|courses|units?|credits?|ge|major|minor|professor|prof|lecture|catalog|enroll|enrollment|syllabus|quarter|seminar)\b|\b[a-z]{2,5}\s?-?\d{1,3}[a-z]?\b/i;
+  const SYN = {
+    burger: ['hamburger','cheeseburger','burgers','grill'], pizza: ['pizzas','flatbread'], chicken: ['tenders','wings','poultry'], vegan: ['plant based','plant-based','vegetarian'],
+    sushi: ['poke','rolls'], pasta: ['spaghetti','noodles','penne','mac'], breakfast: ['brunch','eggs','pancakes','waffles','bagel'], coffee: ['cafe','café','espresso','latte'],
+    gym: ['rec','recreation','fitness','workout','weights','east field house','wellness center'], laptop: ['computer','chromebook','pc','macbook','charger'],
+    bus: ['metro','loop','shuttle','transit','ride'], print: ['printing','printer','printers'], therapy: ['counseling','counselor','caps','therapist','mental health'],
+    doctor: ['health center','medical','clinic','sick','nurse'], sick: ['ill','fever','flu','covid','doctor'], job: ['jobs','work','hiring','employment','paid','paycheck','handshake'],
+    money: ['cash','broke','funds','financial','grant','scholarship'], textbook: ['textbooks','book','books','course materials','reader'], study: ['studying','study room','study rooms','quiet'],
+    friends: ['people','lonely','meet','social','community','club','clubs'], free: ['no cost','complimentary','gratis'], housing: ['apartment','rent','dorm','evicted','homeless','place to live'],
+    tutoring: ['tutor','tutors','help with class','si','study group'], camera: ['dslr','video camera','gopro','filming'], wifi: ['internet','eduroam','hotspot'],
+    weather: ['rain','forecast','temperature','fog'], insurance: ['ship','uninsured','insured','medi-cal','waived'], contraception: ['birth','condoms','plan b','contraceptive'],
+    evict: ['eviction','evicted','landlord','lease'], parking: ['car','taps','permit','transportation'], surf: ['surfing','surfboard','waves'], hike: ['hiking','hikes','trail','trails'],
+    fun: ['weekend','bored','things to do','tonight','hang out'], pantry: ['pantries','food bank','groceries','free food'], events: ['event','things to do','tonight','this weekend','fun'], hours: ['open','opening','closing','closed','schedule']
+  };
+  const SYN_INV = {}; for (const [k, v] of Object.entries(SYN)) { SYN_INV[k] = k; v.forEach(x => { SYN_INV[x] = k; }); }
+  const STOPS = new Set(['the','a','an','to','for','and','or','of','in','on','at','is','are','i','me','my','im','i\'m','want','need','get','find','where','can','do','does','how','what','some','any','with','near','today','now','ucsc','please','there','is','it','be','go','have','where\'s','whats','what\'s','who','you','your']);
+  const FOOD_SET = new Set(FOOD_WORDS);
+  function detectIntent(q) {
+    const s = ' ' + norm(q) + ' ';
+    const words = tokens(q);
+    const foodHit = FOOD_WORDS.some(w => s.includes(' ' + w + ' ') || (w.length > 4 && words.some(t => t.length > 4 && editDistance(t, w, 1) <= 1)));
+    const course = COURSE_CUES.test(q);
+    return {
+      urgent: /\b(suicid|kill myself|want to die|end my life|self.?harm|overdos|assault|rape|danger|unsafe|abuse|911|crisis)\w*/i.test(q),
+      selfharm: /\b(suicid|kill myself|want to die|end my life|self.?harm|hurt myself|overdos)\w*/i.test(q),
+      food: foodHit && !course, foodCourse: foodHit && course, course,
+      job: /\b(job|jobs|work study|work-study|hiring|employment|part.?time|paid position|handshake|internship)s?\b/i.test(q),
+      money: /\b(money|broke|afford|pay for|scholarship|grant|fafsa|financial aid|loan|rent|tuition|bill)s?\b/i.test(q),
+      help: /\b(sick|hurt|lost|stolen|evict|homeless|harass|discriminat|grief|died|death|anxious|anxiety|depress|lonely|stress)\w*/i.test(q)
+    };
+  }
+  const PHRASES = [[/birth control|plan b\b/g, 'contraception'], [/meal swipes?/g, 'swipes'], [/work[- ]study/g, 'workstudy job'], [/lost and found/g, 'lostfound lost'], [/things to do/g, 'fun']];
+  function expandTokens(q) {
+    q = String(q).toLowerCase(); PHRASES.forEach(([re, r]) => { q = q.replace(re, r); });
+    const base = tokens(q).filter(t => !STOPS.has(t));
+    const out = new Set(base);
+    base.forEach(t => { if (t.length > 5 && t.endsWith('ing')) { out.add(t.slice(0, -3)); out.add(t.slice(0, -3) + 'e'); } if (t.length > 4 && t.endsWith('ed')) out.add(t.slice(0, -2));
+      const k = SYN_INV[t] || SYN_INV[t.replace(/ing$/, '')] || SYN_INV[t.replace(/ing$/, 'e')] || (t.endsWith('s') ? SYN_INV[t.slice(0, -1)] : null); if (k) { out.add(k); (SYN[k] || []).forEach(x => x.split(' ').forEach(y => out.add(y))); } if (t.endsWith('s') && t.length > 3) out.add(t.slice(0, -1)); });
+    return { base, all: [...out] };
+  }
+  // docs: [{type, id, title, kw, text, boost}] ; returns [{doc, score}]
+  function searchDocs(docs, q, opts) {
+    const intent = detectIntent(q); const { base, all } = expandTokens(q);
+    if (!base.length) return { intent, results: [] };
+    const phrase = norm(q);
+    const res = [];
+    if (!docs._vocab) { docs._vocab = new Set(); for (const d of docs) norm(d.title + ' ' + (d.kw || '') + ' ' + (d.text || '')).split(' ').forEach(w => docs._vocab.add(w)); }
+    const V = docs._vocab; const fuzzyOK = new Set(base.filter(t => ![t, t.replace(/ing$/, ''), t.replace(/ing$/, 'e'), t.replace(/s$/, ''), t.replace(/ed$/, '')].some(x => V.has(x)) && !all.some(x => x !== t && V.has(x))));
+    for (const d of docs) {
+      const T = d._t || (d._t = norm(d.title)), K = d._k || (d._k = norm(d.kw || '')), X = d._x || (d._x = norm(d.text || ''));
+      const TW = d._tw || (d._tw = T.split(' ')), KW = d._kw || (d._kw = K.split(' '));
+      let sc = 0, hits = 0;
+      for (const t of all) {
+        const isBase = base.includes(t); const w = isBase ? 1 : 0.6;
+        let h = 0;
+        if (TW.includes(t)) h = 6; else if (KW.includes(t)) h = 4; else if (!isBase) h = t.length > 4 && X.includes(' ' + t + ' ') ? 1.2 : 0; else if (T.includes(t) && t.length > 3) h = 3; else if (isBase && X.includes(' ' + t) && t.length > 2) h = 1.5;
+        else if (isBase && fuzzyOK.has(t) && t.length > 4 && (TW.some(x => x.length > 3 && editDistance(x, t, 1) <= 1) || KW.some(x => x.length > 3 && editDistance(x, t, 1) <= 1))) h = 2.5;
+        if (h) { sc += h * w; if (isBase) hits++; }
+      }
+      if (!sc) continue;
+      if (T.includes(phrase) && phrase.length > 3) sc += 6;
+      sc *= 0.6 + 0.4 * (hits / base.length);
+      // intent-aware boosts
+      if (intent.food && d.food) sc += 12; if (intent.food && d.type === 'course') sc *= 0.15;
+      if (intent.foodCourse && d.type === 'course') sc += 6;
+      if (intent.course && d.type === 'course') sc += 5;
+      if (intent.urgent && d.urgent) sc += 30;
+      if (intent.job && d.job) sc += 10;
+      if (intent.money && d.money) sc += 4;
+      if (intent.help && d.type === 'situation') sc += 4;
+      sc += d.boost || 0;
+      res.push({ doc: d, score: Math.round(sc * 10) / 10 });
+    }
+    res.sort((a, b) => b.score - a.score);
+    return { intent, results: res.slice(0, (opts && opts.limit) || 40) };
+  }
+
+  return { detectIntent, expandTokens, searchDocs, FOOD_WORDS, norm, tokens, editDistance, fuzzyScore, rankBuy, GRADE_POINTS, gpa, finalNeeded, rentSplit, budget, hoursStatus, fmtTime, parseICS, isFreeFood, ymd };
 });

@@ -16,7 +16,7 @@ export function validate(D) {
   }
   for (const x of D.deadlines) { if (!/^\d{4}-\d{2}-\d{2}$/.test(x.d)) e(`deadline date ${x.d}`); if (!/^https:\/\//.test(x.u)) e(`deadline link ${x.t}`); if (x.id && !ids.has(x.id)) e(`deadline links unknown id ${x.id}`); }
   for (const b of D.bucket) if (b.id && !b.id.startsWith('#') && !ids.has(b.id)) e(`bucket item links unknown id ${b.id}`);
-  for (const h of D.hours) { if (h.id && !ids.has(h.id)) e(`hours links unknown id ${h.id}`); if (!h.always && !(h.rules || []).length) e(`hours ${h.t}: needs rules or always`); for (const r of h.rules || []) if (!/^\d{2}:\d{2}$/.test(r.open) || !/^\d{2}:\d{2}$/.test(r.close)) e(`hours ${h.t}: bad time`); }
+  for (const h of D.hours) { if (h.id && !ids.has(h.id)) e(`hours links unknown id ${h.id}`); if (!h.always && !(h.rules || []).length && !h.note) e(`hours ${h.t}: needs rules, always, or a note saying hours aren't published`); for (const r of h.rules || []) if (!/^\d{2}:\d{2}$/.test(r.open) || !/^\d{2}:\d{2}$/.test(r.close)) e(`hours ${h.t}: bad time`); }
   for (const a of D.activities) if (!ids.has(a.id)) e(`activity unknown id ${a.id}`);
   for (const i of D.interests) for (const id of i.ids) if (!ids.has(id)) e(`interest ${i.k} unknown id ${id}`);
   for (const h of D.help) for (const id of h.ids) if (!ids.has(id)) e(`help ${h.id} unknown id ${id}`);

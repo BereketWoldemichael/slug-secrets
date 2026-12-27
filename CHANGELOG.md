@@ -1,5 +1,19 @@
 # Changelog
 
+## v9.0.0 (Dec 2026): Simpler, smarter, live
+
+- **Home:** a compact banner, one search bar, six shortcuts (Free stuff, Food, Jobs, Classes, Meet people, Get help), Live at UCSC, Put Me On, and upcoming deadlines. Everything else lives in the navigation.
+- **One search for everything:** knows whether you want food to eat or a food course, plus synonyms ("hamburger" means "burger"), typo tolerance only for words it doesn't recognize, course codes in any format ("cse20", "psych 1"), and the crisis answer first for self-harm language. It covers resources, all 59 help guides, perks, funding, 249 courses, 196 clubs, roadmaps, templates, dining halls and today's menu items. 117 realistic searches are tested on every push.
+- **Food page:** 14 dining locations with usual hours, open/closed now (break-aware), today's menus when posted, directions, official menus, and free food.
+- **Live at UCSC:** dining menus, library hours, weather and alerts, events (now from the allowed JSON API instead of iCal) and campus/METRO alerts via scheduled GitHub Actions, each with an "updated X ago" label. Gym, study rooms, buses and shuttles link to their official live pages. See docs/LIVE-DATA.md.
+- **Accuracy audit:** all 112 resources and every hours entry were re-checked against official pages on Dec 27, 2026 (a working link doesn't count). 98 were updated and 2 removed.
+  - Laptop kiosks are now free for 24 hours, then $5 a day. The 4-hour desk loans couldn't be confirmed and were removed.
+  - VR kits are "temporarily unavailable".
+  - Game lab counts were corrected.
+  - The CAPS "press 3" claim was removed.
+  - Safe Ride’s break hiatus runs through Jan 2.
+  - Every resource shows a checked date and gets labeled automatically when it ages.
+
 ## v8.0.0 (Dec 2026): Launch candidate
 
 - **Student Survival Center** (Help): 59 situations across 16 topics: after-hours food (including the Cantú Center outdoor pantry, listed as open 24/7), care without UC SHIP, after-hours illness, pharmacy, mental health, money, housing, transportation, academics, family and grief, disability, discrimination and harassment, lost items, tech, belonging, international students and parenting. Each has steps, free-first options with tap-to-call numbers, hours, after-hours alternatives, directions, a Plan B, what to say, sources and a checked date. Crisis lines stay one tap away. Searches are never saved.

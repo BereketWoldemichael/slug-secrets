@@ -1,0 +1,31 @@
+// Each case: [query, regex the BEST answer's "type: title" must match]
+const C = [
+ ['burger', /dining|menu|Where to eat/i], ['where can i get a burger', /dining|menu|Where to eat/i], ['pizza', /dining|menu|Where to eat/i], ['chicken', /dining|menu|Where to eat/i],
+ ['pasta', /dining|menu|Where to eat/i], ['sushi', /dining|menu|Where to eat/i], ['vegan food', /dining|menu|Where to eat/i], ['breakfast', /dining|menu|Where to eat/i],
+ ['late night food', /dining|menu|eat|food|hungry/i], ['coffee', /dining|menu|Where to eat|caf|coffee/i], ['im hungry', /eat|food|hungry/i], ['hungry at midnight', /hungry|food|eat|pantry/i],
+ ['free food', /free food|pantr|hungry|food/i], ['food pantry', /pantr|free food|hungry/i], ['groceries', /grocer|food|pantr|calfresh|market/i], ['calfresh', /calfresh|free food/i],
+ ['meal swipes', /swipe|meal|free food/i], ['dining hall hours', /dining|eat/i], ['halal', /dining|menu|Where to eat/i], ['gluten free', /dining|menu|Where to eat/i],
+ ['food systems class', /^course/i], ['nutrition course', /^course|class/i], ['CSE 20', /^course: CSE 20\b/i], ['cse20', /^course: CSE 20\b/i], ['intro to programming class', /^course/i],
+ ['calculus', /^course: (MATH|AM)/i], ['psych 1', /^course: PSYC 1\b/i], ['chem 1a', /CHEM 1A/i], ['econ class', /^course: ECON/i], ['writing class', /^course: WRIT|course/i],
+ ['job', /job/i], ['jobs on campus', /job/i], ['work study', /job|work/i], ['part time job', /job/i], ['i need a job', /job/i], ['internship', /intern|job|cuip/i],
+ ['research position', /research/i], ['tutoring jobs', /job|tutor/i], ['library job', /job|library/i], ['handshake', /job|handshake/i],
+ ['laptop', /laptop/i], ['borrow a laptop', /laptop/i], ['broken laptop', /laptop|pay/i], ['camera', /camera/i], ['borrow camera', /camera/i], ['printing', /print/i],
+ ['wifi', /wifi|internet|tech/i], ['forgot cruzid password', /password|cruzid|locked|ITS/i], ['adobe', /adobe/i], ['photoshop', /adobe|photoshop/i], ['spotify', /spotify/i],
+ ['github student pack', /github/i], ['free software', /perk|unlock|software|free/i], ['microsoft office', /microsoft|office|365/i],
+ ['therapy', /caps|counsel|therap|mental|talk/i], ['counseling', /caps|counsel|talk|mental/i], ['i want to die', /^action: Talk to someone/i], ['suicidal', /^action: Talk to someone/i],
+ ['panic attack', /talk|caps|crisis|mental|anx/i], ['sexual assault', /assault|care|violence|sexual/i], ['sick', /sick|health|nurse|doctor|ill/i], ['doctor', /health|doctor|medical|sick/i],
+ ['no insurance', /SHIP|insur|uninsur|health/i], ['pharmacy', /pharm|medic/i], ['birth control', /contracept|pharm|health/i], ['dentist', /dent|tooth/i],
+ ['rent', /rent|hous|money|pay/i], ['evicted', /hous|evict|home|sleep/i], ['homeless', /hous|home|sleep/i], ['emergency money', /emergenc|money|grant|slug support|fund|pay/i],
+ ['financial aid late', /aid|advance|money|financ/i], ['fafsa', /fafsa|aid|one form/i], ['scholarship', /scholar|money|pay/i], ['pay for laptop', /laptop|pay/i], ['study abroad', /abroad/i],
+ ['bus', /bus|metro|loop|ride|transit/i], ['missed the last bus', /bus|ride|stranded|miss/i], ['safe ride', /safe ride/i], ['bike', /bike/i], ['parking', /park|taps|transport|car/i],
+ ['gym', /gym|rec|fitness|wellness/i], ['yoga', /yoga|exercise|class/i], ['surfing', /surf/i], ['hiking', /hik|trail|wilderness|outdoor|trip|pogonip/i],
+ ['make friends', /meet|friend|people|club|lonely/i], ['lonely', /lonely|belong|meet|friend|talk/i], ['clubs', /club|people/i], ['basketball', /basketball|sport|club/i],
+ ['drop a class', /drop|withdraw|wnp|class|W\b/i], ['failing a class', /fail|class|academ|tutor/i], ['pass no pass', /pass/i], ['tutoring', /tutor|lss/i], ['writing help', /writ/i],
+ ['study room', /study|room|space/i], ['quiet place to study', /study|space|room|library/i], ['library hours', /library|open/i], ['what is open now', /open/i],
+ ['lost my id', /id|card|lost/i], ['lost and found', /lost/i], ['stolen phone', /stolen|lost|theft|police/i], ['international student visa', /visa|international|i-20|ISSP/i],
+ ['childcare', /child|parent/i], ['disability accommodations', /accommod|disab|DRC/i], ['harassment', /harass|discrimin|report/i], ['grief', /grief|death|died|family/i],
+ ['email professor for research', /research|professor|message|template/i], ['recommendation letter', /recommend|letter/i], ['resume', /resume/i], ['interview clothes', /cloth|closet|interview/i],
+ ['music production', /music/i], ['recording studio', /record|studio|music/i], ['get into ai', /artificial|ai|machine/i], ['film', /film|video/i],
+ ['things to do this weekend', /things to do|event|fun|week/i], ['free movies', /movie|film|free/i], ['concert', /concert|music|show|event|ticket/i], ['textbook', /textbook|book|reserve/i]
+];
+module.exports = C;

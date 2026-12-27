@@ -335,6 +335,50 @@ STORIES=[]  # {title, body, by, year, consent: true}
 QUARTERS=[dict(n='Fall 2026',start='2026-09-21'),dict(n='Winter 2027',start='2027-01-04'),dict(n='Spring 2027',start='2027-03-29'),dict(n='Fall 2027',start='2027-09-20')]
 
 
+
+import os, re
+# ---------- v9 accuracy audit (2026-12-27): apply verified corrections ----------
+_AD = '/home/claude/research_notes/Slug Secrets v9 live data and audit/'
+AUD = []
+for _f in ['audit_part1.json', 'audit_part2.json']:
+    if os.path.exists(_AD + _f): AUD += json.load(open(_AD + _f))
+REMOVED = set()
+for x in AUD:
+    rid, st = x['id'], x['status']
+    if rid.startswith('hours:'):
+        h = next((h for h in HOURS if h['t'] == rid[6:]), None)
+        if not h: continue
+        h['ck'] = x.get('checked')
+        if rid == 'hours:Basic Needs crisis line': h['closed'] = []   # break closure wasn't on the official page
+        elif rid == 'hours:Music Center practice rooms': h['rules'] = []; h['closed'] = []; h['note'] = 'Hours aren’t published. Music students get priority. Check with the Music Department before you go.'
+        elif rid == 'hours:Safe Ride': h['closed'] = [dict(c, to='2027-01-02', why='Winter break hiatus Dec 11, 2026–Jan 2, 2027. Runs only when classes are in session.') for c in h.get('closed', [])] or h.get('closed', [])
+        elif rid == 'hours:CAPS crisis line': h['where'] = re.sub(r'\s*[·,-]?\s*after hours,? press 3', '', h['where'], flags=re.I)
+        if st == 'update' and x.get('desc') and rid not in ('hours:Basic Needs crisis line',): h['note'] = x['desc']
+        continue
+    r = next((r for r in S if r['id'] == rid), None)
+    if not r: continue
+    if st == 'remove': REMOVED.add(rid); continue
+    if st == 'update':
+        if x.get('title'): r['t'] = x['title']
+        if x.get('desc'): r['d'] = x['desc']
+        if x.get('how'): r['h'] = x['how']
+        if x.get('url'): r['u'] = x['url']
+    if st == 'unverifiable': r['uv'] = 1
+    r['ck'] = x.get('checked') or '2026-12-27'
+S = [r for r in S if r['id'] not in REMOVED]
+_ids = {r['id'] for r in S}
+for b in BUY: b['ids'] = [i for i in b['ids'] if i in _ids]
+BUY = [b for b in BUY if b['ids']]
+for l in LOST: l['opps'] = [i for i in l['opps'] if i in _ids]; l['support'] = [i for i in l['support'] if i in _ids]
+for h in HELP: h['ids'] = [i for i in h['ids'] if i in _ids]
+for it in INTERESTS: it['ids'] = [i for i in it['ids'] if i in _ids]
+ACT = [a for a in ACT if a.get('id') not in REMOVED]
+BUCKET = [b for b in BUCKET if b.get('id') not in REMOVED]
+for d_ in DL:
+    if d_.get('id') and d_['id'] not in _ids: d_['id'] = None
+for h in HOURS:
+    if h.get('id') and h['id'] not in _ids: h['id'] = None
+
 # ======================= v6 data =======================
 # LinkedIn Learning: student access could not be confirmed in Dec 2026 (ITS student notice ran through 2021-22). Removed.
 S = [r for r in S if r['id'] != 'lil']
@@ -479,7 +523,29 @@ for s_ in J8('survival_a') + J8('survival_b'):
     SURV.append(s_)
 JOBS = J8('jobs', {})
 
-data=dict(survival=SURV,jobs=JOBS,courses=COURSES,subjects=SUBJECTS,academicSupport=ACAD,directories=DIRS,into=INTS,classLinks=CLASS_LINKS,classAdvice=CLASS_ADVICE,wish=WISH,late=LATE,collections=COLL,perks=PERKS,funding=FUNDING,contacts=CONTACTS,policies=POLICIES,resNeeds=RES_NEEDS,planb=PLANB,templates=TEMPLATES,rules=RULES,ruleAreas=RULE_AREAS,grad=GRADL,gradYears=GRAD_YEARS,advice=ADVICE,stories=STORIES,buy=BUY,lost=LOST,weekly=WEEKLY,hours=HOURS,activities=ACT,interests=INTERESTS,resources=S,clubs=d['CLUBS'],clubCats=d['CCATS'],apps=d['APPS'],deadlines=DL,bucket=BUCKET,classes=CLASSES,colleges=COLLEGES,help=HELP,quarters=QUARTERS,checked='December 2026')
+
+# ======================= v9 data: dining =======================
+_dl = json.load(open('/home/claude/research_notes/Slug Secrets v9 live data and audit/dining_locations.json'))
+WK = [1,2,3,4,5]; SATSUN = [6,0]; ALLD = [0,1,2,3,4,5,6]
+def H(days, meal, o, c): return dict(days=days, meal=meal, open=o, close=c)
+STD = [H(WK,'Breakfast','08:00','11:00'), H(WK,'Continuous dining','11:00','11:30'), H(WK,'Lunch','11:30','14:00'), H(WK,'Continuous dining','14:00','17:00'), H(WK,'Dinner','17:00','20:00'),
+       H(SATSUN,'Brunch','09:00','14:00'), H(SATSUN,'Continuous dining','14:00','17:00'), H(SATSUN,'Dinner','17:00','20:00')]
+HALL_HOURS = {
+ 'nine-jrl': STD + [H([2,3,4,5,6],'Late Night','20:00','22:00')],
+ 'cowell-stevenson': STD + [H([0,1,2,3,4],'Late Night','20:00','22:00')],
+ 'rcc-oakes': STD + [H([0,1,2,3,4],'Late Night','20:00','22:00')],
+ 'crown-merrill': [H(WK,'Breakfast','07:00','11:00'), H(WK,'Continuous dining','11:00','11:30'), H(WK,'Lunch','11:30','14:00'), H(WK,'Continuous dining','14:00','17:00'), H(WK,'Dinner','17:00','20:00')],
+ 'porter-kresge': [H(WK,'Breakfast','07:00','11:00'), H(WK,'Continuous dining','11:00','11:30'), H(WK,'Lunch','11:30','14:00'), H(WK,'Continuous dining','14:00','17:00'), H(WK,'Dinner','17:00','19:00')],
+}
+KWS = {'nine-jrl':'college nine john r lewis jrl c9 c10', 'cowell-stevenson':'cowell stevenson', 'crown-merrill':'crown merrill', 'porter-kresge':'porter kresge', 'rcc-oakes':'rachel carson oakes rcc',
+       'banana-joes':'late night crown snack', 'oakes-cafe':'oakes cafe coffee', 'global-village':'mchenry library cafe coffee', 'owls-nest':'kresge cafe coffee', 'ucen-coffee-bar':'quarry plaza coffee', 'stevenson-coffee':'coffee', 'perk':'coffee baskin science', 'porter-market':'market snacks groceries', 'merrill-market':'market snacks groceries'}
+DINING = dict(menuUrl='https://nutrition.sa.ucsc.edu/', hoursUrl='https://dining.ucsc.edu/locations-hours/', checked='2026-12-27',
+  note='Usual quarter hours from each hall’s official page. They may not reflect breaks or special circumstances.',
+  locations=[dict(id=l['id'], name=l['name'], type=l.get('type'), locationNum=l['locationNum'], map_query=l['map_query'], hours_url=l['hours_url'],
+    menu_url='https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=' + l['locationNum'] + '&naFlag=1',
+    kw=KWS.get(l['id'],''), hours=HALL_HOURS.get(l['id'], []), what=('Dining hall: all-you-care-to-eat' if l.get('type')=='dining_hall' else 'Café or market')) for l in _dl])
+
+data=dict(dining=DINING,survival=SURV,jobs=JOBS,courses=COURSES,subjects=SUBJECTS,academicSupport=ACAD,directories=DIRS,into=INTS,classLinks=CLASS_LINKS,classAdvice=CLASS_ADVICE,wish=WISH,late=LATE,collections=COLL,perks=PERKS,funding=FUNDING,contacts=CONTACTS,policies=POLICIES,resNeeds=RES_NEEDS,planb=PLANB,templates=TEMPLATES,rules=RULES,ruleAreas=RULE_AREAS,grad=GRADL,gradYears=GRAD_YEARS,advice=ADVICE,stories=STORIES,buy=BUY,lost=LOST,weekly=WEEKLY,hours=HOURS,activities=ACT,interests=INTERESTS,resources=S,clubs=d['CLUBS'],clubCats=d['CCATS'],apps=d['APPS'],deadlines=DL,bucket=BUCKET,classes=CLASSES,colleges=COLLEGES,help=HELP,quarters=QUARTERS,checked='December 2026')
 js='/* Slug Secrets data. Every entry links to its source. Checked '+data['checked']+'. */\nwindow.SS='+json.dumps(data,ensure_ascii=False,indent=1).replace('<','\\u003c')+';\n'
 open('/home/claude/ss2/data.js','w').write(js)
 print(len(S),'resources',len([s for s in S if 'm' in s]),'money',len(PERKS),'perks',len(FUNDING),'funding',len(CONTACTS),'contacts',len(POLICIES),'policies',len(COURSES),'courses',len(SUBJECTS),'subjects',len(INTS),'interests',sum(len(x['courses']) for x in INTS),'int-courses',len(ACAD),'acad',len(DIRS),'dirs',len(SURV),'survival',len(JOBS.get('departments',[])) if JOBS else 0,'job-depts')

@@ -13,7 +13,7 @@ Five sections, built for a phone between classes. Meet the mascot: a banana slug
 
 | Section | What's in it |
 | --- | --- |
-| **Today** | Search as the centerpiece, **What your @ucsc.edu unlocks** (the flagship), Before You Buy, eight actions, **Put Me On** weekly picks, big-sibling shortcuts (Unwritten Rules, What Do I Say?, If I Were You), This Week, Closing Soon, Recommended, Saved |
+| **Today** | One search for everything, six shortcuts, Live at UCSC, Put Me On, upcoming deadlines |
 | **Explore** | **Class Connect** (249 courses, class pages, moderated class groups), **I want to get into…** (20 roadmaps), 114 verified resources, each with a **Plan B** and **It helped**; 10 shareable **Collections**; **Big sibling** (Unwritten Rules, What Do I Say?, It's Not Too Late, From Other Slugs); Find Your People; all 196 clubs; More (Before You Buy, hidden classes, colleges, Made by Slugs) |
 | **Money** | **Find a job** (Handshake, work-study, who hires students), **Your perks** (verified perks plus the private Wallet), **Pay for it** (Can UCSC pay for this? plus every scholarship and grant with a tracker), Deadlines with Google Calendar links |
 | **Plan** | If I Were You, Build My Quarter, year-by-year roadmap, **Before You Graduate** (checklists by year, use-it-before-you-lose-it perks, the bucket list), tools (GPA, final grade, rent splitter, budget, countdowns), My Wrapped |
@@ -40,7 +40,7 @@ No build step. Any static server works.
 ```bash
 npm install        # only needed for tests (installs jsdom)
 npm start          # serves on http://localhost:8080
-npm test           # 20 test files: data checks (incl. consent on stories), tools math, hours, events parser, Before You Buy matching, page smoke test
+npm test           # 26 test files, including 117 real searches: data checks (incl. consent on stories), tools math, hours, events parser, Before You Buy matching, page smoke test
 ```
 
 ## Deploy

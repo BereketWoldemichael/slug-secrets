@@ -5,7 +5,7 @@ import { validate } from '../scripts/validate-data.mjs';
 const D = loadData();
 test('data.js passes validation', () => { assert.deepEqual(validate(D), []); });
 test('counts did not shrink by accident', () => {
-  assert.ok(D.resources.length >= 114, 'resources'); assert.ok(D.perks.length >= 90, 'perks'); assert.ok(D.funding.length >= 40, 'funding'); assert.ok(D.clubs.length >= 190, 'clubs');
+  assert.ok(D.resources.length >= 110, 'resources'); assert.ok(D.perks.length >= 90, 'perks'); assert.ok(D.funding.length >= 40, 'funding'); assert.ok(D.clubs.length >= 190, 'clubs');
   assert.equal(D.bucket.length, 30); assert.ok(D.help.length >= 10);
 });
 test('crisis numbers are present', () => {

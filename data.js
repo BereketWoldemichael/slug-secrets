@@ -1,5 +1,603 @@
 /* Slug Secrets data. Every entry links to its source. Checked December 2026. */
 window.SS={
+ "dining": {
+  "menuUrl": "https://nutrition.sa.ucsc.edu/",
+  "hoursUrl": "https://dining.ucsc.edu/locations-hours/",
+  "checked": "2026-12-27",
+  "note": "Usual quarter hours from each hall’s official page. They may not reflect breaks or special circumstances.",
+  "locations": [
+   {
+    "id": "nine-jrl",
+    "name": "College Nine / John R. Lewis Dining Hall",
+    "type": "dining_hall",
+    "locationNum": "40",
+    "map_query": "College Nine John R. Lewis Dining Hall, 615 College Nine Rd, Santa Cruz, CA 95064",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/nine-jrl/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=40&naFlag=1",
+    "kw": "college nine john r lewis jrl c9 c10",
+    "hours": [
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Breakfast",
+      "open": "08:00",
+      "close": "11:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "11:00",
+      "close": "11:30"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Lunch",
+      "open": "11:30",
+      "close": "14:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "14:00",
+      "close": "17:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Dinner",
+      "open": "17:00",
+      "close": "20:00"
+     },
+     {
+      "days": [
+       6,
+       0
+      ],
+      "meal": "Brunch",
+      "open": "09:00",
+      "close": "14:00"
+     },
+     {
+      "days": [
+       6,
+       0
+      ],
+      "meal": "Continuous dining",
+      "open": "14:00",
+      "close": "17:00"
+     },
+     {
+      "days": [
+       6,
+       0
+      ],
+      "meal": "Dinner",
+      "open": "17:00",
+      "close": "20:00"
+     },
+     {
+      "days": [
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "meal": "Late Night",
+      "open": "20:00",
+      "close": "22:00"
+     }
+    ],
+    "what": "Dining hall: all-you-care-to-eat"
+   },
+   {
+    "id": "cowell-stevenson",
+    "name": "Cowell / Stevenson Dining Hall",
+    "type": "dining_hall",
+    "locationNum": "05",
+    "map_query": "Cowell/Stevenson Dining Hall, 520 Cowell-Stevenson Road, Santa Cruz, CA 95064",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/cowell-stevenson/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=05&naFlag=1",
+    "kw": "cowell stevenson",
+    "hours": [
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Breakfast",
+      "open": "08:00",
+      "close": "11:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "11:00",
+      "close": "11:30"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Lunch",
+      "open": "11:30",
+      "close": "14:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "14:00",
+      "close": "17:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Dinner",
+      "open": "17:00",
+      "close": "20:00"
+     },
+     {
+      "days": [
+       6,
+       0
+      ],
+      "meal": "Brunch",
+      "open": "09:00",
+      "close": "14:00"
+     },
+     {
+      "days": [
+       6,
+       0
+      ],
+      "meal": "Continuous dining",
+      "open": "14:00",
+      "close": "17:00"
+     },
+     {
+      "days": [
+       6,
+       0
+      ],
+      "meal": "Dinner",
+      "open": "17:00",
+      "close": "20:00"
+     },
+     {
+      "days": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "meal": "Late Night",
+      "open": "20:00",
+      "close": "22:00"
+     }
+    ],
+    "what": "Dining hall: all-you-care-to-eat"
+   },
+   {
+    "id": "crown-merrill",
+    "name": "Crown / Merrill Dining Hall",
+    "type": "dining_hall",
+    "locationNum": "20",
+    "map_query": "Crown/Merrill Dining Commons, 630 Crown Rd, Santa Cruz, CA 95064",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/crown-merrill/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=20&naFlag=1",
+    "kw": "crown merrill",
+    "hours": [
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Breakfast",
+      "open": "07:00",
+      "close": "11:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "11:00",
+      "close": "11:30"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Lunch",
+      "open": "11:30",
+      "close": "14:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "14:00",
+      "close": "17:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Dinner",
+      "open": "17:00",
+      "close": "20:00"
+     }
+    ],
+    "what": "Dining hall: all-you-care-to-eat"
+   },
+   {
+    "id": "porter-kresge",
+    "name": "Porter / Kresge Dining Hall",
+    "type": "dining_hall",
+    "locationNum": "25",
+    "map_query": "Porter/Kresge Dining Hall, UC Santa Cruz, CA 95064",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/porter-kresge/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=25&naFlag=1",
+    "kw": "porter kresge",
+    "hours": [
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Breakfast",
+      "open": "07:00",
+      "close": "11:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "11:00",
+      "close": "11:30"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Lunch",
+      "open": "11:30",
+      "close": "14:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "14:00",
+      "close": "17:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Dinner",
+      "open": "17:00",
+      "close": "19:00"
+     }
+    ],
+    "what": "Dining hall: all-you-care-to-eat"
+   },
+   {
+    "id": "rcc-oakes",
+    "name": "Rachel Carson / Oakes Dining Hall",
+    "type": "dining_hall",
+    "locationNum": "30",
+    "map_query": "Rachel Carson/Oakes Dining Hall, 6 College Eight Service Rd, Santa Cruz, CA 95064",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/rcc-oakes/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=30&naFlag=1",
+    "kw": "rachel carson oakes rcc",
+    "hours": [
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Breakfast",
+      "open": "08:00",
+      "close": "11:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "11:00",
+      "close": "11:30"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Lunch",
+      "open": "11:30",
+      "close": "14:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Continuous dining",
+      "open": "14:00",
+      "close": "17:00"
+     },
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "meal": "Dinner",
+      "open": "17:00",
+      "close": "20:00"
+     },
+     {
+      "days": [
+       6,
+       0
+      ],
+      "meal": "Brunch",
+      "open": "09:00",
+      "close": "14:00"
+     },
+     {
+      "days": [
+       6,
+       0
+      ],
+      "meal": "Continuous dining",
+      "open": "14:00",
+      "close": "17:00"
+     },
+     {
+      "days": [
+       6,
+       0
+      ],
+      "meal": "Dinner",
+      "open": "17:00",
+      "close": "20:00"
+     },
+     {
+      "days": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "meal": "Late Night",
+      "open": "20:00",
+      "close": "22:00"
+     }
+    ],
+    "what": "Dining hall: all-you-care-to-eat"
+   },
+   {
+    "id": "banana-joes",
+    "name": "Banana Joe's (late night)",
+    "type": "cafe",
+    "locationNum": "21",
+    "map_query": "Banana Joe's, Crown College, UC Santa Cruz",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/banana-joes/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=21&naFlag=1",
+    "kw": "late night crown snack",
+    "hours": [],
+    "what": "Café or market"
+   },
+   {
+    "id": "oakes-cafe",
+    "name": "Oakes Cafe",
+    "type": "cafe",
+    "locationNum": "23",
+    "map_query": "Oakes Cafe, Oakes College, UC Santa Cruz",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/oakes-cafe/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=23&naFlag=1",
+    "kw": "oakes cafe coffee",
+    "hours": [],
+    "what": "Café or market"
+   },
+   {
+    "id": "global-village",
+    "name": "Global Village Cafe",
+    "type": "cafe",
+    "locationNum": "46",
+    "map_query": "Global Village Cafe, McHenry Library, UC Santa Cruz",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/global-village/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=46&naFlag=1",
+    "kw": "mchenry library cafe coffee",
+    "hours": [],
+    "what": "Café or market"
+   },
+   {
+    "id": "owls-nest",
+    "name": "Owl's Nest Cafe",
+    "type": "cafe",
+    "locationNum": "24",
+    "map_query": "Owl's Nest Cafe, UC Santa Cruz",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/owls-nest/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=24&naFlag=1",
+    "kw": "kresge cafe coffee",
+    "hours": [],
+    "what": "Café or market"
+   },
+   {
+    "id": "ucen-coffee-bar",
+    "name": "UCen Coffee Bar",
+    "type": "cafe",
+    "locationNum": "45",
+    "map_query": "University Center, UC Santa Cruz",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/ucen-cafe/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=45&naFlag=1",
+    "kw": "quarry plaza coffee",
+    "hours": [],
+    "what": "Café or market"
+   },
+   {
+    "id": "stevenson-coffee",
+    "name": "Stevenson Coffee House",
+    "type": "cafe",
+    "locationNum": "26",
+    "map_query": "Stevenson Coffee House, UC Santa Cruz",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/stevenson-coffee/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=26&naFlag=1",
+    "kw": "coffee",
+    "hours": [],
+    "what": "Café or market"
+   },
+   {
+    "id": "perk",
+    "name": "Perk Coffee Bars (Baskin Engineering, Earth & Marine Sciences, Physical Sciences)",
+    "type": "cafe",
+    "locationNum": "22",
+    "map_query": "Perk Coffee Bar Baskin Engineering, UC Santa Cruz",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/perk-baskin/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=22&naFlag=1",
+    "kw": "coffee baskin science",
+    "hours": [],
+    "what": "Café or market"
+   },
+   {
+    "id": "porter-market",
+    "name": "Porter Market",
+    "type": "market",
+    "locationNum": "50",
+    "map_query": "Porter Market, UC Santa Cruz",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/porter-market/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=50&naFlag=1",
+    "kw": "market snacks groceries",
+    "hours": [],
+    "what": "Café or market"
+   },
+   {
+    "id": "merrill-market",
+    "name": "Merrill Market",
+    "type": "market",
+    "locationNum": "47",
+    "map_query": "Merrill Market, UC Santa Cruz",
+    "hours_url": "https://dining.ucsc.edu/locations-hours/merrill-market/",
+    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=47&naFlag=1",
+    "kw": "market snacks groceries",
+    "hours": [],
+    "what": "Café or market"
+   }
+  ]
+ },
  "survival": [
   {
    "id": "hungry-midnight-dining-closed",
@@ -13578,7 +14176,7 @@ window.SS={
    "src": "https://careers.ucsc.edu/student/resources/career-clothing-closet.html",
    "checked": "2026-12-26",
    "conf": "verified",
-   "res": null
+   "res": "closet"
   },
   {
    "id": "koret-scholars",
@@ -14378,9 +14976,6 @@ window.SS={
    "travel",
    "medical"
   ],
-  "laptopfix": [
-   "laptop"
-  ],
   "laptop": [
    "laptop"
   ],
@@ -14586,8 +15181,8 @@ window.SS={
    "ask": "I need help with [class or problem]. What else can I use this quarter?",
    "alt": [
     "lss",
-    "print",
-    "spaces"
+    "spaces",
+    "writing"
    ]
   },
   "lss": {
@@ -14595,17 +15190,8 @@ window.SS={
    "ask": "I need help with [class or problem]. What else can I use this quarter?",
    "alt": [
     "laptop",
-    "print",
-    "spaces"
-   ]
-  },
-  "print": {
-   "c": "lss",
-   "ask": "I need help with [class or problem]. What else can I use this quarter?",
-   "alt": [
-    "laptop",
-    "lss",
-    "spaces"
+    "spaces",
+    "writing"
    ]
   },
   "spaces": {
@@ -14614,7 +15200,7 @@ window.SS={
    "alt": [
     "laptop",
     "lss",
-    "print"
+    "writing"
    ]
   },
   "metro": {
@@ -14785,7 +15371,7 @@ window.SS={
    "alt": [
     "laptop",
     "lss",
-    "print"
+    "spaces"
    ]
   },
   "movies": {
@@ -14794,7 +15380,7 @@ window.SS={
    "alt": [
     "laptop",
     "lss",
-    "print"
+    "spaces"
    ]
   },
   "research": {
@@ -14812,7 +15398,7 @@ window.SS={
    "alt": [
     "laptop",
     "lss",
-    "print"
+    "spaces"
    ]
   },
   "seymour": {
@@ -14857,7 +15443,7 @@ window.SS={
    "alt": [
     "laptop",
     "lss",
-    "print"
+    "spaces"
    ]
   },
   "wnp": {
@@ -14876,15 +15462,6 @@ window.SS={
     "nocost",
     "ship",
     "oscce"
-   ]
-  },
-  "laptopfix": {
-   "c": "dos",
-   "ask": "My laptop broke and I can’t afford a repair. What are my options?",
-   "alt": [
-    "cowell",
-    "rfm",
-    "calfresh"
    ]
   },
   "tax": {
@@ -15091,7 +15668,7 @@ window.SS={
    "alt": [
     "laptop",
     "lss",
-    "print"
+    "spaces"
    ]
   },
   "loop": {
@@ -15366,7 +15943,7 @@ window.SS={
    "alt": [
     "laptop",
     "lss",
-    "print"
+    "spaces"
    ]
   },
   "vr": {
@@ -16209,8 +16786,7 @@ window.SS={
     "charger"
    ],
    "ids": [
-    "laptop",
-    "laptopfix"
+    "laptop"
    ]
   },
   {
@@ -16264,20 +16840,6 @@ window.SS={
     "reserves",
     "spl",
     "eop"
-   ]
-  },
-  {
-   "k": "Printing",
-   "kw": [
-    "print",
-    "printing",
-    "printer",
-    "prints",
-    "copies",
-    "copy"
-   ],
-   "ids": [
-    "print"
    ]
   },
   {
@@ -17000,7 +17562,8 @@ window.SS={
    "always": true,
    "id": "caps",
    "u": "https://caps.ucsc.edu/counseling/crisis-assistance.html",
-   "note": "Call 831-459-2628, press 3 after hours"
+   "note": "CAPS crisis line: (831) 459-2628, available 24/7 including evenings, weekends and holidays. Campus Mobile Crisis Team: (831) 502-9988.",
+   "ck": "2026-12-27"
   },
   {
    "t": "Nurse advice line",
@@ -17008,35 +17571,18 @@ window.SS={
    "always": true,
    "id": "nocost",
    "u": "https://health.ucsc.edu/resources/no-cost/",
-   "note": "831-459-2591"
+   "note": "831-459-2591",
+   "ck": "2026-12-27"
   },
   {
    "t": "Music Center practice rooms",
    "where": "Music Center",
-   "rules": [
-    {
-     "days": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-     ],
-     "open": "07:00",
-     "close": "24:00"
-    }
-   ],
-   "closed": [
-    {
-     "from": "2026-12-12",
-     "to": "2027-01-03",
-     "why": "Shorter hours over break. Check before you go."
-    }
-   ],
+   "rules": [],
+   "closed": [],
    "id": "practice",
-   "u": "https://music.ucsc.edu/"
+   "u": "https://music.ucsc.edu/",
+   "ck": "2026-12-27",
+   "note": "Hours aren’t published. Music students get priority. Check with the Music Department before you go."
   },
   {
    "t": "Stevenson Fireside Lounge",
@@ -17058,7 +17604,8 @@ window.SS={
    ],
    "id": "fireside",
    "u": "https://stevenson.ucsc.edu/activities/facilities/fireside-lounge.html",
-   "note": "Check access rules for your college"
+   "note": "Check access rules for your college",
+   "ck": "2026-12-27"
   },
   {
    "t": "UCSC Arboretum",
@@ -17080,7 +17627,8 @@ window.SS={
    ],
    "id": "arb",
    "u": "https://arboretum.ucsc.edu/visit/admission-and-hours/index.html",
-   "note": "Free with student ID. Holiday hours may differ"
+   "note": "Gardens open daily 9am–5pm. Free for current UCSC students. Closes for winter holidays (in 2024: Dec 24–Jan 2), so check before you go.",
+   "ck": "2026-12-27"
   },
   {
    "t": "UCSC Farm & Chadwick Garden",
@@ -17102,7 +17650,8 @@ window.SS={
    ],
    "id": "farm",
    "u": "https://casfs.ucsc.edu/",
-   "note": "Self-guided. Don’t pick without permission"
+   "note": "Open to the public daily 8am–6pm. Self-guided tour brochures at the entrances. Don’t harvest without staff permission. Farm parking: Hay Barn lot on Ranch View Rd; garden: Merrill lot.",
+   "ck": "2026-12-27"
   },
   {
    "t": "Basic Needs crisis line",
@@ -17120,15 +17669,10 @@ window.SS={
      "close": "17:00"
     }
    ],
-   "closed": [
-    {
-     "from": "2026-12-24",
-     "to": "2027-01-03",
-     "why": "Closed for winter break (Dec 24–Jan 3)"
-    }
-   ],
+   "closed": [],
    "id": "slugsupport",
-   "u": "https://deanofstudents.ucsc.edu/slug-support/getting-started/"
+   "u": "https://deanofstudents.ucsc.edu/slug-support/getting-started/",
+   "ck": "2026-12-27"
   },
   {
    "t": "Safe Ride",
@@ -17151,12 +17695,14 @@ window.SS={
    "closed": [
     {
      "from": "2026-12-11",
-     "to": "2027-01-03",
-     "why": "Paused between quarters"
+     "to": "2027-01-02",
+     "why": "Winter break hiatus Dec 11, 2026–Jan 2, 2027. Runs only when classes are in session."
     }
    ],
    "id": "saferide",
-   "u": "https://transportation.ucsc.edu/buses-shuttles/safe-ride/"
+   "u": "https://transportation.ucsc.edu/buses-shuttles/safe-ride/",
+   "ck": "2026-12-27",
+   "note": "7pm–midnight, seven days a week while classes are in session. On winter-break hiatus Dec 11, 2026–Jan 2, 2027."
   },
   {
    "t": "KZSC 88.1 FM office",
@@ -17176,7 +17722,8 @@ window.SS={
    ],
    "id": "kzsc",
    "u": "https://kzsc.org/volunteer/",
-   "note": "Break hours may differ"
+   "note": "Break hours may differ",
+   "ck": "2026-12-27"
   },
   {
    "t": "Produce Pop-Up farmstand",
@@ -17194,7 +17741,8 @@ window.SS={
    "inQuarterOnly": true,
    "id": "popup",
    "u": "https://basicneeds.ucsc.edu/food/on-campus-food.html",
-   "note": "Confirm this quarter’s schedule"
+   "note": "Wed 11am–3pm at McHenry Library, Fri 11am–3pm at Science & Engineering Library. Closed winter break; winter quarter starts Friday, Jan 8.",
+   "ck": "2026-12-27"
   },
   {
    "t": "Community Boating Center",
@@ -17211,7 +17759,8 @@ window.SS={
    ],
    "id": "boating",
    "u": "https://goslugs.com/sports/2026/2/4/about-us",
-   "note": "Members only"
+   "note": "Open year-round, Saturdays and Sundays noon–5pm. Non-members can go out as guests ($10 student guest fee, once a month).",
+   "ck": "2026-12-27"
   }
  ],
  "activities": [
@@ -17644,77 +18193,82 @@ window.SS={
    "id": "dsc-cam",
    "top": 1,
    "c": "Create",
-   "t": "Borrow a DSLR or 4K camera for free",
-   "d": "The library's Digital Scholarship Commons lends DSLRs, lenses, camcorders, GoPros, a 360 camera, mics, audio recorders, tripods and even a green screen.",
-   "h": "Reserve on the booking calendar, pick up at the DSC desk in McHenry Library (Mon–Fri 10–5). Most gear is 24–72 hours; you can request up to 2 weeks. Late fees apply.",
+   "t": "Borrow a DSLR or 4K camera from the library",
+   "d": "The library's Digital Scholarship Commons lends Canon DSLRs and lenses, 4K camcorders, GoPros, a 360 camera, mics, audio recorders, tripods, drawing tablets and a green screen.",
+   "h": "Reserve on the library equipment calendar or walk in, then pick up at the DSC Desk in McHenry Library (Mon–Fri 10–5). Up to 20 days a month per category. No late fees, but four late returns block checkout for the year.",
    "u": "https://guides.library.ucsc.edu/DS/Equipment/ForCheckout",
    "w": [
     "creator"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "aps",
    "c": "Create",
    "t": "There's a recording studio in McHenry Library",
-   "d": "The Audio Production Studio (McHenry 0384) is a fully equipped studio for spoken word and basic music recording. Podcasts, vocals, voiceovers.",
-   "h": "Book it through the Digital Scholarship Commons.",
+   "d": "The Audio Production Studio (McHenry 0384, next to the DSC Lab) is set up for spoken word and basic music recording: podcasts, vocals, voiceovers. It's sound-treated, not soundproof.",
+   "h": "Reserve on the library calendar: one booking a day, up to 4 hours, max 12 hours a week. No key needed anymore.",
    "u": "https://guides.library.ucsc.edu/DS/DSC/AudioRecording",
    "w": [
     "creator"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "practice",
    "c": "Create",
-   "t": "Music Center practice rooms are open to everyone",
-   "d": "When available, Music Center practice rooms are open to the whole campus, not just music majors. Most have a piano or keyboard.",
-   "h": "Open 7am to midnight daily (shorter on breaks). Grand piano and drum rooms are restricted.",
+   "t": "Music Center practice rooms can be open to non-majors",
+   "d": "General Music Center practice rooms are for music students first, but may be open to the wider campus when space is available. Each has an upright piano or Clavinova.",
+   "h": "Open daily 7am to midnight (closed over breaks). Sign-up sheets on each door; otherwise first come, first served. Grand piano, drum and percussion rooms are restricted to students in lessons.",
    "u": "https://music.ucsc.edu/facilities/practice-rooms",
    "w": [
     "creator"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "slugworks",
    "c": "Create",
    "t": "Free makerspace: 3D printers, laser cutters, CNC",
-   "d": "Slugworks gives students free access to 3D printers, laser cutters, CNC routers, sewing machines and electronics benches.",
-   "h": "Do the safety training first, then book machine time.",
-   "u": "https://slugworks.engineering.ucsc.edu/",
+   "d": "Slugworks is free and open to all undergrads, any major. It has a 3D printing farm, laser cutting, CNC machining, sewing machines, screen printing and electronics assembly.",
+   "h": "Complete the online certification on Canvas, plus in-person safety training for the machines you want to use.",
+   "u": "https://slugworks.engineering.ucsc.edu/certification/",
    "w": [
     "stem",
     "creator"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "dsi",
    "c": "Create",
    "t": "Free laser cutting wood at the library",
-   "d": "The Digital Scholarship Innovation Studio has 4 Glowforge laser cutters and gives students 5 free sheets of birch wood. It also has 3D printers.",
-   "h": "Complete library training, then use the space in the Science & Engineering Library.",
+   "d": "The Digital Scholarship Innovation Studio has 4 Glowforge laser cutters and gives students 5 free 12\"x20\" sheets of birch wood. It also has Bambu Lab 3D printers.",
+   "h": "Pass the DSI safety quiz and laser-cutting training, do a demo, then reserve. It's on the lower level of the Science & Engineering Library.",
    "u": "https://guides.library.ucsc.edu/DS/DSI/WhatToDo",
    "w": [
     "stem",
     "creator"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "adobe",
    "top": 1,
    "c": "Software",
    "t": "Adobe Creative Cloud is free",
-   "d": "Photoshop, Premiere, Illustrator, After Effects, Acrobat Pro and the rest, free for active students, plus 100 GB of Adobe cloud storage.",
-   "h": "Sign in to Adobe with your @ucsc.edu email and CruzID. Licenses reset every March and September, so reactivate then.",
+   "d": "Adobe Creative Cloud (Photoshop, Illustrator, Acrobat, Express and the rest of the apps) is provided at no cost to UCSC students.",
+   "h": "Follow ITS's student activation guide. Licenses reset every March and September, so reactivate then.",
    "u": "https://its.ucsc.edu/software/creative-cloud.html",
    "w": [
     "creator"
@@ -17722,14 +18276,15 @@ window.SS={
    "k": [
     1
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "sw",
    "c": "Software",
-   "t": "Free MATLAB, Microsoft 365, Autodesk, ArcGIS",
-   "d": "ITS has a whole list of software that's free for students: Microsoft 365, MATLAB, JMP, ArcGIS, and Autodesk tools like AutoCAD, Maya and Fusion.",
-   "h": "Check the student software page and download with your CruzID.",
+   "t": "Free or discounted MATLAB, Microsoft 365, Autodesk, ArcGIS",
+   "d": "ITS lists software students can get free or at a discount: Microsoft 365, MATLAB, JMP, ArcGIS, Autodesk for Edu and more.",
+   "h": "Open the student software page and follow each title's instructions with your CruzID.",
    "u": "https://its.ucsc.edu/software/student-software.html",
    "w": [
     "stem"
@@ -17737,15 +18292,16 @@ window.SS={
    "k": [
     1
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "laptop",
    "nv": 1,
    "c": "Study",
-   "t": "Borrow a laptop or charger from a kiosk",
-   "d": "Self-service kiosks lend Dell laptops and power banks free with your CruzID. The library circulation desks also lend laptops and Chromebooks for 4 hours.",
-   "h": "Kiosks at McHenry Library and the Science & Engineering Library. First come, first served.",
+   "t": "Borrow a laptop or power bank from a kiosk",
+   "d": "Self-service kiosks lend Dell Windows laptops and power banks to current students with your CruzID. Free for the first 24 hours, then $5 a day (capped at $70). One device at a time.",
+   "h": "Kiosks are on the entry-level floor of McHenry Library and the Science & Engineering Library, open during library hours. First come, first served.",
    "u": "https://its.ucsc.edu/laptop-kiosk/index",
    "w": [
     "budget",
@@ -17754,17 +18310,18 @@ window.SS={
    "k": [
     9
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "lss",
    "top": 1,
    "f": 1,
    "c": "Study",
-   "t": "Free tutoring for hard classes (LSS)",
-   "d": "Learning Support Services runs free group tutoring, MSI sessions, drop-in study halls and one-on-one coaching for 100+ courses a quarter.",
-   "h": "Sign up on their site at the start of the quarter. Spots fill, and they have a drop policy if you miss sessions.",
-   "u": "https://learningsupport.ucsc.edu",
+   "t": "Tutoring for hard classes (LSS)",
+   "d": "Learning Support Services runs group tutoring, drop-in study halls, one-on-one coaching and study-skills workshops, led by trained UCSC students. Over 400 classes had tutoring in 2024-25.",
+   "h": "Sign up through TutorHub early in the quarter. Small-group sessions are weekly and need a quarter-long commitment.",
+   "u": "https://learningsupport.ucsc.edu/sign-up/",
    "w": [
     "frosh",
     "stem",
@@ -17774,28 +18331,16 @@ window.SS={
     1,
     3
    ],
-   "$": "fees"
-  },
-  {
-   "id": "print",
-   "c": "Study",
-   "t": "Free printing at the LSS STEM Hub",
-   "d": "Learning Support Services offers free printing upstairs at its front desk in the Science & Engineering Library.",
-   "h": "STEM Hub, Science & Engineering Library, Mon–Fri 9am–6pm during the quarter.",
-   "u": "https://learningsupport.ucsc.edu",
-   "w": [
-    "budget"
-   ],
-   "k": [],
-   "$": "free"
+   "$": "fees",
+   "ck": "2026-12-27"
   },
   {
    "id": "spaces",
    "top": 1,
    "c": "Study",
    "t": "Find and book quiet rooms and lounges",
-   "d": "spaces.ucsc.edu lists study lounges, meeting rooms and venues across campus, with how to reserve them.",
-   "h": "Search the directory, then follow its reservation steps. Book early in week 9.",
+   "d": "spaces.ucsc.edu is UCSC's directory of study lounges, meeting rooms, event centers, outdoor venues and classrooms, with booking procedures for each.",
+   "h": "Search the directory, then follow that space's booking procedure. Plan early.",
    "u": "https://spaces.ucsc.edu",
    "w": [
     "commuter"
@@ -17803,7 +18348,8 @@ window.SS={
    "k": [
     9
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "metro",
@@ -17822,14 +18368,15 @@ window.SS={
    "k": [
     1
    ],
-   "$": "fees"
+   "$": "fees",
+   "ck": "2026-12-27"
   },
   {
    "id": "bike",
    "c": "Get around",
-   "t": "Free bike tune-ups, classes, helmets and lights",
-   "d": "Slug Bike Life gives out free helmets and bike lights, runs free maintenance clinics and skills classes, and rewards you for logging bike miles.",
-   "h": "Check slugbikelife.org for this quarter's events.",
+   "t": "Free bike helmets, tune-ups and rewards for riding",
+   "d": "Slug Bike Life, run by UCSC TAPS and Ecology Action, gives out free helmets and lights, holds quick tune-ups and group rides, and rewards you with gift cards for logging bike miles.",
+   "h": "Check slugbikelife.org for upcoming events.",
    "u": "https://slugbikelife.org",
    "w": [
     "commuter",
@@ -17838,18 +18385,20 @@ window.SS={
    "k": [
     1
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "rec",
    "c": "Get around",
    "t": "Rent a surfboard for $10 or a tent for $15",
-   "d": "Rec Rental has surfboards, wetsuits, paddleboards, tents and backpacking gear at student prices, billed to your student account.",
-   "h": "Reserve online, then pick up. Students only. Closed over summer.",
+   "d": "Rec Rental has surfboards, wetsuits, paddleboards, tents and backpacking gear at student prices: surfboard $10 a day, 2-person tent $15 a weekend, sleeping pads free.",
+   "h": "Request gear with the online form on the rates page, then pick up.",
    "u": "https://goslugs.com/sports/2025/7/28/gear-list-rates",
    "w": [],
    "k": [],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "kayak",
@@ -17860,16 +18409,17 @@ window.SS={
    "u": "https://recreation.ucsc.edu/adventure/kayak-tours.html",
    "w": [],
    "k": [],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "closet",
    "top": 1,
    "c": "Career",
    "t": "Free interview clothes every quarter",
-   "d": "Career Success runs a Career Clothing Closet with free, lightly used professional clothes for interviews, career fairs and internships.",
-   "h": "Visit before a career fair or interview.",
-   "u": "https://careers.ucsc.edu/student/resources",
+   "d": "Career Success's Career Clothing Closet lets current students take up to 3 professional clothing items a quarter, free to keep, for interviews, career fairs and internships.",
+   "h": "Drop by 125 Hahn Student Services, Mon–Thu 9–4, Fri 9–3.",
+   "u": "https://careers.ucsc.edu/student/resources/career-clothing-closet.html",
    "w": [
     "budget",
     "firstgen"
@@ -17878,20 +18428,22 @@ window.SS={
     3,
     6
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "photo",
    "c": "Career",
-   "t": "Free LinkedIn headshots at the Photo Booth",
-   "d": "Career Success has a professional photo booth so you can get a clean headshot for LinkedIn and Handshake.",
-   "h": "Pair it with the Clothing Closet for the full look.",
+   "t": "LinkedIn headshots at the Career Success Photo Booth",
+   "d": "Career Success has a self-serve professional photo booth for clean headshots for LinkedIn and Handshake. Pick a background, edit, and send the photos to your phone.",
+   "h": "No appointment. Check in at 125 Hahn Student Services, Mon–Thu 9–4, Fri 9–3. It also shows up at career fairs.",
    "u": "https://careers.ucsc.edu/student/resources/professional_photo_booth.html",
    "w": [
     "stem"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "resume",
@@ -17906,45 +18458,49 @@ window.SS={
     "transfer"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "alum",
    "c": "Career",
-   "t": "Career help stays free 2 years after you graduate",
-   "d": "Recent grads keep full access to career coaching, fairs and Handshake job postings for two years.",
-   "h": "Log in to Handshake with your Gold ID.",
+   "t": "Career help continues after you graduate",
+   "d": "Alumni keep access to Handshake jobs, career fairs, workshops, Big Interview and Forage. One-on-one career coaching is free for two years after graduation.",
+   "h": "Log in to Handshake with your Gold ID via SSO. Switch Handshake to a personal email before you graduate.",
    "u": "https://careers.ucsc.edu/alumni",
    "w": [],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "cowell",
    "c": "Food & money",
-   "t": "Free soup, curry and tea at Cowell Coffee Shop",
-   "d": "For the Peoples is a student-run café that serves free soups, curries, baked goods and tea with your student ID.",
-   "h": "Make a PantrySoft account first.",
+   "t": "Free coffee, soup and baked goods at Cowell Coffee Shop",
+   "d": "The Cowell Coffee Shop, a Basic Needs food site, serves free coffee, salads, soups, bagels, baked goods and seasonal dishes to students.",
+   "h": "Create a PantrySoft account first, then sign in with your student ID number. Winter hours from Jan 7: Mon–Fri 10–3:30.",
    "u": "https://basicneeds.ucsc.edu/food/cowellcoffeeshop.html",
    "w": [
     "budget"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "rfm",
    "c": "Food & money",
    "t": "Free groceries at the Redwood Free Market",
-   "d": "A self-serve pantry at Rachel Carson College with produce, dry goods and hygiene items for students.",
-   "h": "Check the page for undergrad hours.",
+   "d": "A free, self-serve market at the Rachel Carson College Café with fresh produce, dry goods, personal care items, meal kits and CalFresh application help.",
+   "h": "Make a PantrySoft account, bring a bag, sign in. Winter hours from Jan 11: Mon–Thu 9–1 and 2–5, Fri 9–noon. Wednesday afternoons are grad-student hours.",
    "u": "https://basicneeds.ucsc.edu/food/redwoodfreemarket.html",
    "w": [
     "budget",
     "commuter"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "calfresh",
@@ -17967,27 +18523,29 @@ window.SS={
     "kind": "Food benefit",
     "who": "Eligible students",
     "when": "Anytime"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "farm",
    "c": "Food & money",
-   "t": "Organic produce from the UCSC Farm, EBT doubled",
-   "d": "The Farm Stand pop-up sells affordable organic produce and flowers grown on campus. EBT purchases are doubled up to $10.",
-   "h": "Check Basic Needs for pop-up times.",
+   "t": "Organic produce pop-up from the UCSC Farm",
+   "d": "The Produce Pop-Up sells organic produce from the UCSC Farm and local growers at low or no cost to students.",
+   "h": "Wednesdays at McHenry Library and Fridays at the Science & Engineering Library, 11am–3pm during the academic year.",
    "u": "https://basicneeds.ucsc.edu/food-security/on-campus/",
    "w": [
     "budget"
    ],
    "k": [],
-   "$": "discount"
+   "$": "discount",
+   "ck": "2026-12-27"
   },
   {
    "id": "slugsupport",
    "c": "Food & money",
    "t": "Emergency grants when life hits hard",
-   "d": "Slug Support has an emergency fund and emergency housing for students facing an unexpected gap in money for food, housing or other essentials.",
-   "h": "Contact Slug Support. Urgent food line: 831-459-7003, Mon–Fri 9–5.",
+   "d": "Slug Support, through the Dean of Students, has an emergency fund, an emergency housing program and food resources for students facing an unexpected gap in money for essentials.",
+   "h": "Contact Slug Support (Mon–Fri 9–5). For urgent food or housing insecurity, call the Basic Needs Crisis Line, 831-459-7003, Mon–Fri 11am–5pm.",
    "u": "https://deanofstudents.ucsc.edu/slug-support/",
    "w": [
     "budget",
@@ -18000,14 +18558,15 @@ window.SS={
     "kind": "Emergency grant",
     "who": "Students in crisis",
     "when": "Anytime"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "eop",
    "c": "Food & money",
-   "t": "EOP: textbook vouchers and more for first-gen students",
-   "d": "The Educational Opportunity Program offers advising, tutoring, grad-school prep, textbook vouchers and summer research for first-gen and low-income students.",
-   "h": "Check if you're eligible on their site.",
+   "t": "EOP: textbook money and support for first-gen students",
+   "d": "The Educational Opportunity Program supports first-gen, low-income and educationally disadvantaged students with academic counselors, STEM and wellness programs, and a Textbook Access Program that awards $150 a quarter for course materials.",
+   "h": "Check eligibility on the EOP site. The textbook award needs an annual application each September.",
    "u": "https://eop.ucsc.edu/",
    "w": [
     "firstgen",
@@ -18022,13 +18581,14 @@ window.SS={
     "kind": "Support program",
     "who": "EOP students",
     "when": "See page"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "ebill",
    "c": "Save on fees",
    "t": "Pay your bill by bank, not card, and skip the 3% fee",
-   "d": "Paying your UCSC bill by credit card adds a fee of roughly 3%. Paying from a checking or savings account is free.",
+   "d": "Paying your UCSC bill by credit or debit card adds a convenience fee of nearly 3%. Paying from a checking or savings account is free.",
    "h": "MyUCSC → My Account → UCSC eBill/ePay.",
    "u": "https://slugcents.ucsc.edu/?p=714",
    "w": [
@@ -18037,7 +18597,8 @@ window.SS={
    "k": [
     1
    ],
-   "$": "save"
+   "$": "save",
+   "ck": "2026-12-27"
   },
   {
    "id": "calpirg",
@@ -18053,15 +18614,16 @@ window.SS={
     1,
     3
    ],
-   "$": "save"
+   "$": "save",
+   "ck": "2026-12-27"
   },
   {
    "id": "ucgpc",
    "c": "Save on fees",
    "t": "Opt out of the $7-a-year UCSA fee",
-   "d": "Undergrads pay an optional UC Student Association fee: $7 a year ($3 fall, $2 winter, $2 spring). You can opt out. (UCGPC is the grad-student version.)",
-   "h": "MyUCSC → Undergraduate Student eForms → UCSA Registration Fee Opt-out, before the week 3 deadline of the quarter.",
-   "u": "https://registrar.ucsc.edu/fees/registration",
+   "d": "Undergrads pay an optional UC Student Association fee of $7 a year ($3 fall, $2 winter, $2 spring at quarter campuses). You can opt out. (UCGPC is the grad-student version.)",
+   "h": "MyUCSC → Undergraduate Student eForms → UCSA Registration Fee Opt-out, before the third-week deadline of the quarter.",
+   "u": "https://registrar.ucsc.edu/fees-residency-veterans/undergraduate-tuition-fees/",
    "w": [
     "budget"
    ],
@@ -18069,29 +18631,31 @@ window.SS={
     1,
     3
    ],
-   "$": "save"
+   "$": "save",
+   "ck": "2026-12-27"
   },
   {
    "id": "slugcents",
    "c": "Save on fees",
    "t": "SlugCents: UCSC's own money-saving list",
-   "d": "UCSC runs a financial wellness site with food, software, makerspace and fee tips. Most people never hear of it.",
-   "h": "Browse it once a quarter.",
+   "d": "SlugCents is UCSC's financial wellness program: peer financial mentors, drop-in help, workshops, and tips on budgeting, banking, credit, paying UCSC bills and free stuff.",
+   "h": "Browse the site or drop in at Hahn Student Services Room 203, Mon–Fri 1–4pm.",
    "u": "https://slugcents.ucsc.edu/",
    "w": [
     "budget",
     "firstgen"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "writing",
    "c": "Study",
-   "t": "Free one-on-one writing tutoring",
-   "d": "The Writing Center gives free 30 or 60 minute sessions with a peer tutor on any paper, for any class, at any stage.",
-   "h": "Book at ucsc.mywconline.com. One session a day. Miss 3 in a quarter and you get blocked until next quarter.",
-   "u": "https://writingcenter.ucsc.edu",
+   "t": "One-on-one writing tutoring",
+   "d": "The Writing Center offers 30- or 60-minute sessions with a tutor for undergrads (grad students up to 1.5 hours) on papers for any class.",
+   "h": "Book at ucsc.mywconline.com. One session a day. Miss 3 in a quarter and you're blocked until next quarter.",
+   "u": "https://writingcenter.ucsc.edu/appointments",
    "w": [
     "frosh",
     "transfer",
@@ -18101,7 +18665,8 @@ window.SS={
     3,
     6
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "movies",
@@ -18114,7 +18679,8 @@ window.SS={
     "creator"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "research",
@@ -18136,13 +18702,14 @@ window.SS={
     "kind": "Paid research",
     "who": "Engineering students",
     "when": "Ongoing"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "starrs",
    "c": "Study",
    "t": "STARRS: support made for transfers",
-   "d": "STARRS offers support and resources for transfer students, re-entry students 25 and older, and student parents.",
+   "d": "STARRS (Services for Transfer and Re-Entry Students) supports transfer students, undergrads 25 and older, and student parents.",
    "h": "Find them through UCSC Advising's support resources page.",
    "u": "https://advising.ucsc.edu/?p=1327",
    "w": [
@@ -18151,30 +18718,33 @@ window.SS={
    "k": [
     1
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "seymour",
    "f": 1,
    "c": "Explore",
    "t": "The Seymour Marine Center is free with your ID",
-   "d": "Aquariums, touch tanks and an 85-foot blue whale skeleton at Long Marine Lab. Everyone else pays; UCSC students get in free.",
-   "h": "Tue–Sun, 10am–4pm. Bring your student ID.",
-   "u": "https://seymourcenter.ucsc.edu/?p=41",
+   "d": "Aquariums, an indoor touch pool and one of the largest blue whale skeletons on display, at Long Marine Lab. Visitors pay; UCSC students get in free.",
+   "h": "Tue–Sun, 10am–4pm. UCSC students don't need a ticket; bring your student ID to be safe.",
+   "u": "https://seymourcenter.ucsc.edu/visit/tickets/",
    "w": [],
    "k": [],
-   "$": "fees"
+   "$": "fees",
+   "ck": "2026-12-27"
   },
   {
    "id": "pogonip",
    "c": "Explore",
    "t": "There's a hidden koi pond in Pogonip",
-   "d": "Walk from campus into Pogonip for redwood groves, meadow views and a hidden koi pond. Fall Creek has trails and an old lime kiln.",
-   "h": "Enter near Stevenson College and head toward McLaughlin Drive.",
+   "d": "Walk from campus straight into Pogonip for redwood groves, meadow views and a hidden koi pond. Fall Creek has forest trails and a historic lime kiln.",
+   "h": "Trails connect from upper campus; check a park map before you go.",
    "u": "https://getinvolved.ucsc.edu/?p=777",
    "w": [],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "freefun",
@@ -18187,22 +18757,24 @@ window.SS={
     "budget"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "pe",
    "c": "Fitness",
-   "t": "Learn to surf, sail, kayak or scuba in a PE class",
-   "d": "UCSC PE classes include ocean kayaking, sailing, rowing and scuba on Monterey Bay. Heads up: PE classes are noncredit, so they don’t count toward graduation, but you can take as many as you want.",
-   "h": "Look at the PE course list when you plan your schedule.",
-   "u": "https://recreation.ucsc.edu/boating/kayak/pe.html",
+   "t": "Learn to kayak, sail, row or scuba dive in a PE class",
+   "d": "UCSC PE classes include ocean kayaking, sailing, rowing and scuba. Heads up: PE classes carry 0 credits, so they don't count toward your units, but most are repeatable.",
+   "h": "Look up PHYE courses in the catalog and enroll in MyUCSC like any other class.",
+   "u": "https://catalog.ucsc.edu/current/general-catalog/courses/phye-physical-education",
    "w": [
     "frosh"
    ],
    "k": [
     1
    ],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "reserves",
@@ -18220,15 +18792,16 @@ window.SS={
    "k": [
     1
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "wnp",
    "top": 1,
    "c": "Study",
    "t": "Failing a class? You can protect your GPA",
-   "d": "Drop by the end of week 6 and you get a W. From week 7 through week 9, students in good standing can take a No Pass instead. Both keep your GPA safe, but they count as an attempt and can affect aid or unit progress.",
-   "h": "Submit a Drop in MyUCSC. Check this quarter's exact dates on the academic calendar. Switching a class to Pass/No Pass grading has its own hard deadline too.",
+   "d": "Drop by the end of week 6 and you get a W. From week 7 through week 9, students in good academic standing can request No Pass instead. Neither earns credit, and both may affect future aid progress (SAP).",
+   "h": "Submit a Drop in MyUCSC. Check this quarter's exact dates on the academic calendar. Switching to Pass/No Pass grading needs good standing and has its own deadline.",
    "u": "https://advising.ucsc.edu/?p=1156",
    "w": [
     "frosh",
@@ -18238,82 +18811,73 @@ window.SS={
    "k": [
     6
    ],
-   "$": "rule"
+   "$": "rule",
+   "ck": "2026-12-27"
   },
   {
    "id": "drc",
    "c": "Health",
    "t": "Accommodations aren't just for permanent disabilities",
-   "d": "The Disability Resource Center also serves students with temporary medical conditions. Services include exam accommodations, peer notetaking, captioning and assistive tech.",
-   "h": "Affiliate with the DRC through their site. Now in the basement of Kerr Hall, Room 54.",
+   "d": "The Disability Resource Center serves students with disabilities and temporary conditions like injuries or surgery recovery. Services include exam accommodations, note-taking, communication services and assistive tech.",
+   "h": "Complete the DRC Welcome Form to affiliate. Office: Kerr Hall basement, Room 54, Mon–Fri 9–5.",
    "u": "https://drc.ucsc.edu",
    "w": [],
    "k": [
     1
    ],
-   "$": "free"
-  },
-  {
-   "id": "laptopfix",
-   "c": "Food & money",
-   "t": "Laptop broke? Slug Support can help pay to fix it",
-   "d": "Slug Support gives need-based financial awards to help with laptop repairs, as part of its tech resources for students.",
-   "h": "Email deanofstudents@ucsc.edu to ask.",
-   "u": "https://deanofstudents.ucsc.edu/slug-support/program/technology-resources1.html",
-   "w": [
-    "budget",
-    "firstgen"
-   ],
-   "k": [],
-   "$": "need"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "tax",
    "c": "Food & money",
    "t": "Free tax filing help through SlugCents",
-   "d": "SlugCents offers free tax preparation for students, domestic and international, under its income limit ($67,000 for the 2024 tax year). Or get a free e-file link.",
-   "h": "Drop in during tax season, or email slugcents@ucsc.edu with \"file taxes free\" in the subject.",
-   "u": "https://news.ucsc.edu/2025/02/slugcents-program/",
+   "d": "SlugCents hosts free tax prep by IRS-certified Students in VITA volunteers for domestic and international students under an income limit, plus a free e-file link. Limits change each tax year.",
+   "h": "Drop in at Hahn Student Services Room 203 during tax season, or email slugcents@ucsc.edu with \"file taxes free\" in the subject.",
+   "u": "https://slugcents.ucsc.edu/",
    "w": [
     "budget",
     "firstgen"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "rentals",
    "c": "Get around",
-   "t": "Student-only rental listings and roommate finder",
-   "d": "UCSC's Community Rentals runs off-campus rental listings only UCSC people can see, plus roommate profiles and an online Renters Workshop.",
-   "h": "Start at Community Rentals. Office in Hahn Student Services, communityrentals@ucsc.edu.",
+   "t": "Student rental listings and roommate search",
+   "d": "UCSC Community Rentals runs Places4Students, a rental listing service for UCSC students, staff and faculty covering rentals, sublets and roommates, plus a free Renters Workshop.",
+   "h": "Start at Community Rentals. Email communityrentals@ucsc.edu or call 831-459-4435 (Mon–Fri 10–noon, 1–4). Zoom front desk 1–3pm.",
    "u": "https://communityrentals.ucsc.edu",
    "w": [
     "commuter",
     "transfer"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "legal",
    "c": "Get around",
-   "t": "Free legal advice for landlord problems",
-   "d": "Students can get free legal consultations about off-campus housing issues, through a program run with the Student Union Assembly and Dean of Students.",
-   "h": "Details on the Basic Needs housing page.",
-   "u": "https://basicneeds.ucsc.edu/housing/index.html",
+   "t": "Free or low-cost help with landlord problems",
+   "d": "Community Rentals lists tenant legal resources: free legal advice for low-income tenants from California Rural Legal Assistance, Tenant Sanctuary counseling and legal clinics, and free housing mediation from the Conflict Resolution Center.",
+   "h": "Open Community Rentals' Tenant Legal Resources page and contact the service that fits.",
+   "u": "https://communityrentals.ucsc.edu/?p=1907",
    "w": [
     "commuter"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "abroad",
    "c": "Career",
    "t": "Your financial aid can pay for study abroad",
-   "d": "Aid covers UC programs like UCEAP, UCSC Global Seminars and Internships, UCDC in Washington and UC Center Sacramento, for up to 4 quarters abroad, plus dozens of scholarships.",
-   "h": "Use the study abroad aid calculator and scholarship list on Global Learning.",
+   "d": "Financial aid covers UC programs like UCEAP, UCSC Global Seminars and Internships, partner programs, UCDC in Washington and UC Center Sacramento, for up to 4 quarters abroad (UCDC and UCCS don't count toward that limit).",
+   "h": "Use the UCSC Study Abroad Calculator and the Scholarships for Global Learning page.",
    "u": "https://globallearning.ucsc.edu/finances/aid",
    "w": [
     "firstgen",
@@ -18329,26 +18893,28 @@ window.SS={
     "kind": "Study abroad",
     "who": "Aid recipients",
     "when": "See page"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "arb",
    "c": "Explore",
    "t": "The Arboretum is free for UCSC students",
-   "d": "40 acres of rare plants and gardens on campus. Everyone else pays $10.",
-   "h": "Open daily 9am–5pm. Bring your student ID.",
+   "d": "Gardens of rare plants from around the world on campus. Adults pay $10; current UCSC students get in free.",
+   "h": "Open daily 9am–5pm (closed some holidays). Bring your student ID.",
    "u": "https://arboretum.ucsc.edu/visit/admission-and-hours/index.html",
    "w": [],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "gx",
    "top": 1,
    "c": "Fitness",
    "t": "Zumba, Sunrise Yoga, kickboxing: open to every student",
-   "d": "Group Exercise classes are open to all UCSC students on a drop-in basis: Zumba, Sunrise Yoga, Twilight Yoga, Power Yoga, Hatha Yoga, Pilates, Cardio Kickboxing, Indoor Cycling and more. No extra class pass.",
-   "h": "Just show up (up to 5 minutes after start, space permitting), or reserve your spot at campusrec.ucsc.edu. Check the schedule each quarter.",
+   "d": "Group Exercise classes are open to all UCSC students on a drop-in basis: Zumba, Sunrise Yoga, Twilight Yoga, Power Yoga, Pilates, Cardio Kickboxing, Indoor Cycling, WorldDanz and more.",
+   "h": "Drop in up to 5 minutes after start (space permitting), or pre-register at campusrec.ucsc.edu. The schedule changes each quarter.",
    "u": "https://goslugs.com/sports/2025/8/6/groupexercise_schedules.aspx",
    "w": [
     "frosh"
@@ -18357,14 +18923,15 @@ window.SS={
     1,
     3
    ],
-   "$": "fees"
+   "$": "fees",
+   "ck": "2026-12-27"
   },
   {
    "id": "gym",
    "c": "Fitness",
    "t": "Your student ID gets you into the gym and a 50-meter pool",
-   "d": "Enrolled students can use the Fitness Center, the 50-meter pool, the East and West Field Houses and courts. Lots of grads say they wish they had used it more.",
-   "h": "Bring your student ID to the East Field House entrance. Peak hours get crowded, so try mornings.",
+   "d": "Students enrolled in at least one unit can use the Fitness Center, the 50-meter pool, the East and West Field Houses, the East Gym and tennis courts.",
+   "h": "Scan your student ID or the Slugs app barcode at the East Field House entrance. Check membership details on Slug Rec.",
    "u": "https://goslugs.com/sports/2026/3/5/memberships",
    "w": [
     "frosh",
@@ -18373,7 +18940,8 @@ window.SS={
    "k": [
     1
    ],
-   "$": "fees"
+   "$": "fees",
+   "ck": "2026-12-27"
   },
   {
    "id": "yogaheal",
@@ -18384,14 +18952,15 @@ window.SS={
    "u": "https://events.ucsc.edu/events/tag/care/",
    "w": [],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "trips",
    "c": "Explore",
-   "t": "Student trips to Big Sur, Yosemite and the coast",
-   "d": "Adventure Rec runs low-cost trips just for UCSC students: backpacking in Big Sur, Henry Coe and Yosemite, camping trips, day hikes (including a full-moon hike from campus to the coast) and surf trips. Hundreds of students get scholarships that cut the price.",
-   "h": "Register when Adventure Rec registration opens each quarter (it fills fast). Ask about program scholarships.",
+   "t": "Low-cost trips to Big Sur, Yosemite and the coast",
+   "d": "Adventure Rec runs low-cost trips for UCSC students: backpacking at Henry Coe, Yosemite and Big Sur, camping, day hikes (including a full-moon hike and a campus-to-coast hike), kayaking and surf classes. Donations help reduce trip costs.",
+   "h": "Registration opens the first Tuesday of each quarter at 9am on campusrec.ucsc.edu. Trips fill fast.",
    "u": "https://goslugs.com/sports/2025/7/25/adventure-trips",
    "w": [
     "frosh",
@@ -18400,7 +18969,8 @@ window.SS={
    "k": [
     1
    ],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "surf",
@@ -18415,21 +18985,23 @@ window.SS={
    "k": [
     1
    ],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "wo",
    "c": "Explore",
-   "t": "Wilderness Orientation: a week in Yosemite",
-   "d": "A UCSC tradition for 40+ years: a week-long wilderness trip for early-career students to make friends before or during their first year. In 2025 it was free thanks to a donation, with the fee refunded as a deposit.",
-   "h": "Priority goes to first-year frosh and transfers. Check this year's dates and price on Adventure Rec.",
-   "u": "https://recreation.ucsc.edu/news/wo-2025.html",
+   "t": "Wilderness Orientation: a week in the Sierra",
+   "d": "A UCSC tradition since 1983: a week-long backpacking trip in the Ansel Adams Wilderness for early-career students to make friends. Thanks to donations, it was free in 2025 and 2026.",
+   "h": "Open to currently enrolled students; first-years and transfers have gotten priority. Check next year's dates and price on Adventure Rec.",
+   "u": "https://goslugs.com/sports/2025/7/23/wilderness-orientation",
    "w": [
     "frosh",
     "transfer"
    ],
    "k": [],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "tix",
@@ -18447,14 +19019,15 @@ window.SS={
     3
    ],
    "top": 1,
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "kzsc",
    "c": "Create",
    "t": "Get your own show on KZSC 88.1 FM",
-   "d": "The campus radio station trains students for free. Go to a weekly volunteer tour, volunteer 20 hours in a quarter, pass the Intro to Radio course, then pitch your show.",
-   "h": "Start with a volunteer tour. Office: 831-459-2811, Mon–Fri 10am–5pm.",
+   "d": "The campus radio station trains volunteers: go to a weekly volunteer tour, volunteer 20 hours in a quarter, pass the Intro to Radio course (students get priority), then submit a show proposal.",
+   "h": "Email the Volunteer Coordinator for the tour schedule. Office: 831-459-2811, Mon–Fri 10am–5pm.",
    "u": "https://kzsc.org/volunteer/",
    "w": [
     "creator"
@@ -18462,14 +19035,15 @@ window.SS={
    "k": [
     1
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "pottery",
    "c": "Create",
-   "t": "24/7 pottery studio for $200 a year",
-   "d": "The Merrill Pottery Co-op covers your clay, glaze and firings, and the studio is open around the clock during the school year. Spots go by lottery.",
-   "h": "Do one orientation, score 100% on the safety quiz, enter the lottery. Members put in 5 work hours a quarter. Check or money order only.",
+   "t": "24/7 pottery studio for about $200 a year",
+   "d": "The Merrill Pottery Co-op fee covers clay, glaze and firings, with 24/7 studio access during the school year (not over breaks). Spots go by lottery. Fee was $200 for students in 2024-25.",
+   "h": "Attend a mandatory orientation, pass the safety quiz, enter the lottery. Members put in 5 work hours a quarter. Check or money order only.",
    "u": "https://merrill.ucsc.edu/programs/studentinvolvement/COOP/index.html",
    "w": [
     "creator"
@@ -18477,15 +19051,16 @@ window.SS={
    "k": [
     1
    ],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "rainbow",
    "c": "Create",
    "t": "Act with Rainbow Theater or AATAT",
-   "d": "Rainbow Theater puts on shows by and about students of color (join by audition). The African American Theatre Arts Troupe takes anyone, no experience needed.",
-   "h": "Check the AARCC arts page for audition dates.",
-   "u": "https://aarcc.ucsc.edu/get-involved/arts-and-enrichment.html",
+   "d": "Rainbow Theater is a multicultural troupe, now part of Performance, Play & Design; students join by audition and enroll in THEA 56R in spring. The African American Theatre Arts Troupe casts students with little or no experience.",
+   "h": "Watch the PPD Auditions page for Rainbow Theater audition dates.",
+   "u": "https://play.ucsc.edu/?p=7125",
    "w": [
     "creator",
     "firstgen"
@@ -18493,7 +19068,8 @@ window.SS={
    "k": [
     1
    ],
-   "$": "competitive"
+   "$": "competitive",
+   "ck": "2026-12-27"
   },
   {
    "id": "sw2",
@@ -18509,7 +19085,8 @@ window.SS={
    "k": [
     1
    ],
-   "$": "discount"
+   "$": "discount",
+   "ck": "2026-12-27"
   },
   {
    "id": "spl",
@@ -18522,7 +19099,8 @@ window.SS={
     "budget"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "waitlist",
@@ -18539,7 +19117,8 @@ window.SS={
     1
    ],
    "top": 1,
-   "$": "rule"
+   "$": "rule",
+   "ck": "2026-12-27"
   },
   {
    "id": "pnp",
@@ -18553,33 +19132,36 @@ window.SS={
     6,
     9
    ],
-   "$": "rule"
+   "$": "rule",
+   "ck": "2026-12-27"
   },
   {
    "id": "repeat",
    "c": "Study",
    "t": "Retake a bad grade and the new one replaces it",
-   "d": "You can repeat a class you got a C-, D, F, NP or W in. For your first 15 credits of repeats, only the new grade counts in your GPA. After that, both grades count. A third try needs your college’s approval.",
+   "d": "You can repeat a class you got a C-, D+, D, D-, F, NP or W in. For your first 15 credits of repeats, only the new grade counts in your GPA. After that, both count. A third try needs your college’s approval.",
    "h": "Talk to your college adviser before you re-enroll.",
-   "u": "https://registrar.ucsc.edu/soc/evaluating-academic-performance.html",
+   "u": "https://catalog.ucsc.edu/en/current/general-catalog/undergraduate-information/undergraduate-academic-program/evaluating-academic-performance",
    "w": [],
    "k": [
     1
    ],
-   "$": "rule"
+   "$": "rule",
+   "ck": "2026-12-27"
   },
   {
    "id": "petition",
    "c": "Study",
    "t": "Missed a deadline? Petition it",
-   "d": "Late adds, late drops and changing a grade option after the deadline can be fixed with a petition to the Academic Senate. Late withdrawal for medical or personal reasons goes through your college.",
-   "h": "File within one quarter. See the list of petition types.",
+   "d": "Late adds, late drops and grade option changes after the deadline can be petitioned to the Academic Senate’s CCI. Late withdrawals for medical or personal reasons go through your college advising office.",
+   "h": "File grade option petitions within one quarter of the course. See the list of petition types.",
    "u": "https://senate.ucsc.edu/committees/cci-committee-on-courses-of-instruction/petitions/types_of_cci_petitions.html",
    "w": [],
    "k": [
     9
    ],
-   "$": "rule"
+   "$": "rule",
+   "ck": "2026-12-27"
   },
   {
    "id": "crossuc",
@@ -18592,25 +19174,27 @@ window.SS={
     "stem"
    ],
    "k": [],
-   "$": "rule"
+   "$": "rule",
+   "ck": "2026-12-27"
   },
   {
    "id": "fireside",
    "c": "Study",
    "t": "A late-night lounge with a piano",
-   "d": "Stevenson’s Fireside Lounge is open 8am–2am and has a piano and a fireplace.",
+   "d": "Stevenson’s Fireside Lounge (Room 177) is a student lounge open 8am–2am, with a piano for practice.",
    "h": "Check the page for current access rules.",
    "u": "https://stevenson.ucsc.edu/activities/facilities/fireside-lounge.html",
    "w": [],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "loop",
    "c": "Get around",
    "t": "Free campus shuttles with live tracking",
-   "d": "Campus loop shuttles are free for everyone, no ID needed. The flexigo app shows where the loop, upper-campus, night and bike shuttles are right now.",
-   "h": "Download flexigo and stop guessing at the bus stop.",
+   "d": "Campus shuttles are fare-free for students, staff and visitors. The flexigo app shows live locations and schedules for the loop, upper-campus and night upper-campus shuttles.",
+   "h": "Download flexigo, log in with your UCSC email and pick Circulator Services. No campus transit Dec 19–Jan 2.",
    "u": "https://transportation.ucsc.edu/buses-shuttles/campus-shuttles",
    "w": [
     "frosh",
@@ -18619,27 +19203,29 @@ window.SS={
    "k": [
     1
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "saferide",
    "c": "Get around",
    "t": "Free Safe Ride at night",
-   "d": "Don’t want to walk across campus in the dark? Safe Ride is free from 7pm to midnight.",
-   "h": "Book a ride in the flexigo app.",
+   "d": "Don’t want to walk across campus in the dark? Safe Ride is free, 7pm to midnight, seven days a week while classes are in session. On-campus trips only.",
+   "h": "Book same-day in the flexigo app with your UCSC email. Paused Dec 11, 2026–Jan 2, 2027.",
    "u": "https://transportation.ucsc.edu/buses-shuttles/safe-ride/",
    "w": [
     "frosh"
    ],
    "k": [],
    "top": 1,
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "home",
    "c": "Get around",
    "t": "Getting home at break without a car",
-   "d": "TAPS lists routes and prices for getting home: Caltrain, BART, Amtrak student discounts, Greyhound/FlixBus, plus a winter-break shuttle pilot to San Jose airport.",
+   "d": "TAPS lists ways to get home: Caltrain, BART, Amtrak student discounts and Greyhound/FlixBus. A San Jose airport shuttle pilot ran Dec 11 and 14, 2026.",
    "h": "Book early before breaks. The Hwy 17 Express costs $7 and your student ID doesn’t cover it.",
    "u": "https://transportation.ucsc.edu/traveling-commuting/getting-home/",
    "w": [
@@ -18649,110 +19235,119 @@ window.SS={
    "k": [
     9
    ],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "svc",
    "c": "Get around",
    "t": "Shuttle to Silicon Valley from Baskin",
-   "d": "The Silicon Valley Connector runs from Baskin Engineering to UCSC’s Santa Clara campus, 3 times each way on weekdays, and you reserve a seat.",
-   "h": "Ask TAPS first whether you can ride without business at the Santa Clara campus.",
+   "d": "The Silicon Valley Connector runs from Baskin Engineering to UCSC’s Silicon Valley campus, 3 times each way on weekdays. It’s for current UCSC students and employees, and you reserve a seat.",
+   "h": "Book in flexigo at least 2 hours ahead. No service during breaks, holidays or summer.",
    "u": "https://transportation.ucsc.edu/buses-shuttles/silicon-valley-connector/",
    "w": [
     "stem",
     "commuter"
    ],
    "k": [],
-   "$": "rule"
+   "$": "rule",
+   "ck": "2026-12-27"
   },
   {
    "id": "zipcar",
    "c": "Get around",
    "t": "Zipcar for students 18 and up",
-   "d": "Rent a car by the hour with gas and insurance included. The old free-membership deal ended in Nov 2025, so check current rates.",
-   "h": "Sign up through the TAPS Zipcar page.",
+   "d": "Rent a Zipcar by the hour from $10.50, with gas, insurance and campus parking included. Open to UCSC students 18 and up.",
+   "h": "Sign up through the TAPS Zipcar page. Check current membership and rates there.",
    "u": "https://taps.ucsc.edu/commute-options/zipcar.html",
    "w": [
     "commuter"
    ],
    "k": [],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "boating",
    "c": "Fitness",
    "t": "Sail out of Santa Cruz Harbor for $69 a quarter",
-   "d": "The Community Boating Center has a student membership for $69 a quarter. Students can rent the 34-foot keelboat for $31 an hour once they’re trained.",
+   "d": "The Community Boating Center has a student membership for $69 a quarter. Trained student members can rent the O’Day 34 keelboat for $31 an hour. Open weekends noon–5pm year-round.",
    "h": "Take a beginner class first. Email ucscboat@ucsc.edu.",
    "u": "https://goslugs.com/sports/2026/2/4/about-us",
    "w": [],
    "k": [
     1
    ],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "crowd",
    "c": "Fitness",
    "t": "Check how packed the gym is before you go",
-   "d": "The rec facility hours page links a live occupancy counter, so you can skip the rush.",
-   "h": "Bookmark it. The heated 50m outdoor pool is open year-round, but hours change, so check this page over the app.",
+   "d": "The rec facility hours page links a Live Occupancy View, so you can see how busy the gym is and skip the rush.",
+   "h": "Bookmark it. The East Field House pool is an outdoor, year-round 50-meter pool kept at 78–82°F; check facility hours for lap swim times.",
    "u": "https://goslugs.com/sports/2026/7/30/facility-hours-2627",
    "w": [],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "lime",
    "c": "Explore",
    "t": "19th-century lime kilns on the edge of campus",
-   "d": "The Cowell Lime Works ruins sit near the main entrance by the Barn Theater. Free self-guided tour on your phone.",
-   "h": "Open the tour page and walk it from Bay and High.",
+   "d": "The Cowell Lime Works historic district sits just inside the main entrance at Bay and High. Take a free self-guided tour with the Mobile Ranger app.",
+   "h": "Download the free app, then walk the tour. Parking near the Barn Theater needs a $6 daily permit.",
    "u": "https://limeworks.ucsc.edu/take-our-tour/index.html",
    "w": [
     "frosh"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "younger",
    "c": "Explore",
-   "t": "Free guided tours of a hidden lagoon",
-   "d": "Younger Lagoon is a protected reserve you can only see on a guided tour. Tours are free through the Seymour Center but capped at 18 people.",
-   "h": "Check the tour page for dates and sign up early.",
+   "t": "Free guided tours of Younger Lagoon",
+   "d": "Seymour Center runs free guided tours of the Younger Lagoon Reserve, open to the public. Space is limited to 18 people, and reservations are highly recommended.",
+   "h": "Tours have run on select Thursdays and Saturdays at 10:30am in summer. Check the tour page for current dates.",
    "u": "https://seymourcenter.ucsc.edu/visit/younger-lagoon-tours/",
    "w": [],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "empire",
    "c": "Explore",
    "t": "Why Empire Cave is gated (and how to see it)",
-   "d": "Empire Cave was gated in 2023 to protect 76 species, some found nowhere else. Entry is only for classes, research and the Amah Mutsun Tribal Band. Don’t try to go in.",
-   "h": "Learn about it through the Campus Natural Reserve, which runs internships and Welcome Week hikes.",
+   "d": "Empire Cave was gated in August 2023 to protect its 76 species, at least four found nowhere else. Access is limited to education, research and the Amah Mutsun Tribal Band. Don’t try to go in.",
+   "h": "Read the UCSC news story to learn about the cave.",
    "u": "https://news.ucsc.edu/2023/08/empire-cave/",
    "w": [],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "bridges",
    "c": "Explore",
    "t": "Thousands of monarch butterflies at Natural Bridges",
-   "d": "Monarchs cluster here from mid-October to mid-February. There are monarch tours in season and tide pool tours at low tide on weekends.",
+   "d": "Monarchs cluster here from mid-October to mid-February. Monarch tours run October–January, and tide pool tours run March–July on weekends when the tide is low.",
    "h": "Parking is $10 per car. Take the bus or bike to skip it.",
    "u": "https://parks.ca.gov/?page_id=541",
    "w": [],
    "k": [],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "slugstart",
    "c": "Explore",
-   "t": "Slug Start: six weeks of free welcome events",
-   "d": "Each fall, Slug Start has a resource fair, a work-study job fair, a free class photo with ice cream, and the Boardwalk Frolic, when the Boardwalk opens just for students.",
+   "t": "Slug Start: six weeks of welcome events",
+   "d": "Each fall, Slug Start has the Cornucopia resource fair, a job fair for student and work-study roles, a class photo with free ice cream, and the Boardwalk Frolic with student-exclusive access to rides.",
    "h": "Watch for the fall schedule. Great for meeting people.",
    "u": "https://news.ucsc.edu/2025/09/slug-start-2025/",
    "w": [
@@ -18762,13 +19357,14 @@ window.SS={
    "k": [
     1
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "events",
    "c": "Explore",
-   "t": "One calendar for every free event",
-   "d": "events.ucsc.edu lists talks, shows, social events and more across campus. Filter by category or venue.",
+   "t": "One calendar for campus events",
+   "d": "events.ucsc.edu lists talks, art shows, workshops, tours and more across campus. Filter by category, cost, venue or date.",
    "h": "Check it on Monday and plan your week.",
    "u": "https://events.ucsc.edu/",
    "w": [
@@ -18778,40 +19374,43 @@ window.SS={
     1,
     3
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "lick",
    "c": "Explore",
    "t": "Look through a giant telescope at Lick Observatory",
-   "d": "UCSC runs Lick Observatory on Mt. Hamilton. Its summer After Hours nights let you look through historic telescopes. Not cheap: 2026 tickets were $75.",
-   "h": "Tickets go on sale in June and sell out. Check the events page.",
+   "d": "Lick Observatory on Mt. Hamilton is part of UC Observatories. Its summer After Hours nights include stargazing through telescopes. Not cheap: 2026 tickets were $75 plus fees.",
+   "h": "2026 tickets went on sale June 10 (members a week earlier). Check the events page.",
    "u": "https://www.lickobservatory.org/events",
    "w": [
     "stem"
    ],
    "k": [],
-   "$": "cost"
+   "$": "cost",
+   "ck": "2026-12-27"
   },
   {
    "id": "downtown",
    "c": "Explore",
    "t": "51 downtown spots give student discounts",
-   "d": "$5 Tuesday movies at Santa Cruz Cinema, $15 symphony rush tickets, a free month of Cruzio internet, cheaper haircuts and 10–20% off at shops and restaurants.",
+   "d": "$5 Tuesday movies at Santa Cruz Cinema, $15 Symphony tickets for students, a free month of Cruzio, 15% off at Thrifty Cuts and mostly 10–20% off at shops and restaurants.",
    "h": "Show your student ID. See the full list.",
    "u": "https://downtownsantacruz.com/discover/student-discounts",
    "w": [
     "budget"
    ],
    "k": [],
-   "$": "discount"
+   "$": "discount",
+   "ck": "2026-12-27"
   },
   {
    "id": "cuip",
    "c": "Career",
    "t": "A paid campus internship worth up to $5,500",
-   "d": "The Chancellor’s Undergraduate Internship Program (CUIP) pays up to $5,500 for about 10 hours a week, plus a 2-unit seminar.",
-   "h": "Positions post on Handshake in January. Applications run January–February.",
+   "d": "The Chancellor’s Undergraduate Internship Program (CUIP) gives up to a $5,500 scholarship (depending on your aid package) for a 300-hour internship, about 10 hours a week, plus a 2-unit seminar.",
+   "h": "Positions post on Handshake in January 2027. Applications run January–February.",
    "u": "https://careers.ucsc.edu/intern/cuip",
    "w": [
     "budget",
@@ -18825,13 +19424,14 @@ window.SS={
     "kind": "Paid internship",
     "who": "Undergrads",
     "when": "Jan–Feb"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "urdb",
    "c": "Career",
    "t": "Search 100+ research spots in one place",
-   "d": "The Undergraduate Research office has a searchable database of research openings across every division.",
+   "d": "The Undergraduate Research office has a searchable database of 100+ on-campus research openings. Search by location, major and research area.",
    "h": "Search by interest, then email the contact with a short note about why.",
    "u": "https://undergradresearch.ucsc.edu/",
    "w": [
@@ -18840,7 +19440,8 @@ window.SS={
    "k": [
     3
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "stemdiv",
@@ -18860,14 +19461,15 @@ window.SS={
     "kind": "Paid research",
     "who": "STEM students",
     "when": "Feb 12"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "ucdc",
    "c": "Career",
    "t": "Spend a quarter interning in Washington, D.C.",
-   "d": "UCDC lets you live and intern in D.C. for a quarter while earning UCSC credit. There’s a $1,000 stipend for unpaid interns.",
-   "h": "See Global Learning for dates and scholarships like Gilman.",
+   "d": "UCDC lets you live and intern in D.C. for a quarter while earning 12–17 UCSC credits. UCDC’s SUIP gives a $1,000 scholarship if your internship is unpaid.",
+   "h": "See Global Learning for program dates and deadlines.",
    "u": "https://globallearning.ucsc.edu/programs/ucdc-washington-program",
    "w": [],
    "k": [],
@@ -18877,13 +19479,14 @@ window.SS={
     "kind": "Program stipend",
     "who": "Unpaid DC interns",
     "when": "Varies"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "careertools",
    "c": "Career",
    "t": "Free interview practice and paid mini-projects",
-   "d": "Career Success gives students free Big Interview (AI mock interviews), Forage job simulations, Parker Dewey paid short projects and GoinGlobal.",
+   "d": "Career Success gives students free access to Big Interview (interview practice with feedback), Forage job simulations, Parker Dewey paid short projects and GoinGlobal.",
    "h": "Sign in from the digital resources page.",
    "u": "https://careers.ucsc.edu/digital-resources/",
    "w": [
@@ -18893,14 +19496,15 @@ window.SS={
    "k": [
     3
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "jobs",
    "c": "Career",
    "t": "Every campus job is on Handshake",
-   "d": "On-campus and work-study jobs are posted on Handshake, with filters for both. SI leaders, tutors and orientation staff are all hired there.",
-   "h": "Turn on job alerts. Work-study jobs often post before fall starts.",
+   "d": "Handshake is the only place on-campus and work-study jobs are posted. Use the On Campus Student Employment and Work-study filters.",
+   "h": "Turn on job alerts. Work-study jobs aren’t posted in summer; they open by the start of fall.",
    "u": "https://careers.ucsc.edu/student/jobs-internships/student-employment/index.html",
    "w": [
     "budget"
@@ -18914,14 +19518,15 @@ window.SS={
     "kind": "Campus jobs",
     "who": "All students",
     "when": "Ongoing"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "projfund",
    "c": "Career",
    "t": "Up to $500 for your project or event",
-   "d": "College Project Funding gives students up to $500 for a project, and you don’t have to be in a specific college.",
-   "h": "Apply on InfoReady. Deadlines come once a quarter.",
+   "d": "College Project Funding gives up to $500 for a student project, full or partial. Any registered undergrad can apply, whatever your college.",
+   "h": "Apply on InfoReady. The fall 2026 deadline was Nov 6; check the page for the next round.",
    "u": "https://colleges.ucsc.edu/advising-academics/student-awards-scholarships-grants/",
    "w": [
     "creator"
@@ -18935,14 +19540,15 @@ window.SS={
     "kind": "Project grant",
     "who": "All undergrads",
     "when": "Each quarter"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "alumschol",
    "c": "Career",
    "t": "A $3,000 scholarship from UCSC alumni",
-   "d": "The Alumni Association Scholarship pays $3,000 a year to current students.",
-   "h": "See the scholarship page for the deadline.",
+   "d": "The Alumni Association Scholarship gives selected students $3,000 a year until they graduate, as long as they stay in good standing. It supports high-achieving students facing financial hardship.",
+   "h": "Alumni volunteers pick recipients each year. See the scholarship page for how selection works.",
    "u": "https://alumni.ucsc.edu/give/aasf/",
    "w": [
     "budget",
@@ -18955,91 +19561,98 @@ window.SS={
     "kind": "Scholarship",
     "who": "Current students",
     "when": "See page"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "pantries",
    "c": "Food & money",
    "t": "Hidden food pantries around campus",
-   "d": "Besides the big ones, there are pantries at Terry Freitas Commons (by College Nine), the Women’s Center, the Ethnic Resource Center, the Cantú Queer Center and Family Student Housing.",
-   "h": "No questions asked. Check the page for hours.",
+   "d": "Besides the big ones, there are pantries at Terry Freitas Commons (John R. Lewis College), the Women’s Center, the Ethnic Resource Center, the Cantú Queer Center and Family Student Housing.",
+   "h": "Check the page for hours.",
    "u": "https://basicneeds.ucsc.edu/food/on-campus-food.html",
    "w": [
     "budget"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "popup",
    "c": "Food & money",
    "t": "Produce Pop-Up: cheap or free fruit and veggies",
-   "d": "A pop-up farmstand comes to McHenry Library on Wednesdays and the Science & Engineering Library on Fridays, 11–3.",
-   "h": "Check the Basic Needs page for this quarter’s schedule.",
+   "d": "A pop-up farmstand with low- or no-cost produce comes to McHenry Library on Wednesdays and the Science & Engineering Library on Fridays, 11am–3pm.",
+   "h": "Closed over winter break. Winter quarter starts Friday, Jan 8. Check Basic Needs for the schedule.",
    "u": "https://basicneeds.ucsc.edu/food/on-campus-food.html",
    "w": [
     "budget"
    ],
    "k": [],
-   "$": "discount"
+   "$": "discount",
+   "ck": "2026-12-27"
   },
   {
    "id": "swipes",
    "c": "Food & money",
    "t": "Free dining hall meals when you’re short",
-   "d": "Swipes for Slugs gives free meal swipes, up to twice a year, to students facing food insecurity.",
-   "h": "Request through the Basic Needs page, or call Slug Support at 831-459-7003.",
+   "d": "Swipes for Slugs gives free meal swipes, up to twice a year, to enrolled students facing immediate food insecurity.",
+   "h": "Fill out the Swipes for Slugs form on the Basic Needs page. Urgent? Call the Slug Support crisis line, 831-459-7003 (Mon–Fri 11am–5pm).",
    "u": "https://basicneeds.ucsc.edu/food/on-campus-food.html",
    "w": [
     "budget"
    ],
    "k": [],
-   "$": "need"
+   "$": "need",
+   "ck": "2026-12-27"
   },
   {
    "id": "emhouse",
    "c": "Food & money",
    "t": "Emergency housing if you lose your place",
-   "d": "Slug Support can provide up to 30 days of emergency housing a year, mostly on campus.",
+   "d": "Slug Support can provide up to 30 days of emergency housing per academic year, mostly on campus, with an off-campus hotel if needed.",
    "h": "Call 831-459-7003, Mon–Fri 11am–5pm.",
    "u": "https://deanofstudents.ucsc.edu/slug-support/getting-started/",
    "w": [
     "budget"
    ],
    "k": [],
-   "$": "need"
+   "$": "need",
+   "ck": "2026-12-27"
   },
   {
    "id": "nocost",
    "c": "Health",
    "t": "Free health services, even without insurance",
-   "d": "Every registered student gets free anonymous HIV testing, a 24/7 nurse line (831-459-2591), pharmacist consults, Narcan and safer-sex supplies, and free flu and COVID shots.",
+   "d": "Every registered student gets free anonymous HIV testing, a 24/7 nurse line (831-459-2591), pharmacist consults, plus Narcan, fentanyl test strips and safer-sex supplies, even with outside insurance.",
    "h": "Check the no-cost services page.",
    "u": "https://health.ucsc.edu/resources/no-cost/",
    "w": [],
    "k": [],
    "top": 1,
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "ship",
    "c": "Health",
    "t": "Your student insurance covers teeth cleanings and eye exams",
-   "d": "UC SHIP includes Delta Dental (exams and cleanings 100% covered twice a year) and vision ($10 eye exam, $120 toward glasses or contacts).",
+   "d": "UC SHIP includes Delta Dental (exams, cleanings and x-rays 100% covered in-network, twice a year) and Blue View Vision ($10 eye exam, up to $120 for frames or contacts).",
    "h": "Find an in-network dentist and eye doctor on the dental and vision page.",
    "u": "https://health.ucsc.edu/billing-insurance/uc-ship/dental-vision-reference/",
    "w": [
     "budget"
    ],
    "k": [],
-   "$": "fees"
+   "$": "fees",
+   "ck": "2026-12-27"
   },
   {
    "id": "econlab",
    "c": "Career",
    "t": "Get paid to play decision-making games",
-   "d": "The LEEPS economics lab pays students to take part in experiments, online or in person. Payment depends on the decisions you make, and you can join as many experiments as you like.",
-   "h": "Register at econlab.ucsc.edu. You’ll get email invites to sign up for sessions.",
+   "d": "The LEEPS economics lab pays students cash to take part in experiments, online or in person. You can join as many experiments as you like.",
+   "h": "Register at econlab.ucsc.edu. Questions: leeps@ucsc.edu.",
    "u": "https://econlab.ucsc.edu/",
    "w": [
     "budget"
@@ -19052,42 +19665,45 @@ window.SS={
     "kind": "Paid experiments",
     "who": "All students",
     "when": "Ongoing"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "gamelab",
    "c": "Study",
    "t": "A video game lab inside the library",
-   "d": "The Science & Engineering Library has gaming stations with modern and retro consoles, plus 1,000+ games and 40 consoles you can take home for 2 weeks.",
-   "h": "Bring your ID to the S&E Library front desk for a station key or a game.",
-   "u": "https://guides.library.ucsc.edu/videogames",
+   "d": "The Video Game Lab at the Science & Engineering Library gives access to 2,000+ games and 30 gaming consoles.",
+   "h": "Ask at the S&E Library about access.",
+   "u": "https://catalog.ucsc.edu/en/current/general-catalog/resources-residency-and-policies/resources-for-learning-and-research/university-library",
    "w": [
     "stem",
     "frosh"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "vr",
    "c": "Create",
-   "t": "Borrow a VR headset for free",
-   "d": "The library lends HTC Vive VR kits for 72 hours, and you can book the VizLab (McHenry 0349) to use VR on campus.",
-   "h": "Reserve at the Media Desk on McHenry’s ground floor or online.",
-   "u": "https://guides.library.ucsc.edu/DS/DSC/VizLab",
+   "t": "VR headsets at the library (currently paused)",
+   "d": "The library’s 2 HTC Vive VR kits (72-hour loans) are listed as temporarily unavailable, and VizLab (McHenry 0349) bookings are paused too.",
+   "h": "Check the equipment page before you go. Pickup is the Media Desk, McHenry ground floor.",
+   "u": "https://guides.library.ucsc.edu/DS/Equipment/HTCVIVE",
    "w": [
     "stem",
     "creator"
    ],
    "k": [],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "slug48",
    "c": "Create",
    "t": "Make a short film in 48 hours: Slug48",
-   "d": "Every spring, any UCSC undergrad can join Slug48, a free 48-hour film competition with a screening and awards night. Go solo or with a team.",
-   "h": "In 2026 it ran in late April. Watch the site for this year’s dates.",
+   "d": "Each spring, UCSC undergrads from any major can join Slug48, a 48-hour film competition with a screening and awards night. Films must be 4 minutes or less.",
+   "h": "In 2026 it ran April 24–26. Watch the site for this year’s dates.",
    "u": "https://slug48.ucsc.edu/",
    "w": [
     "creator"
@@ -19099,36 +19715,39 @@ window.SS={
     "kind": "Competition",
     "who": "All undergrads",
     "when": "April"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "teach",
    "c": "Study",
    "t": "Teach your own college class",
-   "d": "Upper-division students can teach a lower-division seminar under a faculty supervisor through a \"192 Directed Student Teaching\" course, for 5 credits.",
-   "h": "Find a professor who will supervise and submit a proposal the quarter before.",
+   "d": "Upper-division students can teach a lower-division seminar under faculty supervision through COWL 192 Directed Student Teaching, for 5 credits.",
+   "h": "Find a professor willing to supervise and submit a proposal they support.",
    "u": "https://catalog.ucsc.edu/en/current/general-catalog/courses/cowl-cowell-college/upper-division/cowl-192",
    "w": [],
    "k": [],
-   "$": "rule"
+   "$": "rule",
+   "ck": "2026-12-27"
   },
   {
    "id": "nhfq",
    "c": "Explore",
    "t": "Spend a quarter camping across California for class",
-   "d": "Natural History Field Quarter is a spring course where you live and learn outdoors at UC Natural Reserves. Open to all majors; scholarships available once you’re accepted.",
-   "h": "Apply in fall quarter. See the Norris Center site.",
+   "d": "Natural History Field Quarter is a spring course taught while camping at UC Natural Reserves. Open to all majors, and scholarships are available.",
+   "h": "See the Norris Center and NHFQ sites for the application timeline.",
    "u": "https://norriscenter.ucsc.edu/get-involved/natural-history-classes/natural-history-field-quarter.html",
    "w": [],
    "k": [],
-   "$": "competitive"
+   "$": "competitive",
+   "ck": "2026-12-27"
   },
   {
    "id": "stranding",
    "c": "Career",
    "t": "Help investigate why marine mammals wash ashore",
-   "d": "The Long Marine Lab Stranding Network responds to dead stranded marine mammals in Santa Cruz County. Interns help with beach surveys and necropsies.",
-   "h": "Openings have come through UCSC research internship programs. Volunteering in spring first was recommended.",
+   "d": "The Long Marine Lab Stranding Network responds to dead stranded marine mammals in Santa Cruz County. Interns join beach surveys and necropsies and are on call for strandings.",
+   "h": "A past CAMINO listing (summer 2025) took 1–2 interns and required a spring training. Check CAMINO for new openings.",
    "u": "https://camino.ucsc.edu/?p=2270",
    "w": [
     "stem"
@@ -19140,27 +19759,29 @@ window.SS={
     "kind": "Research internship",
     "who": "Students",
     "when": "Varies"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "upick",
    "c": "Food & money",
    "t": "Pick your own strawberries at the campus farm",
-   "d": "The UCSC Farm runs Saturday U-Pick mornings for berries, flowers and produce. Students with ID get 25% off.",
-   "h": "U-Pick is on Saturdays 9am–noon in season. Free parking in the Hay Barn lot.",
+   "d": "The UCSC Farm runs Saturday U-Pick mornings for organic strawberries and flowers. Students with ID get 25% off produce.",
+   "h": "Saturdays 9am–noon in season (last listed July 11–Aug 22). Free parking in the Hay Barn lot or lots 115/116.",
    "u": "https://events.ucsc.edu/?p=10014972",
    "w": [
     "budget"
    ],
    "k": [],
-   "$": "discount"
+   "$": "discount",
+   "ck": "2026-12-27"
   },
   {
    "id": "citris",
    "c": "Career",
    "t": "Up to $5,000 to build tech for social good",
-   "d": "CITRIS Tech for Social Good funds student tech projects ($500–$5,000) and student-run events like hackathons ($200–$1,000).",
-   "h": "The project round usually opens in fall. Check the events track for rolling deadlines.",
+   "d": "CITRIS Tech for Social Good funds student tech projects (up to $5,000) and student-run events (up to $1,000).",
+   "h": "2026-27 tech project proposals were due Nov 15, 2026. Event proposals are rolling through May 1, 2027.",
    "u": "https://citris.ucsc.edu/?p=600",
    "w": [
     "stem"
@@ -19172,13 +19793,14 @@ window.SS={
     "kind": "Project grant",
     "who": "All students",
     "when": "Fall (projects)"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "niebanck",
    "c": "Career",
    "t": "$2,500 prize for environmental or urban planning work",
-   "d": "Rachel Carson College’s Niebanck Founder’s Prize is open to any UCSC undergrad, any college or major, for theses, internships, field projects or research on the urban and built environment.",
+   "d": "Rachel Carson College’s $2,500 Niebanck Founder’s Prize is open to any UCSC undergrad, any college or major, for innovative work in environmental analysis and planning.",
    "h": "A faculty member, staff member or mentor has to nominate you, so ask one early. Nominations due March 15, 2027.",
    "u": "https://rachelcarson.ucsc.edu/academics/student-projects-funding/index",
    "w": [],
@@ -19189,7 +19811,8 @@ window.SS={
     "kind": "Prize",
     "who": "All undergrads (nominated)",
     "when": "Mar 15"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "foley",
@@ -19206,7 +19829,8 @@ window.SS={
     "kind": "Travel scholarship",
     "who": "All students",
     "when": "See page"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "hitchcock",
@@ -19225,14 +19849,15 @@ window.SS={
     "kind": "Creative grant",
     "who": "All students (faculty sponsor)",
     "when": "See page"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "reyna",
    "c": "Career",
    "t": "Reyna Grande Scholarship for Latinx culture projects",
-   "d": "Kresge offers this scholarship with one award open to any UCSC student.",
-   "h": "Deadlines come in fall, winter and spring. See the colleges awards page.",
+   "d": "Kresge’s Reyna Grande Scholarship for Latinx culture projects has one award for a Kresge student and one open to any UCSC student.",
+   "h": "Kresge applications are typically taken fall, winter and spring; deadlines vary. See the colleges awards page.",
    "u": "https://colleges.ucsc.edu/advising-academics/student-awards-scholarships-grants/",
    "w": [
     "firstgen"
@@ -19244,13 +19869,14 @@ window.SS={
     "kind": "Scholarship",
     "who": "All students (1 award)",
     "when": "Fall/Winter/Spring"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "gilman",
    "c": "Career",
    "t": "Up to $5,000 to study abroad if you get a Pell Grant",
-   "d": "The Gilman Scholarship gives up to $5,000 to Pell-eligible U.S. citizens studying abroad. Global Learning lists it with dozens of other study-abroad awards.",
+   "d": "The Gilman Scholarship gives up to $5,000 to Pell Grant recipients who are U.S. citizens studying abroad. Global Learning lists it with about 45 other study-abroad awards.",
    "h": "Open the Global Learning scholarships list and stack awards.",
    "u": "https://globallearning.ucsc.edu/?p=2590",
    "w": [
@@ -19264,13 +19890,14 @@ window.SS={
     "kind": "Study abroad",
     "who": "Pell-eligible U.S. citizens",
     "when": "See page"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "blum",
    "c": "Career",
    "t": "Up to $2,000 for summer research on poverty",
-   "d": "The Blum Scholar Grant funds summer (June–September) community-based research on poverty, social enterprise or participatory governance.",
+   "d": "The Blum Scholar Grant gives up to $2,000 for summer (June–September) community-based research on poverty, social enterprise or participatory governance. Open to undergrads and grad students.",
    "h": "See the Global Learning scholarships list for the deadline.",
    "u": "https://globallearning.ucsc.edu/?p=2590",
    "w": [],
@@ -19281,14 +19908,15 @@ window.SS={
     "kind": "Summer research",
     "who": "All students",
     "when": "See page"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "fafsa",
    "c": "Food & money",
-   "t": "Most UCSC scholarships come automatically from one form",
-   "d": "UCSC gives out more than $26 million a year in scholarships, and most of it is awarded automatically from your FAFSA or California Dream Act application.",
-   "h": "File by March 2 every year, even if you think you won’t qualify.",
+   "t": "File your FAFSA or Dream Act every year",
+   "d": "UCSC awards about $26 million a year in undergraduate scholarships to nearly 7,000 students. Continuing students are automatically considered based on GPA, achievement and financial need.",
+   "h": "File by the March 2, 2027 priority deadline, even if you think you won’t qualify.",
    "u": "https://financialaid.ucsc.edu/",
    "w": [
     "budget",
@@ -19302,14 +19930,15 @@ window.SS={
     "kind": "Scholarships",
     "who": "Everyone who files",
     "when": "Mar 2"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "faadvance",
    "c": "Food & money",
    "t": "Financial aid late? Get an emergency advance",
-   "d": "If your financial aid is delayed, the Emergency Advance program can cover you until it arrives. You need to be registered this quarter with enough pending aid to cover the advance.",
-   "h": "Fill out the Financial Aid Emergency Advance application.",
+   "d": "If your financial aid is delayed, an Emergency Advance (usually under $500) can cover you until it arrives. You must be registered this quarter with enough pending aid to cover it. Repay within about 20 days.",
+   "h": "Get the application from the Financial Aid office, 205 Hahn.",
    "u": "https://financialaid.ucsc.edu/types-of-aid/loans/ucsc-financial-aid-emergency-advance-program.html",
    "w": [
     "budget"
@@ -19323,14 +19952,15 @@ window.SS={
     "kind": "Emergency advance",
     "who": "Students with pending aid",
     "when": "Anytime"
-   }
+   },
+   "ck": "2026-12-27"
   },
   {
    "id": "oscce",
    "c": "Health",
-   "t": "Free help with roommate or friend conflicts",
-   "d": "The Office of Student Conduct and Conflict Education offers conflict coaching, workshops and facilitated restorative conversations to help you work through conflict.",
-   "h": "Contact the office from its conflict education page.",
+   "t": "Help with roommate or friend conflicts",
+   "d": "The Office of Student Conduct and Conflict Education offers conflict coaching, conflict workshops and voluntary facilitated restorative dialogues.",
+   "h": "Email conduct@ucsc.edu.",
    "u": "https://studentconduct.ucsc.edu/?p=227",
    "w": [
     "frosh"
@@ -19338,7 +19968,8 @@ window.SS={
    "k": [
     3
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "caps",
@@ -19346,9 +19977,9 @@ window.SS={
    "f": 1,
    "c": "Health",
    "t": "Counseling costs nothing, even without UC SHIP",
-   "d": "CAPS counseling has no out-of-pocket fee for any registered student, and you don't need the school's insurance.",
-   "h": "Call (831) 459-2628 to start. Same-day crisis assessments during business hours.",
-   "u": "https://caps.ucsc.edu/",
+   "d": "CAPS has no out-of-pocket fee for any registered student, and you don't need UC SHIP or CruzCare.",
+   "h": "Call (831) 459-2628. Same-day crisis services 8–5, and the crisis line is 24/7.",
+   "u": "https://catalog.ucsc.edu/en/current/general-catalog/undergraduate-information/the-colleges-and-student-life/student-life/student-health-services/student-health-services-departments/counseling-and-psychological-services-caps",
    "w": [
     "transfer",
     "firstgen"
@@ -19357,7 +19988,8 @@ window.SS={
     6,
     9
    ],
-   "$": "fees"
+   "$": "fees",
+   "ck": "2026-12-27"
   },
   {
    "id": "letstalk",
@@ -19373,19 +20005,21 @@ window.SS={
     6,
     9
    ],
-   "$": "free"
+   "$": "free",
+   "ck": "2026-12-27"
   },
   {
    "id": "health",
    "f": 1,
    "c": "Health",
    "t": "Free health supplies and anonymous HIV testing",
-   "d": "Student Health offers free Narcan, fentanyl test strips, safer sex supplies and anonymous HIV testing to all registered students, whatever your insurance.",
-   "h": "Cowell Student Health Center.",
-   "u": "https://health.ucsc.edu/",
+   "d": "Student Health offers free Narcan, fentanyl test strips, safer-sex supplies and free anonymous HIV testing to registered students, even with outside insurance.",
+   "h": "Cowell Student Health Center. Closed Dec 24, 2026–Jan 3, 2027; nurse line 24/7 at 831-459-2591.",
+   "u": "https://health.ucsc.edu/resources/no-cost/",
    "w": [],
    "k": [],
-   "$": "fees"
+   "$": "fees",
+   "ck": "2026-12-27"
   }
  ],
  "clubs": [
@@ -21295,7 +21929,6 @@ window.SS={
    "ids": [
     "slugsupport",
     "faadvance",
-    "laptopfix",
     "eop",
     "slugcents"
    ]
