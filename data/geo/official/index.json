@@ -1,0 +1,497 @@
+{
+ "fetched": "2026-12-27T18:50:59.762Z",
+ "found": [
+  "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/GA_Classroom_Points_PPDO/FeatureServer/0",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Student_Support/FeatureServer/0",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/colleges/FeatureServer/0",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/facilities_public/FeatureServer/0",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Parking_Lots/FeatureServer/0",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/BusStops/FeatureServer/0",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/1",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/2",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/3",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/4",
+  "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/ActiveConstruction/FeatureServer/0",
+  "item:33ea4550c8144e66847d902e4766c2f7",
+  "item:515d7e26cfb64c42824a97a46ce439ca",
+  "item:62c4794e40e14c94a4bf3a7258f40878",
+  "item:444f951ecbc1471186c0b069448d39fe",
+  "item:de8c23622c384eb6968a7e77d6ba68d9",
+  "item:b32de48939334c9eb0a02aac90ef0fc4",
+  "item:01ed9d62518e41dcbef07bfd6b989d85",
+  "item:b255a3ac03bf4bda812305f105e6b65c",
+  "item:30ba437201bd4a16b90ca8b34ea65a4a",
+  "item:b82d703a18bc469392089b91b413a5f5",
+  "item:02955b4e54374e619acfe592edb4a2f1",
+  "item:7a460dd1f37f470ea145ad321e630957",
+  "item:1a518677568d424499f17e545aecdd62",
+  "item:9684474d787e4b45b08d9bba098cf7c3",
+  "item:2ccfa63e4d764460adcb1f4ea2aff61c",
+  "item:914973a703f743d5b73eb99a2835ecf4",
+  "item:38160cfa13ca4f83b555af4bb72e1205",
+  "item:c67599ead669443dbbb3a5eaa0e376de",
+  "item:da35d5945eca45f69a61fef3f4decf40",
+  "item:2280263859654b5e9902a17dc9a195f0",
+  "item:a3bb6a92e1ff46ac82beea01c05f9673",
+  "item:d26202fa686645cb8a076f8c308436a4",
+  "item:be114a225f1e4b56b106963ed48bc470",
+  "item:3490e2f14a464754ab1097f9b21e6926",
+  "item:73416e80912c4541b83268040c98cd42",
+  "item:421511c9342249b7a632ce4e71beacca",
+  "item:52fcb8304a7f41e08caf287b87a4cedb",
+  "item:63f79d4de98f4b0aa399a8e595506828",
+  "item:e96998288e4740d2ad8b41b27bbb188b"
+ ],
+ "log": [
+  {
+   "page": "https://maps.ucsc.edu/",
+   "scripts": [
+    "https://maps.ucsc.edu/js/calcite-web.min.js",
+    "https://maps.ucsc.edu/js/main.js"
+   ]
+  }
+ ],
+ "index": [
+  {
+   "name": "BusStops",
+   "layer": 0,
+   "title": "Transit Stops",
+   "n": 41,
+   "file": "BusStops_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/BusStops/FeatureServer/0",
+   "fields": [
+    "OBJECTID_1",
+    "NAME",
+    "STOPTYPE",
+    "stopId"
+   ]
+  },
+  {
+   "name": "Dining",
+   "layer": 1,
+   "title": "cafes_restaurants",
+   "n": 11,
+   "file": "Dining_1.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/1",
+   "fields": [
+    "OBJECTID",
+    "Name",
+    "Type",
+    "IMG_URL",
+    "INFO_URL",
+    "CONTACT"
+   ]
+  },
+  {
+   "name": "Dining",
+   "layer": 2,
+   "title": "dining_halls",
+   "n": 5,
+   "file": "Dining_2.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/2",
+   "fields": [
+    "OBJECTID",
+    "Name",
+    "Type",
+    "IMG_URL",
+    "INFO_URL",
+    "CONTACT"
+   ]
+  },
+  {
+   "name": "Dining",
+   "layer": 3,
+   "title": "perk_coffee_bars",
+   "n": 4,
+   "file": "Dining_3.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/3",
+   "fields": [
+    "OBJECTID",
+    "Name",
+    "Type",
+    "IMG_URL",
+    "INFO_URL",
+    "CONTACT"
+   ]
+  },
+  {
+   "name": "Dining",
+   "layer": 4,
+   "title": "food_trucks",
+   "n": 11,
+   "file": "Dining_4.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/4",
+   "fields": [
+    "OBJECTID",
+    "Name",
+    "Type",
+    "IMG_URL",
+    "INFO_URL",
+    "CONTACT"
+   ]
+  },
+  {
+   "name": "colleges",
+   "layer": 0,
+   "title": "colleges",
+   "n": 10,
+   "file": "colleges_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/colleges/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "NAME",
+    "Shape__Area",
+    "Shape__Length",
+    "YEARESTABLISHED",
+    "IMGURL",
+    "DESCRIPTION",
+    "COLLEGEURL",
+    "PRINTABLEURL"
+   ]
+  },
+  {
+   "name": "recreation",
+   "layer": 1,
+   "title": "recreation",
+   "n": 12,
+   "file": "recreation_1.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/recreation/FeatureServer/1",
+   "fields": [
+    "OBJECTID",
+    "Name"
+   ]
+  },
+  {
+   "name": "facilities_public",
+   "layer": 0,
+   "title": "facilities",
+   "n": 522,
+   "file": "facilities_public_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/facilities_public/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "DEPARTMENTS",
+    "LABELNAME",
+    "ASSETNUM",
+    "BUILDINGURL",
+    "ALIAS",
+    "LONGITUDE",
+    "LATITUDE",
+    "HIDE",
+    "Shape__Length_1",
+    "Shape__Area_1",
+    "BUILDINGNAME",
+    "REGION",
+    "CATEGORY",
+    "PRIMARYUSE",
+    "ADDRESS",
+    "CITY",
+    "COUNTY",
+    "STATE",
+    "ZIPCODE",
+    "FLOORS",
+    "CONSTRUCTIONYEAR",
+    "Shape__Area",
+    "Shape__Length",
+    "temp_alias",
+    "RECOVER_ALIAS"
+   ]
+  },
+  {
+   "name": "EmergencyPhones",
+   "layer": 0,
+   "title": "EmergencyPhone",
+   "n": 43,
+   "file": "EmergencyPhones_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/EmergencyPhones/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "light_id"
+   ]
+  },
+  {
+   "name": "AEDs_read_only",
+   "layer": 0,
+   "title": "AEDs",
+   "n": 40,
+   "file": "AEDs_read_only_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/AEDs_read_only/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "SERIAL_NUM",
+    "UNIT_DEPARTMENT",
+    "BUILDING_NAME",
+    "FLOOR_NUM",
+    "OFFICE_NUM",
+    "STATUS",
+    "NOTES",
+    "COLLECTION_NOTES",
+    "COLLECTION_STATUS",
+    "PLACEMENT_STATUS",
+    "LOCATION_STATUS",
+    "CreationDate",
+    "Creator",
+    "EditDate",
+    "Editor"
+   ]
+  },
+  {
+   "name": "GenderInclusiveRestrooms",
+   "layer": 0,
+   "title": "Gender Inclusive Facilities",
+   "n": 63,
+   "file": "GenderInclusiveRestrooms_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/GenderInclusiveRestrooms/FeatureServer/0",
+   "fields": [
+    "OID",
+    "Name",
+    "PopupInfo"
+   ]
+  },
+  {
+   "name": "BicycleParking",
+   "layer": 0,
+   "title": "bike_parking",
+   "n": 224,
+   "file": "BicycleParking_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/BicycleParking/FeatureServer/0",
+   "fields": [
+    "OBJECTID"
+   ]
+  },
+  {
+   "name": "BicycleRepair",
+   "layer": 0,
+   "title": "bike_repair_stations",
+   "n": 5,
+   "file": "BicycleRepair_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/BicycleRepair/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "amenity",
+    "Location"
+   ]
+  },
+  {
+   "name": "BCycle_locations",
+   "layer": 11,
+   "title": "Dock Locations",
+   "n": 31,
+   "file": "BCycle_locations_11.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/BCycle_locations/FeatureServer/11",
+   "fields": [
+    "OBJECTID",
+    "LID",
+    "Name",
+    "GlobalID",
+    "PhaseOne",
+    "created_user",
+    "created_date",
+    "last_edited_user",
+    "last_edited_date"
+   ]
+  },
+  {
+   "name": "buildings_with_lactation_rooms",
+   "layer": 16,
+   "title": "buildings_with_lactation_rooms",
+   "n": 11,
+   "file": "buildings_with_lactation_rooms_16.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/buildings_with_lactation_rooms/FeatureServer/16",
+   "fields": [
+    "OBJECTID",
+    "LACTATIONDESCRIPTION",
+    "LONGITUDE",
+    "LATITUDE",
+    "Shape__Area",
+    "Shape__Length"
+   ]
+  },
+  {
+   "name": "Medical_and_ADA_Spaces_for_Web_Map",
+   "layer": 0,
+   "title": "ADA_Medical_Spaces",
+   "n": 241,
+   "file": "Medical_and_ADA_Spaces_for_Web_Map_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Medical_and_ADA_Spaces_for_Web_Map/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "CODE",
+    "NAME",
+    "NUMBER",
+    "Location",
+    "NUM",
+    "Permit_Days",
+    "Permit_Period",
+    "Permit_Type",
+    "Comments",
+    "Space_Type",
+    "Space_ID",
+    "Duration_Limit",
+    "ORIG_FID"
+   ]
+  },
+  {
+   "name": "ucsc_ADAparking",
+   "layer": 0,
+   "title": "Parking_Spaces",
+   "n": 188,
+   "file": "ucsc_ADAparking_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/ucsc_ADAparking/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "CODE",
+    "NAME",
+    "NUMBER",
+    "Location",
+    "NUM",
+    "Permit_Days",
+    "Permit_Period",
+    "Permit_Type",
+    "Comments",
+    "GlobalID",
+    "Space_Type",
+    "Space_ID",
+    "Duration_Limit",
+    "Shape__Area",
+    "Shape__Length",
+    "GEOFENCE",
+    "A_Permit",
+    "C_Permit",
+    "R_Permit",
+    "MC_Permit",
+    "N_Permit",
+    "O_Permit",
+    "Reserved",
+    "Med_Permit",
+    "ADA_Permit",
+    "NC_Permit"
+   ]
+  },
+  {
+   "name": "water",
+   "layer": 0,
+   "title": "water",
+   "n": 34,
+   "file": "water_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/water/FeatureServer/0",
+   "fields": [
+    "FID",
+    "ANSICODE",
+    "HYDROID",
+    "FULLNAME",
+    "MTFCC",
+    "ALAND",
+    "AWATER",
+    "INTPTLAT",
+    "INTPTLON",
+    "Shape__Area",
+    "Shape__Length"
+   ]
+  },
+  {
+   "name": "ucsc_evcharginsgtations",
+   "layer": 0,
+   "title": "EV_Charging_Stations",
+   "n": 9,
+   "file": "ucsc_evcharginsgtations_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/ucsc_evcharginsgtations/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "Location",
+    "Charger_Type",
+    "Permits_Accepted",
+    "Charging_Cost",
+    "Num_of_Ports",
+    "Notes",
+    "Parkmobile_Zone"
+   ]
+  },
+  {
+   "name": "GA_Classroom_Points_PPDO",
+   "layer": 0,
+   "title": "classrooms_consolidated_ppdo",
+   "n": 87,
+   "file": "GA_Classroom_Points_PPDO_0.json",
+   "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/GA_Classroom_Points_PPDO/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "LEVEL_ID",
+    "AREA_GROSS",
+    "ROOM_ID",
+    "SPACE_ID",
+    "BUILDING_NAME",
+    "Source_Space_Name",
+    "AIS_Formatted_Name",
+    "Classroom_URL",
+    "ALT_ROOM_ID"
+   ]
+  },
+  {
+   "name": "Student_Support",
+   "layer": 0,
+   "title": "student_support",
+   "n": 24,
+   "file": "Student_Support_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Student_Support/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "RESOURCE",
+    "BUILDING",
+    "ROOM",
+    "INFORMATION",
+    "EMAIL",
+    "PHONE",
+    "HOURS",
+    "LOCATION",
+    "URL",
+    "SUPPORTTYPE"
+   ]
+  },
+  {
+   "name": "Parking_Lots",
+   "layer": 0,
+   "title": "Parking Lots",
+   "n": 116,
+   "file": "Parking_Lots_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Parking_Lots/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "CODE",
+    "NAME",
+    "NUMBER",
+    "Location",
+    "Permit_Type",
+    "Handicapped",
+    "Meters",
+    "Comments",
+    "Paystations",
+    "Paystation_Limit",
+    "Meter_Limit",
+    "Permit_Days",
+    "Permit_Period",
+    "Shape__Area",
+    "Shape__Length",
+    "NUM",
+    "GlobalID"
+   ]
+  },
+  {
+   "name": "ActiveConstruction",
+   "layer": 0,
+   "title": "zones",
+   "n": 40,
+   "file": "ActiveConstruction_0.json",
+   "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/ActiveConstruction/FeatureServer/0",
+   "fields": [
+    "OBJECTID",
+    "NAME_1",
+    "NAME_2",
+    "NAME",
+    "CampusZoneType",
+    "Shape__Area",
+    "Shape__Length"
+   ]
+  }
+ ]
+}
