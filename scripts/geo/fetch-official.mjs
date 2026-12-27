@@ -29,5 +29,11 @@ for (const [name, base] of layers) {
     }
   } catch (e) { index.push({ name, url: base, error: e.message }); }
 }
+try { // UCSC's own "water bottle fill stations" map (Healthy Beverage Initiative)
+  const kml = await (await get('https://www.google.com/maps/d/kml?mid=1Xj_84B_hyo4GKS-BHx3yivlZM9U_ToI&forcekml=1')).text();
+  const un = t => (t || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const pts = [...kml.matchAll(/<Placemark>([\s\S]*?)<\/Placemark>/g)].map(m => { const c = (m[1].match(/<coordinates>\s*([-\d.]+),([-\d.]+)/) || []); return { name: un((m[1].match(/<name>([\s\S]*?)<\/name>/) || [])[1]), desc: un((m[1].match(/<description>([\s\S]*?)<\/description>/) || [])[1]).slice(0, 300), lat: +c[2], lon: +c[1] }; }).filter(p => p.lat);
+  if (pts.length) writeFileSync(new URL('water-stations.json', DIR), JSON.stringify(pts, null, 1)); index.push({ name: 'water-stations', n: pts.length });
+} catch (e) { index.push({ name: 'water-stations', error: e.message }); }
 writeFileSync(new URL('index.json', DIR), JSON.stringify({ fetched: new Date().toISOString(), found: [...found], log, index }, null, 1));
 console.log(index.map(i => `${i.name}/${i.layer ?? ''} ${i.n ?? i.error}`).join('\n'));
