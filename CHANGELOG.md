@@ -1,5 +1,9 @@
 # Changelog
 
+## v12.0.1 (Dec 2026)
+
+- **Fixed:** people who opened Slug Secrets before v11.0.1 saw their old saved copy first. Old copies now reload on their own, and open tabs update themselves without interrupting typing.
+
 ## v12.0.0 (Dec 2026, private testing beta): Santa Cruz
 
 - **Look:** hand-drawn redwoods, bay, fog and meadow on the home page, following Santa Cruz time in light and dark mode, with a manual choice in My UCSC. Warm cream light mode, charcoal dark mode, one quiet color per topic.

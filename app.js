@@ -2105,7 +2105,16 @@ $('aboutBtn') && ($('aboutBtn').innerHTML = ic('info'));
 if (CFG.siteUrl && typeof fetch === 'function' && location.protocol !== 'file:') {
   fetch('data/events.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.events) { events = j; if (!$('v-home').hidden) renderHome(); } }).catch(() => {});
 }
-if (CFG.siteUrl && 'serviceWorker' in navigator && location.href.startsWith(CFG.siteUrl)) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (CFG.siteUrl && 'serviceWorker' in navigator && location.href.startsWith(CFG.siteUrl)) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+/* keep everyone on the newest version: check on open, when someone comes back to the tab, and every 10 minutes */
+if (CFG.siteUrl && location.href.startsWith(CFG.siteUrl)) {
+  const mine = document.querySelector('meta[name=app-version]')?.content; let last = 0, ready = null;
+  const busy = () => !$('onboard').hidden || [...document.querySelectorAll('main input:not([type=checkbox]):not([type=radio]):not([type=range]),main textarea,#gq')].some(x => x === document.activeElement || (x.value && x.value !== x.defaultValue));
+  const apply = () => { let tried = null; try { tried = sessionStorage.ss_upd; if (tried !== ready) sessionStorage.ss_upd = ready; } catch (e) { tried = ready; } if (tried === ready) return; location.reload(); };
+  const check = () => { if (document.hidden) return; if (ready) { if (!busy()) apply(); return; } if (Date.now() - last < 60000) return; last = Date.now();
+    fetch('index.html?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { const v = (/name="app-version" content="([^"]+)"/.exec(t) || [])[1]; if (!v || v === mine) return; ready = v; if (!busy()) apply(); }).catch(() => {}); };
+  setTimeout(check, 2500); setInterval(check, 600000); document.addEventListener('visibilitychange', check); addEventListener('pageshow', e => { if (e.persisted) check(); }); addEventListener('hashchange', () => ready && setTimeout(check, 50));
+}
 
 $('gback').innerHTML = ic('chevron') + '<span>Back</span>'; $('gback').onclick = goBack; $('gall').innerHTML = ic('compass') + '<span>Everything</span>';
 $('gform').onsubmit = e => { e.preventDefault(); const q = $('gq').value.trim(); if (q) CODE_RE.test(q) ? go('class/' + codeSlug(q)) : runSearch(q); }; attachSuggest($('gq'));

@@ -2,11 +2,18 @@
    Pages: network first, so an update shows up right away; the saved copy is only for offline.
    Files: cache first, and every one carries ?v=VERSION so old and new files never mix.
    Live data (data/*.json): network only, so nothing old is shown as live. */
-const V = '12.0.0', VERSION = 'ss-v' + V;
+const V = '12.0.1', VERSION = 'ss-v' + V;
 const CODE = ['styles.css', 'app.js', 'lib.js', 'parking.js', 'map.js', 'geo.js', 'data.js', 'features.js', 'guides.js', 'walk.js', 'walk.json', 'more.js', 'scene.js', 'config.js'];
 const STATIC = ['./', 'index.html', 'access.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg', ...CODE.map(f => f + '?v=' + V)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(STATIC.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// Versions before 12.0.1 can't refresh themselves (and v8 to v11.0.0 open their saved copy first), so reload those pages once.
+// From 12.0.1 on, the page checks for updates itself and waits if someone is typing.
+const cantUpdateSelf = k => { const m = /^ss-v(\d+)\.(\d+)\.(\d+)$/.exec(k); return /^ss-v/.test(k) && (!m || +m[1] < 12 || (+m[1] === 12 && +m[2] === 0 && +m[3] === 0)); };
+self.addEventListener('activate', e => { e.waitUntil((async () => {
+  const old = (await caches.keys()).filter(k => k !== VERSION); const stuck = old.some(cantUpdateSelf);
+  await Promise.all(old.map(k => caches.delete(k))); await self.clients.claim();
+  if (stuck) for (const c of await self.clients.matchAll({ type: 'window' })) { try { c.navigate(c.url).catch(() => {}); } catch (x) {} } // not awaited: the reload waits for this worker
+})()); });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
