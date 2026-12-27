@@ -26,20 +26,26 @@ export function errorPage(html) {
 }
 async function check(u) {
   try {
-    const r = await fetch(u, { redirect: 'follow', headers: { 'user-agent': UA, accept: 'text/html,*/*' }, signal: AbortSignal.timeout(20000) });
+    const r = await fetch(u, { redirect: 'follow', headers: { 'user-agent': UA, accept: 'text/html,*/*' }, signal: AbortSignal.timeout(12000) });
     if ([401, 403, 405, 429].includes(r.status)) { blocked.push({ url: u, status: r.status }); return null; } // site refuses robots; people may still get in
     if (!r.ok) return String(r.status);
     if (!/html/.test(r.headers.get('content-type') || '')) return null;
     return errorPage(await r.text());
-  } catch (err) { return err.name === 'TimeoutError' ? 'timeout' : 'network error' + (err.cause?.code ? ` (${err.cause.code})` : ''); }
+  } catch (err) { unreachable.set(u, err.name === 'TimeoutError' ? 'timeout' : 'network error' + (err.cause?.code ? ` (${err.cause.code})` : '')); return null; } // may just be the site refusing this robot, so it is not counted as broken
 }
-const blocked = [];
+const blocked = [], unreachable = new Map(), hostFails = {};
 let prev = null; try { prev = JSON.parse(readFileSync('data/link-report.json', 'utf8')); } catch {}
 const prevBad = new Set((prev?.bad || []).map(b => b.url));
 const bad = [];
-for (const [u, where] of urls) { const s = await check(u); if (s) bad.push({ url: u, status: s, where: where.join(', ') }); await new Promise(r => setTimeout(r, 300)); }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// Interleave hosts so no single campus site gets a burst, and stop asking a host after 4 failed connections in a row.
+const byHost = {}; for (const e of urls) (byHost[new URL(e[0]).host] ||= []).push(e);
+const queue = []; for (let i = 0; Object.values(byHost).some(l => i < l.length); i++) for (const l of Object.values(byHost)) if (i < l.length) queue.push(l[i]);
+async function pass(list) { for (const [u, where] of list) { const h = new URL(u).host; if ((hostFails[h] || 0) >= 4) { unreachable.set(u, 'site stopped answering this robot'); continue; } unreachable.delete(u); const s = await check(u); hostFails[h] = unreachable.has(u) ? (hostFails[h] || 0) + 1 : 0; if (s) bad.push({ url: u, status: s, where: where.join(', ') }); await wait(400); } }
+await pass(queue);
+if (unreachable.size) { await wait(60000); for (const h in hostFails) hostFails[h] = 0; await pass(queue.filter(([u]) => unreachable.has(u))); }
 const persistent = bad.filter(b => prevBad.has(b.url));
 mkdirSync('data', { recursive: true });
-writeFileSync('data/link-report.json', JSON.stringify({ checked: new Date().toISOString().slice(0, 10), total: urls.size, bad, persistent, blocked }, null, 1));
+writeFileSync('data/link-report.json', JSON.stringify({ checked: new Date().toISOString().slice(0, 10), total: urls.size, bad, persistent, blocked, unreachable: [...unreachable].map(([url, status]) => ({ url, status, where: urls.get(url).join(', ') })) }, null, 1));
 console.log(`Checked ${urls.size} links. ${bad.length} failed this run, ${persistent.length} failed twice in a row.`);
 if (persistent.length) { console.log(persistent.map(b => `${b.status}  ${b.url}\n      used by: ${b.where}`).join('\n')); process.exitCode = 1; }

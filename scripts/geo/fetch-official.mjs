@@ -1,6 +1,6 @@
 // Pulls UCSC's own public map layers (the ArcGIS services behind maps.ucsc.edu) into data/geo/official/. Monthly, a few requests.
 import { get, sleep } from '../live/common.mjs';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 const ORG = 'https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services';
 const NAMED = ['BusStops', 'Dining', 'colleges', 'recreation', 'facilities_public', 'EmergencyPhones', 'AEDs_read_only', 'GenderInclusiveRestrooms', 'BicycleParking', 'BicycleRepair', 'BCycle_locations', 'buildings_with_lactation_rooms', 'Medical_and_ADA_Spaces_for_Web_Map', 'ucsc_ADAparking', 'water', 'ucsc_evcharginsgtations'];
 const DIR = new URL('../../data/geo/official/', import.meta.url); mkdirSync(DIR, { recursive: true });
@@ -37,9 +37,10 @@ try { // UCSC's own "water bottle fill stations" map (Healthy Beverage Initiativ
   if (pts.length) writeFileSync(new URL('water-stations.json', DIR), JSON.stringify(pts, null, 1)); index.push({ name: 'water-stations', n: pts.length });
 } catch (e) { index.push({ name: 'water-stations', error: e.message }); }
 // Pages that list places in words (reviewed by hand before anything reaches the map)
+let old = {}; try { old = JSON.parse(readFileSync(new URL('pages.json', DIR), 'utf8')); } catch {}
 const pages = {};
 for (const u of ['https://studentsuccess.ucsc.edu/community/spaces/', 'https://its.ucsc.edu/services/printing/', 'https://its.ucsc.edu/computer-labs/printing/where-to-print.html', 'https://guides.library.ucsc.edu/printing-and-computing/printing', 'https://drc.ucsc.edu/', 'https://maps.ucsc.edu/']) {
-  try { const h = await (await get(u)).text(); pages[u] = { links: [...h.matchAll(/<a[^>]+href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/g)].map(m => [m[2].replace(/<[^>]+>/g, '').trim().slice(0, 80), m[1]]).filter(x => /map|access|sheet|docs\.google|print|lab|space|lounge/i.test(x.join(' '))), text: h.replace(/<(script|style|nav|header|footer)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 9000) }; } catch (e) { pages[u] = { error: e.message }; }
+  try { const h = await (await get(u)).text(); pages[u] = { links: [...h.matchAll(/<a[^>]+href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/g)].map(m => [m[2].replace(/<[^>]+>/g, '').trim().slice(0, 80), m[1]]).filter(x => /map|access|sheet|docs\.google|print|lab|space|lounge/i.test(x.join(' '))), text: h.replace(/<(script|style|nav|header|footer)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 9000) }; } catch (e) { pages[u] = old[u] && !old[u].error ? old[u] : { error: e.message + (e.cause ? ' ' + (e.cause.code || e.cause.message) : '') }; }
   const sheet = (pages[u].links || []).map(x => x[1]).find(x => /docs\.google\.com\/spreadsheets\/d\/([\w-]+)/.test(x));
   if (sheet) try { pages[u].sheet = (await (await get(`https://docs.google.com/spreadsheets/d/${sheet.match(/\/d\/([\w-]+)/)[1]}/export?format=csv`)).text()).slice(0, 40000); pages[u].sheetUrl = sheet; } catch (e) { pages[u].sheetError = e.message; }
 }
@@ -48,12 +49,12 @@ writeFileSync(new URL('pages.json', DIR), JSON.stringify(pages, null, 1));
 const ada = { links: [], layers: [] };
 try {
   for (const pg of ['https://ada.ucsc.edu/accessibility-map/', 'https://ada.ucsc.edu/additional-resources/']) {
-    const h = await (await get(pg).catch(() => ({ text: async () => '' }))).text();
+    const h = await (await get(pg).catch(e => (ada.links.push('ERR ' + pg + ' ' + e.message + ' ' + (e.cause?.code || '')), { text: async () => '' }))).text(); ada[pg] = h.length;
     ada.links.push(...[...h.matchAll(/(?:href|src)=["'](https?:\/\/[^"']*(?:arcgis|maps\.ucsc|google\.com\/maps|arcg\.is|concept3d|vicinia)[^"']*)["']/gi)].map(m => m[1].replace(/&#0?38;|&amp;/g, '&')));
   }
-  ada.links = [...new Set(ada.links)];
+  ada.links = [...new Set(['https://ucsc-admin.maps.arcgis.com/apps/instant/basic/index.html?appid=d4797307c9004461a79177a579f272bf', ...ada.links])];
   const ids = new Set(); 
-  for (const u of ada.links) { let f = u; try { const r = await get(u); f = r.url; const t = await r.text(); (f + ' ' + t.slice(0, 200000)).replace(/\b(?:id|webmap|appid|map)=?["':= ]+([0-9a-f]{32})/gi, (_, i) => ids.add(i)); } catch (e) { ada.links.push('ERR ' + e.message); } (f.match(/[0-9a-f]{32}/g) || []).forEach(i => ids.add(i)); }
+  for (const u of ada.links.filter(x => x.startsWith('http'))) { let f = u; try { const r = await get(u); f = r.url; const t = await r.text(); (f + ' ' + t.slice(0, 200000)).replace(/\b(?:id|webmap|appid|map)=?["':= ]+([0-9a-f]{32})/gi, (_, i) => ids.add(i)); } catch (e) { ada.links.push('ERR ' + e.message); } (f.match(/[0-9a-f]{32}/g) || []).forEach(i => ids.add(i)); }
   const todo = [...ids], done = new Set();
   while (todo.length && done.size < 12) { const id = todo.shift(); if (done.has(id)) continue; done.add(id);
     const it = await (await get(`https://www.arcgis.com/sharing/rest/content/items/${id}?f=json`)).json().catch(() => ({})); ada.layers.push({ id, title: it.title, type: it.type, modified: it.modified ? new Date(it.modified).toISOString().slice(0, 10) : null, url: it.url });
