@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T18:50:59.762Z",
+ "fetched": "2026-12-27T18:51:57.960Z",
  "found": [
   "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/GA_Classroom_Points_PPDO/FeatureServer/0",
   "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Student_Support/FeatureServer/0",
@@ -492,6 +492,10 @@
     "Shape__Area",
     "Shape__Length"
    ]
+  },
+  {
+   "name": "water-stations",
+   "n": 215
   }
  ]
 }

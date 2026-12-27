@@ -1,0 +1,1292 @@
+[
+ {
+  "name": "Baskin Engineering Perk Cafe A-Frame Sign",
+  "desc": "",
+  "lat": 37.0002206,
+  "lon": -122.0629766
+ },
+ {
+  "name": "Terra Fresca Cafe Signage",
+  "desc": "The Terra Fresca sign switches between the bus stop and the dining hall.",
+  "lat": 36.9998742,
+  "lon": -122.0584508
+ },
+ {
+  "name": "Terra Fresca Signage",
+  "desc": "",
+  "lat": 37.0008808,
+  "lon": -122.0580554
+ },
+ {
+  "name": "Physical Sciences Perk A-Fold",
+  "desc": "",
+  "lat": 36.9997553,
+  "lon": -122.0615373
+ },
+ {
+  "name": "Earth and Marine Sciences Perk A-Fold Sign",
+  "desc": "",
+  "lat": 36.9976792,
+  "lon": -122.060062
+ },
+ {
+  "name": "Sign pointing to water fountain around the corner near vending machine",
+  "desc": "",
+  "lat": 37.3796618,
+  "lon": -121.9768759
+ },
+ {
+  "name": "Classroom Unit 2 proposed replace either indoor or outdoor fountain. Add gooseneck or replace with full station",
+  "desc": "",
+  "lat": 36.9978034,
+  "lon": -122.0569791
+ },
+ {
+  "name": "Quarry Plaza Restrooms - add full water bottle fill station (add-alternate)",
+  "desc": "",
+  "lat": 36.9982842,
+  "lon": -122.0555193
+ },
+ {
+  "name": "Natural Sciences 2 - add gooseneck (add alternate)",
+  "desc": "",
+  "lat": 36.9985774,
+  "lon": -122.0602064
+ },
+ {
+  "name": "Athletics and Recreation Studios - add full water bottle fill station (add-alternate)",
+  "desc": "",
+  "lat": 36.9942601,
+  "lon": -122.0549282
+ },
+ {
+  "name": "East Media Theater Gooseneck",
+  "desc": "description: Latitude: 36.995113 Longitude: -122.061549 Name: Push In with Two Traditional Water Fountains East of Media Theater Description: Push In with two Traditional fountains next to the east entrance of the Media Theater.",
+  "lat": 36.995113,
+  "lon": -122.061549
+ },
+ {
+  "name": "West Baskin Visual Arts Gooseneck",
+  "desc": "description: Latitude: 36.9947789 Longitude: -122.0612973 Name: Visual Arts Water Filling Station Description: A Push In with Traditional Water Fountain located in front of the mural on the west side of the Baskin Visual Arts Area.",
+  "lat": 36.9947789,
+  "lon": -122.0612973
+ },
+ {
+  "name": "Humanities Lecture Hall Gooseneck",
+  "desc": "description: Latitude: 36.998474 Longitude: -122.054654 Name: Humanities Water Filling Station Description: Push in fountain with two traditional drinking fountains combo is located in the middle of the restrooms next to the Humanities Lecture Hall.",
+  "lat": 36.998474,
+  "lon": -122.054654
+ },
+ {
+  "name": "Quarry Plaza Restroom Gooseneck",
+  "desc": "description: Latitude: 36.9982864 Longitude: -122.0555436 Name: Quarry Plaza Restroom Water Fountain and Gooseneck Description: Outside Quarry Plaza Restroom, across from Iveta Cafe.",
+  "lat": 36.9982864,
+  "lon": -122.0555436
+ },
+ {
+  "name": "Porter Academy-Koi Pond Gooseneck",
+  "desc": "description: Latitude: 36.9942151 Longitude: -122.0650407 Name: Porter Academy-Koi Pond Gooseneck Description: Across from Sesnon Art Gallery sign, near D116. 2 traditional water fountains and 1 push in filler.",
+  "lat": 36.9942151,
+  "lon": -122.0650407
+ },
+ {
+  "name": "Porter Academy Second Floor Traditional Water Fountain",
+  "desc": "description: Latitude: 36.9942301 Longitude: -122.0650655 Name: Porter Academy Second Floor Traditional Water Fountain Description: Second floor, above Porter Koi Pond. Across from Sesnon Art Gallery. Near D212.",
+  "lat": 36.9942301,
+  "lon": -122.0650655
+ },
+ {
+  "name": "Baskin Engineering South Stairs Fountains",
+  "desc": "description: Floor 2: Outside Baskin Engineering by stairs, elevator and restrooms. Two drinking fountain with traditional drinking faucet. Floor 3: Outside Baskin Engineering by stairs, elevator and restrooms. One drinking fountain with traditional drinking faucet. Floor 4: Restricted access as of ",
+  "lat": 37.0001932,
+  "lon": -122.0630778
+ },
+ {
+  "name": "Cowell Classroom Gooseneck",
+  "desc": "description: Latitude: 36.9972694 Longitude: -122.0537372 Name: Push In with two traditional water fountains Description: Push In fountain with two traditional water fountains.",
+  "lat": 36.9972694,
+  "lon": -122.0537372
+ },
+ {
+  "name": "Quarry Amphitheater Bottle Filler",
+  "desc": "description: Latitude: 36.9984274 Longitude: -122.0559413 Name: Quarry Amphitheater Bottle Filler Description: Push Bottle Filler Station with two Traditional Water Fountains, located near the entrance of the Amphitheater Quarry round the corner from the Emergency Station.",
+  "lat": 36.9984274,
+  "lon": -122.0559413
+ },
+ {
+  "name": "Quarry Amphitheater Office Gooseneck",
+  "desc": "description: Latitude: 36.9988559 Longitude: -122.0566467 Name: Quarry Amphitheater Office Gooseneck Description: Two Traditional Water Fountains are located towards the back of the Quarry Amphitheater next to the Amphitheater Office.",
+  "lat": 36.9988559,
+  "lon": -122.0566467
+ },
+ {
+  "name": "Bike Coop Bottle Filler",
+  "desc": "description: Latitude: 36.9976046 Longitude: -122.0558695 Name: Bike Coop Push Bottle Filler with Two Traditional Water Fountains Description: Push Bottle Filler Station with two Traditional Water Fountains located outside the Bike Coop on the second floor.",
+  "lat": 36.9976035,
+  "lon": -122.0559124
+ },
+ {
+  "name": "Classroom Unit Outdoor Fountains",
+  "desc": "description: Latitude: 36.9978037 Longitude: -122.0569923 Name: Two Traditional Water Fountains Description: Two Traditional Water Fountains are located outside of classroom unit near classroom unit 1.",
+  "lat": 36.9978037,
+  "lon": -122.0569923
+ },
+ {
+  "name": "Media Theater Hallway Fountains",
+  "desc": "description: Latitude: 36.995139 Longitude: -122.0616355 Name: Two Traditional Water Fountains located in the Media Theater Entrance Hallway Description: Two Traditional Water Fountains located in the entrance hallway of the Media Theater next to the restrooms.",
+  "lat": 36.995139,
+  "lon": -122.0616355
+ },
+ {
+  "name": "Media Theater West Entrance fountains",
+  "desc": "description: Latitude: 36.9951058 Longitude: -122.0617059 Name: Two Traditional Water Fountains Media Theater West Entrance Description: Two Traditional Water Fountains are located on the west entrance of the Media Theater.",
+  "lat": 36.9951058,
+  "lon": -122.0617059
+ },
+ {
+  "name": "Theater Arts Dance Studio fountain",
+  "desc": "description: Latitude: 36.9947789 Longitude: -122.0626393 Name: Traditional Water Fountain in front of the Theater Arts Dance Studio Description: Traditional Water Fountain located on the first floor of the A building, located at the Dance Studio entrance.",
+  "lat": 36.9947789,
+  "lon": -122.0626393
+ },
+ {
+  "name": "Theater Arts C Building Fountain",
+  "desc": "description: Latitude: 36.995057 Longitude: -122.0627597 Name: Traditional Water Fountain C Building of Theater Arts Description: Located on the second floor of the North West C Building of Theater Arts.",
+  "lat": 36.995057,
+  "lon": -122.0627597
+ },
+ {
+  "name": "Main Stage Entrance 2 Fountain",
+  "desc": "description: Latitude: 36.9950891 Longitude: -122.0622742 Name: Traditional Water Fountain located by entrance 2 of the Main stage Description: Traditional Water Fountain is located next to the restrooms in front of the main stage entrance 2 of the Theater Arts theater.",
+  "lat": 36.9950891,
+  "lon": -122.0622742
+ },
+ {
+  "name": "North Baskin Visual Arts Fountain",
+  "desc": "description: Latitude: 36.9950085 Longitude: -122.0612099 Name: Traditional Water Fountain located North of Baskin Visual Arts Description: The water fountain is located north of the Baskin Visual Arts area.",
+  "lat": 36.9950085,
+  "lon": -122.0612099
+ },
+ {
+  "name": "Baskin Drawing Fountain",
+  "desc": "description: Latitude: 36.994556 Longitude: -122.0607151 Name: Traditional Water Fountain located in Baskin Drawing Description: (2 photos of same Fountain). Fountain looks a little bit dirty, but has good water pressure, very cold water temperature, but the water has a very slight metal taste.",
+  "lat": 36.994556,
+  "lon": -122.0607151
+ },
+ {
+  "name": "Digital Arts Research Center Building Gooseneck",
+  "desc": "description: Latitude: 36.9939355 Longitude: -122.0605233 Name: Digital Arts Research Center Building Fountains Description: Two Traditional Water Fountains are located in between the restrooms on every floor in the middle of the Digital Arts and News Media. The ones on the first floor also have a g",
+  "lat": 36.9939355,
+  "lon": -122.0605233
+ },
+ {
+  "name": "Oakes Academic Building Gooseneck",
+  "desc": "description: Latitude: 36.989737 Longitude: -122.0627597 Name: Water Fountains Inside and Outside of Oakes Academic Building Description: Three water Fountains are present in the Oakes academic building: one in the breezeway on the first floor, which has two nozzles, and a gooseneck, and two solitar",
+  "lat": 36.989737,
+  "lon": -122.0627597
+ },
+ {
+  "name": "Digital Arts Research Center Building Fountains",
+  "desc": "description: Two Traditional Water Fountains are located in between the restrooms on every floor in the middle of the Digital Arts and News Media. The ones on the first floor also have a gooseneck. Latitude: Longitude: Name: Description:",
+  "lat": 36.993953,
+  "lon": -122.0605005
+ },
+ {
+  "name": "Liliuokalani Minami Apartments fountain.",
+  "desc": "description: Latitude: 36.9886916 Longitude: -122.0635078 Name: Traditional water fountain outside the lounge of the Liliuokalani Minami Apartments at Oakes College. Description: A traditional water fountain is located outside the lounge in the first floor of the Liliuokalani Minami Apartments at Oa",
+  "lat": 36.9886916,
+  "lon": -122.0635078
+ },
+ {
+  "name": "Oakes Academic Building Fountains",
+  "desc": "description: Three water Fountains are present in the Oakes academic building: one in the breezeway on the first floor, which has two nozzles, and a gooseneck, and two solitary Fountains in the second and third floor hallways Latitude: Longitude: Name: Description:",
+  "lat": 36.9897445,
+  "lon": -122.06277
+ },
+ {
+  "name": "Harvey Milk Apartments Fountain",
+  "desc": "description: Latitude: 36.9890611 Longitude: -122.0631706 Name: Traditional Water Fountain outside of Laundry Room at Harvey Milk Apartments at Oakes College. Description: A traditional water fountain is located outside the laundry room of the Harvey Milk Apartments at Oakes College.",
+  "lat": 36.9890611,
+  "lon": -122.0631706
+ },
+ {
+  "name": "El Haji Malik & Betty Shabazz Apartments Fountain",
+  "desc": "description: Latitude: 36.9899609 Longitude: -122.0636963 Name: Traditional water fountain outside the laundry of El Haji Malik & Betty Shabazz Oakes Apartments Description: A traditional water fountain is located outside the laundry of the Oakes Apartments El Haji Malik & Betty Shabazz.",
+  "lat": 36.9899609,
+  "lon": -122.0636963
+ },
+ {
+  "name": "Sally Ann Hegland Memorial Rock fountain",
+  "desc": "description: Latitude: 36.9973607 Longitude: -122.0559491 Name: Traditional Water Fountain in the Sally Ann Hegland Memorial Rock Description: Outside of the Redwood Lounge, next to the stairs, there is a path outlined by big white rocks. The tallest rock, closest to the stairs is a memorial to Sall",
+  "lat": 36.9973607,
+  "lon": -122.0559491
+ },
+ {
+  "name": "Kerr Hall Bus Stop gooseneck",
+  "desc": "description: Latitude: 36.9968783 Longitude: -122.0635718 Name: Kerr Hall Bus Stop gooseneck Description: Gooseneck and single nozzle located at Kerr Hall bus stop. Mounted on wood pole, blends into surroundings.",
+  "lat": 36.9968783,
+  "lon": -122.0635718
+ },
+ {
+  "name": "Dance Studio fountains",
+  "desc": "description: Latitude: 36.994298 Longitude: -122.0549805 Name: Two Traditional Water Fountains located outside the OPERS Dance Studio Description: Two Traditional Water Fountains are located upstairs across the Tennis Courts, right at the entrance of the Opers Dance Studio and Activity Room.",
+  "lat": 36.994298,
+  "lon": -122.0549805
+ },
+ {
+  "name": "Northwest Tennis Court Bottle Filler and Fountain",
+  "desc": "description: Latitude: 36.9941221 Longitude: -122.0546928 Name: Description:",
+  "lat": 36.9941221,
+  "lon": -122.0546928
+ },
+ {
+  "name": "Southwest Tennis Court Fountain",
+  "desc": "description: Latitude: 36.9939684 Longitude: -122.0546875 Name: Traditional water fountain at tennis courts Description: There is a traditional water fountain located in front of the tennis courts next to the big bleachers by the multipurpose room.",
+  "lat": 36.9939684,
+  "lon": -122.0546875
+ },
+ {
+  "name": "Southeast Tennis Court Fountain",
+  "desc": "description: Latitude: 36.9940181 Longitude: -122.0540969 Name: Traditional water fountain at tennis courts Description: There’s a traditional water fountain located by the tennis courts by the outer gate that separates the courts from the Opers field.",
+  "lat": 36.9940181,
+  "lon": -122.0540969
+ },
+ {
+  "name": "Northeast Tennis Court Fountain",
+  "desc": "description: Latitude: 36.9943155 Longitude: -122.054091 Name: Traditional water fountain at tennis courts Description: A traditional water fountain is located next to the tennis courts located by the outer face that separates the courts and the Opers field.",
+  "lat": 36.9943155,
+  "lon": -122.054091
+ },
+ {
+  "name": "Volleyball Courts Bottle Filler and Fountain",
+  "desc": "description: Latitude: 36.992145 Longitude: -122.0657525 Name: West Tennis Courts Drinking Fountain Description: Bottle Filler is in plaza with picnic table next to tennis courts.",
+  "lat": 36.992145,
+  "lon": -122.0657525
+ },
+ {
+  "name": "Porter Academic Building Water Fountains",
+  "desc": "description: Latitude: 36.9940647 Longitude: -122.0652768 Name: Porter Academic Building Water Fountains Description: There is a gooseneck fountain on the second floor by room D212.",
+  "lat": 36.9940647,
+  "lon": -122.0652768
+ },
+ {
+  "name": "Theater Arts classrooms 2nd floor fountain",
+  "desc": "description: Latitude: 36.9951364 Longitude: -122.0624774 Name: Theater Arts classrooms 2nd floor fountain Description: Located on the 2nd floor of the Theater Arts classrooms by room D203.",
+  "lat": 36.9951364,
+  "lon": -122.0624774
+ },
+ {
+  "name": "5th Entrance to Main Stage Fountain",
+  "desc": "description: Latitude: 36.9947254 Longitude: -122.0623276 Name: Traditional Water Fountain by the 5th entrance of the Main stage Description: Traditional Water Fountain is located in front of the 5th entrance to the main stage of the theaters arts.",
+  "lat": 36.9947254,
+  "lon": -122.0623276
+ },
+ {
+  "name": "West Gate Booth Fountain",
+  "desc": "description: Latitude: 36.9880769 Longitude: -122.0683495 Name: Fountain at West gate booth Description: Located next to booth in the median of Heller drive",
+  "lat": 36.9880769,
+  "lon": -122.0683495
+ },
+ {
+  "name": "Theater Arts Faculty Entrance Fountain",
+  "desc": "description: Latitude: 36.9944069 Longitude: -122.0620277 Name: Traditional Water Fountain at the entrance of the Theater Arts Faculty Description: Traditional Water Fountain located at the entrance of Theater Arts Faculty Building.",
+  "lat": 36.9944069,
+  "lon": -122.0620277
+ },
+ {
+  "name": "Short Traditional Water Fountain in front of the Laundry Room at the Crown/Merrill Apartments",
+  "desc": "description: Latitude: 37.0016397 Longitude: -122.0538367 Name: Short Traditional Water Fountain in front of the Laundry Room at the Crown/Merrill Apartments Description: Located next to the restroom outside the laundry room and across from the community room at the Crown/Merrill Apartments.",
+  "lat": 37.0016397,
+  "lon": -122.0538367
+ },
+ {
+  "name": "Oakes Cafe Water Fountain",
+  "desc": "description: Located outside Oakes Cafe in between the men's and women's restrooms. Latitude: Longitude: Name: Description:",
+  "lat": 36.9892066,
+  "lon": -122.0632866
+ },
+ {
+  "name": "Environmental Health and Safety drinking fountain",
+  "desc": "description: Singular fountain located north of the Environmental Health and Safety building, next to the power meter. Latitude: Longitude: Name: Description:",
+  "lat": 37.0018166,
+  "lon": -122.0617898
+ },
+ {
+  "name": "East remote lot fountain",
+  "desc": "description: Located between bus parking lot and student car parking lot. Latitude: Longitude: Name: Description:",
+  "lat": 36.9914554,
+  "lon": -122.0520655
+ },
+ {
+  "name": "Page Smith Library Bottle Filler",
+  "desc": "description: Latitude: 36.9969703 Longitude: -122.0535235 Name: Push In With Traditional Water Fountains Description: Push In with Traditional Water Fountain outside of Page Smith Library Entrance.",
+  "lat": 36.9969703,
+  "lon": -122.0535235
+ },
+ {
+  "name": "Baskin Engineering South Stairway Water Stations",
+  "desc": "description: Latitude: 37.0001935 Longitude: -122.063065 Name: Baskin Engineering South Stairway Water Stations Description: Floor 1: Outside Baskin Engineering Lab 105, by restrooms and stairs. One drinking fountain with traditional drinking faucet and one push in bottle filler. Floor 2: Outside Ba",
+  "lat": 37.0001935,
+  "lon": -122.063065
+ },
+ {
+  "name": "Porter Academic Building Gooseneck",
+  "desc": "description: There is a gooseneck fountain on the first floor near room D104. Latitude: Longitude: Name: Description:",
+  "lat": 36.99407,
+  "lon": -122.0652624
+ },
+ {
+  "name": "Basketball Courts Water Bottle Filler and Fountains",
+  "desc": "description: Latitude: Longitude: Name: Description:",
+  "lat": 36.9951124,
+  "lon": -122.0544004
+ },
+ {
+  "name": "Fitness Center First Floor Goosenecks",
+  "desc": "description: Latitude: 36.993651 Longitude: -122.0546802 Name: Fitness Center First Floor Goosenecks Description: Two water fountains (one with a sensor filler) are located by the entrance of the gym behind the receptionist desk.",
+  "lat": 36.993651,
+  "lon": -122.0546802
+ },
+ {
+  "name": "Kerr Hall Water Sensor Filling Stations",
+  "desc": "description: Latitude: 36.996848 Longitude: -122.06196 Name: Kerr Hall Water Sensor Filling Stations Description: Second floor filler located by room 278. Third floor filler located by room 359.",
+  "lat": 36.996848,
+  "lon": -122.06196
+ },
+ {
+  "name": "Merrill Baobab Lounge Motion Sensor Bottle Filler",
+  "desc": "description: Latitude: 37.0001735 Longitude: -122.053815 Name: Motion Sensor Bottle Filler, Traditional/Short Traditional Water Fountains inbetween Baobab Lounge and Cultural Center Description: Located right of the cultural center entrance, and left of the Baobab Lounge. Next to restrooms.",
+  "lat": 37.0001735,
+  "lon": -122.053815
+ },
+ {
+  "name": "Merrill Academic Building 3rd Floor Fountain",
+  "desc": "description: Latitude: 36.999706 Longitude: -122.0535937 Name: Traditional Water Fountain on Level 3 of the Merrill Academic Building. Description: Located on the third level, next to the restrooms located next to the stairs in the middle of the building.",
+  "lat": 36.999706,
+  "lon": -122.0535937
+ },
+ {
+  "name": "Merrill Academic Building First Floor Gooseneck",
+  "desc": "description: Latitude: 36.9996609 Longitude: -122.0535899 Name: Push-in, traditional, short traditional water fountains located on level 1 of the Merrill Academic Building Description: Located on level 1 by the stairs in the middle of the building, next to the restrooms.",
+  "lat": 36.9996609,
+  "lon": -122.0535899
+ },
+ {
+  "name": "Porter-Kresge Dining Hall Restroom Sensor Filler",
+  "desc": "description: Latitude: 36.9943697 Longitude: -122.0658429 Name: Porter-Kresge Dining Hall Restroom Water Fountain and Motion Sensor Bottle Filler(2) Description: By Porter-Kresge Dining Hall bathrooms and Bowls by Brazil Cafe.",
+  "lat": 36.9943697,
+  "lon": -122.0658429
+ },
+ {
+  "name": "Baskin Engineering Auditorium Sensor Filler",
+  "desc": "description: Latitude: 37.0002067 Longitude: -122.0623367 Name: Baskin Engineering Auditorium Water Fountain and Sensor Filler Description: In Baskin 101 auditorium by bathrooms.",
+  "lat": 37.0002067,
+  "lon": -122.0623367
+ },
+ {
+  "name": "Communications Building Fountains",
+  "desc": "description: Latitude: 37.0009278 Longitude: -122.0617466 Name: Communications Building Water Fountains (2) Description: Between 139 & 142. 2 water fountains with traditional drinking faucet.",
+  "lat": 37.0009278,
+  "lon": -122.0617466
+ },
+ {
+  "name": "Crown Classroom Building Gooseneck",
+  "desc": "description: Latitude: 37.0000412 Longitude: -122.0548195 Name: Push-In and Traditional Water Fountain Combo Located in the Crown Classroom Building Description: A push in and traditional water fountain combo is located on the ground floor of the Crown Classroom Building.",
+  "lat": 37.0000412,
+  "lon": -122.0548195
+ },
+ {
+  "name": "Baskin Engineering East Wing Fountains",
+  "desc": "description: Latitude: 37.00037 Longitude: -122.06267 Name: Baskin Engineering East Wing Water Stations (2) Description: Approximate Location. Floor 1: Outside CalTeach Student Lounge and PBSci Testing Space. Single Traditional Water Fountain. Floor 3: Outside room 369. Single Traditional Water Foun",
+  "lat": 37.00037,
+  "lon": -122.06267
+ },
+ {
+  "name": "Social Sciences 2 Lobby (floor 0) Bottle Filler and Fountains",
+  "desc": "description: Latitude: 37.0017681 Longitude: -122.0587463 Name: Social Sciences 2 Lobby (floor 0) Bottle Filler and Fountains Description: Social Sciences 2 Lobby across from elevator, near room 047 (Everett Program)",
+  "lat": 37.0017681,
+  "lon": -122.0587463
+ },
+ {
+  "name": "Baskin Engineering West Wing Fountains",
+  "desc": "description: Latitude: 37.0004833 Longitude: -122.0635037 Name: Baskin Engineering West Wing Water Sources (2) Description: Floor 2 and 3",
+  "lat": 37.0004833,
+  "lon": -122.0635037
+ },
+ {
+  "name": "Cowell Admin Building 2nd Floor West Fountain",
+  "desc": "description: Latitude: 36.9973603 Longitude: -122.0537485 Name: Traditional Water Fountain Description: Traditional Water Fountain next to the restrooms on the second floor of the Cowell Administration Building.",
+  "lat": 36.9973603,
+  "lon": -122.0537485
+ },
+ {
+  "name": "Cowell Admin Building 1st Floor Fountain",
+  "desc": "description: Latitude: 36.9973505 Longitude: -122.053652 Name: Traditional Water Fountain Description: A traditional water fountain located in the first floor of the Cowell Administration Building by the women’s restroom.",
+  "lat": 36.9973505,
+  "lon": -122.053652
+ },
+ {
+  "name": "Cowell Conference Room Fountain",
+  "desc": "description: Latitude: 36.9972267 Longitude: -122.053204 Name: Traditional Water Fountain Description: Located outside in the corner between the Cowell Conference Room and the Hall leading to the Dinning hall, fireside lounge, Cowell Coffee Shop etc.",
+  "lat": 36.9972267,
+  "lon": -122.053204
+ },
+ {
+  "name": "Cowell Admin Building 2nd Floor East Fountain",
+  "desc": "description: Latitude: 36.9973334 Longitude: -122.0532858 Name: Traditional Water Fountain Description: Traditional Water Fountain is located on the second floor of the Cowell Administration right above the Cowell Conference Room.",
+  "lat": 36.9973334,
+  "lon": -122.0532858
+ },
+ {
+  "name": "Stevenson Recreation Bottle Filler",
+  "desc": "description: Latitude: 36.9973117 Longitude: -122.0525058 Name: Push Button Bottle Filling Station with two traditional water fountain Description: A push button bottle filling station with two traditional water fountain are located in front of the restrooms in the Stevenson Recreation Room.",
+  "lat": 36.9973117,
+  "lon": -122.0525058
+ },
+ {
+  "name": "Stevenson 150 Sensor Filler",
+  "desc": "description: Latitude: 36.9971042 Longitude: -122.0518677 Name: Water Bottle Filler across from Stevenson 150 Description: There is a sensor water bottle filler in between the restrooms across from Stevenson 150.",
+  "lat": 36.9971042,
+  "lon": -122.0518677
+ },
+ {
+  "name": "Stevenson Admin Bottle Filler and Fountains",
+  "desc": "description: Latitude: 36.9972488 Longitude: -122.0517051 Name: Two Traditional Water Fountains Description: Two Traditional Water Fountains located next to the stairs on the 2nd floor of the Stevenson Administration Building.",
+  "lat": 36.9972488,
+  "lon": -122.0517051
+ },
+ {
+  "name": "Humanities 1 Building Goosenecks",
+  "desc": "description: Latitude: 36.9980877 Longitude: -122.0545919 Name: Fountains and Goosenecks in Humanities and Social Sciences Faculty Building Description: Two Traditional Drinking Fountains are located on every floor and with goosenecks on floors 2, 4, and 5.. They are located next to the elevator and",
+  "lat": 36.9980877,
+  "lon": -122.0545919
+ },
+ {
+  "name": "Humanities 1 Building Fountains",
+  "desc": "description: Two Traditional Drinking Fountains are located on every floor and with goosenecks on floors 2, 4, and 5.. They are located next to the elevator and the restrooms on every floor of the Humanities and Social Sciences Facility Building. Latitude: Longitude: Name: Description: Two Tradition",
+  "lat": 36.9981254,
+  "lon": -122.0546344
+ },
+ {
+  "name": "Humanities and Social Sciences Building Gooseneck",
+  "desc": "description: Two Traditional Water Fountains are located on the right back corner of every floor the Humanities and Social Sciences Building next to the restrooms. There is a gooseneck on the first floor fountain. Latitude: Longitude: Name: Description: Two Traditional Water Fountains are located on",
+  "lat": 36.9984875,
+  "lon": -122.0548513
+ },
+ {
+  "name": "DRC/Career Services Fountain",
+  "desc": "description: Latitude: 36.9977929 Longitude: -122.0554592 Name: Traditional Water Fountain Description: Single Traditional Water Fountains are located at the first and third floor entrances of the career center building by the elevator.",
+  "lat": 36.9977929,
+  "lon": -122.0554592
+ },
+ {
+  "name": "Classroom Unit Indoor Fountain",
+  "desc": "description: Latitude: 36.9979144 Longitude: -122.0565947 Name: Traditional Water Fountain Description: A traditional water fountain is located in the office portion of classroom unit next to classroom unit 2.",
+  "lat": 36.9979144,
+  "lon": -122.0565947
+ },
+ {
+  "name": "Education Offices 2nd, 3rd, and 4th Floor Fountains",
+  "desc": "description: Latitude: 36.9961774 Longitude: -122.059072 Name: Traditional Water Fountains located on the 2nd, 3rd, and 4th floor of the Education Offices Description: Traditional Water Fountains are located by the restrooms that are right of the west elevators on the 2nd, 3rd, and 4th floor of the ",
+  "lat": 36.9961774,
+  "lon": -122.059072
+ },
+ {
+  "name": "McHenry Classrooms Gooseneck",
+  "desc": "description: Latitude: 36.9958006 Longitude: -122.058505 Name: Push In with Two Traditional Water Fountains Description: A push in with two traditional water fountains is located by the restrooms right of the first floor front entrance of the McHenry Classrooms.",
+  "lat": 36.9958006,
+  "lon": -122.058505
+ },
+ {
+  "name": "Hahn Student Services Sensor Filler",
+  "desc": "description: Latitude: 36.9960917 Longitude: -122.0570011 Name: Motion Sensor Bottle Filler with Two Traditional Water Fountains Description: A motion Sensor bottle filler with two traditional water fountains located in the registrar office on the first floor of Hahn Student services, easiest access",
+  "lat": 36.9960917,
+  "lon": -122.0570011
+ },
+ {
+  "name": "Engineering 2 Gooseneck",
+  "desc": "description: Latitude: 37.0008876 Longitude: -122.0631506 Name: Engineering 2 Water Stations (9) Description: Floor 2: Near elevators, restrooms and stairwell. 2 drinking fountains with traditional drinking faucet and 1 push in filler. Floor 3: Near elevators, restrooms and stairwell. 2 drinking fou",
+  "lat": 37.0008876,
+  "lon": -122.0631506
+ },
+ {
+  "name": "Recital Hall Fountains",
+  "desc": "description: Latitude: 36.9932144 Longitude: -122.0606804 Name: Two Traditional Water Fountains in the Recital Hall Description: Two Traditional Water Fountains are located inside the Recital Hall by the restrooms left of the main entrance.",
+  "lat": 36.9932144,
+  "lon": -122.0606804
+ },
+ {
+  "name": "Music Center Gooseneck First Floor",
+  "desc": "description: Latitude: 36.9933532 Longitude: -122.0599376 Name: Two Traditional Water Fountains on both floors of Music Classrooms Description: There is one fountain with a gooseneck on the first floor of the Music Classroom Building.",
+  "lat": 36.9933532,
+  "lon": -122.0599376
+ },
+ {
+  "name": "ARC Center 2nd Floor Gooseneck",
+  "desc": "description: Latitude: 36.9944136 Longitude: -122.0593001 Name: Gooseneck Water Fountain Description: A gooseneck water fountain is located on the second floor of the ARC center in front of the stairs that are in front of the main office.",
+  "lat": 36.9944136,
+  "lon": -122.0593001
+ },
+ {
+  "name": "Social Sciences 2 Upper Level Fountains",
+  "desc": "description: Latitude: 37.0018527 Longitude: -122.0587821 Name: Social Sciences 2 Upper Level Drinking Fountains (8) Description: Floor 2: Near room 232. Two drinking fountains with traditional drinking faucet. Floor 3: Near room 332. Two drinking fountains with traditional drinking faucet. Floor 4:",
+  "lat": 37.0018527,
+  "lon": -122.0587821
+ },
+ {
+  "name": "Social Sciences 1 Sensor Filler 1st Floor",
+  "desc": "description: Latitude: 37.0023309 Longitude: -122.0579403 Name: Social Sciences 1 Water Fountains (8) Description: Floor 1: Near restrooms and room 153. Two drinking fountains with traditional drinking faucet and one motion sensor bottle filler.",
+  "lat": 37.0023309,
+  "lon": -122.0579403
+ },
+ {
+  "name": "Social Sciences 1 Gooseneck",
+  "desc": "description: Latitude: 37.002309 Longitude: -122.0582445 Name: Social Sciences 1 Floor 4 (3) Description: Floor 4: Near rooms 430 and 432. Two drinking fountains with traditional drinking faucet and one gooseneck.",
+  "lat": 37.002309,
+  "lon": -122.0582445
+ },
+ {
+  "name": "Thimann East Wing Gooseneck",
+  "desc": "description: Latitude: 36.9980116 Longitude: -122.0617603 Name: Thimann East Wing (3) Description: Floor 1: One drinking fountain with gooseneck.",
+  "lat": 36.9980116,
+  "lon": -122.0617603
+ },
+ {
+  "name": "Hahn Student Services Fountains",
+  "desc": "description: Two fountains are located adjacent to the restrooms on the second floor of the building. Latitude: Longitude: Name: Description: Two fountains are located adjacent to the restrooms on the second floor of the building.",
+  "lat": 36.996111,
+  "lon": -122.0570148
+ },
+ {
+  "name": "Marine Sciences A Wing Stations (4)",
+  "desc": "description: Latitude: 36.9981848 Longitude: -122.0596681 Name: Marine Sciences A Wing Stations (4) Description: Floor 1: Near floor 1 lounge and room A132. One drinking fountain with traditional drinking faucet. Floor 2: Near floor 2 lounge and room A230. One drinking fountain with traditional drin",
+  "lat": 36.9981848,
+  "lon": -122.0596681
+ },
+ {
+  "name": "Thimann Floor 1 West Wing",
+  "desc": "description: Latitude: 36.9980084 Longitude: -122.0624094 Name: Thimann Floor 1 West Wing (3) Description: 2 drinking fountains with traditional drinking faucet and 1 motion sensor bottle filler.",
+  "lat": 36.9980084,
+  "lon": -122.0624094
+ },
+ {
+  "name": "Thimann Floor 2 and 3 West Wing",
+  "desc": "description: Latitude: 36.9982644 Longitude: -122.062439 Name: Thimann Floor 2 and 3 West Wing (2) Description: Floor 2: One drinking fountain with traditional faucet. Floor 3: One drinking fountain with traditional faucet.",
+  "lat": 36.9982644,
+  "lon": -122.062439
+ },
+ {
+  "name": "Rachel Carson Academic Building Fountains",
+  "desc": "description: Latitude: 36.9918288 Longitude: -122.0645347 Name: Traditional Water Fountains on every floor of the Rachel Carson Academy Building Description: There is a traditional water fountain located on the first floor of the Rachel Carson Academy Building. It is located by the restrooms in the ",
+  "lat": 36.9918288,
+  "lon": -122.0645347
+ },
+ {
+  "name": "Science and Engineering Library Sensor Fillers",
+  "desc": "description: Latitude: 36.998971 Longitude: -122.060579 Name: Science and Engineering Library Water Filling Stations (6) Description: Main Floor: Near restrooms. Two drinking fountains with traditional faucet and one motion sensor bottle filler. Upper Level: Near gender neutral restrooms. Two drinki",
+  "lat": 36.998971,
+  "lon": -122.060579
+ },
+ {
+  "name": "Biomedical Sciences Fountains",
+  "desc": "description: Latitude: 36.9997145 Longitude: -122.0609481 Name: Biomedical Sciences Water Stations (8) Description: Floor 1: Near Room 112 (Janitor/Spill Response). Two drinking fountains with traditional drinking faucet. Floor 2: Near Room 212. Two drinking fountains with traditional drinking fauce",
+  "lat": 36.9997145,
+  "lon": -122.0609481
+ },
+ {
+  "name": "Physical Sciences First Floor Sensor Filler",
+  "desc": "description: Latitude: 36.9997787 Longitude: -122.0617631 Name: Physical Sciences Water Sources (10) Description: Floor 1: Near Room 133 (Telecoms). Two drinking fountains with traditional drinking faucet and one motion sensor bottle filler.",
+  "lat": 36.9997787,
+  "lon": -122.0617631
+ },
+ {
+  "name": "Physical Sciences Floor 5 Motion Sensor Bottle Filler",
+  "desc": "description: Latitude: 36.9997373 Longitude: -122.061637 Name: Physical Sciences Floor 5 Motion Sensor Bottle Filler Description: Near Room 506A (Electrical). One motion sensor bottle filler.",
+  "lat": 36.9997373,
+  "lon": -122.061637
+ },
+ {
+  "name": "Water spigot in kitchen sink",
+  "desc": "description: Latitude: 37.0633441 Longitude: -122.0009112 Name: Water spigot in kitchen sink Description: First floor kitchen next to entrance",
+  "lat": 37.0633441,
+  "lon": -122.0009112
+ },
+ {
+  "name": "Bottle-less cooler with plumbing",
+  "desc": "description: Latitude: 37.063297 Longitude: -122.00093 Name: Bottle-less cooler with plumbing Description: In first floor kitchen E",
+  "lat": 37.063297,
+  "lon": -122.00093
+ },
+ {
+  "name": "Water fountains near first floor bathroom",
+  "desc": "description: Latitude: 37.0633511 Longitude: -122.0008447 Name: Water fountains near first floor bathroom Description:",
+  "lat": 37.0633511,
+  "lon": -122.0008447
+ },
+ {
+  "name": "Water bottle faucet in mini kitchen E1",
+  "desc": "description: Latitude: 37.0634155 Longitude: -122.0005543 Name: Water bottle faucet in mini kitchen E1 Description: And E2",
+  "lat": 37.0634155,
+  "lon": -122.0005543
+ },
+ {
+  "name": "Gooseneck in kitchen sink",
+  "desc": "description: Latitude: 37.0637193 Longitude: -122.0002955 Name: Gooseneck in kitchen sink Description:",
+  "lat": 37.0637193,
+  "lon": -122.0002955
+ },
+ {
+  "name": "Gooseneck in mini kitchen F2",
+  "desc": "description: Latitude: 37.0635207 Longitude: -121.9999991 Name: Gooseneck in mini kitchen F2 Description:",
+  "lat": 37.0635207,
+  "lon": -121.9999991
+ },
+ {
+  "name": "Gooseneck in sink mini kitchen E3",
+  "desc": "description: Gooseneck in sink mini kitchen E3 Latitude: 37.063372 Longitude: -122.0009525 Name: Gooseneck in sink mini kitchen E3 Description:",
+  "lat": 37.063372,
+  "lon": -122.0009525
+ },
+ {
+  "name": "Water fountain and sensor filler",
+  "desc": "description: Latitude: 37.0636481 Longitude: -122.0001553 Name: Water fountain and sensor filler Description: First and second floor",
+  "lat": 37.0636481,
+  "lon": -122.0001553
+ },
+ {
+  "name": "F3 water bottle filler by restrooms",
+  "desc": "description: Latitude: 37.0635607 Longitude: -122.0003552 Name: F3 water bottle filler by restrooms Description:",
+  "lat": 37.0635607,
+  "lon": -122.0003552
+ },
+ {
+  "name": "1st Floor Water Fountain and Fill Station near Restroom",
+  "desc": "description: Latitude: 37.3796311 Longitude: -121.976932 Name: 1st Floor Water Fountain and Fill Station near Restroom Description:",
+  "lat": 37.3796311,
+  "lon": -121.976932
+ },
+ {
+  "name": "Water Fountain and Fill Station on 2nd Floor near Restroom",
+  "desc": "description: Latitude: 37.3797488 Longitude: -121.976876 Name: Water Fountain and Fill Station on 2nd Floor near Restroom Description:",
+  "lat": 37.3797488,
+  "lon": -121.976876
+ },
+ {
+  "name": "3rd Floor Water Fountain and Fill Station near Restroom",
+  "desc": "description: Latitude: 37.3797797 Longitude: -121.976939 Name: 3rd Floor Water Fountain and Fill Station near Restroom Description:",
+  "lat": 37.3797797,
+  "lon": -121.976939
+ },
+ {
+  "name": "Coastal Biology Water bottle filler 1st and 2nd floor",
+  "desc": "description: Latitude: 36.9530739 Longitude: -122.0647988 Name: Water bottle filler 1st and 2nd floor Description: There is a water bottle filler by stairway on the first and second floors. There is no fountain on these fillers.",
+  "lat": 36.9530739,
+  "lon": -122.0647988
+ },
+ {
+  "name": "Long Marine Laboratory Fountains",
+  "desc": "description: Latitude: 36.9498481 Longitude: -122.0658307 Name: Water fountains first floor and second floor Description: Located near the stairway on the first and second floors.",
+  "lat": 36.9498481,
+  "lon": -122.0658307
+ },
+ {
+  "name": "Seymour Center Admissions Gooseneck",
+  "desc": "description: Latitude: 36.9491899 Longitude: -122.0647806 Name: Water fountains at admissions. Description: Open 10-5 tues-sun, behind reception desk.",
+  "lat": 36.9491899,
+  "lon": -122.0647806
+ },
+ {
+  "name": "Seymour Center Admin Gooseneck",
+  "desc": "description: Latitude: 36.9491546 Longitude: -122.0650596 Name: Water fountain in Admin building Description: 10-5 tues-Sunday.",
+  "lat": 36.9491546,
+  "lon": -122.0650596
+ },
+ {
+  "name": "Gooseneck in TAPS building",
+  "desc": "description: Latitude: 36.9796546 Longitude: -122.0535449 Name: Gooseneck in TAPS building Description: Located near restrooms, to the left of reception.",
+  "lat": 36.9796546,
+  "lon": -122.0535449
+ },
+ {
+  "name": "Fitness Center Second Floor Sensor Filler",
+  "desc": "description: Latitude: 36.9935489 Longitude: -122.0545617 Name: Fitness Center (Second Floor) Description: There are two fountains (one with a sensor filler) on the 2nd Story of the fitness center. Fountains are behind a corner so may be slightly hard to see.",
+  "lat": 36.9935489,
+  "lon": -122.0545617
+ },
+ {
+  "name": "Kresge Academic Building sensor fillers",
+  "desc": "description: Latitude: 36.9987449 Longitude: -122.0662719 Name: Kresge Academic Building sensor fillers Description: There is a water fountain on each floor of the Kresge academic building, all located by the restrooms. The fountains on the lower two floors are a bit hard to see because they are aro",
+  "lat": 36.9987449,
+  "lon": -122.0662719
+ },
+ {
+  "name": "Natural Sciences 2 East Wing Fountains",
+  "desc": "description: Latitude: 36.998556 Longitude: -122.0602118 Name: (Need gooseneck check) Natural Sciences 2 East Wing Water Stations (3) Description: Approximate Location. Floor 2: Near room 255/261. One drinking fountain with traditional drinking faucet. Floor 3: Near room 255/258. One drinking founta",
+  "lat": 36.998556,
+  "lon": -122.0602118
+ },
+ {
+  "name": "Earth and Marine Science C wing Sensor Fillers 3rd and 5th floors",
+  "desc": "description: Latitude: 36.9979928 Longitude: -122.0596555 Name: Earth and Marine Science Fountains and Sensor Fillers Description: Floor 3: sensor filler located by C389. Floor 5: sensor filler located by C589.",
+  "lat": 36.9979928,
+  "lon": -122.0596555
+ },
+ {
+  "name": "Natural Sciences 2 West Wing Water Fountains",
+  "desc": "description: Latitude: 36.9985701 Longitude: -122.0607724 Name: Natural Sciences 2 West Wing Water Fountains Description: Approximate Location. Floor 2: Near room 289 and restrooms. Two drinking fountains with traditional drinking faucet. . Floor 3: Near room 306/307 and restrooms. Two drinking foun",
+  "lat": 36.9985701,
+  "lon": -122.0607724
+ },
+ {
+  "name": "Earth and Marine Sciences C Wing Fountains",
+  "desc": "description: Latitude: 36.9979979 Longitude: -122.0601147 Name: Earth and Marine Sciences C Wing (4) Description: Floor 2: Near floor 2 restrooms and room C289. One drinking fountain with traditional drinking faucet and gooseneck bottle filler. Floor 3: Near floor 3 restrooms and room C389. One drin",
+  "lat": 36.9979979,
+  "lon": -122.0601147
+ },
+ {
+  "name": "McHenry main goosenecks",
+  "desc": "description: Latitude: 36.9957187 Longitude: -122.0590939 Name: McHenry Gooseneck Fountains Description: Fountains are all functional and located at every bathroom except for the gender neutral bathroom on the ground floor",
+  "lat": 36.9957187,
+  "lon": -122.0590939
+ },
+ {
+  "name": "Kerr Hall Water Fountains",
+  "desc": "description: Latitude: 36.9968531 Longitude: -122.0621162 Name: Kerr Hall Water Fountain Description: Located on ground floor by stairwell and rooms 013A and 54, on first floor next to room 171, on third floor next to room 369, on fourth floor next to room 460.",
+  "lat": 36.9968531,
+  "lon": -122.0621162
+ },
+ {
+  "name": "Kerr Hall room 124-149 Drinking Fountains",
+  "desc": "description: Latitude: 36.9967332 Longitude: -122.0620285 Name: Kerr Hall Drinking Fountains Description: First floor by rooms 124 and 149.",
+  "lat": 36.9967332,
+  "lon": -122.0620285
+ },
+ {
+  "name": "Coastal Biology Water Fountain Second Floor near Elevator",
+  "desc": "description: Latitude: 36.9528236 Longitude: -122.0651502 Name: Water fountain second floor near elevator Description: Located next to elevator entrance and room 207.",
+  "lat": 36.9528236,
+  "lon": -122.0651502
+ },
+ {
+  "name": "Coatal Biology Water fountain first floor near elevator",
+  "desc": "description: Latitude: 36.9528504 Longitude: -122.0650952 Name: Water fountain first floor near elevator Description: Gooseneck and two fountains located next to first floor elevator.",
+  "lat": 36.9528504,
+  "lon": -122.0650952
+ },
+ {
+  "name": "College 9/JRL Recreation Lounge Water Bottle Filler and Fountains",
+  "desc": "description: Latitude: 37.0005957 Longitude: -122.0578275 Name: Recreation Lounge Water Fountains Description: Inside the C9/10 Recreation Lounge near whiteboards.",
+  "lat": 37.0005957,
+  "lon": -122.0578275
+ },
+ {
+  "name": "East Field House water bottle filler",
+  "desc": "description: Water bottle filler located behind front desk and next to pool entrance. Latitude: Longitude: Name: Description:",
+  "lat": 36.9950575,
+  "lon": -122.0539059
+ },
+ {
+  "name": "McHenry Education/Mathematics Fountains (floors 2, 3 and 4)",
+  "desc": "description: Located by the restrooms on floors 2, 3 and 4 of the Education/Mathematics wing, with a set of two fountains on the top floor. Latitude: Longitude: Name: Description:",
+  "lat": 36.9959011,
+  "lon": -122.0594477
+ },
+ {
+  "name": "Crown Library Sensor Filler",
+  "desc": "description: Sensor filler located next to entrance of Crown library. Latitude: Longitude: Name: Description:",
+  "lat": 36.9997724,
+  "lon": -122.0548266
+ },
+ {
+  "name": "Student Union sensor filler",
+  "desc": "description: Located on the first floor inside the student Union lounge. Latitude: Longitude: Name: Description:",
+  "lat": 36.9976598,
+  "lon": -122.0559954
+ },
+ {
+  "name": "Baskin 3rd Floor Gooseneck Filler",
+  "desc": "description: Located next to room 372. Latitude: Longitude: Name: Description:",
+  "lat": 37.000595,
+  "lon": -122.0627894
+ },
+ {
+  "name": "Crown/Merrill Dining Hall Gooseneck",
+  "desc": "description: Latitude: 37.0002702 Longitude: -122.0544196 Name: Push-In and Soda Fountain with Water Tap in the Crown/Merrill Dining Hall Description: There are two water sources in the dinning hall. One is a push-in water fountain to fill up your bottle. The other is a soda machine that also dispen",
+  "lat": 37.0002702,
+  "lon": -122.0544196
+ },
+ {
+  "name": "ARC Center South Entrance Gooseneck",
+  "desc": "description: Latitude: 36.9943236 Longitude: -122.0593551 Name: Gooseneck Water Fountain by the South Entrance of the ARC Center Description: Gooseneck Water Fountain located inside the ARC Center through the South Entrance.",
+  "lat": 36.9943236,
+  "lon": -122.0593551
+ },
+ {
+  "name": "Baskin Engineering Basement Fountain",
+  "desc": "description: Latitude: 37.0003272 Longitude: -122.0634341 Name: Water fountain in basement next to room 46 Description:",
+  "lat": 37.0003272,
+  "lon": -122.0634341
+ },
+ {
+  "name": "Family Student Housing communal water barrel",
+  "desc": "description: There is a water barrel in the Family Student Housing community room that is available for anyone to use Latitude: Longitude: Name: Description:",
+  "lat": 36.9916827,
+  "lon": -122.0685871
+ },
+ {
+  "name": "Humanities and Social Sciences Building Fountains",
+  "desc": "description: Latitude: 36.9984836 Longitude: -122.0548859 Name: Humanities and Social Sciences Building Fountains Description: Two Traditional Water Fountains are located on the right back corner of every floor the Humanities and Social Sciences Building next to the restrooms. There is a gooseneck o",
+  "lat": 36.9984836,
+  "lon": -122.0548859
+ },
+ {
+  "name": "Interdisciplinary Science Building Goosenecks",
+  "desc": "description: Latitude: 36.9986822 Longitude: -122.0596738 Name: ISB Water Stations (10) Description: Approximate Coordinates. Floor 1: Near rooms 142 and 105. Two drinking fountains with traditional drinking faucet and one push in water filler. Floor 2: Near Physics Common Area and rooms 242/246. Tw",
+  "lat": 36.9986822,
+  "lon": -122.0596738
+ },
+ {
+  "name": "Interdisciplinary Science Building Fountains",
+  "desc": "description: Floor 3: Near UC Observatory and Room 342. Two drinking fountains with traditional drinking faucet. Floor 4: Near ENVS Internship Office and 442. Two drinking fountains with traditional drinking faucet. Latitude: Longitude: Name: Description: Floor 3: Near UC Observatory and Room 342. T",
+  "lat": 36.9987074,
+  "lon": -122.0596754
+ },
+ {
+  "name": "Social Sciences 1 Gooseneck 3rd floor",
+  "desc": "description: Floor 3: Near restrooms and room 355. Two drinking fountains with traditional drinking faucet and one push in bottle filler. Latitude: Longitude: Name: Description: Floor 3: Near restrooms and room 355. Two drinking fountains with traditional drinking faucet and one push in bottle fille",
+  "lat": 37.0023695,
+  "lon": -122.0579594
+ },
+ {
+  "name": "Redwood Free Market",
+  "desc": "description: Offers produce and dried goods, as well as water bottle refills. Open Mondays 2-5PM, Tuesdays to Thursdays 9 AM-1 PM and 2-5 PM, Fridays 9 AM-12 PM, Wednesdays 2-5 PM (Graduate Students Only). Hours may change on short notice. Latitude: 36.9915283 Longitude: -122.0643928 Name: Redwood F",
+  "lat": 36.9915283,
+  "lon": -122.0643928
+ },
+ {
+  "name": "Social Sciences 1 Water Fountain 2nd Floor",
+  "desc": "description: Floor 2: Near restrooms and room 255. Two drinking fountains with traditional drinking faucet. Latitude: Longitude: Name: Description: Floor 2: Near restrooms and room 255. Two drinking fountains with traditional drinking faucet.",
+  "lat": 37.002362,
+  "lon": -122.0579808
+ },
+ {
+  "name": "Social Sciences 2 Floor 1 Gooseneck",
+  "desc": "description: Floor 1: Near room 132. Two faucets and a gooseneck. Latitude: Longitude: Name: Description: Floor 1: Near room 132. Two faucets and a gooseneck.",
+  "lat": 37.0018666,
+  "lon": -122.0588017
+ },
+ {
+  "name": "Natural Sciences 2 West Wing First Floor Gooseneck",
+  "desc": "description: Floor 1: Near rooms 105/109. Two drinking fountains with traditional drinking faucet and one gooseneck filler. Latitude: Longitude: Name: Description: Floor 1: Near rooms 105/109. Two drinking fountains with traditional drinking faucet and one gooseneck filler.",
+  "lat": 36.9985776,
+  "lon": -122.0607986
+ },
+ {
+  "name": "Earth and Marine Sciences C Wing Gooseneck",
+  "desc": "description: Floor 2: Near floor 2 restrooms and room C289. One drinking fountain with traditional drinking faucet and gooseneck bottle filler. Latitude: Longitude: Name: Description: Floor 2: Near floor 2 restrooms and room C289. One drinking fountain with traditional drinking faucet and gooseneck ",
+  "lat": 36.9980075,
+  "lon": -122.0600838
+ },
+ {
+  "name": "Engineering 2 Fountains",
+  "desc": "description: Floor 3: Near elevators, restrooms and stairwell. 2 drinking fountains with traditional drinking faucet. Floor 4: Near elevators, restrooms and stairwell. 2 drinking fountains with traditional drinking faucet. Floor 5: Near elevators, restrooms and stairwell. 2 drinking fountains with t",
+  "lat": 37.0008855,
+  "lon": -122.0631694
+ },
+ {
+  "name": "Physical Science Second Floor Gooseneck",
+  "desc": "description: Floor 2: Near Room 233. Two drinking fountains with traditional drinking faucet and one push in bottle filler. Latitude: Longitude: Name: Description: Floor 2: Near Room 233. Two drinking fountains with traditional drinking faucet and one push in bottle filler.",
+  "lat": 36.9998046,
+  "lon": -122.0617658
+ },
+ {
+  "name": "Physical Sciences Upper Floor Fountains",
+  "desc": "description: Floor 3: Near Room 339 (Mass Spectroscopy Lab). Two drinking fountains with traditional drinking faucet. Floor 4: Near Room 439 (Autoclave/Ice Machine). Two drinking fountains with traditional drinking faucet. Latitude: Longitude: Name: Description: Floor 3: Near Room 339 (Mass Spectros",
+  "lat": 36.9998092,
+  "lon": -122.061745
+ },
+ {
+  "name": "Thimman East Wing Fountains",
+  "desc": "description: 3rd floor water fountain Latitude: Longitude: Name: Description:",
+  "lat": 36.9980196,
+  "lon": -122.061743
+ },
+ {
+  "name": "Music Center Fountain Second Floor",
+  "desc": "description: There is one fountain on the second floor of the Music Classroom Building. Latitude: Longitude: Name: Description: There is one fountain on the second floor of the Music Classroom Building.",
+  "lat": 36.9933696,
+  "lon": -122.0599426
+ },
+ {
+  "name": "Earth and Marine Science C wing Gooseneck 2nd floor",
+  "desc": "description: Floor 2: Gooseneck located by C289. Latitude: Longitude: Name: Description: Floor 2: Gooseneck located by C289.",
+  "lat": 36.9980004,
+  "lon": -122.0596064
+ },
+ {
+  "name": "Earth and Marine Science C wing Fountain 4th floor",
+  "desc": "description: Floor 4: fountain located by C489 Latitude: Longitude: Name: Description: Floor 4: fountain located by C489",
+  "lat": 36.9980046,
+  "lon": -122.0595474
+ },
+ {
+  "name": "First Floor Water Bottle Filler",
+  "desc": "description: Latitude: 37.0004833 Longitude: -122.0635037 Name: First Floor Water Bottle Filler Description:",
+  "lat": 37.0004844,
+  "lon": -122.0634983
+ },
+ {
+  "name": "Thimann Labs 2nd Floor Bottle Filler",
+  "desc": "description: Thimann Labs 2nd Floor Bottle Filler Latitude: Longitude: Name: Thimann Labs 2nd Floor Bottle Filler Description:",
+  "lat": 36.9980196,
+  "lon": -122.061743
+ },
+ {
+  "name": "Locker Room Vending Machines",
+  "desc": "description: There are MeFit and Pepsi vending machines located in between the entrances to the basketball and the Raquet Ball Courts in front of the tennis courts. The MeFit machine sells water, energy drinks, sports drinks and tea, while the Pepsi machine sells gatorade, energy drinks, bubly water",
+  "lat": 36.9940724,
+  "lon": -122.0548855
+ },
+ {
+  "name": "Theater Arts vending machines (near entrance 3)",
+  "desc": "description: Latitude: 36.9949462 Longitude: -122.0622615 Name: Theater Arts vending machines (near entrance 3) Description: Both located near theater entrance 3. A Pepsi machine (currently sold out) selling sodas, sports drinks, energy drinks, and purified water, and a MeFit vending machine selling",
+  "lat": 36.9949462,
+  "lon": -122.0622615
+ },
+ {
+  "name": "Vending Machine Outside Oakes Academy Building First Floor",
+  "desc": "description: A vending machine is located on the first floor outside the Oakes Academy Building. The vending machine is located next to the elevators by room 105. It sells soda, sparkling water, energy drinks, sports drinks, and purified water. Latitude: Longitude: Name: Description:",
+  "lat": 36.9897391,
+  "lon": -122.0628077
+ },
+ {
+  "name": "Stevenson Classroom Vending Machine",
+  "desc": "description: Latitude: 36.9971284 Longitude: -122.0521147 Name: Stevenson Classroom Vending Machine Description: MeFit vending machine with chocolate milks, bubble teas, lemonades, fruit juices, sparkling waters, and purified water",
+  "lat": 36.9971284,
+  "lon": -122.0521147
+ },
+ {
+  "name": "Communications Building vending machines",
+  "desc": "description: Located next to loading dock, near room 123. Beverage machine sells sodas, sparkling waters, sports drinks, energy drinks, and purified water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0010106,
+  "lon": -122.0613192
+ },
+ {
+  "name": "Cowell/Stevenson Dinning Hall",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 36.9970374 Longitude: -122.0529731 Name: Cowell/Stevenson Dinning Hall Description: The Cowell/Stevenson Dinning Hall has two water sources, the water tap on the soda machine as well as a push-in fountain next to the soda machine mainly for bot",
+  "lat": 36.9970374,
+  "lon": -122.0529731
+ },
+ {
+  "name": "Baskin Engineering Lounge MeFit vending machine",
+  "desc": "description: Located near Perk Coffee, sells chocolate milk, fruit juices, sparkling water, and lemonade. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.000525,
+  "lon": -122.0629078
+ },
+ {
+  "name": "Natural Sciences / Interdisciplinary Sciences MeFit vending machine",
+  "desc": "description: Was mostly empty but may contain drinks. Located near elevator / East stairs Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9986165,
+  "lon": -122.0600534
+ },
+ {
+  "name": "Music Center Vending Machines",
+  "desc": "description: There are 3 vending machines that sell beverages in the music center on the first floor by the stairwell. The first machine brews different kinds of coffees and teas. The second sells fruit juices, teas, lemonades, and antioxidant brews. The third sells sodas, energy drinks, sports drin",
+  "lat": 36.9933773,
+  "lon": -122.059894
+ },
+ {
+  "name": "Bay Tree Campus Store Vending Machine",
+  "desc": "description: Located inside Bay Tree Campus Store. Currently out of order, but usually sells sparkling waters, fruit juices, and purified water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.997929,
+  "lon": -122.0556558
+ },
+ {
+  "name": "McHenry MeFit Vending Machines",
+  "desc": "description: Located at Southern end of McHenry 2nd floor. Sells sparkling waters, teas, chocolate milks, fruit juices, and purified water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9953202,
+  "lon": -122.0588912
+ },
+ {
+  "name": "Fitness Center vending machine",
+  "desc": "description: There is a MeFit vending machine right next to the gym entrance. It has sparkling waters, lemonades, and fruit juices. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9937101,
+  "lon": -122.054756
+ },
+ {
+  "name": "Cowell Vending Machines",
+  "desc": "description: A MeFit machine and a Pepsi machine (latter empty at time of survey) are in the Cowell hallway, with the MeFit machine serving lemonades, fruit juices, chocolate milk, bubble teas, sparkling waters and canned purified water Address: Locations: Coordinates: Latitude: Longitude: Name: Des",
+  "lat": 36.9972554,
+  "lon": -122.0530438
+ },
+ {
+  "name": "Gift shop drink fridge",
+  "desc": "description: Located next to reception desk. Sells tea, coffee, energy drinks, fruit juice, and lemonade. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9492152,
+  "lon": -122.0647786
+ },
+ {
+  "name": "Vending Machine Mod F 1st Floor",
+  "desc": "description: Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.063485,
+  "lon": -122.0002969
+ },
+ {
+  "name": "Vending Machine on 2nd Floor near Break Room",
+  "desc": "description: Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.3796586,
+  "lon": -121.976873
+ },
+ {
+  "name": "Physical Sciences Building Floor 2 helloGoodness Vending Machine",
+  "desc": "description: Across from room 233.Sells SSB (sports drinks, energy drinks, tea, coffee) and non sweetened beverages (water, tea, juice) Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9997521,
+  "lon": -122.0617669
+ },
+ {
+  "name": "Physical Sciences Perk Coffee Bar",
+  "desc": "description: Sells SSB (vendor made lattes, hot chocolate, soda, energy drinks, sports drinks, tea) and non sugar sweetened beverages (coffee, tea, juice drinks, bottled water products). Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9997532,
+  "lon": -122.0616344
+ },
+ {
+  "name": "Oakes Cafe",
+  "desc": "description: Oakes Cafe sells a variety of drinks like soda, juice, energy drinks, tea, sports drinks, and water. Other beverages are available on the UCSC dining website menu. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9892133,
+  "lon": -122.0632996
+ },
+ {
+  "name": "Drinks Vending Machine Dorm A-L",
+  "desc": "description: The Rachel Carson Dorm building A-L has a drinks vending machine located next to the first floor entrance. The vending machines has sodas, juices, sports drinks and water. This vending machine is not accessible to those outside the college Address: Locations: Coordinates: Latitude: Long",
+  "lat": 36.9910286,
+  "lon": -122.065108
+ },
+ {
+  "name": "Rachel Carson and Oakes Dinning Hall",
+  "desc": "description: The Rachel Carson Dinning Hall has plenty of sugar sweetened drinks options, including a selection of craft sodas not available at other dining halls. There are also the standard juice options available at other dining halls. Address: Locations: Coordinates: Latitude: Longitude: Name: D",
+  "lat": 36.9916359,
+  "lon": -122.0653281
+ },
+ {
+  "name": "ILC Pepsi Vending Machine",
+  "desc": "description: Approximate location. Located in the ILC laundry room. Sells SSB (sodas, sports drinks) and bottled waters. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0030808,
+  "lon": -122.0582716
+ },
+ {
+  "name": "Terra Fresca Coffee Bar",
+  "desc": "description: Second floor of C9/10 Dining Hall. Sells SSB (vendor prepared coffee drinks, sodas, bottled teas, bottled juices, bottled coffees, sports drinks) and non-SSBs (tea, coffee, juices, water) Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0010105,
+  "lon": -122.0576454
+ },
+ {
+  "name": "Terry Freitas Cafe",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 37.0002977 Longitude: -122.0581376 Name: Terry Freitas Cafe Description: Provides coffee, water and hot water for tea. Donation recommended for coffee/tea. 25 cents for hot cups. Free cups for filtered water. Depending on the time of day, it is",
+  "lat": 37.0002977,
+  "lon": -122.0581376
+ },
+ {
+  "name": "Colleges 9/10 Dining Hall",
+  "desc": "description: Serves SSB (sodas, fruit juices) and non-SSB (sparkling and still water, dairy and non dairy drinks) Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0007468,
+  "lon": -122.0577902
+ },
+ {
+  "name": "Social Sciences 1 Vending Machine",
+  "desc": "description: Floor one near room 144. Sells sodas, sparkling water, energy drinks, sports drinks, and bottled waters. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0024853,
+  "lon": -122.058004
+ },
+ {
+  "name": "ARC center vending machine on the first floor in room 116",
+  "desc": "description: 36.99436, -122.05917 The vending machine is located on the east side of the 1st floor of the ARC center in room 116. The machine contains Gatorade, energy drinks, sparkling water, soda, and purified water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9943697,
+  "lon": -122.059178
+ },
+ {
+  "name": "Drinks Vending Machine McHenry Ground Floor",
+  "desc": "description: A drinks vending machine is located on the North-Western corner of the ground floor of McHenry by the elevator and restrooms. The Pepsi Vending machine sells sodas, Diet Pepsi, water, sport and energy drinks. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9958801,
+  "lon": -122.0589345
+ },
+ {
+  "name": "Natural Sciences 2 Pepsi Vending Machine",
+  "desc": "description: Floor 2. Near room 289. Sells sodas, sparkling waters, sports drinks, energy drinks, and purified water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.998514,
+  "lon": -122.0607891
+ },
+ {
+  "name": "Merrill Cultural Center Vending Machine",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 37.0001259 Longitude: -122.0539124 Name: Merrill Cultural Center Vending Machine Description: Located by the bathrooms. Sells fruit juice, sparkling water, lemonade, chocolate milk, and purified water",
+  "lat": 37.0001259,
+  "lon": -122.0539124
+ },
+ {
+  "name": "Slug Stop",
+  "desc": "description: The Slug Stop is located south of the Bay Tree Campus Store, and has a wide range of sweetened beverages for sale, as well as purified water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9977243,
+  "lon": -122.0556449
+ },
+ {
+  "name": "Iveta Cafe",
+  "desc": "description: Iveta Café is located in front of the bay tree bookstore. Iveta sells a variety of drinks including coffees, juices, sodas, energy drinks, sparking water and regular bottled water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9981332,
+  "lon": -122.0558177
+ },
+ {
+  "name": "Stevenson Recreation Vending Drink Machine",
+  "desc": "description: A drinks vending machine is located in the Stevenson Recreation Room. It contains a variety of sugared drinks, like coffee, soda, juice, and even drinking bottled water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9972855,
+  "lon": -122.0524984
+ },
+ {
+  "name": "Stevenson Coffee House",
+  "desc": "description: Stevenson Coffee sells a wide selection of sugar drinks and sparkling water. Additional selections visible on the menus section of the UCSC dining website Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9972938,
+  "lon": -122.0522957
+ },
+ {
+  "name": "Cowell Coffee Shop",
+  "desc": "description: The Cowell Coffee Shop sells specifically coffee only there are no other water or sugar drinks insight. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.997151,
+  "lon": -122.0530393
+ },
+ {
+  "name": "Baskin Engineering Perk Cafe",
+  "desc": "description: Sells SSB (vendor made lattes, hot chocolate, soda, energy drinks, sports drinks, tea) and non sugar sweetened beverages (coffee, tea, juice drinks, bottled water products). Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0005336,
+  "lon": -122.0629884
+ },
+ {
+  "name": "Baskin-Perk Cafe Lounge helloGoodness Vending Machine",
+  "desc": "description: Across from Perk Cafe Lounge on right side of pillar. Sells SSB (sports drinks, tea, coffee) and non sweetened beverages (water, tea, juice) Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0005272,
+  "lon": -122.0628376
+ },
+ {
+  "name": "Baskin-Perk Lounge Aquafina Vending Machine",
+  "desc": "description: Across from Perk Cafe Lounge area. Across from Classroom 165. Sells sodas (diet and regular), iced teas, sweetened coffees, sparkling waters, sports drinks, energy drinks, and purified water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0005294,
+  "lon": -122.0627946
+ },
+ {
+  "name": "Fireside Lounge Pepsi Drinks Vending Machine",
+  "desc": "description: Vending Machine with Pepsi Soda Products, Gatorade, sparkling water, energy drinks and purified water. Located in Fireside Lounge next to Crown/Merrill Dinning Hall. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0001088,
+  "lon": -122.0545246
+ },
+ {
+  "name": "Banana Joe's",
+  "desc": "description: Banana Joe’s (next to the Crown/Merrill Dining Hall, open from 8pm to 11pm) sells a variety of drinks, while at the time of recording they did not sell water, they had sparking water and plenty of sugared beverages. Address: Locations: Coordinates: Latitude: Longitude: Name: Description",
+  "lat": 37.0000206,
+  "lon": -122.0543573
+ },
+ {
+  "name": "Merrill Market",
+  "desc": "description: Market sells prepackaged sodas, teas, energy drinks, sports drinks, fruit juices, coffees, and purified water, as well as various prepared sweetened coffees, smoothies and milkshakes at the counter. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0001273,
+  "lon": -122.0533783
+ },
+ {
+  "name": "Crown/Merrill Dinning Hall",
+  "desc": "description: The Crown/Merrill Dinning Hall has a soda machine that dispenses sugared drinks, energy drinks, as well as, a sugar juice machine and a coffee machine. However, two water stations are located next to them. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0002268,
+  "lon": -122.0544155
+ },
+ {
+  "name": "Science and Engineering Library MeFit vending machines",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 36.9991759 Longitude: -122.0610015 Name: Science and Engineering Library MeFit vending machines Description: Located near the upper floor main stairwell entrance. Sells chocolate milks, lemonades, iced teas, fruit juices, sparkling waters and p",
+  "lat": 36.9991759,
+  "lon": -122.0610015
+ },
+ {
+  "name": "The Village Vending Machine",
+  "desc": "description: Address: The Village Santa Cruz, CA 95064 Locations: Pepsi machine (sells sodas, energy drinks, sparkling water, sports drinks, and purified water)in the Village laundry room. The laundry room is usually locked around midnight. Coordinates: 36.9869397,-122.0549798 Address: The Village S",
+  "lat": 36.9885501,
+  "lon": -122.0547535
+ },
+ {
+  "name": "Vending Machine Hahn Student Services",
+  "desc": "description: There is a MeFit vending machine serving sparkling waters, chocolate milk, fruit juices, and purified water. There is also a Pepsi vending machine serving sodas, sparkling water, energy drinks, sports drinks, and purified water. Both can be found by taking a right turn after passing the",
+  "lat": 36.99608,
+  "lon": -122.057034
+ },
+ {
+  "name": "Kerr Hall Vending Machines",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 36.9968274 Longitude: -122.0620347 Name: Kerr Hall Vending Machines Description: Located on ground floor next to elevator. MeFit machine sells fruit juice, chocolate milk, teas, and lemonades. Pepsi machine sells sodas, sparkling waters, sports",
+  "lat": 36.9968274,
+  "lon": -122.0620347
+ },
+ {
+  "name": "Owl's Nest Cafe",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 36.9986174 Longitude: -122.0664072 Name: Owl's Nest Cafe Description: Located in ground floor of Kresge C dorms. Serves coffees, teas, smoothies, shakes, sodas, probiotic drinks, energy drinks, and purified waters. Also has healthy meals and sn",
+  "lat": 36.9986174,
+  "lon": -122.0664072
+ },
+ {
+  "name": "Westside Research Park Vending Machines",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 36.9558937 Longitude: -122.0585657 Name: Westside Research Park vending machines Description: Two beverage vending machines are present on the first floor of the Westside Research Park behind the reception desk. One machine sells energy drinks,",
+  "lat": 36.9558937,
+  "lon": -122.0585657
+ },
+ {
+  "name": "Earth and Marine Sciences Perk Coffee Bar",
+  "desc": "description: Sells SSB (vendor made lattes, hot chocolate, soda, energy drinks, sports drinks, tea) and non sugar sweetened beverages (coffee, tea, juice drinks, bottled water products). Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9979588,
+  "lon": -122.0599323
+ },
+ {
+  "name": "Drinks Vending Machine in the Laundry Room at the Crown/Merrill Apartments",
+  "desc": "description: Soda Vending Machine inside the laundry room located in the middle of the Crown/Merrill Apartments in front of the community room. Sells Sodas from the Pepsi Product Family, Gatorade, and Water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0016408,
+  "lon": -122.0537938
+ },
+ {
+  "name": "Baskin Engineering 3rd Floor Vending Machines",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 37.0005396 Longitude: -122.0630677 Name: Baskin Engineering 3rd Floor Vending Machines Description: Two vending machines on the third floor of Baskin Engineering, one of which sold sparkling water, lemonade, fruit juices, energy drinks, and pur",
+  "lat": 37.0005396,
+  "lon": -122.0630677
+ },
+ {
+  "name": "Porter Laundry Room Vending Machine",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 36.995569 Longitude: -122.0650029 Name: Porter Laundry Room Vending Machine Description: This vending machine has fruit juices, lemonades, sparkling water and purified water, but was also partially empty, so other sweetened beverages may be sol",
+  "lat": 36.995569,
+  "lon": -122.0650029
+ },
+ {
+  "name": "Vending Machine 1st Floor Mod E",
+  "desc": "description: Hello goodness. Near entrance into Mod E. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 37.0632651,
+  "lon": -122.0009504
+ },
+ {
+  "name": "Vending machine third floor between e and f",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 37.0633882 Longitude: -122.0004846 Name: Vending machine third floor between e and f Description:",
+  "lat": 37.0633882,
+  "lon": -122.0004846
+ },
+ {
+  "name": "El Hajj Malik and Betty Shabazz laundry room vending machines",
+  "desc": "description: Address: Locations: Coordinates: Latitude: 36.989979 Longitude: -122.0637977 Name: El Hajj Malik and Betty Shabazz laundry room vending machines Description: There are two vending machines in the laundry room by the El Hajj Malik and Betty Shabazz buildings. One is out of order, while o",
+  "lat": 36.989979,
+  "lon": -122.0637977
+ },
+ {
+  "name": "Cowell Dorms Parkman House Laundry Room Vending Machine",
+  "desc": "description: Beverage machine located inside Cowell dorm Parkman House laundry room. Machine sells sodas, sports drinks, energy drinks, and sparkling water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9973029,
+  "lon": -122.054596
+ },
+ {
+  "name": "Porter Market",
+  "desc": "description: Sugar sweetened beverages include carbonated soft drinks, Yerba Mate tea, Kombucha, and chocolate milk. Also sells Juices with no added sugars, coffees, and bottled waters. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.994231,
+  "lon": -122.0658446
+ },
+ {
+  "name": "Global Village Cafe",
+  "desc": "description: Global Village Cafe is located on the second floor entrance of McHenry Library. The Cafe sells a variety of sugared drinks, no extra added sugar drink, and water. Address: Locations: Coordinates: Latitude: Longitude: Name: Description:",
+  "lat": 36.9961088,
+  "lon": -122.0592773
+ }
+]
