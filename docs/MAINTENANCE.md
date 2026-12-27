@@ -129,7 +129,7 @@ Every Tuesday `geo.yml` pulls UCSC's public pages and `scripts/geo/watch-pages.m
 
 **Each summer:** update `admin` dates, `meals` prices and `until` in `guides.js`. Past dates hide themselves, and the Slug Points page warns students once `until` has passed.
 
-**Every release:** run `python3 tools/stamp.py 13.0.1 .` with the new number, and set the same number in `sw.js` and `package.json`. A test fails if they differ.
+**Every release:** run `python3 tools/stamp.py 13.0.3 .` with the new number, and set the same number in `sw.js` and `package.json`. A test fails if they differ.
 
 ## After every deploy
 

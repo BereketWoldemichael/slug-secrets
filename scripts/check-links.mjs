@@ -1,4 +1,4 @@
-// Visits every official link in data.js. Writes data/link-report.json for the status page.
+// Visits every official link in data.js. Writes data/link-report.json for the status page. 
 // Only links that fail two runs in a row count as "persistent" and make the run fail (which opens one issue).
 // A link that works is NOT treated as fact-checked: content still needs a human re-check (see status.html).
 import { loadData } from './load-data.mjs';

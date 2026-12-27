@@ -61,10 +61,10 @@
       'Contact the office in charge today. Late by a day is very different from late by a month.',
       'Say what you missed, why, and what you’re asking for. Keep it to four sentences.',
       'Ask: “Is there a petition or a late process for this?”'], [ADV,
-      O('Petitions and forms', 'The official list of undergraduate petitions and which office takes each one.', { url: 'https://registrar.ucsc.edu/navigator/appendix-d/forms-petitions.html' }),
+      O('Student petitions (CCI)', 'Late adds, late drops and grade option changes after the deadline go here. File grade option petitions within one quarter of the class.', { url: 'https://senate.ucsc.edu/committees/cci/cci-student-petitions/' }),
       O('Late withdrawal from a class', 'After the week 6 deadline, you can petition your college for a W for medical, trauma or emergency reasons. Documentation is required.', { url: 'https://advising.ucsc.edu/procedures/withdrawclass.html' }), SUP],
       'If it can’t be fixed, ask what the next best date is and put it in your calendar now. My Day and Deadlines will show the ones we track.',
-      'Hi, I missed the ___ deadline on ___ because ___. Is there a late option or petition? I can send anything you need today.', ['https://registrar.ucsc.edu/navigator/appendix-d/forms-petitions.html', 'https://advising.ucsc.edu/procedures/withdrawclass.html']),
+      'Hi, I missed the ___ deadline on ___ because ___. Is there a late option or petition? I can send anything you need today.', ['https://senate.ucsc.edu/committees/cci/cci-student-petitions/', 'https://advising.ucsc.edu/procedures/withdrawclass.html']),
     S('campus-closure', 'Everyday campus life', 'Campus is closed, or there’s a power outage or storm', [
       'Check your UCSC email and ucsc.edu first. Don’t trust a screenshot.',
       'Check Canvas and email for what your professor wants to do about class.',
