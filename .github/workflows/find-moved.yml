@@ -1,0 +1,18 @@
+name: Find where broken links moved
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: ['scripts/audit/**'] }
+permissions: { contents: write }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/audit/find-moved.mjs
+      - run: |
+          git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/link-candidates.json; git diff --cached --quiet || (git commit -m "Moved-page suggestions" && git pull --rebase -q && git push)
