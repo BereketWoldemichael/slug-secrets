@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-27T19:20:43.750Z",
+ "updated": "2026-12-27T21:15:01.334Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 55,
+  "temp": 60,
   "unit": "F",
-  "short": "Sunny"
+  "short": "Mostly Sunny"
  },
  "today": {
-  "name": "Today",
-  "text": "Mostly sunny. High near 61, with temperatures falling to around 57 in the afternoon. South southeast wind 1 to 6 mph."
+  "name": "This Afternoon",
+  "text": "Mostly sunny. High near 61, with temperatures falling to around 57 in the afternoon. South wind around 2 mph."
  },
  "alerts": [
   {
