@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseMenu } from '../scripts/live/dining.mjs';
+import { parseMenu, isErrorPage, pageDate, parseNotice } from '../scripts/live/dining.mjs';
 import { shape as weather } from '../scripts/live/weather.mjs';
 import { shape as library } from '../scripts/live/library.mjs';
 test('dining: parses meals, items and vegan tags from a real menu page', () => {
@@ -19,3 +19,13 @@ test('library: today’s hours for McHenry and S&E only', () => {
   assert.deepEqual(l.locations.map(x => [x.name, x.today]), [['McHenry Library', '8am – 8pm'], ['Science & Engineering Library', 'Closed']]);
 });
 test('library: an empty response fails loudly instead of showing nothing', () => assert.throws(() => library({ locations: [] })));
+
+test('dining: error pages are failures, not "no menu", and the page date must match', () => {
+  assert.ok(isErrorPage("<html><title>Runtime Error</title>Server Error in '/' Application.</html>"));
+  const ok = readFileSync(new URL('./fixtures/dining_sample.html', import.meta.url), 'utf8');
+  assert.ok(!isErrorPage(ok)); assert.equal(pageDate(ok), '2024-04-05');
+});
+test('dining: reads the official special-hours notice', () => assert.deepEqual(parseNotice('<p>Dining locations will operate special hours during Winter Break, December 11, 2026 – January 3, 2027.</p>'), { name: 'Winter Break', from: '2026-12-11', to: '2027-01-03' }));
+test('no student-facing link uses a session-only menu page', () => {
+  for (const f of ['app.js', 'data.js']) assert.doesNotMatch(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), /shortmenu\.aspx|longmenu\.aspx/, f);
+});

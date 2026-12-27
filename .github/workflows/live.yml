@@ -6,6 +6,7 @@ on:
     - cron: '7 */3 * * *'
     - cron: '23 14,19,0 * * *'
   workflow_dispatch:
+  push: { branches: [main], paths: ['scripts/live/**'] }
 permissions: { contents: write, issues: write }
 concurrency: { group: live-sync, cancel-in-progress: false }
 jobs:

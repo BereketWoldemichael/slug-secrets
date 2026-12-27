@@ -2,6 +2,7 @@ name: Weekly link check
 on:
   schedule: [{ cron: '23 15 * * 1' }]   # Mondays
   workflow_dispatch:
+  push: { branches: [main], paths: ['scripts/check-links.mjs'] }
 permissions: { contents: write, issues: write }
 jobs:
   links:
@@ -12,12 +13,13 @@ jobs:
         with: { node-version: 20 }
       - name: Check every official link
         id: check
+        shell: bash
         run: node scripts/check-links.mjs | tee links-report.txt
         continue-on-error: true
       - name: Save the report for the status page
         run: |
           git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/link-report.json && git commit -m "Link report $(date +%F)" && git push || echo "no change"
+          git add data/link-report.json && git commit -m "Link report $(date +%F)" && git pull --rebase -q && git push || echo "no change"
       - name: Open or update ONE issue, only if links failed two weeks in a row
         if: steps.check.outcome == 'failure'
         env: { GH_TOKEN: '${{ github.token }}' }

@@ -13,7 +13,6 @@ window.SS={
     "locationNum": "40",
     "map_query": "College Nine John R. Lewis Dining Hall, 615 College Nine Rd, Santa Cruz, CA 95064",
     "hours_url": "https://dining.ucsc.edu/locations-hours/nine-jrl/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=40&naFlag=1",
     "kw": "college nine john r lewis jrl c9 c10",
     "hours": [
      {
@@ -125,7 +124,6 @@ window.SS={
     "locationNum": "05",
     "map_query": "Cowell/Stevenson Dining Hall, 520 Cowell-Stevenson Road, Santa Cruz, CA 95064",
     "hours_url": "https://dining.ucsc.edu/locations-hours/cowell-stevenson/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=05&naFlag=1",
     "kw": "cowell stevenson",
     "hours": [
      {
@@ -237,7 +235,6 @@ window.SS={
     "locationNum": "20",
     "map_query": "Crown/Merrill Dining Commons, 630 Crown Rd, Santa Cruz, CA 95064",
     "hours_url": "https://dining.ucsc.edu/locations-hours/crown-merrill/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=20&naFlag=1",
     "kw": "crown merrill",
     "hours": [
      {
@@ -310,7 +307,6 @@ window.SS={
     "locationNum": "25",
     "map_query": "Porter/Kresge Dining Hall, UC Santa Cruz, CA 95064",
     "hours_url": "https://dining.ucsc.edu/locations-hours/porter-kresge/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=25&naFlag=1",
     "kw": "porter kresge",
     "hours": [
      {
@@ -383,7 +379,6 @@ window.SS={
     "locationNum": "30",
     "map_query": "Rachel Carson/Oakes Dining Hall, 6 College Eight Service Rd, Santa Cruz, CA 95064",
     "hours_url": "https://dining.ucsc.edu/locations-hours/rcc-oakes/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=30&naFlag=1",
     "kw": "rachel carson oakes rcc",
     "hours": [
      {
@@ -495,7 +490,6 @@ window.SS={
     "locationNum": "21",
     "map_query": "Banana Joe's, Crown College, UC Santa Cruz",
     "hours_url": "https://dining.ucsc.edu/locations-hours/banana-joes/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=21&naFlag=1",
     "kw": "late night crown snack",
     "hours": [],
     "what": "Café or market"
@@ -507,7 +501,6 @@ window.SS={
     "locationNum": "23",
     "map_query": "Oakes Cafe, Oakes College, UC Santa Cruz",
     "hours_url": "https://dining.ucsc.edu/locations-hours/oakes-cafe/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=23&naFlag=1",
     "kw": "oakes cafe coffee",
     "hours": [],
     "what": "Café or market"
@@ -519,7 +512,6 @@ window.SS={
     "locationNum": "46",
     "map_query": "Global Village Cafe, McHenry Library, UC Santa Cruz",
     "hours_url": "https://dining.ucsc.edu/locations-hours/global-village/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=46&naFlag=1",
     "kw": "mchenry library cafe coffee",
     "hours": [],
     "what": "Café or market"
@@ -531,7 +523,6 @@ window.SS={
     "locationNum": "24",
     "map_query": "Owl's Nest Cafe, UC Santa Cruz",
     "hours_url": "https://dining.ucsc.edu/locations-hours/owls-nest/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=24&naFlag=1",
     "kw": "kresge cafe coffee",
     "hours": [],
     "what": "Café or market"
@@ -543,7 +534,6 @@ window.SS={
     "locationNum": "45",
     "map_query": "University Center, UC Santa Cruz",
     "hours_url": "https://dining.ucsc.edu/locations-hours/ucen-cafe/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=45&naFlag=1",
     "kw": "quarry plaza coffee",
     "hours": [],
     "what": "Café or market"
@@ -555,7 +545,6 @@ window.SS={
     "locationNum": "26",
     "map_query": "Stevenson Coffee House, UC Santa Cruz",
     "hours_url": "https://dining.ucsc.edu/locations-hours/stevenson-coffee/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=26&naFlag=1",
     "kw": "coffee",
     "hours": [],
     "what": "Café or market"
@@ -567,7 +556,6 @@ window.SS={
     "locationNum": "22",
     "map_query": "Perk Coffee Bar Baskin Engineering, UC Santa Cruz",
     "hours_url": "https://dining.ucsc.edu/locations-hours/perk-baskin/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=22&naFlag=1",
     "kw": "coffee baskin science",
     "hours": [],
     "what": "Café or market"
@@ -579,7 +567,6 @@ window.SS={
     "locationNum": "50",
     "map_query": "Porter Market, UC Santa Cruz",
     "hours_url": "https://dining.ucsc.edu/locations-hours/porter-market/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=50&naFlag=1",
     "kw": "market snacks groceries",
     "hours": [],
     "what": "Café or market"
@@ -591,7 +578,6 @@ window.SS={
     "locationNum": "47",
     "map_query": "Merrill Market, UC Santa Cruz",
     "hours_url": "https://dining.ucsc.edu/locations-hours/merrill-market/",
-    "menu_url": "https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=47&naFlag=1",
     "kw": "market snacks groceries",
     "hours": [],
     "what": "Café or market"

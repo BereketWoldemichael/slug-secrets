@@ -230,5 +230,36 @@
     return { intent, results: res.slice(0, (opts && opts.limit) || 40) };
   }
 
-  return { detectIntent, expandTokens, searchDocs, FOOD_WORDS, norm, tokens, editDistance, fuzzyScore, rankBuy, GRADE_POINTS, gpa, finalNeeded, rentSplit, budget, hoursStatus, fmtTime, parseICS, isFreeFood, ymd };
+  /* ---------- v10 campus calendar: Santa Cruz time, UC holidays, breaks ---------- */
+  function laNow(d) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d || new Date()).map(x => [x.type, x.value]));
+    const date = `${p.year}-${p.month}-${p.day}`; return { date, min: (+p.hour % 24) * 60 + +p.minute, dow: dowOf(date) };
+  }
+  const dowOf = iso => new Date(iso + 'T12:00:00Z').getUTCDay();
+  const addDay = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  // The holidays TAPS lists for campus parking. Fixed dates falling on a weekend are also treated as observed on the nearest weekday.
+  function ucHoliday(iso) {
+    const [y, m, d] = iso.split('-').map(Number), w = dowOf(iso);
+    if ((m === 12 && d >= 24) || (m === 1 && d === 1)) return 'December campus closure';
+    if (m === 1 && w === 1 && d >= 15 && d <= 21) return 'Martin Luther King Jr. Day';
+    if (m === 2 && w === 1 && d >= 15 && d <= 21) return 'Presidents’ Day';
+    if (m === 3 && w === 5 && d >= 25) return 'Farmworkers Day';
+    if (m === 5 && w === 1 && d >= 25) return 'Memorial Day';
+    if (m === 9 && w === 1 && d <= 7) return 'Labor Day';
+    if (m === 11 && w === 4 && d >= 22 && d <= 28) return 'Thanksgiving';
+    if (m === 11 && w === 5 && d >= 23 && d <= 29) return 'Day after Thanksgiving';
+    for (const [fm, fd, n] of [[6, 19, 'Juneteenth'], [7, 4, 'Independence Day'], [11, 11, 'Veterans Day']]) {
+      const f = `${y}-${String(fm).padStart(2, '0')}-${String(fd).padStart(2, '0')}`; if (iso === f) return n;
+      const fw = dowOf(f); if ((fw === 6 && iso === addDay(f, -1)) || (fw === 0 && iso === addDay(f, 1))) return n + ' (observed)';
+    }
+    return null;
+  }
+  // Is dining on its regular quarter schedule today? quarters: [{n, start}] with Monday starts, 11 weeks including finals.
+  function campusState(iso, quarters) {
+    const h = ucHoliday(iso); if (h) return { regular: false, kind: 'holiday', why: h };
+    for (const q of quarters || []) { if (iso >= q.start && iso <= addDay(q.start, 74)) return { regular: true, kind: 'quarter', why: q.n }; if (iso < q.start) { const n = q.n.split(' ')[0]; return { regular: false, kind: 'break', why: n === 'Winter' ? 'winter break' : n === 'Spring' ? 'spring break' : 'summer', back: q.start }; } }
+    return { regular: false, kind: 'unknown', why: 'a break between quarters' };
+  }
+
+  return { laNow, dowOf, addDay, ucHoliday, campusState, detectIntent, expandTokens, searchDocs, FOOD_WORDS, norm, tokens, editDistance, fuzzyScore, rankBuy, GRADE_POINTS, gpa, finalNeeded, rentSplit, budget, hoursStatus, fmtTime, parseICS, isFreeFood, ymd };
 });

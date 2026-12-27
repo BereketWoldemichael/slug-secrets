@@ -1,58 +1,72 @@
 [
  {
   "id": "nine-jrl",
-  "locationNum": "40"
+  "locationNum": "40",
+  "locationName": "John R. Lewis & College Nine Dining Hall"
  },
  {
   "id": "cowell-stevenson",
-  "locationNum": "05"
+  "locationNum": "05",
+  "locationName": "Cowell & Stevenson Dining Hall"
  },
  {
   "id": "crown-merrill",
-  "locationNum": "20"
+  "locationNum": "20",
+  "locationName": "Crown & Merrill Dining Hall"
  },
  {
   "id": "porter-kresge",
-  "locationNum": "25"
+  "locationNum": "25",
+  "locationName": "Porter & Kresge Dining Hall"
  },
  {
   "id": "rcc-oakes",
-  "locationNum": "30"
+  "locationNum": "30",
+  "locationName": "Rachel Carson & Oakes Dining Hall"
  },
  {
   "id": "banana-joes",
-  "locationNum": "21"
+  "locationNum": "21",
+  "locationName": "Banana Joe's"
  },
  {
   "id": "oakes-cafe",
-  "locationNum": "23"
+  "locationNum": "23",
+  "locationName": "Oakes Cafe"
  },
  {
   "id": "global-village",
-  "locationNum": "46"
+  "locationNum": "46",
+  "locationName": "Global Village Cafe"
  },
  {
   "id": "owls-nest",
-  "locationNum": "24"
+  "locationNum": "24",
+  "locationName": "Owl's Nest Cafe"
  },
  {
   "id": "ucen-coffee-bar",
-  "locationNum": "45"
+  "locationNum": "45",
+  "locationName": "UCen Coffee Bar"
  },
  {
   "id": "stevenson-coffee",
-  "locationNum": "26"
+  "locationNum": "26",
+  "locationName": "Stevenson Coffee House"
  },
  {
   "id": "perk",
-  "locationNum": "22"
+  "locationNum": "22",
+  "locationName": "Perk Coffee Bar"
  },
  {
   "id": "porter-market",
-  "locationNum": "50"
+  "locationNum": "50",
+  "locationName": "Porter Market"
  },
  {
   "id": "merrill-market",
-  "locationNum": "47"
+  "locationNum": "47",
+  "locationName": "Merrill Market"
  }
 ]

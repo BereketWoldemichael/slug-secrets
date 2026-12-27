@@ -542,7 +542,6 @@ KWS = {'nine-jrl':'college nine john r lewis jrl c9 c10', 'cowell-stevenson':'co
 DINING = dict(menuUrl='https://nutrition.sa.ucsc.edu/', hoursUrl='https://dining.ucsc.edu/locations-hours/', checked='2026-12-27',
   note='Usual quarter hours from each hall’s official page. They may not reflect breaks or special circumstances.',
   locations=[dict(id=l['id'], name=l['name'], type=l.get('type'), locationNum=l['locationNum'], map_query=l['map_query'], hours_url=l['hours_url'],
-    menu_url='https://nutrition.sa.ucsc.edu/shortmenu.aspx?sName=UC+Santa+Cruz+Dining&locationNum=' + l['locationNum'] + '&naFlag=1',
     kw=KWS.get(l['id'],''), hours=HALL_HOURS.get(l['id'], []), what=('Dining hall: all-you-care-to-eat' if l.get('type')=='dining_hall' else 'Café or market')) for l in _dl])
 
 data=dict(dining=DINING,survival=SURV,jobs=JOBS,courses=COURSES,subjects=SUBJECTS,academicSupport=ACAD,directories=DIRS,into=INTS,classLinks=CLASS_LINKS,classAdvice=CLASS_ADVICE,wish=WISH,late=LATE,collections=COLL,perks=PERKS,funding=FUNDING,contacts=CONTACTS,policies=POLICIES,resNeeds=RES_NEEDS,planb=PLANB,templates=TEMPLATES,rules=RULES,ruleAreas=RULE_AREAS,grad=GRADL,gradYears=GRAD_YEARS,advice=ADVICE,stories=STORIES,buy=BUY,lost=LOST,weekly=WEEKLY,hours=HOURS,activities=ACT,interests=INTERESTS,resources=S,clubs=d['CLUBS'],clubCats=d['CCATS'],apps=d['APPS'],deadlines=DL,bucket=BUCKET,classes=CLASSES,colleges=COLLEGES,help=HELP,quarters=QUARTERS,checked='December 2026')

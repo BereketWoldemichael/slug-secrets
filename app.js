@@ -1303,7 +1303,7 @@ function liveDeadlines() { const t = today(); return D.deadlines.filter(e => Dt(
 /* ======================= v9: one search, Food, Live at UCSC ======================= */
 const DINING = D.dining || { locations: [] };
 const LIVE = {};          // feed -> json (loaded from data/live/*.json, built by GitHub Actions)
-const LIVE_MAX_AGE_H = { weather: 4, library: 30, dining: 14, events: 30, alerts: 2, gym: 1 };
+const LIVE_MAX_AGE_H = { weather: 4, library: 30, dining: 26, events: 30, alerts: 2, gym: 1 };
 function loadLive() {
   if (typeof fetch !== 'function') return Promise.resolve();
   const feeds = ['weather', 'library', 'dining', 'alerts', 'gym'];
@@ -1315,12 +1315,45 @@ function agoText(iso) { const m = Math.round((Date.now() - Date.parse(iso)) / 6e
 const liveStamp = f => LIVE[f] ? `<span class="stamp${liveFresh(f) ? '' : ' old'}">${liveFresh(f) ? 'Updated ' : 'Last updated '}${esc(agoText(LIVE[f].updated))}</span>` : '';
 
 /* ---------- menu helpers ---------- */
-const todayStr = () => L.ymd(today());
+const todayStr = () => L.laNow().date; // Santa Cruz date, so a menu is only ever "today’s" on its own day
 function menuToday() { const d = LIVE.dining; if (!d || !liveFresh('dining')) return null; return (d.days || []).find(x => x.date === todayStr()) || null; }
 function diningLoc(id) { return (DINING.locations || []).find(l => l.id === id) || { id, name: id }; }
-function mealHours(locId, meal) { const loc = diningLoc(locId); const dow = today().getDay(); const h = (loc.hours || []).find(x => x.meal.toLowerCase() === String(meal).toLowerCase() && x.days.includes(dow)); return h ? h : null; }
-function openNow(h) { if (!h) return null; const n = new Date(); const m = n.getHours() * 60 + n.getMinutes(); const [oh, om] = h.open.split(':').map(Number), [ch, cm] = h.close.split(':').map(Number); return m >= oh * 60 + om && m < ch * 60 + cm; }
+function mealHours(locId, meal) { const loc = diningLoc(locId); const dow = L.laNow().dow; const h = (loc.hours || []).find(x => x.meal.toLowerCase() === String(meal).toLowerCase() && x.days.includes(dow)); return h ? h : null; }
+function openNow(h) { if (!h) return null; const m = L.laNow().min; const [oh, om] = h.open.split(':').map(Number), [ch, cm] = h.close.split(':').map(Number); return m >= oh * 60 + om && m < ch * 60 + cm; }
 const dirLink = loc => loc.map_query ? `<a class="btn ghost small" href="${esc('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc.map_query))}" target="_blank" rel="noopener">Directions ${ic('ext')}</a>` : '';
+
+const diningState = () => L.campusState(todayStr(), D.quarters);
+const menuFor = id => { const m = menuToday(); return m ? m.locations.find(x => x.id === id && (x.meals || []).length) || null : null; };
+function specialHoursNotice() { const n = LIVE.dining && LIVE.dining.notice; return n && todayStr() >= n.from && todayStr() <= n.to ? n : null; }
+// Plain-language reason there is no menu. Separates "closed or not posted" from "we couldn't load it".
+function menuWhy(id) {
+  const st = diningState(), n = specialHoursNotice(), d = LIVE.dining;
+  const where = id ? diningLoc(id).name : 'UCSC Dining';
+  if (n) return `UCSC Dining is on special hours through ${fmt(Dt(n.to))}, so ${id ? 'this location may be closed' : 'most locations may be closed'} and there’s no menu posted.`;
+  if (st.kind === 'holiday') return `Today is ${st.why}. Dining is often closed or on special hours, and there’s no menu posted.`;
+  if (st.kind === 'break') return `It’s ${st.why}. Dining is closed or on special hours${st.back ? ` until the quarter starts ${fmt(Dt(st.back))}` : ''}, and there’s no menu posted.`;
+  const day = d && (d.days || []).find(x => x.date === todayStr());
+  if (d && liveFresh('dining') && day) { const failed = (day.failed || []).includes(id) || (!id && !day.locations.length && (day.failed || []).length); if (!failed) return `${where} hasn’t posted a menu for today.`; }
+  return 'I couldn’t load today’s official menu, so I won’t guess what’s being served.';
+}
+function foodAltHTML() {
+  const pantry = (D.survival || []).some(s => s.id === 'hungry-midnight-dining-closed'); const brk = !diningState().regular;
+  return `<div class="panel foodalt"><b>Where to get food instead</b><div class="wlist">
+    ${pantry ? `<button type="button" class="wrow" data-to="sos/hungry-midnight-dining-closed"><span class="wk k-free-and-yours">Free</span><span class="hmain"><b>Cantú Center outdoor pantry</b><small>Listed as open 24/7, by Merrill and Crown. What’s stocked varies.</small></span>${ic('chevron')}</button>` : ''}
+    <button type="button" class="wrow" data-to="sos/${brk ? 'food-during-winter-break' : 'find-campus-food-pantry'}"><span class="wk k-free-and-yours">Free</span><span class="hmain"><b>${brk ? 'Food when campus pantries are on break' : 'Campus pantries and their hours'}</b><small>${brk ? 'Second Harvest Food Bank, 211 and more' : 'Redwood Free Market, Cowell Coffee Shop and more'}</small></span>${ic('chevron')}</button>
+    <button type="button" class="wrow" data-to="sos/out-of-food-money-before-aid"><span class="wk k-apply-soon">Help</span><span class="hmain"><b>Out of food money</b><small>Emergency meal swipes and who to call</small></span>${ic('chevron')}</button>
+    <a class="wrow" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('food open now near UC Santa Cruz')}" target="_blank" rel="noopener"><span class="wk k-try-this-week">Paid</span><span class="hmain"><b>Food open now near campus</b><small>Opens Google Maps</small></span>${ic('ext')}</a></div></div>`;
+}
+function openMenu(id) {
+  const l = diningLoc(id), m = menuFor(id); const reg = diningState().regular;
+  const now = reg ? (l.hours || []).find(h => h.days.includes(L.laNow().dow) && openNow(h)) : null;
+  const links = `<div class="row">${l.hours_url ? `<a class="btn ghost small" href="${esc(l.hours_url)}" target="_blank" rel="noopener">Official hours page ${ic('ext')}</a>` : ''}${dirLink(l)}</div>`;
+  openSheet(m ? `<p class="mut small">Menu for ${esc(fmt(Dt(todayStr())))}. Items can run out or change. ${liveStamp('dining')}</p>${reg ? '' : `<p class="note">${esc(menuWhy(id).split(',')[0])}. A posted menu doesn’t mean it’s open, so check hours first.</p>`}
+      ${m.meals.map(x => `<section class="mealsec"><h3>${esc(x.meal)}${now && now.meal.toLowerCase() === x.meal.toLowerCase() ? ' <span class="tag t-free">Usually serving now</span>' : ''}</h3><ul class="menuitems">${x.items.map(i => `<li>${esc(i)}${((x.tags || {})[i] || []).map(t => ` <span class="mtag">${esc(t === 'veggie' ? 'vegetarian' : t)}</span>`).join('')}</li>`).join('')}</ul></section>`).join('')}
+      ${links}<p class="mut small">Allergies? Confirm with dining staff. Diet labels come from UCSC Dining. Source: <a href="${esc(DINING.menuUrl)}" target="_blank" rel="noopener">UCSC menu site</a> (pick your hall there).</p>`
+    : `<div class="buddyline">${buddy(menuWhy(id), 'small')}</div>${links}${foodAltHTML()}`, l.name);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-menu]'); if (b) { e.preventDefault(); openMenu(b.dataset.menu); } });
 
 /* ---------- unified search index ---------- */
 let SEARCH_DOCS = null;
@@ -1365,7 +1398,7 @@ function openDoc(d) {
   if (d.type === 'funding') { openPay(d.doc?.needs?.[0] || ''); return; }
   if (d.type === 'club') { exState.cq = d.id; exState.ccat = 'All'; return go('explore/clubs'); }
   if (d.type === 'jobdept' && d.url) return window.open(d.url, '_blank', 'noopener');
-  if (d.type === 'dining' || d.type === 'menu') return go('food');
+  if (d.type === 'dining') return openMenu(d.id); if (d.type === 'menu') return openMenu(d.loc);
 }
 function rowFor(r, i) {
   const d = r.doc; const sub = d.type === 'menu' ? `${diningLoc(d.loc).name} · ${d.meal}${(() => { const h = mealHours(d.loc, d.meal); return h ? ' · ' + L.fmtTime(h.open) + '–' + L.fmtTime(h.close) : ''; })()}` : d.type === 'course' ? (d.text || '').slice(0, 80) : (d.text || '').slice(0, 90);
@@ -1383,7 +1416,7 @@ function renderSearch(q) {
   b.innerHTML = `<form class="paybox" id="gsForm" role="search" autocomplete="off"><label class="sr" for="gsq">Search Slug Secrets</label><input id="gsq" class="field" type="search" value="${esc(q)}" placeholder="Search anything"><button class="btn gold" type="submit">Search</button></form>
   ${intent.urgent ? `<div class="crisis mini"><b>If you might hurt yourself or someone else, or you’re in danger, reach out now.</b> <a class="btn small" href="tel:+18314592628">${ic('phone')} CAPS 24/7</a> <a class="btn small" href="tel:988">${ic('phone')} 988</a> <a class="btn small" href="tel:911">${ic('phone')} 911</a></div>` : ''}
   ${top ? `<p class="lbl">Best answer</p><div class="best" data-sr="0"><span class="wk ${top.doc.food ? 'k-free-and-yours' : 'k-try-this-week'}">${esc(TYPELBL[top.doc.type])}</span><h2>${esc(top.doc.title)}</h2><p>${esc(top.doc.type === 'menu' ? diningLoc(top.doc.loc).name + ' · ' + top.doc.meal + ' · today' : top.doc.text || '')}</p><span class="fcta">Open ${ic('chevron')}</span></div>` : `<div class="empty2 slim">${slug('slug es-slug')}<p><b>No match yet.</b> Try a simpler word (“food”, “job”, “laptop”), or browse the shortcuts on the home page.</p></div>`}
-  ${foodNoMenu ? `<div class="panel note2"><p><b>${intent.food && !LIVE.dining ? 'Live menus aren’t connected yet,' : liveFresh('dining') ? `“${esc(q)}” isn’t on today’s posted menus,` : 'Today’s menus aren’t available right now,'}</b> so I can’t confirm where it’s served. Check the official menus, or see what’s open:</p><div class="row"><a class="btn small gold" href="${esc(DINING.menuUrl || 'https://nutrition.sa.ucsc.edu/')}" target="_blank" rel="noopener">Official menus ${ic('ext')}</a><button type="button" class="btn ghost small" data-to="food">Food at UCSC</button></div></div>` : ''}
+  ${foodNoMenu ? `<div class="panel note2"><p><b>${menuToday() ? `“${esc(q)}” isn’t on today’s posted menus.` : esc(menuWhy())}</b></p><div class="row"><button type="button" class="btn small gold" data-to="food">Food at UCSC</button><a class="btn ghost small" href="${esc(DINING.hoursUrl)}" target="_blank" rel="noopener">Official hours ${ic('ext')}</a></div></div>${menuToday() ? '' : foodAltHTML()}` : ''}
   ${results.length > 1 ? `<p class="lbl">More results</p><div class="panel wlist">${results.slice(1, 16).map((r, i) => rowFor(r, i + 1)).join('')}</div>` : ''}`;
   $('gsForm').onsubmit = e => { e.preventDefault(); const v = $('gsq').value.trim(); if (v) go('search/' + encodeURIComponent(v)); };
   b.onclick = e => { const x = e.target.closest('[data-sr]'); if (x && lastResults[+x.dataset.sr]) openDoc({ ...lastResults[+x.dataset.sr].doc, doc: lastResults[+x.dataset.sr].doc }); };
@@ -1391,17 +1424,15 @@ function renderSearch(q) {
 
 /* ---------- Food page ---------- */
 function renderFood() {
-  const b = $('exBody'); const mt = menuToday(); const L2 = DINING.locations || [];
-  const rowLoc = l => { const mealsToday = (l.hours || []).filter(h => h.days.includes(today().getDay())); const on = mealsToday.find(h => openNow(h));
-    const menu = mt?.locations.find(x => x.id === l.id);
-    return `<article class="dloc"><div class="sotop"><b>${esc(l.name)}</b>${!inQuarterNow() ? '<span class="tag t-stale">Break: special hours</span>' : mealsToday.length ? `<span class="tag ${on ? 't-free' : 't-cost'}">${on ? 'Usually open now: ' + esc(on.meal) : 'Usually closed now'}</span>` : '<span class="tag t-cost">Check hours</span>'}</div>
-      ${mealsToday.length ? `<p class="small mut">${inQuarterNow() ? 'Usual hours today' : 'Usual quarter hours'}: ${mealsToday.map(h => esc(h.meal) + ' ' + L.fmtTime(h.open) + '–' + L.fmtTime(h.close)).join(' · ')}</p>` : ''}
-      ${menu ? `<details class="howto"><summary>Today’s menu</summary>${menu.meals.map(m => `<p class="lbl">${esc(m.meal)}</p><p class="small">${m.items.slice(0, 40).map(esc).join(', ')}</p>`).join('')}</details>` : ''}
-      <div class="row">${l.menu_url ? `<a class="btn small" href="${esc(l.menu_url)}" target="_blank" rel="noopener">Official menu ${ic('ext')}</a>` : ''}${dirLink(l)}</div></article>`; };
+  const b = $('exBody'); const mt = menuToday(); const L2 = DINING.locations || []; const st = diningState(); const dow = L.laNow().dow;
+  const rowLoc = l => { const mealsToday = (l.hours || []).filter(h => h.days.includes(dow)); const on = mealsToday.find(h => openNow(h)); const menu = menuFor(l.id);
+    return `<article class="dloc"><div class="sotop"><b>${esc(l.name)}</b>${!st.regular ? '<span class="tag t-stale">Special hours or closed</span>' : mealsToday.length ? `<span class="tag ${on ? 't-free' : 't-cost'}">${on ? 'Usually open now: ' + esc(on.meal) : 'Usually closed now'}</span>` : (l.hours || []).length ? '<span class="tag t-cost">Usually closed today</span>' : '<span class="tag t-cost">Check hours</span>'}</div>
+      ${st.regular && mealsToday.length ? `<p class="small mut">Usual hours today: ${mealsToday.map(h => esc(h.meal) + ' ' + L.fmtTime(h.open) + '–' + L.fmtTime(h.close)).join(' · ')}</p>` : ''}
+      <div class="row"><button type="button" class="btn small${menu ? ' gold' : ' ghost'}" data-menu="${esc(l.id)}">${menu ? 'See today’s menu' : 'Menu status'}</button>${l.hours_url ? `<a class="btn ghost small" href="${esc(l.hours_url)}" target="_blank" rel="noopener">Hours ${ic('ext')}</a>` : ''}${dirLink(l)}</div></article>`; };
   b.innerHTML = `<div class="foodhead">${buddy('Hungry? Here’s what’s usually open, today’s menus when they’re posted, and free food if you’re short on money.', 'small')}</div>
   <form class="paybox" id="fdForm" role="search" autocomplete="off"><label class="sr" for="fdq">Search food</label><input id="fdq" class="field" type="search" placeholder="Pizza, burger, vegan, breakfast…"><button class="btn gold" type="submit">Find</button></form>
-  <section class="csec"><h3>Dining halls ${liveStamp('dining')}</h3>${!inQuarterNow() ? `<p class="note"><b>It’s a break between quarters.</b> Dining runs special hours or is closed. <a href="${esc(DINING.hoursUrl)}" target="_blank" rel="noopener">See break hours</a>. Hungry now? The Cantú Center outdoor pantry is listed as open 24/7.</p>` : ''}${mt ? '' : `<p class="mut small">${LIVE.dining ? 'Today’s menus aren’t posted or couldn’t be loaded. Dining is often closed during breaks.' : 'Live menus will appear here once the menu sync is turned on.'} Hours below are the usual quarter schedule. <a href="${esc(DINING.hoursUrl || 'https://dining.ucsc.edu/')}" target="_blank" rel="noopener">Confirm today’s hours</a>.</p>`}
-    <div class="dgrid">${L2.map(rowLoc).join('') || `<p class="mut">See <a href="https://dining.ucsc.edu/" target="_blank" rel="noopener">dining.ucsc.edu</a> for locations and hours.</p>`}</div></section>
+  ${mt && mt.locations.length ? '' : `<p class="note"><b>${esc(menuWhy())}</b> <a href="${esc(DINING.hoursUrl)}" target="_blank" rel="noopener">Check official dining hours</a>.</p>${foodAltHTML()}`}
+  <section class="csec"><h3>Dining locations ${liveStamp('dining')}</h3><div class="dgrid">${L2.map(rowLoc).join('')}</div></section>
   <section class="csec"><h3>Free food</h3><div class="panel wlist">${['hungry-midnight-dining-closed'].filter(id => (D.survival || []).some(s => s.id === id)).map(id => `<button type="button" class="wrow" data-to="sos/${id}"><span class="wk k-apply-soon">24/7</span><span class="hmain"><b>Hungry and dining is closed?</b><small>Cantú Center outdoor pantry and other options</small></span>${ic('chevron')}</button>`).join('')}${['pantries', 'swipes', 'rfm', 'calfresh', 'popup'].filter(i => byId[i]).map(i => `<button type="button" class="wrow" data-show="${i}"><span class="hmain"><b>${esc(byId[i].t)}</b><small>${esc(byId[i].d.slice(0, 90))}</small></span>${ic('chevron')}</button>`).join('')}</div>
     <button type="button" class="linkbtn" data-to="sos">All food help guides →</button></section>`;
   $('fdForm').onsubmit = e => { e.preventDefault(); const v = $('fdq').value.trim(); if (v) go('search/' + encodeURIComponent(v)); };
@@ -1414,8 +1445,8 @@ function liveHTML() {
   const cards = [];
   const W = LIVE.weather; if (W && liveFresh('weather') && W.now) cards.push(`<a class="lcard" href="${esc(W.source || 'https://forecast.weather.gov/')}" target="_blank" rel="noopener"><small>Weather</small><b>${esc(W.now.temp)}°F</b><span>${esc(W.now.short || '')}</span>${liveStamp('weather')}</a>`);
   const Lb = LIVE.library; if (Lb && liveFresh('library') && (Lb.locations || []).length) cards.push(`<a class="lcard" href="${esc(Lb.source || 'https://library.ucsc.edu/hours')}" target="_blank" rel="noopener"><small>Library today</small>${Lb.locations.slice(0, 2).map(l => `<span><b>${esc(l.name.replace(/ Library/, ''))}</b> ${esc(l.today || 'Closed')}</span>`).join('')}${liveStamp('library')}</a>`);
-  const mt = menuToday(); const nOpen = (DINING.locations || []).filter(l => (l.hours || []).some(h => h.days.includes(today().getDay()) && openNow(h))).length;
-  cards.push(`<button type="button" class="lcard" data-to="food"><small>Food</small><b>${mt ? 'Today’s menus' : !inQuarterNow() ? 'Break hours' : (DINING.locations || []).length ? nOpen + ' usually open' : 'Where to eat'}</b><span>${mt ? 'Search any dish' : 'Hours, menus, free food'}</span>${liveStamp('dining')}</button>`);
+  const mt0 = menuToday(); const mt = mt0 && mt0.locations.length ? mt0 : null; const dReg = diningState().regular; const nOpen = (DINING.locations || []).filter(l => (l.hours || []).some(h => h.days.includes(L.laNow().dow) && openNow(h))).length;
+  cards.push(`<button type="button" class="lcard" data-to="food"><small>Food</small><b>${mt ? 'Today’s menus' : !dReg ? 'Special hours' : (DINING.locations || []).length ? nOpen + ' usually open' : 'Where to eat'}</b><span>${mt ? 'Search any dish' : 'Hours, menus, free food'}</span>${liveStamp('dining')}</button>`);
   const G = LIVE.gym; if (G && liveFresh('gym') && G.locations) cards.push(`<a class="lcard" href="${esc(G.source)}" target="_blank" rel="noopener"><small>Gym right now</small>${G.locations.slice(0, 2).map(l => `<span><b>${esc(l.name)}</b> ${esc(l.level)}</span>`).join('')}${liveStamp('gym')}</a>`);
   const tw = thisWeek(); cards.push(`<button type="button" class="lcard" data-to="explore/secrets"><small>This week</small><b>${esc((tw[0] && tw[0].t) || 'Things to do')}</b><span>${tw.length > 1 ? '+' + (tw.length - 1) + ' more this week' : 'Free and cheap ideas'}</span>${events && events.fetchedAt ? `<span class="stamp">Events updated ${esc(agoText(events.fetchedAt))}</span>` : ''}</button>`);
   const Al = LIVE.alerts; const alert = Al && liveFresh('alerts') && (Al.items || [])[0];

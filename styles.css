@@ -717,3 +717,4 @@ ol.num{padding-left:22px}ol.num li{margin:6px 0}
 .dloc p{margin:0}
 .livelinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.livelinks a{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}.livelinks svg{width:13px;height:13px}
 @media(max-width:1400px){.badge-indie{display:none}}
+.foodalt{margin:12px 0;border-left:4px solid var(--gold)}.mealsec h3{margin:16px 0 6px;font-size:17px}.menuitems{list-style:none;margin:0;padding:0;display:grid;gap:4px}.menuitems li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.mtag{font-size:11px;font-weight:700;color:var(--forest);background:var(--forest-bg);border-radius:6px;padding:1px 6px}
