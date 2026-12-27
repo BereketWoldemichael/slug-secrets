@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T18:51:57.960Z",
+ "fetched": "2026-12-27T18:55:46.274Z",
  "found": [
   "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/GA_Classroom_Points_PPDO/FeatureServer/0",
   "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Student_Support/FeatureServer/0",
@@ -57,6 +57,8 @@
    "layer": 0,
    "title": "Transit Stops",
    "n": 41,
+   "edited": "2024-08-27",
+   "desc": "BusStops",
    "file": "BusStops_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/BusStops/FeatureServer/0",
    "fields": [
@@ -71,6 +73,8 @@
    "layer": 1,
    "title": "cafes_restaurants",
    "n": 11,
+   "edited": "2024-09-05",
+   "desc": "cafes_restaurants",
    "file": "Dining_1.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/1",
    "fields": [
@@ -87,6 +91,8 @@
    "layer": 2,
    "title": "dining_halls",
    "n": 5,
+   "edited": "2019-09-09",
+   "desc": "dining_halls",
    "file": "Dining_2.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/2",
    "fields": [
@@ -103,6 +109,8 @@
    "layer": 3,
    "title": "perk_coffee_bars",
    "n": 4,
+   "edited": "2023-07-26",
+   "desc": "perk_coffee_bars",
    "file": "Dining_3.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/3",
    "fields": [
@@ -119,6 +127,8 @@
    "layer": 4,
    "title": "food_trucks",
    "n": 11,
+   "edited": "2023-07-26",
+   "desc": "food_trucks",
    "file": "Dining_4.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Dining/FeatureServer/4",
    "fields": [
@@ -135,6 +145,8 @@
    "layer": 0,
    "title": "colleges",
    "n": 10,
+   "edited": "2026-11-13",
+   "desc": "colleges",
    "file": "colleges_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/colleges/FeatureServer/0",
    "fields": [
@@ -154,6 +166,8 @@
    "layer": 1,
    "title": "recreation",
    "n": 12,
+   "edited": "2024-06-05",
+   "desc": "recreation",
    "file": "recreation_1.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/recreation/FeatureServer/1",
    "fields": [
@@ -166,6 +180,8 @@
    "layer": 0,
    "title": "facilities",
    "n": 522,
+   "edited": "2026-12-10",
+   "desc": "",
    "file": "facilities_public_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/facilities_public/FeatureServer/0",
    "fields": [
@@ -202,6 +218,8 @@
    "layer": 0,
    "title": "EmergencyPhone",
    "n": 43,
+   "edited": "2023-06-13",
+   "desc": "EmergencyPhone",
    "file": "EmergencyPhones_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/EmergencyPhones/FeatureServer/0",
    "fields": [
@@ -214,6 +232,8 @@
    "layer": 0,
    "title": "AEDs",
    "n": 40,
+   "edited": "2026-11-23",
+   "desc": "",
    "file": "AEDs_read_only_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/AEDs_read_only/FeatureServer/0",
    "fields": [
@@ -240,6 +260,8 @@
    "layer": 0,
    "title": "Gender Inclusive Facilities",
    "n": 63,
+   "edited": "2025-12-16",
+   "desc": "",
    "file": "GenderInclusiveRestrooms_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/GenderInclusiveRestrooms/FeatureServer/0",
    "fields": [
@@ -253,6 +275,8 @@
    "layer": 0,
    "title": "bike_parking",
    "n": 224,
+   "edited": "2024-01-17",
+   "desc": "bike_parking",
    "file": "BicycleParking_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/BicycleParking/FeatureServer/0",
    "fields": [
@@ -264,6 +288,8 @@
    "layer": 0,
    "title": "bike_repair_stations",
    "n": 5,
+   "edited": "2019-09-09",
+   "desc": "bike_repair_stations",
    "file": "BicycleRepair_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/BicycleRepair/FeatureServer/0",
    "fields": [
@@ -277,6 +303,8 @@
    "layer": 11,
    "title": "Dock Locations",
    "n": 31,
+   "edited": "2024-10-24",
+   "desc": "",
    "file": "BCycle_locations_11.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/BCycle_locations/FeatureServer/11",
    "fields": [
@@ -296,6 +324,8 @@
    "layer": 16,
    "title": "buildings_with_lactation_rooms",
    "n": 11,
+   "edited": "2025-06-16",
+   "desc": "",
    "file": "buildings_with_lactation_rooms_16.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/buildings_with_lactation_rooms/FeatureServer/16",
    "fields": [
@@ -312,6 +342,8 @@
    "layer": 0,
    "title": "ADA_Medical_Spaces",
    "n": 241,
+   "edited": "2024-10-09",
+   "desc": "",
    "file": "Medical_and_ADA_Spaces_for_Web_Map_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Medical_and_ADA_Spaces_for_Web_Map/FeatureServer/0",
    "fields": [
@@ -336,6 +368,8 @@
    "layer": 0,
    "title": "Parking_Spaces",
    "n": 188,
+   "edited": "2026-11-24",
+   "desc": "",
    "file": "ucsc_ADAparking_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/ucsc_ADAparking/FeatureServer/0",
    "fields": [
@@ -373,6 +407,8 @@
    "layer": 0,
    "title": "water",
    "n": 34,
+   "edited": "2023-05-30",
+   "desc": "",
    "file": "water_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/water/FeatureServer/0",
    "fields": [
@@ -394,6 +430,8 @@
    "layer": 0,
    "title": "EV_Charging_Stations",
    "n": 9,
+   "edited": "2026-05-29",
+   "desc": "",
    "file": "ucsc_evcharginsgtations_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/ucsc_evcharginsgtations/FeatureServer/0",
    "fields": [
@@ -412,6 +450,8 @@
    "layer": 0,
    "title": "classrooms_consolidated_ppdo",
    "n": 87,
+   "edited": "2026-09-16",
+   "desc": "",
    "file": "GA_Classroom_Points_PPDO_0.json",
    "url": "https://services1.arcgis.com/stBH6xTKFN83oDku/arcgis/rest/services/GA_Classroom_Points_PPDO/FeatureServer/0",
    "fields": [
@@ -432,6 +472,8 @@
    "layer": 0,
    "title": "student_support",
    "n": 24,
+   "edited": "2026-04-30",
+   "desc": "student_support",
    "file": "Student_Support_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Student_Support/FeatureServer/0",
    "fields": [
@@ -453,6 +495,8 @@
    "layer": 0,
    "title": "Parking Lots",
    "n": 116,
+   "edited": "2026-12-02",
+   "desc": "ParkingLots_1",
    "file": "Parking_Lots_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/Parking_Lots/FeatureServer/0",
    "fields": [
@@ -481,6 +525,8 @@
    "layer": 0,
    "title": "zones",
    "n": 40,
+   "edited": "2019-02-27",
+   "desc": "",
    "file": "ActiveConstruction_0.json",
    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/ActiveConstruction/FeatureServer/0",
    "fields": [
