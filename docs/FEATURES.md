@@ -1,6 +1,6 @@
-# Feature audit (v11, December 27, 2026)
+# Feature audit (v12, December 27, 2026)
 
-83 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+84 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on mobile" means it loaded, had no script errors and nothing ran off the side of the screen. It was not tested on a physical phone.
 "Taps" counts from the home page. Two-tap features go through **See everything**, which lists all of them.
 
@@ -89,6 +89,7 @@
 | Emergency phones and AEDs | Emergency help (`#map/phone,aed`) | 2 | Yes | Yes | UCSC map data, reviewed Dec 27, 2026 | Low. Weekly data pull; a person reviews changes |
 | I think I got scammed | Emergency help (`#sos/got-scammed`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Only when the weekly page watch opens an issue |
 | About, privacy and what’s new | Student tools and calculators (`#about`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
+| Change the banner scenery | Student tools and calculators (`#me/look`) | 1 | Yes | Yes | Works from the clock; no outside data | None |
 
 ## Discoverability problems found and fixed
 

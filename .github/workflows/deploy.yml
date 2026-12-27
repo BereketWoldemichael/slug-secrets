@@ -10,7 +10,8 @@ on:
     types: [completed]
     branches: [main]
 permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: pages, cancel-in-progress: true }
+# Let a running deploy finish; the newest one waits its turn.
+concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -25,7 +26,7 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url || steps.d2.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -33,4 +34,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: '.' }
       - id: d
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Try once more if GitHub Pages had a hiccup
+        if: steps.d.outcome == 'failure'
+        run: sleep 45
+      - id: d2
+        if: steps.d.outcome == 'failure'
         uses: actions/deploy-pages@v4

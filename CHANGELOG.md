@@ -1,5 +1,12 @@
 # Changelog
 
+## v12.0.0 (Dec 2026, private testing beta): Santa Cruz
+
+- **Look:** hand-drawn redwoods, bay, fog and meadow on the home page, following Santa Cruz time in light and dark mode, with a manual choice in My UCSC. Warm cream light mode, charcoal dark mode, one quiet color per topic.
+- **Easier to use:** help guides open straight to the steps with crisis numbers in a slim row. Details open over the page you're on and the phone's Back button closes them. Every Explore and Money tab has its own title. Scholarships have their own tab. Filters fit on phones and the selected tab stays in view.
+- **Fixed:** two pages showing at once when opening a detail from a newer page, deadlines out of order in spring, the page jumping while it loads, low-contrast labels, screen reader labels on search, overflow on very small phones, "I'm broke" suggesting car repairs.
+- **Upkeep:** deploys no longer cancel each other and retry once, weather refreshes every 2 hours, and tests keep passing after this year's dates pass.
+
 ## v11.0.0 (Dec 2026, private testing beta): Easy to find, easy to ask
 
 - **Everything page**, search bar and Back button on every page, shortcuts you choose, recent pages, related links, an optional 30-second tour and "Show me something I didn't know". All of it comes from one list, `features.js`.

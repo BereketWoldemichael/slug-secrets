@@ -5,6 +5,7 @@ const D = window.SS;
 const CFG = window.SS_CONFIG || {};
 const L = window.SSLib;
 const R = D.resources;
+D.deadlines.sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
 const FT = window.SS_F, SG = window.SS_G; // feature registry and v11 guides
 const byId = Object.fromEntries(R.map(r => [r.id, r]));
 const $ = id => document.getElementById(id);
@@ -27,6 +28,13 @@ const persist = () => { store.set('marks', marks); store.set('saved', saved); st
 
 /* ---------- icons (simple line icons) ---------- */
 const P = {
+  gift: '<rect x="3.500" y="9" width="17" height="11.500" rx="2"/><path d="M12 9v11.500M2.500 9h19M12 9C9 9 6.500 7.800 7 5.500S11 4 12 9c1-5 4.500-5.800 5-3.500S15 9 12 9"/>',
+  camera: '<path d="M4 7.500h3.500L9 5h6l1.500 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.500"/>',
+  bus: '<rect x="4" y="4" width="16" height="13" rx="2.500"/><path d="M4 11.500h16M7.500 17v2.500M16.500 17v2.500M8 14.300h.01M16 14.300h.01"/>',
+  printer: '<path d="M7 8.500V4h10v4.500M7 17H5a2 2 0 0 1-2-2v-4.500a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2"/><path d="M7 13.500h10V20H7z"/>',
+  drop: '<path d="M12 3.500s6 6.600 6 10.700a6 6 0 0 1-12 0C6 10.100 12 3.500 12 3.500z"/>',
+  book: '<path d="M4 5.500A2 2 0 0 1 6 3.500h13.500v14H6a2 2 0 0 0-2 2zM4 19.500a2 2 0 0 0 2 1.500h13.500v-3.500"/>',
+
   home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
   wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2"/>',
@@ -141,12 +149,13 @@ const picks = (n = 6) => R.filter(r => marks[r.id] !== 'knew').map(r => [score(r
 
 /* ---------- card ---------- */
 function typeTag(r) { const t = TYPES[r.$]; return t ? `<span class="tag ${t[1]}">${t[0]}</span>` : ''; }
+const RCAT = { Create: 'make', Study: 'classes', Software: 'tools', 'Get around': 'move', Fitness: 'health', Explore: 'hidden', Career: 'career', 'Food & money': 'food', 'Save on fees': 'free', Health: 'health', Housing: 'home', People: 'people', Community: 'people', Transfer: 'people', Money: 'money', Jobs: 'jobs', Academics: 'classes', Research: 'classes', Fun: 'people', Events: 'people' };
 function card(r) {
   const n = quarterNow(); const hot = n && !n.before && r.k.includes(wkBucket(n.week));
   const sv = savings[r.id];
   return `<article class="card" id="c-${esc(r.id)}" data-id="${esc(r.id)}">
     <button type="button" class="star" data-act="star" aria-pressed="${!!saved[r.id]}" aria-label="Save ${esc(r.t)}">${ic('star')}</button>
-    <div class="tags">${typeTag(r)}<span class="tag">${esc(r.c)}</span>${hot ? '<span class="tag t-now">Good this week</span>' : ''}</div>
+    <div class="tags">${typeTag(r)}<span class="tag" data-c="${RCAT[r.c] || 'tools'}">${esc(r.c)}</span>${hot ? '<span class="tag t-now">Good this week</span>' : ''}</div>
     <h3>${esc(r.t)}</h3>
     <p>${esc(r.d)}</p>${r.uv ? '<span class="tag t-stale">Some details couldn’t be confirmed. Check the official page.</span>' : staleTag(r.ck || '2026-12-01')}${impactStats?.byResource?.[r.id] >= IMPACT_MIN() ? `<p class="helpedn">${impactStats.byResource[r.id].toLocaleString('en-US')} Slugs said this helped</p>` : ''}
     <p class="how"><b>How:</b> ${esc(r.h)}</p>
@@ -190,7 +199,7 @@ document.addEventListener('click', e => { if (e.target.closest('.card[data-id]')
 function flashCard(id) {
   setTimeout(() => { const el = $('c-' + id); if (el) { el.scrollIntoView?.({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1500); } }, 60);
 }
-function openResource(id) { if (!$('onboard').hidden) $('onboard').hidden = true; exState = { ...exState, tab: 'secrets', cat: 'All', q: '', goal: null, who: 'all', type: 'all', hideKnown: false, saved: false }; go('explore/secrets'); flashCard(id); }
+function openResource(id) { if (byId[id]) go('r/' + id); }
 
 /* ---------- smart search ---------- */
 const INTENTS = [
@@ -223,14 +232,17 @@ const clubMatch = q => { const s = q.toLowerCase(); return D.clubs.filter(c => (
 const NAV = [['home', 'Today', 'home'], ['explore', 'Explore', 'compass'], ['money', 'Money', 'wallet'], ['plan', 'Plan', 'calendar'], ['help', 'Help', 'buoy']];
 function navHTML() { return NAV.map(([k, t, i]) => `<a href="#${k}" data-nav="${k}" class="${k === 'help' ? 'help' : ''}">${ic(i)}<span>${t}</span></a>`).join(''); }
 $('topnav').innerHTML = navHTML(); $('bottomnav').innerHTML = navHTML();
-const LEGACY = { '#secrets': 'explore/secrets', '#clubs': 'explore/clubs', '#made': 'explore/apps', '#dates': 'money/dates', '#bucket': 'plan/grad', '#perks': 'money/perks', '#pay': 'money/pay', '#grad': 'plan/grad', '#money/finder': 'money/pay', '#plan/bucket': 'plan/grad', '#colleges': 'explore/colleges', '#classes': 'explore/classes' };
+const LEGACY = { '#secrets': 'explore/secrets', '#clubs': 'explore/clubs', '#made': 'explore/apps', '#dates': 'money/dates', '#bucket': 'plan/grad', '#perks': 'money/perks', '#pay': 'money/pay', '#grad': 'plan/grad', '#plan/bucket': 'plan/grad', '#colleges': 'explore/colleges', '#classes': 'explore/classes' };
+let skipRoute = false, rDepth = 0; // rDepth: how many resource sheets are open over the current page
 function go(h) { if (location.hash !== '#' + h) location.hash = '#' + h; else route(); }
 function route() {
   let h = location.hash; if (LEGACY[h]) { const n = '#' + LEGACY[h]; try { history.replaceState(null, '', n); } catch (e) {} h = n; }
   const [view0, sub, sub2, sub3] = (h.slice(1) || 'home').split('/');
   const view = view0 === 'today' ? 'home' : view0;
-  if (view === 'r' && byId[sub]) { if (document.querySelector('.view:not([hidden])')?.id !== 'v-home' || !$('v-home').innerHTML) { NAV.forEach(([k]) => { $('v-' + k).hidden = k !== 'home'; }); renderHome(); } openSheet(`<div class="grid" style="grid-template-columns:1fr">${card(byId[sub])}</div><p class="mut" style="font-size:14px;margin:12px 0 0">Shared from Slug Secrets. <a href="#explore/secrets" id="shExplore">Explore all ${R.length} secrets</a></p>`, byId[sub].t); return; }
-  if (view === 'about') { if ($('v-home').innerHTML === '') { NAV.forEach(([k]) => { $('v-' + k).hidden = k !== 'home'; }); renderHome(); } openAbout(); chrome('home', h.slice(1)); return; }
+  if (skipRoute) { skipRoute = false; return; }
+  if (view === 'r' && byId[sub]) { if (lastHash === null) { NAV.forEach(([k]) => { $('v-' + k).hidden = k !== 'home'; }); renderHome(); } else rDepth++; openSheet(`<div class="grid" style="grid-template-columns:1fr">${card(byId[sub])}</div><p class="mut" style="font-size:14px;margin:12px 0 0"><a href="#explore/secrets" id="shExplore">See all ${R.length} secrets</a></p>`, byId[sub].t); return; }
+  if (rDepth) { rDepth = 0; const same = (h.slice(1) || 'home') === lastHash; $('onboard').hidden = true; if (same) return; }
+  if (view === 'about') { if (lastHash === null) { NAV.forEach(([k]) => { $('v-' + k).hidden = k !== 'home'; }); renderHome(); } openAbout(); chrome('home', h.slice(1)); return; }
   if (view === 'tool') { planTab = 'tools'; if (sub) toolTab = sub; }
   if (view === 'buy') { exState.tab = 'buy'; }
   if (view === 'c') { exState.tab = 'collections'; collOpen = sub || null; }
@@ -249,7 +261,7 @@ function route() {
   if (v === 'explore') { if (sub && view === 'explore') exState.tab = sub; if (view === 'explore' && sub === 'collections') collOpen = null; if (view === 'explore' && sub === 'classes') { classOpen = null; } if (view === 'explore' && sub === 'into') intoOpen = null; renderExplore(); }
   if (v === 'money') { if (sub) moneyTab = sub; renderMoney(); }
   if (v === 'plan') { if (sub && view !== 'tool') planTab = sub; renderPlan(); }
-  if (v === 'me') renderMe();
+  if (v === 'me') { renderMe(); if (sub === 'look') setTimeout(() => $('look')?.scrollIntoView?.({ block: 'center' }), 60); }
   if (v === 'map' || v === 'parking') openMapView(v, [sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x));
   if (v === 'help') renderHelp(view === 'lost' ? 'lost' : view === 'sos' ? 'survival' : sub);
   if (v === 'more') { MORE.render(view, ...[sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x)); window.scrollTo?.(0, 0); }
@@ -279,7 +291,7 @@ setTimeout(() => { if (CFG.siteUrl) loadOfferings().then(() => { if (offerings &
 /* ---------- header tools ---------- */
 function setTheme(t) { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; store.set('theme', t); $('themeBtn').innerHTML = ic(isDark() ? 'sun' : 'moon'); }
 const isDark = () => (document.documentElement.dataset.theme || (matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-$('themeBtn').addEventListener('click', () => setTheme(isDark() ? 'light' : 'dark'));
+$('themeBtn').addEventListener('click', () => { setTheme(isDark() ? 'light' : 'dark'); paintSky(); });
 setTheme(store.get('theme', null));
 $('profileBtn').innerHTML = ic('user');
 $('profileBtn').addEventListener('click', () => go('me')); $('profileBtn').setAttribute('aria-label', 'My UCSC'); $('profileBtn').title = 'My UCSC';
@@ -361,7 +373,7 @@ function suggestions(q) {
 }
 function attachSuggest(input, onSubmit) {
   const box = document.createElement('div'); box.className = 'suggest'; box.setAttribute('role', 'listbox'); box.id = input.id + '-sug'; box.hidden = true;
-  input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', box.id); input.setAttribute('aria-expanded', 'false');
+  input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-controls', box.id); input.setAttribute('aria-expanded', 'false');
   input.parentElement.appendChild(box);
   let items = [], idx = -1;
   const draw = () => { box.innerHTML = items.map((s, i) => `<button type="button" role="option" id="${box.id}-${i}" aria-selected="${i === idx}" data-i="${i}"><small>${esc(s.kind)}</small><span>${esc(s.t)}</span></button>`).join(''); box.hidden = !items.length; input.setAttribute('aria-expanded', String(!!items.length)); if (idx >= 0) input.setAttribute('aria-activedescendant', `${box.id}-${idx}`); else input.removeAttribute('aria-activedescendant'); };
@@ -426,11 +438,19 @@ const FSHORT = { free: 'Free stuff', food: 'Food', map: 'Map', parking: 'Parking
 let navs = 0, lastHash = null;
 function featureFor(h) { const c = FT.list.filter(f => h === f.go || h.startsWith(f.go + '/')).sort((a, b) => b.go.length - a.go.length)[0]; if (c) return c; const v = h.split('/')[0]; return FT.byId[{ class: 'classes', into: 'into', tool: 'gpa', lost: 'lost', sos: 'sos', say: 'say', c: 'collections', plan: 'quarter', money: 'finder', explore: 'secrets', first: 'first', map: 'map', parking: 'parking', today: null }[v]] || null; }
 function remember(h) { const f = FT.list.find(x => x.go === h); if (!f || f.s || f.c.includes('sos') || f.c.includes('health') || ['about', 'me', 'c-broke', 'pantry', 'everyday', 'first', 'finder'].includes(f.id)) return; store.set('recent', [f.id, ...store.get('recent', []).filter(x => x !== f.id)].slice(0, 6)); }
+// Tabs: keep the chosen one in view. Page header: one icon in the topic's color.
+function dress(f, tries = 0) {
+  const v = document.querySelector('.view:not([hidden])'); if (!v || v.id === 'v-home') return;
+  v.querySelectorAll('.seg,.chips,.scrollchips,.evcats').forEach(s => { const on = s.querySelector('[aria-pressed=true],[aria-current]'); if (on && s.scrollWidth > s.clientWidth && on.offsetLeft - s.offsetLeft + on.offsetWidth > s.clientWidth - 30) s.scrollLeft = Math.max(0, on.offsetLeft - s.offsetLeft - 24); });
+  let lv = 1; v.querySelectorAll('h1,h2,h3,h4').forEach(x => { const n = +x.tagName[1]; if (n > lv + 1) x.setAttribute('aria-level', lv + 1); lv = Math.min(n, lv + 1); });
+  const ph = v.querySelector('.pagehead:not(.mehead)'); if (!ph && tries < 12 && /^v-(map|parking)$/.test(v.id)) setTimeout(() => dress(f, tries + 1), 150); if (ph && f && !ph.querySelector('.phi')) ph.insertAdjacentHTML('afterbegin', `<span class="phi" data-c="${f.c[0]}" aria-hidden="true">${ic(f.i)}</span>`);
+}
 function chrome(v, h) {
   if (lastHash !== null && lastHash !== h) navs++; lastHash = h; remember(h);
   const g = $('gbar'), r = $('rel'); if (!g || !r) return; const home = v === 'home'; g.hidden = home; $('gform').hidden = /^search/.test(h); if (!/^search/.test(h)) $('gq').value = '';
+  const f = /^search/.test(h) ? { i: 'search', c: ['tools'] } : /^all/.test(h) ? { i: 'compass', c: ['hidden'] } : featureFor(h); dress(f);
   if (home || /^(search|all$|all\/)/.test(h)) { r.innerHTML = ''; return; }
-  const f = featureFor(h); const cats = f ? f.c : ['tools']; const seen = new Set([f && f.go, h]);
+  const cats = f ? f.c : ['tools']; const seen = new Set([f && f.go, h]);
   const extra = v === 'help' ? ['r-caps', 'sleep', 'swipes', 'everyday', 'first', 'friends'] : []; const pool = [...extra.map(i => FT.byId[i]), ...cats.flatMap(c => FT.list.filter(x => x.c[0] === c)), ...FT.list.filter(x => cats.some(c => x.c.includes(c)))].filter(x => x && !seen.has(x.go) && seen.add(x.go) && (v === 'help' || !x.s)).slice(0, 4);
   r.innerHTML = pool.length ? `<div class="sechead"><h2>Related</h2><a href="#all">See everything</a></div><div class="panel flist two">${pool.map(MORE.frow).join('')}</div>` : '';
 }
@@ -456,12 +476,16 @@ function tour(i = 0) {
   $('tNext').onclick = () => i < TOUR.length - 1 ? tour(i + 1) : (closeOnboard(), go('all')); $('tSkip').onclick = () => { closeOnboard(); if (!$('v-home').hidden) renderHome(); }; if ($('tTry')) $('tTry').onclick = () => { closeOnboard(); go('search/' + encodeURIComponent(q)); };
 }
 const TRY = ['I’m hungry and everything is closed', 'I need a job ASAP', 'Where can I park Saturday?', 'My laptop broke', 'I don’t have friends', 'I have two hours before class'];
+/* scenery follows Santa Cruz time in light and dark mode, and My UCSC has a switch */
+const skyNow = () => { const pick = store.get('sky', 'auto'); if (pick !== 'auto') return pick; const n = L.laNow(); return window.SSScene.sky(n.min, +n.date.slice(5, 7) - 1); };
+const paintSky = () => { const h = document.querySelector('.hero3'); if (h) h.dataset.sky = skyNow(); };
+setInterval(paintSky, 5 * 60000);
 function renderHome() {
   const pmo = putMeOn(); const t = today();
   const dl = D.deadlines.map(e => ({ ...e, date: Dt(e.d) })).filter(e => e.date >= t).slice(0, 3);
   $('v-home').innerHTML = `
-  <section class="hero3" aria-label="Welcome">
-    ${slug('slug h3-slug', 'Slug Secrets mascot')}
+  <section class="hero3" aria-label="Welcome" data-sky="${skyNow()}">
+    ${window.SSScene.svg(SLUG_INNER)}
     <div class="h3-in"><span class="qstat"><i></i>${esc(quarterLine())}</span>
       <h1>Everything UCSC has for you, <span>in one place.</span></h1>
       <p class="h3-sub">You shouldn’t have to know the right people to know what’s available to you.</p>
@@ -472,13 +496,14 @@ function renderHome() {
   <div class="bigtwo"><a class="btn gold big" href="#all">${ic('compass')} See everything</a><button type="button" class="btn ghost big" id="surBtn">${ic('dice')} Show me something I didn’t know</button></div>
   ${store.get('tour', 0) ? '' : `<div class="tourcard">${slug('slug tour-mini')}<p><b>First time here?</b> Take the 30-second tour.</p><button type="button" class="btn small ghost" id="tourGo">Show me</button><button type="button" class="iconbtn sm" id="tourNo" aria-label="Hide the tour">${ic('x')}</button></div>`}
   <section class="sec tightsec"><div class="sechead"><h2>Your shortcuts</h2><button type="button" class="linkbtn" id="favEdit">Edit</button></div>
-  <nav class="short6" aria-label="Shortcuts">${getFavs().map(id => FT.byId[id]).map(f => `<a class="sc6${f.id === 'help' ? ' sos' : ''}" href="#${esc(f.go)}"><span class="ai">${ic(f.i)}</span><span>${esc(FSHORT[f.id] || f.n)}</span></a>`).join('')}</nav>
+  <nav class="short6" aria-label="Shortcuts">${getFavs().map(id => FT.byId[id]).map(f => `<a class="sc6${f.id === 'help' ? ' sos' : ''}" data-c="${f.c[0]}" href="#${esc(f.go)}"><span class="ai">${ic(f.i)}</span><span>${esc(FSHORT[f.id] || f.n)}</span></a>`).join('')}</nav>
   ${(() => { const rc = store.get('recent', []).map(i => FT.byId[i]).filter(f => f && !getFavs().includes(f.id)).slice(0, 4); return rc.length ? `<div class="recent"><span class="mut">Recent:</span>${rc.map(f => `<a class="chip" href="#${esc(f.go)}">${esc(f.n)}</a>`).join('')}<button type="button" class="linkbtn" id="recClr">Clear</button></div>` : ''; })()}</section>
   <section class="sec" aria-labelledby="liveh"><div class="sechead"><h2 id="liveh">Live at UCSC</h2></div><div id="liveBox">${liveHTML()}</div></section>
   <section class="sec"><div class="sechead"><h2>Put me on</h2><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></div>
-    <div class="panel wlist pmo">${pmo.map(rowHTML).join('')}</div></section>
+    <p class="sub">What I’d tell you if we grabbed coffee this week.</p><div class="panel wlist pmo">${pmo.map(rowHTML).join('')}</div></section>
   <section class="sec"><div class="sechead"><h2>Upcoming deadlines</h2><a href="#money/dates">All dates</a></div>
-    <div class="panel wlist">${dl.map(e => { const d = days(t, e.date); return `<a class="wrow" href="${esc(e.u)}" target="_blank" rel="noopener"><span class="wk ${d <= 14 ? 'k-apply-soon' : 'k-try-this-week'}">${d === 0 ? 'Today' : d + ' days'}</span><span class="hmain"><b>${esc(e.t)}</b><small>${fmt(e.date)}${e.a ? ' · approx.' : ''}</small></span>${ic('ext')}</a>`; }).join('') || '<p class="mut">No dated deadlines in the next few months. <a href="#money/dates">See all dates</a>.</p>'}</div></section>`;
+    <div class="panel wlist">${dl.map(e => { const d = days(t, e.date); return `<a class="wrow" href="${esc(e.u)}" target="_blank" rel="noopener"><span class="wk ${d <= 14 ? 'k-apply-soon' : 'k-try-this-week'}">${d === 0 ? 'Today' : d + ' days'}</span><span class="hmain"><b>${esc(e.t)}</b><small>${fmt(e.date)}${e.a ? ' · approx.' : ''}</small></span>${ic('ext')}</a>`; }).join('') || '<p class="mut">No dated deadlines in the next few months. <a href="#money/dates">See all dates</a>.</p>'}</div></section>
+  <p class="look">Banner scenery: ${{ auto: 'following Santa Cruz time', dawn: 'foggy morning', day: 'daytime', sunset: 'sunset', night: 'night' }[store.get('sky', 'auto')] || 'following Santa Cruz time'}. <a href="#me/look">Change it</a></p>`;
   const v = $('v-home');
   $('homeSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('hq').value.trim(); if (!q) return; if (CODE_RE.test(q)) return go('class/' + codeSlug(q)); go('search/' + encodeURIComponent(q)); });
   attachSuggest($('hq')); $('surBtn').onclick = surprise; $('favEdit').onclick = editFavs;
@@ -547,7 +572,7 @@ function lostHTML(id) {
 let lostOpen = null;
 
 /* ---------- shared helpers ---------- */
-function showResource(id) { const r = byId[id]; if (!r) return; openSheet(`<div class="grid" style="grid-template-columns:1fr">${card(r)}</div>`, r.t); }
+function showResource(id) { if (byId[id]) go('r/' + id); }
 function linkFor(to, label = 'How') {
   if (!to) return '';
   if (to.startsWith('tel:')) return `<a class="btn small" href="${esc(to)}">${ic('phone')} Call</a>`;
@@ -883,7 +908,7 @@ function contactLine(id, ask) {
 function payHTML() {
   const m = payNeeds.length ? payMatches(payNeeds) : null;
   const total = m ? m.now.length + m.apply.length + m.res.length : 0;
-  return `<section class="pay"><h2>Can UCSC pay for this?</h2><p class="mut">Type what you need money for. You’ll get verified grants, aid, loaners and scholarships, and who to ask if none fit.</p>
+  return `<section class="pay">
     <form class="paybox" id="payForm" role="search" autocomplete="off"><label class="sr" for="payq">What do you need money for?</label><input id="payq" class="field" type="search" placeholder="A laptop, rent, a conference, study abroad…" value="${esc(payQ)}"><button class="btn gold" type="submit">Find help</button></form>
     <div class="chips wrapchips" role="group" aria-label="Common needs">${NEEDS.map(([k, t]) => `<button type="button" class="chip" data-need="${k}" aria-pressed="${payNeeds.includes(k)}">${esc(t)}</button>`).join('')}</div>
     ${payQ && !payNeeds.length ? `<p class="mut">I couldn’t match that to a kind of cost yet. Tap the closest one above.</p>` : ''}
@@ -1258,12 +1283,14 @@ function renderMe() {
     <section class="panel mecard"><div class="sechead"><h2>Before you graduate</h2><a href="#plan/grad">Open</a></div><p>${esc((D.gradYears || []).find(y => y[0] === gy)?.[1] || '')}: <b>${gDone}/${gItems.length}</b> done · Bucket list: <b>${D.bucket.filter(x => bucket[x.t]).length}/${D.bucket.length}</b></p>
       ${n && !n.before ? `<p class="mut small">It’s week ${n.week}. ${n.week <= 2 ? 'Good time to find tutoring and join one thing.' : n.week <= 6 ? 'Drop-with-W deadline is week 6. Check in on every class.' : n.week <= 9 ? 'Pass/No Pass switch closes in week 9.' : 'Finals are close. Book a study room early.'}</p>` : ''}</section>
   </div>
+  <section class="panel mecard sec" id="look"><h2>Home banner</h2><p class="mut">The scenery follows Santa Cruz time. Or pick your favorite and it stays.</p><div class="chips wrapx" id="skyPick" role="group" aria-label="Home banner scenery">${[['auto', 'Follow the time'], ['dawn', 'Foggy morning'], ['day', 'Daytime'], ['sunset', 'Sunset'], ['night', 'Night']].map(([k, t]) => `<button type="button" class="chip" data-sky2="${k}" aria-pressed="${store.get('sky', 'auto') === k}">${t}</button>`).join('')}</div></section>
   <section class="panel mecard sec"><h2>Your data</h2><p class="mut">Your goals, classes and progress are stored in this browser only. Clearing your browser data erases them.</p>
     <div class="row"><button type="button" class="btn ghost small" id="meEdit">Edit year and interests</button><button type="button" class="btn ghost small" id="meExport">${ic('copy')} Copy a backup</button><button type="button" class="btn ghost small" id="meImport">Restore a backup</button><button type="button" class="btn ghost small danger" id="meClear">Clear everything</button></div></section>`;
   el.querySelectorAll('[data-goal]').forEach(x => x.onchange = () => { goals[+x.dataset.goal].done = x.checked; persist7(); x.closest('.bi').classList.toggle('done', x.checked); if (x.checked) { x.closest('.bi').classList.add('pop'); toast('Nice. That counts.'); } });
   el.querySelectorAll('[data-goaldel]').forEach(x => x.onclick = () => { goals.splice(+x.dataset.goaldel, 1); persist7(); renderMe(); });
   $('goalForm').onsubmit = e => { e.preventDefault(); const v = $('goalIn').value.trim(); if (!v) return; goals.push({ t: v.slice(0, 120), done: false }); persist7(); renderMe(); };
   $('meAllSaved') && ($('meAllSaved').onclick = () => { exState = { ...exState, tab: 'secrets', saved: true, q: '', goal: null }; go('explore/secrets'); });
+  el.querySelectorAll('[data-sky2]').forEach(b => b.onclick = () => { store.set('sky', b.dataset.sky2); el.querySelectorAll('[data-sky2]').forEach(x => x.setAttribute('aria-pressed', x === b)); toast('Banner updated'); });
   $('meEdit').onclick = () => openOnboard();
   $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
   $('meImport').onclick = () => { const body = openSheet(`<p>Paste a backup you copied from My UCSC. It replaces what’s on this device.</p><label class="sr" for="bkIn">Backup</label><textarea id="bkIn" class="field" rows="6"></textarea><div class="row"><button type="button" class="btn gold" id="bkGo">Restore</button></div>`, 'Restore a backup'); $('bkGo').onclick = () => { try { const j = JSON.parse($('bkIn').value); if (!j.slugSecretsBackup || typeof j.data !== 'object') throw 0; Object.entries(j.data).forEach(([k, v]) => { if (v !== null && /^[a-zA-Z]+$/.test(k)) store.set(k, v); }); toast('Restored. Reloading…'); setTimeout(() => location.reload(), 600); } catch (e) { toast('That doesn’t look like a Slug Secrets backup.'); } }; };
@@ -1338,8 +1365,8 @@ function wireSurvival(root) {
   root.querySelectorAll('[data-scat]').forEach(x => x.onclick = () => { survCat = x.dataset.scat; survOpen = null; redraw(); });
   function redraw() { $('survival').outerHTML = survivalHTML(); wireSurvival($('v-help')); }
   root.querySelector('#survOut').onclick = e => {
-    const s = e.target.closest('[data-surv]'); if (s) { survOpen = s.dataset.surv; try { history.replaceState(null, '', '#sos/' + survOpen); } catch (err) {} redraw(); $('survival')?.scrollIntoView?.({ block: 'start' }); return; }
-    if (e.target.closest('[data-survclose]')) { survOpen = null; try { history.replaceState(null, '', '#help'); } catch (err) {} redraw(); return; }
+    const s = e.target.closest('[data-surv]'); if (s) { go('sos/' + s.dataset.surv); return; }
+    if (e.target.closest('[data-survclose]')) { go('sos'); return; }
     const c = e.target.closest('[data-copysay]'); if (c) copy(c.dataset.copysay, 'Copied');
   };
 }
@@ -1481,7 +1508,7 @@ function rowFor(r, i) {
 let lastResults = [];
 function renderSearch(q0) {
   const sp = CODE_RE.test(q0) ? { q: q0 } : spell(q0), q = sp.q;
-  const b = $('exBody'); const out = L.searchDocs(searchDocs(), q, { limit: 30 }); const intent = out.intent; let results = out.results;
+  const b = $('exBody'); const out = L.searchDocs(searchDocs(), /\bbroke\b/i.test(q) && !/laptop|computer|phone|car|bike|heater|sink|door|window|screen|charger|glasses|tooth|bone|arm|leg/i.test(q) ? q.replace(/\bbroke\b/ig, 'money food') : q, { limit: 30 }); const intent = out.intent; let results = out.results;
   if (CODE_RE.test(q)) { const ALIAS = { PSYCH: 'PSYC', BIO: 'BIOL', CS: 'CSE', COMPSCI: 'CSE', STATS: 'STAT', PHYSICS: 'PHYS', SOC: 'SOCY', HIST: 'HIS', ECO: 'ECON', CHEMISTRY: 'CHEM' }; let code = normCode(q); const dp = code.split(' '); if (!courseBy[code] && ALIAS[dp[0]]) code = ALIAS[dp[0]] + ' ' + dp[1]; const c = courseBy[code]; results = [{ doc: c ? { type: 'course', id: c.code, title: c.code + ' ' + c.title, text: c.desc || '' } : { type: 'action', id: 'cls', title: 'Open the class page for ' + code, text: 'Official info, free help and class groups', go: 'class/' + codeSlug(code) }, score: 999 }, ...results.filter(r => r.doc.id !== code)]; }
   const pi = FINDER && !intent.urgent && !CODE_RE.test(q) ? PARK.placeIntent(q, FINDER) : null; if (pi) results = [{ doc: { type: 'action', id: 'place', ...pi }, score: 998 }, ...results.filter(r => r.doc.go !== pi.go && !(r.doc.id === 'parking' && /^parking/.test(pi.go)))];
   if (intent.selfharm && !(results[0] && results[0].doc.id === 'crisis')) { const cr = searchDocs().find(d => d.id === 'crisis'); results = [{ doc: cr, score: 999 }, ...results.filter(r => r.doc !== cr)]; }
@@ -1525,12 +1552,12 @@ function renderFood() {
 /* ---------- Live at UCSC (home) ---------- */
 function liveHTML() {
   const cards = [];
-  const W = LIVE.weather; if (W && liveFresh('weather') && W.now) cards.push(`<a class="lcard" href="${esc(W.source || 'https://forecast.weather.gov/')}" target="_blank" rel="noopener"><small>Weather</small><b>${esc(W.now.temp)}°F</b><span>${esc(W.now.short || '')}</span>${liveStamp('weather')}</a>`);
-  const Lb = LIVE.library; if (Lb && liveFresh('library') && (Lb.locations || []).length) cards.push(`<a class="lcard" href="${esc(Lb.source || 'https://library.ucsc.edu/hours')}" target="_blank" rel="noopener"><small>Library today</small>${Lb.locations.slice(0, 2).map(l => `<span><b>${esc(l.name.replace(/ Library/, ''))}</b> ${esc(l.today || 'Closed')}</span>`).join('')}${liveStamp('library')}</a>`);
+  const W = LIVE.weather; if (W && liveFresh('weather') && W.now) cards.push(`<a class="lcard" data-c="map" href="${esc(W.source || 'https://forecast.weather.gov/')}" target="_blank" rel="noopener"><small class="lh">${ic('sun')} Weather</small><b>${esc(W.now.temp)}°F</b><span>${esc(W.now.short || '')}</span>${liveStamp('weather')}</a>`);
+  const Lb = LIVE.library; if (Lb && liveFresh('library') && (Lb.locations || []).length) cards.push(`<a class="lcard" data-c="classes" href="${esc(Lb.source || 'https://library.ucsc.edu/hours')}" target="_blank" rel="noopener"><small class="lh">${ic('book')} Library today</small>${Lb.locations.slice(0, 2).map(l => `<span><b>${esc(l.name.replace(/ Library/, ''))}</b> ${esc(l.today || 'Closed')}</span>`).join('')}${liveStamp('library')}</a>`);
   const mt0 = menuToday(); const mt = mt0 && mt0.locations.length ? mt0 : null; const dReg = diningState().regular; const nOpen = (DINING.locations || []).filter(l => (l.hours || []).some(h => h.days.includes(L.laNow().dow) && openNow(h))).length;
-  cards.push(`<button type="button" class="lcard" data-to="food"><small>Food</small><b>${mt ? 'Today’s menus' : !dReg ? 'Special hours' : (DINING.locations || []).length ? nOpen + ' usually open' : 'Where to eat'}</b><span>${mt ? 'Search any dish' : 'Hours, menus, free food'}</span>${liveStamp('dining')}</button>`);
-  const G = LIVE.gym; if (G && liveFresh('gym') && G.locations) cards.push(`<a class="lcard" href="${esc(G.source)}" target="_blank" rel="noopener"><small>Gym right now</small>${G.locations.slice(0, 2).map(l => `<span><b>${esc(l.name)}</b> ${esc(l.level)}</span>`).join('')}${liveStamp('gym')}</a>`);
-  const tw = thisWeek(); cards.push(`<button type="button" class="lcard" data-to="week"><small>This week</small><b>${esc((tw[0] && tw[0].t) || 'Things to do')}</b><span>${tw.length > 1 ? '+' + (tw.length - 1) + ' more this week' : 'Free and cheap ideas'}</span>${events && events.fetchedAt ? `<span class="stamp">Events updated ${esc(agoText(events.fetchedAt))}</span>` : ''}</button>`);
+  cards.push(`<button type="button" class="lcard" data-c="food" data-to="food"><small class="lh">${ic('bowl')} Food</small><b>${mt ? 'Today’s menus' : !dReg ? 'Special hours' : (DINING.locations || []).length ? nOpen + ' usually open' : 'Where to eat'}</b><span>${mt ? 'Search any dish' : 'Hours, menus, free food'}</span>${liveStamp('dining')}</button>`);
+  const G = LIVE.gym; if (G && liveFresh('gym') && G.locations) cards.push(`<a class="lcard" data-c="health" href="${esc(G.source)}" target="_blank" rel="noopener"><small class="lh">${ic('run')} Gym right now</small>${G.locations.slice(0, 2).map(l => `<span><b>${esc(l.name)}</b> ${esc(l.level)}</span>`).join('')}${liveStamp('gym')}</a>`);
+  const tw = thisWeek(); cards.push(`<button type="button" class="lcard" data-c="people" data-to="week"><small class="lh">${ic('calendar')} This week</small><b>${esc((tw[0] && tw[0].t) || 'Things to do')}</b><span>${tw.length > 1 ? '+' + (tw.length - 1) + ' more this week' : 'Free and cheap ideas'}</span>${events && events.fetchedAt ? `<span class="stamp">Events updated ${esc(agoText(events.fetchedAt))}</span>` : ''}</button>`);
   const Al = LIVE.alerts; const alert = Al && liveFresh('alerts') && (Al.items || [])[0];
   const links = [['Gym crowd right now', 'https://campusrec.ucsc.edu/FacilityOccupancy'], ['Book a study room', 'https://calendar.library.ucsc.edu/spaces?lid=16577'], ['Live bus map', 'https://www.cruzmetro.com/map/'], ['Campus shuttles', 'https://transportation.ucsc.edu/buses-shuttles/campus-shuttles/']];
   const W2 = LIVE.weather; const walert = W2 && liveFresh('weather') && (W2.alerts || [])[0];
@@ -1548,8 +1575,10 @@ const EXTABS = [['secrets', 'All secrets'], ['classes', 'Classes'], ['into', 'Ge
 const isMore = t => MORETABS.some(m => m[0] === t);
 function renderExplore() {
   const el = $('v-explore');
-  const solo = exState.tab === 'search' || exState.tab === 'food';
-  el.innerHTML = `${solo ? `<div class="pagehead"><h1>${exState.tab === 'food' ? 'Food at UCSC' : 'Search'}</h1></div>` : `<div class="pagehead"><h1>Explore UCSC</h1><p>${R.length} things I found, checked and linked, every class page, all ${D.clubs.length} clubs and advice from older Slugs.</p></div>`}
+  const solo = exState.tab === 'search' || exState.tab === 'food', T = exState.tab, open = (T === 'into' && intoOpen) || (T === 'collections' && collOpen) || (T === 'classes' && classOpen);
+  const [ht, hd] = { food: ['Food at UCSC', ''], search: ['Search', ''], secrets: ['Everything I found', `${R.length} things UCSC offers that students miss. All checked, all linked.`], classes: ['Class Connect', ''], into: ['Get into something new', ''], clubs: ['Clubs', `All ${D.clubs.length} student organizations and how to join.`], people: ['Find your people', 'Clubs and communities by interest, identity and vibe.'], buy: ['Before you buy', 'Check if UCSC already has it before you pay.'], collections: ['Collections', 'Short lists for real situations.'], colleges: ['Your college', 'What each college offers.'], apps: ['Made by Slugs', 'Built by UCSC students, for UCSC students.'], more: ['More to explore', ''],
+    advice: { rules: ['Unwritten rules', 'What nobody puts in the orientation slides.'], wish: ['Things I wish I knew', 'Advice from older Slugs.'], say: ['What do I say?', ''], late: ['It’s not too late', 'What you can still do, wherever you are.'], forward: ['Pay it forward', 'Share something that helped you.'], stories: ['Student stories', ''], community: ['Community rules', ''] }[advTab] || ['Big sibling advice', ''] }[T] || ['Explore', ''];
+  el.innerHTML = `<div class="pagehead${open ? ' sr' : ''}"><h1>${ht}</h1>${hd ? `<p>${esc(hd)}</p>` : ''}</div>
   <div class="seg${solo ? ' hidden-seg' : ''}" role="group" aria-label="Explore sections">${EXTABS.map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${exState.tab === k || (k === 'more' && isMore(exState.tab)) || (k === 'clubs' && exState.tab === 'people')}">${t}</button>`).join('')}</div>
   <div id="exBody"></div>`;
   el.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; go('explore/' + b.dataset.tab); });
@@ -1558,7 +1587,7 @@ function renderExplore() {
 function renderSecrets() {
   const b = $('exBody');
   b.innerHTML = `<div class="filters">
-    <form class="row" id="sf" role="search"><label class="sr" for="sq">Search</label><input class="field" id="sq" type="search" placeholder="Search in your own words: camera, food, I want to make music…" value="${esc(exState.q)}"><button class="btn" type="submit">${ic('search')}<span>Search</span></button></form>
+    <form class="row" id="sf" role="search"><label class="sr" for="sq">Search</label><input class="field" id="sq" type="search" placeholder="Search in your own words: camera, food, I want to make music…" value="${esc(exState.q)}"><button class="btn gold" type="submit">${ic('search')}<span>Search</span></button></form>
     <div class="row"><label class="sr" for="sw">I am</label><select class="field" id="sw">${WHO.map(([v, t]) => `<option value="${v}"${exState.who === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>
     <label class="sr" for="st">Cost type</label><select class="field" id="st"><option value="all">Any cost</option><option value="freeall"${exState.type === 'freeall' ? ' selected' : ''}>Free or in your fees</option>${Object.entries(TYPES).map(([k, [t]]) => `<option value="${k}"${exState.type === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
     <div class="chips" role="group" aria-label="Category">${['Saved', ...CATS].map(c => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${c === 'Saved' ? exState.saved : !exState.saved && exState.cat === c && !exState.goal && !exState.q}">${c === 'Saved' ? '★ Saved' : esc(c)}</button>`).join('')}</div>
@@ -1649,16 +1678,17 @@ function renderMoney() {
   const el = $('v-money');
   const money = R.filter(r => r.m);
   const tracked = Object.entries(apps).filter(([, v]) => v);
-  if (moneyTab === 'finder') moneyTab = 'pay';
-  el.innerHTML = `<div class="pagehead"><h1>${moneyTab === 'perks' ? 'What your @ucsc.edu unlocks' : moneyTab === 'jobs' ? 'Find a job' : 'Money'}</h1><p>${moneyTab === 'jobs' ? 'On-campus jobs, work-study, internships and research, plus how to get hired. Official links only.' : moneyTab === 'perks' ? 'Free and discounted software, AI tools, streaming, travel and more, each checked against its official page.' : 'Grants, aid, scholarships, paid work and the deadlines that decide them. Nothing you track leaves this device.'}</p></div>
-  <div class="seg" role="group" aria-label="Money sections">${[['perks', 'Your perks'], ['jobs', 'Find a job'], ['pay', 'Pay for it'], ['dates', 'Deadlines']].map(([k, t]) => `<button type="button" data-mt="${k}" aria-pressed="${moneyTab === k}">${t}</button>`).join('')}</div>
+  const find = moneyTab === 'finder';
+  const [mh, mp] = { perks: ['What your @ucsc.edu unlocks', 'Free and discounted software, AI tools, streaming, travel and more, each checked against its official page.'], jobs: ['Find a job', 'On-campus jobs, work-study, internships and research, plus how to get hired. Official links only.'], finder: ['Free money finder', 'Scholarships, grants and paid work. Track what you apply to. It stays on this device.'], dates: ['Deadlines', 'The dates people miss, in order.'] }[moneyTab] || ['Can UCSC pay for this?', 'Type what you need money for. I’ll show grants, aid and loaners that fit, and who to ask if none do.'];
+  el.innerHTML = `<div class="pagehead"><h1>${mh}</h1><p>${mp}</p></div>
+  <div class="seg" role="group" aria-label="Money sections">${[['perks', 'Your perks'], ['jobs', 'Find a job'], ['pay', 'Pay for it'], ['finder', 'Scholarships'], ['dates', 'Deadlines']].map(([k, t]) => `<button type="button" data-mt="${k}" aria-pressed="${moneyTab === k}">${t}</button>`).join('')}</div>
   <div id="mBody"></div>`;
   el.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-mt]'); if (b) go('money/' + b.dataset.mt); });
   if (moneyTab === 'dates') return renderDates();
   if (moneyTab === 'perks') return renderPerks();
   if (moneyTab === 'jobs') return renderJobs();
   const b = $('mBody');
-  b.innerHTML = payHTML() + `<h2 class="browseh">All scholarships, grants and paid work</h2>${tracked.length ? `<div class="panel" style="margin-top:14px"><b>Your tracker:</b> ${STATUS.slice(1).map(([k, t]) => { const n = tracked.filter(([, v]) => v === k).length; return n ? `${n} ${t.toLowerCase()}` : ''; }).filter(Boolean).join(' · ')}</div>` : ''}
+  b.innerHTML = (find ? '' : payHTML() + `<h2 class="browseh">All scholarships, grants and paid work</h2>`) + `${tracked.length ? `<div class="panel" style="margin-top:14px"><b>Your tracker:</b> ${STATUS.slice(1).map(([k, t]) => { const n = tracked.filter(([, v]) => v === k).length; return n ? `${n} ${t.toLowerCase()}` : ''; }).filter(Boolean).join(' · ')}</div>` : ''}
   <div class="filters"><div class="row"><label class="sr" for="mq">Search funding</label><input class="field" id="mq" type="search" placeholder="Search: abroad, research, poetry, emergency…" value="${esc(mState.q)}"><label class="chk"><input type="checkbox" id="mo"${mState.open ? ' checked' : ''}> Open to all students</label></div>
   <div class="chips" role="group" aria-label="Type">${KINDS.map(k => `<button type="button" class="chip" data-k="${esc(k)}" aria-pressed="${mState.kind === k}">${esc(k)}</button>`).join('')}<button type="button" class="chip" data-k="Tracking" aria-pressed="${mState.kind === 'Tracking'}">Tracking</button></div><span class="count" id="mcnt"></span></div>
   <div class="grid" id="mgrid"></div>`;
@@ -1681,7 +1711,7 @@ function renderMoney() {
   $('mo').addEventListener('change', () => { mState.open = $('mo').checked; draw(); });
   b.querySelector('.chips').addEventListener('click', e => { const c = e.target.closest('[data-k]'); if (!c) return; mState.kind = c.dataset.k; b.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === c)); draw(); });
   $('mgrid').addEventListener('change', e => { const s = e.target.closest('[data-app]'); if (!s) return; if (s.value) apps[s.dataset.app] = s.value; else delete apps[s.dataset.app]; persist(); s.classList.toggle('on', !!s.value); toast(s.value ? 'Tracking updated' : 'Stopped tracking'); });
-  draw(); wirePay(b);
+  draw(); if (!find) wirePay(b);
 }
 let showPast = false;
 function renderDates() {
@@ -1805,6 +1835,7 @@ function renderBucket() {
 
 /* ---------- HELP ---------- */
 function renderHelp(open) {
+  const guide = open === 'survival' && survOpen && SURV.some(s => s.id === survOpen) ? survOpen : null; $('v-help').classList.toggle('guide', !!guide);
   $('v-help').innerHTML = `<div class="pagehead"><h1>Help</h1><p>Whatever’s going on, you’re not the first, and there are real people whose job is to help. You don’t need to explain yourself to use any of this.</p></div>
   <div class="crisis sec" style="margin-top:18px"><h2>In danger or crisis right now?</h2>
     <div class="calls"><a class="call" href="tel:911"><b>${ic('phone')} 911</b><small>Immediate danger</small></a><a class="call" href="tel:+18314592628"><b>${ic('phone')} CAPS 24/7</b><small>831-459-2628 · after hours press 3</small></a><a class="call" href="tel:988"><b>${ic('phone')} 988</b><small>Call or text, 24/7</small></a><a class="call" href="sms:741741?&body=HOME"><b>Text HOME to 741741</b><small>Crisis Text Line</small></a></div></div>
@@ -1826,7 +1857,7 @@ function renderHelp(open) {
     const pp = e.target.closest('[data-people]'); if (pp) { const k = pp.dataset.people; if (k) people.sel = new Set([k]); go('explore/people'); return; }
     if (e.target.closest('[data-personalize]')) openOnboard();
   };
-  if (open === 'survival') { setTimeout(() => $(survOpen ? 'survOut' : 'survival')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 50); return; }
+  if (open === 'survival') { if (guide) { window.scrollTo?.(0, 0); return; } setTimeout(() => $('survival')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 50); return; }
   const target = open === 'lost' ? (lostOpen ? 'lostDetail' : 'lost') : open ? 'h-' + open : null;
   if (target) setTimeout(() => $(target)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }), 50);
 }
@@ -1856,7 +1887,7 @@ function openOnboard() {
   m.onclick = e => { if (e.target === m) closeOnboard(); };
 }
 let lastFocus = null;
-function closeOnboard() { $('onboard').hidden = true; if (/^#r\//.test(location.hash)) { try { history.replaceState(null, '', '#home'); } catch (e) {} } (lastFocus && document.contains(lastFocus) ? lastFocus : $('profileBtn')).focus?.(); }
+function closeOnboard() { $('onboard').hidden = true; if (/^#r\//.test(location.hash)) { if (rDepth) { const n = rDepth; rDepth = 0; skipRoute = true; history.go(-n); } else { try { history.replaceState(null, '', '#home'); lastHash = 'home'; } catch (e) {} } } (lastFocus && document.contains(lastFocus) ? lastFocus : $('profileBtn')).focus?.(); }
 function openSheet(html, title) { lastFocus = document.activeElement; const m = $('onboard'); m.innerHTML = `<div class="sheet"><button type="button" class="iconbtn x" id="shClose" aria-label="Close">${ic('x')}</button><h2 id="obTitle">${esc(title || 'Details')}</h2><div id="shBody" style="margin-top:14px">${html}</div></div>`; m.hidden = false; $('shClose').addEventListener('click', closeOnboard); m.onclick = e => { if (e.target === m) closeOnboard(); }; $('shExplore')?.addEventListener('click', closeOnboard); $('shClose').focus(); return $('shBody'); }
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('onboard').hidden) closeOnboard(); });
 
@@ -2035,6 +2066,7 @@ function renderWrapped() {
 
 /* ---------- About, privacy, roadmap ---------- */
 const CHANGELOG = [
+  ['v12 (December 2026)', 'A new look inspired by Santa Cruz: redwoods, fog and the bay on the home page, changing with the time of day. Warmer light mode, charcoal dark mode, and a quiet color for each topic. Help guides now open straight to the steps, details open over the page you’re on, and scholarships have their own tab.'],
   ['v11 (December 2026)', 'An Everything page, a search bar on every page that understands plain questions and typos, shortcuts you choose, and “Show me something I didn’t know.” New tools: Can I make it to class, study spot finder, Slug Points calculator, between-classes ideas, first-time guides, easier ways to make friends, Life Admin with exact dates, and 17 everyday-problem guides. Fixed: student IDs moved to Hahn 190, and Atrium replaced the GET app.'],
   ['v10 · Dec 2026', 'Campus map (buildings, classrooms, water, restrooms, food, pantries, bus stops, AEDs and accessible routes from UCSC’s own map data), Where can I park? for any time, Do I need to move my car? with reminders, dining menus inside the app with clear break and closure messages, and about 110 moved UCSC links fixed.'],
   ['v9 · Dec 2026', 'A simpler home page, one search for everything, a food page, and live weather, library, dining and event data.'],
@@ -2047,7 +2079,7 @@ const CHANGELOG = [
   ['v2 · Dec 2026', 'Rebuilt with five sections, personalization, smart search, Free Money Finder, Build My Quarter, roadmaps, hidden classes, college explorer and step-by-step help.'],
   ['v1 · Dec 2026', 'First version: verified secrets, all clubs, deadlines and a bucket list.']
 ];
-const ROADMAP = [['Live now', ['Everything in the changelog']], ['Next', ['Shareable story-size cards and collections like “Everything free at UCSC”', 'Find Your People filters (beginner-friendly, low commitment…) using only verified club info', 'Study spot finder and dining hub from the library and dining pages', 'Live campus events and free food from the official events calendar feed', 'Public link and installable phone app', 'Student suggestions and corrections, reviewed before they go live']], ['Exploring', ['Official open-hours for dining and libraries, where UCSC publishes them', 'Campus map of verified resource locations', 'Study spot finder built from verified room details']]];
+const ROADMAP = [['Next', ['Fix whatever testers find confusing', 'New academic dates and dining prices each summer', 'Student suggestions and corrections, reviewed before they go live']], ['Would love to add, if UCSC publishes the data', ['Live seat counts and wall outlets for study spots', 'Who’s teaching each class, updated daily']]];
 function openAbout() {
   const fb = CFG.repoUrl ? `<div class="row" style="margin-top:10px"><a class="btn small" href="${esc(issueUrl('suggest-secret.yml', 'Suggest: '))}" target="_blank" rel="noopener">Suggest a secret</a><a class="btn ghost small" href="${esc(issueUrl('report-outdated.yml', 'Outdated: '))}" target="_blank" rel="noopener">Report outdated info</a></div><p class="mut" style="font-size:13px">Submissions are public on GitHub and reviewed before anything changes on the site.</p>` : `<p class="mut">Suggestions and corrections open when the site launches publicly. Every submission will be reviewed before anything changes.</p>`;
   openSheet(`<div class="about">
@@ -2078,5 +2110,6 @@ if (CFG.siteUrl && 'serviceWorker' in navigator && location.href.startsWith(CFG.
 $('gback').innerHTML = ic('chevron') + '<span>Back</span>'; $('gback').onclick = goBack; $('gall').innerHTML = ic('compass') + '<span>Everything</span>';
 $('gform').onsubmit = e => { e.preventDefault(); const q = $('gq').value.trim(); if (q) CODE_RE.test(q) ? go('class/' + codeSlug(q)) : runSearch(q); }; attachSuggest($('gq'));
 addEventListener('keydown', e => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') && $('onboard').hidden) { e.preventDefault(); ($('gbar').hidden ? $('hq') : $('gform').hidden ? $('gsq') : $('gq'))?.focus(); } });
+document.querySelector('.foot').insertAdjacentHTML('beforebegin', window.SSScene.ridge());
 route();
 })();

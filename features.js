@@ -4,17 +4,17 @@
    id, n name, d one-line explanation, i icon, c category ids, go route, k extra search words, s 1 = sensitive (never kept in recents) */
 (() => {
   const cats = [
-    ['free', 'Free stuff and student discounts', 'coin'], ['food', 'Food and dining', 'bowl'], ['money', 'Money and financial help', 'money'], ['jobs', 'Jobs and internships', 'brief'],
-    ['classes', 'Academics and classes', 'cap'], ['move', 'Transportation and parking', 'car'], ['map', 'Campus map and places', 'pin'], ['people', 'Friends and community', 'people'],
+    ['free', 'Free stuff and student discounts', 'gift'], ['food', 'Food and dining', 'bowl'], ['money', 'Money and financial help', 'money'], ['jobs', 'Jobs and internships', 'brief'],
+    ['classes', 'Academics and classes', 'book'], ['move', 'Transportation and parking', 'car'], ['map', 'Campus map and places', 'pin'], ['people', 'Friends and community', 'people'],
     ['health', 'Health and personal support', 'buoy'], ['home', 'Housing and everyday life', 'house'], ['make', 'Creativity and hobbies', 'music'], ['career', 'Career and professional growth', 'star'],
     ['tools', 'Student tools and calculators', 'calc'], ['hidden', 'Hidden opportunities', 'compass'], ['sos', 'Emergency help', 'phone']
   ];
   const F = (id, n, d, i, c, go, k = '', s = 0) => ({ id, n, d, i, c: c.split(' '), go, k, s });
   const list = [
     F('secrets', 'All secrets', 'Every free service, perk and program we found, with filters.', 'compass', 'hidden free', 'explore/secrets', 'everything resources list directory browse'),
-    F('free', 'Everything free', 'Free, or already paid for by your fees.', 'coin', 'free', 'c/free', 'free stuff no cost'),
-    F('perks', 'What your @ucsc.edu unlocks', 'Free and discounted software, streaming and more with your student email.', 'wallet', 'free tools', 'money/perks', 'student email discount spotify adobe github amazon apple benefits'),
-    F('buy', 'Before You Buy', 'Check if UCSC already has it free before you pay.', 'coin', 'free money', 'explore/buy', 'buy purchase borrow instead rent save'),
+    F('free', 'Everything free', 'Free, or already paid for by your fees.', 'gift', 'free', 'c/free', 'free stuff no cost'),
+    F('perks', 'What your @ucsc.edu unlocks', 'Free and discounted software, streaming and more with your student email.', 'gift', 'free tools', 'money/perks', 'student email discount spotify adobe github amazon apple benefits'),
+    F('buy', 'Before You Buy', 'Check if UCSC already has it free before you pay.', 'wallet', 'free money', 'explore/buy', 'buy purchase borrow instead rent save'),
     F('collections', 'Collections', 'Shareable lists, like your first 30 days or living on a budget.', 'star', 'free hidden', 'explore/collections', 'lists guides freshman'),
     F('c-email', 'Student email benefits', 'The best things to claim with your UCSC email.', 'wallet', 'free', 'c/email', 'student email perks'),
     F('c-freshman', 'Your first 30 days', 'What to set up first when you’re new.', 'flag', 'free hidden', 'c/freshman', 'new student frosh start'),
@@ -30,21 +30,21 @@
     F('jobs', 'Find a campus job', 'Who hires students, how to apply and what to say.', 'brief', 'jobs money', 'money/jobs', 'job work hiring work-study handshake paid'),
     F('r-cuip', 'Paid campus internships', 'CUIP: a paid internship on campus.', 'brief', 'jobs career', 'r/cuip', 'internship cuip paid'),
     F('r-urdb', 'Find a research spot', 'Search open undergraduate research positions.', 'search', 'jobs classes career hidden', 'r/urdb', 'research lab position'),
-    F('classes', 'Class Connect', 'A page for every class: free help, textbooks and study groups.', 'cap', 'classes', 'explore/classes', 'class course study group discord professor catalog'),
-    F('spots', 'Find my perfect study spot', 'Filter by quiet, whiteboards, computers, late night and more.', 'search', 'classes map tools', 'spots', 'study space room library quiet outlet computer lab lounge'),
+    F('classes', 'Class Connect', 'A page for every class: free help, textbooks and study groups.', 'book', 'classes', 'explore/classes', 'class course study group discord professor catalog'),
+    F('spots', 'Find my perfect study spot', 'Filter by quiet, whiteboards, computers, late night and more.', 'book', 'classes map tools', 'spots', 'study space room library quiet outlet computer lab lounge'),
     F('tutoring', 'Free tutoring', 'Tutors, study halls and coaching through LSS.', 'cap', 'classes', 'r/lss', 'tutor lss help class'),
     F('rules', 'Rules worth knowing', 'Official policies and student advice in plain words.', 'info', 'classes hidden', 'rules', 'policy rule pass no pass withdraw repeat'),
     F('admin', 'UCSC Life Admin', 'Enrollment, aid, bills, waivers and graduating, with exact dates.', 'calendar', 'classes money home', 'admin', 'enrollment registration financial aid insurance waiver graduation deadline paperwork'),
     F('parking', 'Where can I park?', 'Free, paid and permit lots for any time.', 'car', 'move', 'parking', 'park car lot permit saturday free'),
     F('move', 'When do I move my car?', 'Pick a lot and see when its rules change.', 'clock', 'move tools', 'parking/move', 'move car ticket overnight'),
     F('walk', 'Can I make it to class?', 'Walking time between two rooms, with hills and stairs.', 'run', 'move classes map tools', 'walk', 'walk time between classes route distance minutes late'),
-    F('bus', 'Bus stops', 'Campus shuttle and Metro stops on the map.', 'car', 'move map', 'map/bus', 'bus metro shuttle loop stop'),
+    F('bus', 'Bus stops', 'Campus shuttle and Metro stops on the map.', 'bus', 'move map', 'map/bus', 'bus metro shuttle loop stop'),
     F('r-saferide', 'Safe Ride', 'Free rides across campus at night.', 'moon', 'move health', 'r/saferide', 'night ride safe walk'),
     F('r-home', 'Get home for break', 'Buses, trains and rideshares without a car.', 'home', 'move home', 'sos/getting-home-break', 'airport greyhound home break travel'),
     F('map', 'Campus map', 'Buildings, classrooms, water, restrooms, food and more.', 'pin', 'map', 'map', 'map building find where directions'),
-    F('water', 'Water refill stations', 'The closest place to fill your bottle.', 'pin', 'map', 'map/water', 'water bottle refill fountain'),
+    F('water', 'Water refill stations', 'The closest place to fill your bottle.', 'drop', 'map', 'map/water', 'water bottle refill fountain'),
     F('wc', 'All-gender restrooms', 'Restrooms on the map.', 'pin', 'map health', 'map/wc', 'bathroom restroom toilet gender neutral'),
-    F('print', 'Printers and computer labs', 'Print kiosks and labs, most listed as open 24/7.', 'pin', 'map classes', 'map/print', 'print printer scan computer lab wepa'),
+    F('print', 'Printers and computer labs', 'Print kiosks and labs, most listed as open 24/7.', 'printer', 'map classes', 'map/print', 'print printer scan computer lab wepa'),
     F('door', 'Accessible entrances and routes', 'Accessible doors and official accessible paths.', 'pin', 'map health', 'map/door', 'wheelchair ada accessible ramp elevator disability'),
     F('lact', 'Lactation rooms', 'Private rooms for pumping or nursing.', 'pin', 'map health', 'map/lact', 'lactation pump nursing breastfeed'),
     F('friends', 'Make friends without the awkward part', 'Things you can join alone, shy, new or mid-year.', 'people', 'people', 'friends', 'friends shy lonely alone meet transfer commuter awkward'),
@@ -61,7 +61,7 @@
     F('into', 'Get into something new', 'Start music, film, coding, research, art and more from zero.', 'music', 'make career hidden', 'explore/into', 'start learn hobby music film art business roadmap beginner'),
     F('into-music', 'Start making music', 'Free studio, practice rooms, radio and clubs.', 'music', 'make', 'into/music', 'music studio beat rap record'),
     F('into-startup', 'Start a business', 'Funding, clubs and first steps.', 'brief', 'make career jobs', 'into/startup', 'business startup founder entrepreneur'),
-    F('r-dsc', 'Borrow a camera', 'DSLRs, mics and lights from the library.', 'sun', 'make free', 'r/dsc-cam', 'camera film photo borrow'),
+    F('r-dsc', 'Borrow a camera', 'DSLRs, mics and lights from the library.', 'camera', 'make free', 'r/dsc-cam', 'camera film photo borrow'),
     F('make', 'Makerspaces and studios', '3D printers, laser cutters and a recording studio, on the map.', 'pin', 'make map', 'map/make', 'makerspace 3d print laser studio'),
     F('hiddenmap', 'Hidden spots', 'Gardens, trailheads and places most students never find.', 'tree', 'hidden map make', 'map/hidden', 'secret spots nature trail garden koi'),
     F('bored', 'What can I do between classes?', 'Real options for the time, place and money you have.', 'clock', 'tools hidden people', 'gap', 'bored between classes gap free time hour two hours kill time'),
@@ -93,6 +93,7 @@
     F('sleep', 'Somewhere to sleep tonight', 'Emergency housing steps.', 'house', 'sos home', 'sos/nowhere-to-sleep-tonight', 'sleep tonight homeless shelter', 1),
     F('phones', 'Emergency phones and AEDs', 'Blue-light phones and AEDs on the map.', 'phone', 'sos map', 'map/phone,aed', 'blue light phone aed emergency', 1),
     F('scam', 'I think I got scammed', 'What to do in the next hour.', 'flag', 'sos money', 'sos/got-scammed', 'scam fraud fake job', 1),
+    F('look', 'Change the banner scenery', 'Follow the time of day or keep your favorite.', 'sun', 'tools', 'me/look', 'theme dark mode light mode banner background color sunset night look'),
     F('about', 'About, privacy and what’s new', 'Why this exists and what stays on your device.', 'info', 'tools', 'about', 'about privacy who made this')
   ];
 

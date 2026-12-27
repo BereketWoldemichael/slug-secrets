@@ -47,3 +47,7 @@ If you suggest a secret or report a problem, that goes to a public GitHub issue.
 - **Shortcuts, recent pages, "where are you" and the tour** are saved only in your browser. Recent pages never include help, health, emergency, pantry or money-trouble pages, and you can clear them on the home page.
 - **Questions you type** are answered in your browser. They aren't saved or sent.
 - **Rooms, Slug Points and times** typed into the new tools aren't saved.
+
+## Added in v12
+
+- **Banner scenery** you pick is saved only in your browser. The scene uses the time in Santa Cruz, not your location.

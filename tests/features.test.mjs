@@ -27,7 +27,7 @@ test('every link inside answers and guides opens something real', () => {
 test('newcomer labels always carry the reason, and spots use real buildings', () => {
   const B = new Set(w.SS_GEO.buildings.map(b => b[0])); for (const s of G.spots) { assert.ok(s.at || B.has(s.b), s.n); assert.match(s.u, /^https:/); s.tags.forEach(t => assert.ok(G.spotTags.some(x => x[0] === t) || t === 'book', t)); }
   for (const f of G.friends) assert.ok(f.v === '' || f.v.length > 15, f.t);
-  for (const a of G.admin) for (const [d] of a.d) assert.match(d, /^2027-\d\d-\d\d$/);
+  for (const a of G.admin) for (const [d] of a.d) assert.match(d, /^20\d\d-\d\d-\d\d$/);
 });
 test('walking estimates are sane for every pair of campus classrooms we sample', () => {
   const net = JSON.parse(rd('walk.json')), W = w.SSWalk, C = w.SS_GEO.places.filter(p => p.c === 'class');

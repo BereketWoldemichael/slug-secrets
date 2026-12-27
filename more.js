@@ -9,7 +9,7 @@ window.SSMore = X => {
   const btns = a => `<div class="row wrapx">${a.map((x, i) => btn(x, i)).join('')}</div>`;
   const head = (t, p, lb) => `<div class="pagehead"><h1>${esc(t)}</h1><p>${lb || esc(p)}</p></div>`;
   const src = (u, t = 'Official source') => `<a class="srcl" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ${ic('ext')}</a>`;
-  const frow = f => `<a class="frow" href="#${esc(f.go)}" data-fid="${esc(f.id)}"><span class="fi">${ic(f.i)}</span><span class="hmain"><b>${esc(f.n)}</b><small>${esc(f.d)}</small></span>${ic('chevron')}</a>`;
+  const frow = f => `<a class="frow" href="#${esc(f.go)}" data-fid="${esc(f.id)}"><span class="fi" data-c="${f.c[0]}">${ic(f.i)}</span><span class="hmain"><b>${esc(f.n)}</b><small>${esc(f.d)}</small></span>${ic('chevron')}</a>`;
 
   /* ---------- everything ---------- */
   function everything(cat) {
@@ -20,7 +20,7 @@ window.SSMore = X => {
       <div class="chips evcats" role="group" aria-label="Jump to a category"><a class="chip" href="#all" ${known ? '' : 'aria-current="true"'}>All</a>${F.cats.map(([k, t]) => `<a class="chip" href="#all/${k}" ${k === cat ? 'aria-current="true"' : ''}>${esc(t)}</a>`).join('')}</div>
       <div id="evl"></div>`;
     const draw = q => { const w = L.norm(q || '').split(' ').filter(Boolean); const m = f => w.every(x => L.norm([f.n, f.d, f.k].join(' ')).includes(x));
-      const secs = F.cats.filter(c => !known || c[0] === cat).map(([k, t, i]) => { const fs = F.list.filter(f => f.c.includes(k) && m(f)); return fs.length ? `<section class="evsec" id="ev-${k}"><h2>${ic(i)} ${esc(t)}</h2><div class="panel flist">${fs.map(frow).join('')}</div></section>` : ''; }).join('');
+      const secs = F.cats.filter(c => !known || c[0] === cat).map(([k, t, i]) => { const fs = F.list.filter(f => f.c.includes(k) && m(f)); return fs.length ? `<section class="evsec" data-c="${k}" id="ev-${k}"><h2>${ic(i)} ${esc(t)}</h2><div class="panel flist">${fs.map(frow).join('')}</div></section>` : ''; }).join('');
       $('evl').innerHTML = secs || `<div class="panel"><p><b>Nothing here matches “${esc(q)}”.</b> Search looks through much more than this list: every guide, class, club, perk and menu.</p><button type="button" class="btn gold small" id="evs">Search everything for “${esc(q)}”</button></div>`;
       if ($('evs')) $('evs').onclick = () => go('search/' + encodeURIComponent(q)); };
     draw(''); $('evq').oninput = () => draw($('evq').value);
