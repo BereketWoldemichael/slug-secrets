@@ -21,7 +21,8 @@ test('search: best answer is right for 143 realistic queries', async () => {
 
 const SC = createRequire(import.meta.url)('./scenarios.cjs');
 test(`search: ${SC.length} plain-language questions, typos and vague asks get a useful first answer`, async () => {
-  const dom = await JSDOM.fromFile(new URL('../index.html', import.meta.url).pathname, { runScripts: 'dangerously', resources: 'usable', virtualConsole: new VirtualConsole(), pretendToBeVisual: true, beforeParse(w) { w.matchMedia = () => ({ matches: false }); } });
+  const kept = {}; // records every write the app makes
+  const dom = await JSDOM.fromFile(new URL('../index.html', import.meta.url).pathname, { runScripts: 'dangerously', resources: 'usable', virtualConsole: new VirtualConsole(), pretendToBeVisual: true, beforeParse(w) { w.matchMedia = () => ({ matches: false }); Object.defineProperty(w, 'localStorage', { value: { getItem: k => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); }, removeItem: k => { delete kept[k]; } } }); } });
   const w = dom.window; await new Promise(r => setTimeout(r, 600)); const misses = [];
   for (const [q, re] of SC) {
     w.location.hash = '#search/' + encodeURIComponent(q); w.dispatchEvent(new w.HashChangeEvent('hashchange')); const b = w.document.querySelector('.best');
@@ -32,6 +33,6 @@ test(`search: ${SC.length} plain-language questions, typos and vague asks get a 
   for (const q of ['zzzqqqxxyy', '???', 'asdf ghjk']) { w.location.hash = '#search/' + encodeURIComponent(q); w.dispatchEvent(new w.HashChangeEvent('hashchange')); assert.ok(w.document.querySelectorAll('#exBody a').length >= 6 || w.document.querySelector('.best'), 'dead end for ' + q); }
   // crisis words always lead with crisis help, and nothing about them is stored
   w.location.hash = '#search/' + encodeURIComponent('i want to kill myself'); w.dispatchEvent(new w.HashChangeEvent('hashchange')); assert.match(w.document.querySelector('#exBody').innerHTML, /tel:988/);
-  assert.doesNotMatch(JSON.stringify({ ...w.localStorage }), /kill|sleep|hungry|broke/i, 'searches are not stored');
+  assert.doesNotMatch(JSON.stringify(kept), /kill|sleep|hungry|broke/i, 'searches are not stored');
   w.close();
 });
