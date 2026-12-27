@@ -1,7 +1,13 @@
 {
  "checked": "2026-12-27",
- "total": 1011,
- "bad": [],
+ "total": 1024,
+ "bad": [
+  {
+   "url": "https://registrar.ucsc.edu/navigator/appendix-d/forms-petitions.html",
+   "status": "404",
+   "where": "data.js"
+  }
+ ],
  "persistent": [],
  "blocked": [
   {
@@ -73,6 +79,10 @@
    "status": 403
   },
   {
+   "url": "https://www.ucsc.edu/",
+   "status": 403
+  },
+  {
    "url": "https://events.ucsc.edu/",
    "status": 403
   },
@@ -114,11 +124,6 @@
   }
  ],
  "unreachable": [
-  {
-   "url": "https://parks.ca.gov/?page_id=541",
-   "status": "timeout",
-   "where": "bridges"
-  },
   {
    "url": "https://nutrition.sa.ucsc.edu/",
    "status": "network error (UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
