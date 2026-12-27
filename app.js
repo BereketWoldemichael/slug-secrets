@@ -258,8 +258,8 @@ function route() {
 }
 addEventListener('hashchange', route);
 /* ---------- campus map and parking (map.js, loaded only when opened) ---------- */
-let mapLib = null;
-function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); }); }
+let mapLib = null; const VQ = (v => v ? '?v=' + v : '')(document.querySelector('meta[name=app-version]')?.content); // same version for every file, so an update never mixes old and new
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src + (/\?/.test(src) ? '' : VQ); s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); }); }
 function placeOpen(p) { // only says open or closed when there is something solid behind it
   if (p.always) return { open: true, label: 'Listed as open 24/7' }; if (p.closed) return { open: false, label: 'Temporarily closed' };
   if (p.lib) { const l = LIVE.library && liveFresh('library') && (LIVE.library.locations || []).find(x => (p.lib === 'mchenry' ? /McHenry/ : /Science/).test(x.name)); if (!l) return null; if (/closed/i.test(l.today || '')) return { open: false, label: 'Closed today' }; const m = String(l.today || '').match(/(\d+)(?::(\d+))?\s*([ap])m?\s*[–-]\s*(\d+)(?::(\d+))?\s*([ap])m?/i); if (!m) return null; const T = (h, n, a) => (+h % 12) * 60 + +(n || 0) + (a.toLowerCase() === 'p' ? 720 : 0); const o = T(m[1], m[2], m[3]); let c = T(m[4], m[5], m[6]); if (c <= o) c += 1440; const n = L.laNow().min; const on = n >= o && n < c; return { open: on, label: (on ? 'Open now, ' : 'Closed now, ') + l.today }; }
@@ -1541,7 +1541,7 @@ function runSearch(q) { go('search/' + encodeURIComponent((q || '').trim())); }
 
 /* ---------- EXPLORE ---------- */
 const MORE = window.SSMore({ D, G: GEO, F: FT, SG, L, W: window.SSWalk, ic, esc, slug, store, go, toast, openSheet, closeSheet: closeOnboard, byId, gcal, Dt, days, today, fmt, $, copy, finder: FINDER, slugOf: PARK ? PARK.slugOf : x => x, showResource, thisWeek, rowHTML, openBored,
-  json: u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), hoursHTML: () => hoursList().map(hoursRow).join(''), openClub: n => { exState.cq = n; exState.ccat = 'All'; go('explore/clubs'); },
+  json: u => fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), hoursHTML: () => hoursList().map(hoursRow).join(''), openClub: n => { exState.cq = n; exState.ccat = 'All'; go('explore/clubs'); },
   libHours: k => { const st = placeOpen({ lib: k }); return st && st.label ? st.label : 'Check library.ucsc.edu/hours'; } });
 let exState = { tab: 'secrets', q: '', cat: 'All', who: 'all', type: 'all', goal: null, hideKnown: false, saved: false, ccat: 'All', cq: '' };
 const EXTABS = [['secrets', 'All secrets'], ['classes', 'Classes'], ['into', 'Get into…'], ['advice', 'Big sibling'], ['clubs', 'Clubs & people'], ['more', 'More']];

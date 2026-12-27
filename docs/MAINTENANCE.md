@@ -128,3 +128,5 @@ To change the source, set the `EVENTS_ICS_URL` variable in the workflow environm
 Every Tuesday `geo.yml` pulls UCSC's public pages and `scripts/geo/watch-pages.mjs` compares the ones our guides quote with the version last reviewed. If any changed, one issue titled "Official pages changed" lists them. Fix `guides.js` if needed, then run `node scripts/geo/watch-pages.mjs --accept` and push.
 
 **Each summer:** update `admin` dates, `meals` prices and `until` in `guides.js`. Past dates hide themselves, and the Slug Points page warns students once `until` has passed.
+
+**Every release:** run `python3 tools/stamp.py 11.0.2 .` with the new number, and set the same number in `sw.js` and `package.json`. A test fails if they differ.

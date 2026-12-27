@@ -36,3 +36,7 @@ test('walking estimates are sane for every pair of campus classrooms we sample',
 });
 test('no outdated GET app instructions are left', () => { for (const f of ['data.js', 'guides.js', 'features.js']) assert.doesNotMatch(rd(f), /Use the GET|GET Mobile|open the GET/i); });
 test('the site stays unlisted', () => { assert.match(rd('index.html'), /noindex, nofollow/); });
+test('every file carries the same version, so updates never mix old and new code', () => {
+  const html = rd('index.html'), v = /app-version" content="([^"]+)/.exec(html)[1]; assert.match(rd('sw.js'), new RegExp(`const V = '${v.replaceAll('.', '\\.')}'`)); assert.equal(JSON.parse(rd('package.json')).version, v);
+  const s = [...html.matchAll(/<script src="([a-z]+\.js)([^"]*)"/g)]; assert.ok(s.length >= 10); for (const m of s) { assert.equal(m[2], '?v=' + v, m[1]); assert.ok(rd('sw.js').includes(`'${m[1]}'`), m[1] + ' works offline'); }
+});
