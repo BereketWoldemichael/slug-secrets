@@ -15,13 +15,15 @@ window.SSMore = X => {
   function everything(cat) {
     const S = SG.everyday, el = root(); const known = F.cats.find(c => c[0] === cat);
     if (cat === 'everyday') { el.innerHTML = head('Everyday campus problems', 'Small stuff that can wreck your day. Tap yours and get the next step.') + `<div class="panel flist">${S.map(s => `<a class="frow" href="#sos/${esc(s.id)}"><span class="hmain"><b>${esc(s.t)}</b><small>${esc(s.now[0])}</small></span>${ic('chevron')}</a>`).join('')}</div>`; return; }
-    el.innerHTML = head('Everything', '', `All ${F.list.length} parts of Slug Secrets in one place. ${known ? '' : 'Type what you need, or pick a category.'}`) +
-      `<label class="sr" for="evq">Filter everything</label><input id="evq" class="field evq" type="search" placeholder="Filter this list, like “calculator” or “free”" autocomplete="off">
-      <div class="chips evcats" role="group" aria-label="Jump to a category"><a class="chip" href="#all" ${known ? '' : 'aria-current="true"'}>All</a>${F.cats.map(([k, t]) => `<a class="chip" href="#all/${k}" ${k === cat ? 'aria-current="true"' : ''}>${esc(t)}</a>`).join('')}</div>
-      <div id="evl"></div>`;
-    const draw = q => { const w = L.norm(q || '').split(' ').filter(Boolean); const m = f => w.every(x => L.norm([f.n, f.d, f.k].join(' ')).includes(x));
-      const secs = F.cats.filter(c => !known || c[0] === cat).map(([k, t, i]) => { const fs = F.list.filter(f => f.c.includes(k) && m(f)); return fs.length ? `<section class="evsec" data-c="${k}" id="ev-${k}"><h2>${ic(i)} ${esc(t)}</h2><div class="panel flist">${fs.map(frow).join('')}</div></section>` : ''; }).join('');
-      $('evl').innerHTML = secs || `<div class="panel"><p><b>Nothing here matches “${esc(q)}”.</b> Search looks through much more than this list: every guide, class, club, perk and menu.</p><button type="button" class="btn gold small" id="evs">Search everything for “${esc(q)}”</button></div>`;
+    el.innerHTML = head('Everything', '', `All ${F.list.length} parts of Slug Secrets. ${known ? '' : 'Type what you need, or open a topic.'}`) +
+      `<label class="sr" for="evq">Filter everything</label><input id="evq" class="field evq" type="search" placeholder="Try “free”, “calculator” or “quiet”" autocomplete="off">
+      ${known ? `<p class="crumb2"><a href="#all">← All topics</a></p>` : ''}<div id="evl"></div>`;
+    // Every topic shows its three most useful things. Nothing is hidden: one tap opens the rest, and typing searches all of it.
+    const draw = q => { const w = L.norm(q || '').split(' ').filter(Boolean); const m = f => w.every(x => L.norm([f.n, f.d, f.k].join(' ')).includes(x)); const all = w.length || known;
+      const flat = w.length ? F.list.filter(m) : null;
+      const secs = flat ? (flat.length ? `<div class="panel flist evflat">${flat.map(frow).join('')}</div>` : '') : F.cats.filter(c => !known || c[0] === cat).map(([k, t, i]) => { const fs = F.list.filter(f => f.c.includes(k)).sort((a, b) => (a.c[0] !== k) - (b.c[0] !== k)); if (!fs.length) return ''; const cut = all ? fs.length : fs.length > 4 ? 3 : 4; return `<section class="evsec${all ? '' : ' evcard'}" data-c="${k}" id="ev-${k}"><h2><span class="fi">${ic(i)}</span>${esc(t)}</h2><div class="${all ? 'panel flist' : 'evmini'}">${all ? fs.map(frow).join('') : fs.slice(0, cut).map(f => `<a href="#${esc(f.go)}" data-fid="${esc(f.id)}">${esc(f.n)}</a>`).join('') + (fs.length > cut ? `<details><summary>${fs.length - cut} more</summary>${fs.slice(cut).map(f => `<a href="#${esc(f.go)}" data-fid="${esc(f.id)}">${esc(f.n)}</a>`).join('')}</details>` : '')}</div></section>`; }).join('');
+      $('evl').className = flat || known ? '' : 'evgrid';
+      $('evl').innerHTML = secs || `<div class="empty2">${slug('slug es-slug', '', 'look')}<p><b>Nothing in this list matches “${esc(q)}”.</b> Ask Slug looks through much more: every guide, class, club, perk and menu.</p><button type="button" class="btn gold small" id="evs">Ask Slug about “${esc(q)}”</button></div>`;
       if ($('evs')) $('evs').onclick = () => go('search/' + encodeURIComponent(q)); };
     draw(''); $('evq').oninput = () => draw($('evq').value);
   }

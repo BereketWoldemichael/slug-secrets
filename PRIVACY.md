@@ -51,3 +51,10 @@ If you suggest a secret or report a problem, that goes to a public GitHub issue.
 ## Added in v12
 
 - **Banner scenery** you pick is saved only in your browser. The scene uses the time in Santa Cruz, not your location.
+
+## Added in v13
+
+- **My Day:** your class times are saved only in your browser.
+- **Near me:** your location is used once, on your device, to sort the list. It is never saved or sent.
+- **What am I missing?:** answers aren't saved unless you tap “Remember my year, major and college”. The optional questions about money, disability, parenting or status are never saved.
+- **Help a friend:** what you open isn't saved, counted or added to recent pages.

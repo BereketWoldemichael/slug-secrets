@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
 <title>Slug Secrets · Site status</title><style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f2e8,#0b1626);--card:light-dark(#fff,#12233a);--ink:light-dark(#0d1b2e,#eef2f7);--mut:light-dark(#4f5d6e,#a7b4c4);--line:light-dark(#e2dccb,#21364f);--ok:light-dark(#1f6b4a,#7cc4a5);--warn:light-dark(#8a3d0a,#f3b48a);--bad:light-dark(#9a2b2b,#f29a9a)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#181a19);--card:light-dark(#fff,#212423);--ink:light-dark(#22261f,#f2efe6);--mut:light-dark(#575c52,#b3b6ab);--line:light-dark(#e8dfcb,#343836);--ok:light-dark(#1f6b4a,#7cc4a5);--warn:light-dark(#8a3d0a,#f3b48a);--bad:light-dark(#9a2b2b,#f29a9a)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 main{max-width:900px;margin:0 auto;padding:24px 16px 60px}h1{margin:0 0 4px;font-size:28px}h2{font-size:19px;margin:0 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
@@ -11,10 +11,10 @@ main{max-width:900px;margin:0 auto;padding:24px 16px 60px}h1{margin:0 0 4px;font
 ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.grid div{background:var(--bg);border-radius:12px;padding:10px}
 </style></head><body><main>
-<h1>Site status</h1><p class="mut">For whoever maintains Slug Secrets. Green means there's nothing to do. This page only reads the site's own data, and nothing is sent anywhere.</p>
+<h1>What needs you</h1><p class="mut">For whoever looks after Slug Secrets. If the list below is empty, there's nothing to do. This page only reads the site's own data, and nothing is sent anywhere.</p>
 <div id="out"><p>Loading…</p></div>
 </main>
-<script src="config.js"></script><script src="data.js"></script>
+<script src="config.js"></script><script src="data.js"></script><script src="guides.js"></script><script src="care.js"></script>
 <script>
 (async function () {
   const D = window.SS, C = window.SS_CONFIG || {}, $o = document.getElementById('out');
@@ -32,7 +32,8 @@ ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}a{color:inherit}
   let links = null, classes = null, events = null;
   const j = async p => { try { const r = await fetch(p, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
   let live = null; [links, classes, events, live] = await Promise.all([j('data/link-report.json'), j('data/classes.json'), j('data/events.json'), j('data/live/status.json')]);
-  const row = (ok, title, body) => `<div class="card"><h2 class="${ok === true ? 'ok' : ok === 'warn' ? 'warn' : 'bad'}">${ok === true ? '✓' : ok === 'warn' ? '!' : '✕'} ${title}</h2>${body}</div>`;
+  const todo = []; const row = (ok, title, body) => { if (ok !== true) todo.push(title); return card(ok, title, body); };
+  const card = (ok, title, body) => `<div class="card"><h2 class="${ok === true ? 'ok' : ok === 'warn' ? 'warn' : 'bad'}">${ok === true ? '✓' : ok === 'warn' ? '!' : '✕'} ${title}</h2>${body}</div>`;
   let h = `<div class="card"><div class="grid"><div><div class="big">${D.resources.length}</div>resources</div><div><div class="big">${(D.perks || []).length}</div>perks</div><div><div class="big">${(D.funding || []).length}</div>funding</div><div><div class="big">${(D.survival || []).length}</div>survival guides</div><div><div class="big">${(D.courses || []).length}</div>courses</div><div><div class="big">${futureDl.length}</div>upcoming deadlines</div></div></div>`;
   h += row(qLeft > 120 ? true : 'warn', 'Academic calendar', `<p>Quarter dates run through <b>${esc(lastQ.n)}</b> (starts ${esc(lastQ.start)}).${qLeft > 120 ? '' : ' <b>Add next year’s quarter and deadline dates</b> from the official academic calendar. This takes about 15 minutes once a year.'}</p>`);
   h += row(futureDl.length >= 3 ? true : 'warn', 'Deadlines', `<p>${futureDl.length} upcoming. ${pastDl.length} past ones are hidden automatically. ${futureDl.length < 3 ? 'Add the next round of dates (FAFSA, CUIP, research programs).' : ''}</p>`);
@@ -43,6 +44,6 @@ ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}a{color:inherit}
   const pk = await j('data/live/parking.json'); if (pk) h += row(pk.changed && pk.changed.length ? 'warn' : true, 'Parking rules', pk.changed && pk.changed.length ? `TAPS changed: ${esc(pk.changed.join(', '))}. The app has stopped recommending these until a person re-checks them.` : `Match what TAPS publishes (compared ${esc(String(pk.updated).slice(0, 10))}).`);
   if (live) { const fs = Object.entries(live.feeds || {}); const bad = fs.filter(([, f]) => !f.ok); h += row(bad.length ? 'warn' : true, 'Live at UCSC feeds', `<ul>${fs.map(([n, f]) => `<li>${esc(n)}: ${f.ok ? 'working' : 'failing (' + esc(f.error) + ')'}, last success ${esc(f.lastSuccess ? f.lastSuccess.slice(0, 16).replace('T', ' ') : 'never')}</li>`).join('')}</ul><p class="mut">A failing feed only needs attention if it stays down for 2+ days (GitHub opens one issue then). The site shows the last good data with its age, or the official link.</p>`); } else h += row('warn', 'Live at UCSC feeds', '<p>No sync has run yet. It starts automatically after the site is on GitHub.</p>');
   h += row(true, 'Optional services', `<ul><li>Class schedule sync: ${classes ? `on, ${esc(classes.term)} updated ${esc(classes.updated)}` : 'off'}</li><li>Events feed: ${events ? 'on' : 'off'}</li><li>Anonymous “it helped” counter: ${C.impactUrl ? 'on' : 'off'}</li><li>Analytics: ${C.analytics?.provider || 'off'}</li><li>Advice and story submissions: ${C.passItForwardUrl || C.repoUrl ? 'open' : 'off'} / ${C.storiesFormUrl ? 'open' : 'off'}</li></ul>`);
-  $o.innerHTML = h;
+  $o.innerHTML = `<div class="card"><h2 class="${todo.length ? 'warn' : 'ok'}">${todo.length ? todo.length + ' thing' + (todo.length === 1 ? '' : 's') + ' to look at' : '✓ Nothing needs you right now'}</h2>${todo.length ? `<ul>${todo.map(x => `<li><b>${x}</b></li>`).join('')}</ul><p class="mut">Details are below.</p>` : '<p class="mut">Links, live data and expired offers are checked automatically. GitHub emails you if something breaks.</p>'}</div>` + h;
 })();
 </script></body></html>

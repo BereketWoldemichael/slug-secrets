@@ -19,7 +19,7 @@ Follow `docs/DEPLOY.md`. Then set `siteUrl` and `repoUrl` in `config.js`.
 
 ## 3. Social previews
 
-`icons/og.png` is already wired into `index.html`. After deploying, make the `og:image` URL absolute (DEPLOY.md step 4) and test it with a link-preview checker.
+`icons/og.jpg` is already wired into `index.html`. After deploying, make the `og:image` URL absolute (DEPLOY.md step 4) and test it with a link-preview checker.
 
 ## 4. QR codes for orientation, flyers and tabling
 

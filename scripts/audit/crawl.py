@@ -12,7 +12,7 @@ with sync_playwright() as p:
     def new(vw,vh,dark=0):
         c=b.new_context(viewport={'width':vw,'height':vh},color_scheme='dark' if dark else 'light',reduced_motion='reduce'); g=c.new_page(); g.er=[]; g.on('pageerror',lambda e:g.er.append(str(e)[:180])); c.on('page',lambda q:q.close() if q!=g else None)
         g.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort()); g.goto(U); g.wait_for_timeout(900); return g
-    g=new(390,844); R=g.evaluate("[...new Set([...SS_F.list.map(f=>f.go),...SS_G.first.map(f=>'first/'+f.id),...SS_G.admin.map(f=>'admin/'+f.id),...SS.survival.map(f=>'sos/'+f.id),...SS.into.map(f=>'into/'+f.id),...SS.collections.map(f=>'c/'+f.id),...SS.templates.map(f=>'say/'+f.id),...SS.lost.map(f=>'lost/'+f.id),...SS_F.cats.map(f=>'all/'+f[0]),'class/CSE-20','class/ZZZ-1','search/food','search/zzqq','explore','money','plan','plan/bucket','explore/more','parking/now','parking/rules','parking/pay','parking/visitor/sat','me'])]"); w('routes',len(R))
+    g=new(390,844); R=g.evaluate("[...new Set([...SS_F.list.map(f=>f.go),...SS_G.first.map(f=>'first/'+f.id),...SS_G.admin.map(f=>'admin/'+f.id),...SS.survival.map(f=>'sos/'+f.id),...SS.into.map(f=>'into/'+f.id),...SS.collections.map(f=>'c/'+f.id),...SS.templates.map(f=>'say/'+f.id),...SS.lost.map(f=>'lost/'+f.id),...SS_F.cats.map(f=>'all/'+f[0]),'class/CSE-20','class/ZZZ-1','search/food','search/zzqq','explore','money','plan','plan/bucket','explore/more','parking/now','parking/rules','parking/pay','parking/visitor/sat','me','day','near/water','near/parking','missing',...SS_C.friend.map(f=>'friend/'+f.id),'search/I%20have%20%2410%20left%20until%20Friday','search/my%20laptop%20broke%20and%20i%20have%20no%20money','search/car%20towed','explore/buy','me/look'])]"); w('routes',len(R))
     def go(g,r): g.evaluate("r=>{document.getElementById('onboard').hidden=true;location.hash='home';}",r); g.wait_for_timeout(15); g.evaluate("r=>{location.hash=r}",r); g.wait_for_timeout(420 if r.startswith(('map','parking')) else 90)
     if MODE=='layout':
         for vw,vh in((320,640),(390,844),(820,1180),(1366,900)):
@@ -33,7 +33,7 @@ with sync_playwright() as p:
             for r in R:
                 if r.startswith(('sos/','into/','class/','say/')) and r not in('sos/lost-keys','sos/lost-id-card','into/music','class/CSE-20','say/research','sos/nowhere-to-sleep-tonight'): continue
                 go(g,r); g.wait_for_timeout(60)
-                for v in g.evaluate("()=>axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa','best-practice']}).then(r=>r.violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes[0].target.join(' ').slice(0,90),(v.nodes[0].any[0]||{}).message||'']))"):
+                for v in g.evaluate("()=>axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa','wcag22aa','best-practice']}).then(r=>r.violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes[0].target.join(' ').slice(0,90),(v.nodes[0].any[0]||{}).message||'']))"):
                     k=(dark,v[0],v[3]); seen.setdefault(k,[0,r,v]); seen[k][0]+=1
         for k,v in sorted(seen.items(),key=lambda z:-z[1][0]): w('dark' if k[0] else 'light',v[0],v[1],v[2])
     if MODE=='click':

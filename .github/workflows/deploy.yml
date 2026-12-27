@@ -30,6 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
+      - name: Make link previews for shared guides
+        run: node scripts/make-share.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: '.' }
@@ -54,3 +56,16 @@ jobs:
         with: { node-version: 20 }
       - run: npm i --no-save playwright-core@1
       - run: node scripts/live-check.mjs
+  browsers:
+    # Safari's engine and Firefox. Only after code changes, not after every data refresh.
+    needs: live-check
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps webkit firefox
+      - run: node scripts/browser-check.mjs

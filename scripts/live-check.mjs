@@ -10,6 +10,7 @@ for (let i = 0; i < 12; i++) { // Pages can take a minute to show the new copy
   if (t.includes('app.js?v=' + want)) break;
   if (i === 11) bad.push('live site is not on ' + want); await wait(15000);
 }
+for (const u of ['s/sos/car-towed.html', 's/r/laptop.html', '404.html', 'icons/og.jpg']) { const r = await fetch(URL_ + u, { cache: 'no-store' }).catch(() => null); if (!r || !r.ok) bad.push(u + ' ' + (r ? r.status : 'failed')); else if (u.startsWith('s/')) { const t = await r.text(); if (!/og:title/.test(t) || !/noindex/.test(t)) bad.push(u + ' has no preview or noindex'); } }
 const b = await chromium.launch({ channel: 'chrome' });
 for (const [name, width, height, colorScheme] of [['phone', 390, 844, 'light'], ['phone dark', 390, 844, 'dark'], ['tablet', 820, 1180, 'light'], ['desktop', 1366, 900, 'dark']]) {
   const c = await b.newContext({ viewport: { width, height }, colorScheme }), p = await c.newPage(), errs = []; let offline = false; // classes.json and gym.json are optional and off by default
@@ -19,7 +20,7 @@ for (const [name, width, height, colorScheme] of [['phone', 390, 844, 'light'], 
   const h = await p.evaluate(() => ({ robots: document.querySelector('meta[name=robots]')?.content || '', beta: [...document.querySelectorAll('header.top *')].some(e => /beta/i.test(getComputedStyle(e, '::after').content + getComputedStyle(e, '::before').content)) && /private testing beta/i.test(document.querySelector('.betanote')?.innerText || ''), sky: document.querySelector('[data-sky]')?.dataset.sky || '', live: [...document.querySelectorAll('.lcard')].map(e => e.innerText.replace(/\s+/g, ' ').slice(0, 60)), over: document.documentElement.scrollWidth > innerWidth + 1 }));
   if (!h.robots.includes('noindex')) bad.push(name + ': noindex missing'); if (!h.beta) bad.push(name + ': beta label missing'); if (!h.sky) bad.push(name + ': scenery missing'); if (h.over) bad.push(name + ': sideways scroll');
   if (name === 'phone') info.push('scenery ' + h.sky, ...h.live);
-  for (const r of ['all', 'explore/secrets', 'money/finder', 'plan', 'sos', 'parking', 'map', 'walk', 'me/look', 'search/' + encodeURIComponent('im hungry and everything is closed')]) {
+  for (const r of ['all', 'explore/secrets', 'money/finder', 'plan', 'sos', 'parking', 'map', 'walk', 'me/look', 'day', 'near/water', 'missing', 'friend/money', 'explore/buy', 'search/' + encodeURIComponent('im hungry and everything is closed')]) {
     await p.evaluate(x => { location.hash = x; }, r); await wait(r === 'map' || r === 'parking' ? 2500 : 400);
     const v = await p.evaluate(() => { const v = [...document.querySelectorAll('.view:not([hidden])')]; return [v.length, v[0]?.innerText.trim().length || 0, document.documentElement.scrollWidth > innerWidth + 1]; });
     if (v[0] !== 1 || v[1] < 60 || v[2]) bad.push(`${name}: #${r} ${JSON.stringify(v)}`);

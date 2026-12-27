@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const rd = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const w = {}; for (const f of ['data.js', 'geo.js', 'features.js', 'guides.js', 'walk.js']) new Function('window', rd(f))(w);
+const w = {}; for (const f of ['data.js', 'geo.js', 'features.js', 'guides.js', 'care.js', 'walk.js']) new Function('window', rd(f))(w);
 const { list, cats, answers } = w.SS_F, G = w.SS_G, D = w.SS, app = rd('app.js'), more = rd('more.js');
 const goes = list.map(f => f.go), has = r => goes.some(g => g === r || g.startsWith(r + '/') || g.startsWith(r + ','));
 test('every tool, tab and page in the app is registered', () => {
@@ -34,9 +34,17 @@ test('walking estimates are sane for every pair of campus classrooms we sample',
   for (let i = 0; i < C.length; i += 6) for (let j = 3; j < C.length; j += 11) { const r = W.route(net, C[i], C[j]); assert.ok(r, C[i].n + ' ' + C[j].n); const line = W.metres(C[i].y, C[i].x, C[j].y, C[j].x); assert.ok(r.mins < 45 && (line < 120 || r.m >= line * 0.95), `${C[i].n} ${C[j].n} ${r.mins}`); const f = W.route(net, C[i], C[j], { noStairs: true }); assert.ok(!f || f.stairs === 0); }
   assert.equal(W.verdict(8, 15).k, 'yes'); assert.equal(W.verdict(11, 15).k, 'tight'); assert.equal(W.verdict(14, 15).k, 'risky'); assert.equal(W.verdict(20, 15).k, 'no');
 });
-test('no outdated GET app instructions are left', () => { for (const f of ['data.js', 'guides.js', 'features.js']) assert.doesNotMatch(rd(f), /Use the GET|GET Mobile|open the GET/i); });
+test('no outdated GET app instructions are left', () => { for (const f of ['data.js', 'guides.js', 'care.js', 'features.js']) assert.doesNotMatch(rd(f), /Use the GET|GET Mobile|open the GET/i); });
 test('the site stays unlisted', () => { assert.match(rd('index.html'), /noindex, nofollow/); });
 test('every file carries the same version, so updates never mix old and new code', () => {
   const html = rd('index.html'), v = /app-version" content="([^"]+)/.exec(html)[1]; assert.match(rd('sw.js'), new RegExp(`const V = '${v.replaceAll('.', '\\.')}'`)); assert.equal(JSON.parse(rd('package.json')).version, v);
   const s = [...html.matchAll(/<script src="([a-z]+\.js)([^"]*)"/g)]; assert.ok(s.length >= 10); for (const m of s) { assert.equal(m[2], '?v=' + v, m[1]); assert.ok(rd('sw.js').includes(`'${m[1]}'`), m[1] + ' works offline'); }
+});
+
+test('a message with two needs gets both answers', () => { const a = w.SS_F.answer('my laptop broke and i have no money'); assert.equal(a.id, 'laptop'); assert.deepEqual(w.SS_F.also('my laptop broke and i have no money', a).map(x => x.id), ['broke']); });
+test('every link in the v13 guides, friend pages and buy list goes somewhere real', () => {
+  const ids = new Set(w.SS.resources.map(r => r.id)), sos = new Set(w.SS.survival.map(s => s.id)), pk = new Set(w.SS.perks.map(p => p.id));
+  const ok = u => { const [a, b] = u.split('/'); return a === 'sos' ? !b || sos.has(b) : a === 'r' ? ids.has(b) : true; };
+  w.SS_C.friend.forEach(f => f.share.forEach(x => assert.ok(ok(x[1]), x[1]))); w.SS.buy.forEach(b => { (b.go || []).forEach(x => assert.ok(ok(x[1]), x[1])); (b.p || []).forEach(p => assert.ok(pk.has(p), p)); b.ids.forEach(i => assert.ok(ids.has(i), i)); });
+  assert.equal(sos.size, w.SS.survival.length, 'duplicate survival id'); w.SS.survival.forEach(s => { assert.ok(s.now.length >= 2 && s.options.length && s.sources.length && s.backup, s.id); });
 });

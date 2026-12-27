@@ -1,5 +1,15 @@
 # Changelog
 
+## v13.0.0 (Dec 2026, private testing beta): someone has your back
+
+- **Ask Slug:** search answers with next steps, cost, who qualifies, hours and the official page, taken from the guides. Handles two needs in one message, slang and typos. 30 new plain-language answers.
+- **New:** My Day, Near me, What am I missing?, Help a friend (8 situations with messages to copy).
+- **Student Survival Center:** 14 new guides, 90 in total. Towed car, parking ticket, misconduct, lost aid, medical bills, missed deadlines, closures, graduation costs, changing majors, leave of absence, work and school, feeling behind, no family guidance, cut off by family.
+- **Before you spend money:** 50 kinds of purchases (was 29), now with student prices and links to tools.
+- **Easier to use:** shortcuts right under the search, a compact Everything page, tabs that wrap instead of running off the screen, long filter rows that fold, calmer labels, no colored card edges.
+- **Sharing:** every guide has its own link preview. New preview image. Add to Home Screen help. A friendly 404 page.
+- **Upkeep:** the site is opened in Chrome after every deploy, and in Safari's engine and Firefox after code changes. The status page starts with what needs a person.
+
 ## v12.0.1 (Dec 2026)
 
 - **Fixed:** people who opened Slug Secrets before v11.0.1 saw their old saved copy first. Old copies now reload on their own, and open tabs update themselves without interrupting typing.

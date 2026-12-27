@@ -1,15 +1,19 @@
-# Feature audit (v12, December 27, 2026)
+# Feature audit (v13, December 27, 2026)
 
-84 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+88 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on mobile" means it loaded, had no script errors and nothing ran off the side of the screen. It was not tested on a physical phone.
 "Taps" counts from the home page. Two-tap features go through **See everything**, which lists all of them.
 
 | Feature | Where it lives | Taps | Found by search | Works on mobile | Verified information | Maintenance |
 |---|---|---|---|---|---|---|
+| My Day | Student tools and calculators (`#day`) | 2 | Yes | Yes | Works from what the student types, plus official calendars | Dates each summer |
+| Near me | Campus map and places (`#near`) | 1 | Yes | Yes | UCSC map data, OpenStreetMap paths | Weekly refresh |
+| What am I missing? | Hidden opportunities (`#missing`) | 1 | Yes | Yes | Built from verified resources | None |
+| Help a friend | Friends and community (`#friend`) | 1 | Yes | Yes | Links to verified guides | Low. Weekly link check |
 | All secrets | Hidden opportunities (`#explore/secrets`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Everything free | Free stuff and student discounts (`#c/free`) | 1 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | What your @ucsc.edu unlocks | Free stuff and student discounts (`#money/perks`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Monthly look; broken links open an issue |
-| Before You Buy | Free stuff and student discounts (`#explore/buy`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
+| Before you spend money | Free stuff and student discounts (`#explore/buy`) | 1 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Collections | Free stuff and student discounts (`#explore/collections`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Student email benefits | Free stuff and student discounts (`#c/email`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Monthly look; broken links open an issue |
 | Your first 30 days | Free stuff and student discounts (`#c/freshman`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
@@ -60,7 +64,7 @@
 | Makerspaces and studios | Creativity and hobbies (`#map/make`) | 2 | Yes | Yes | UCSC map data, reviewed Dec 27, 2026 | Low. Weekly data pull; a person reviews changes |
 | Hidden spots | Hidden opportunities (`#map/hidden`) | 2 | Yes | Yes | UCSC map data, reviewed Dec 27, 2026 | Low. Weekly data pull; a person reviews changes |
 | What can I do between classes? | Student tools and calculators (`#gap`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
-| Bucket list | Hidden opportunities (`#plan/grad`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
+| Bucket list | Hidden opportunities (`#plan/grad`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Things to do this week | Friends and community (`#week`) | 2 | Yes | Yes | Live feeds with timestamps, plus published hours | Automatic. Hides itself if a feed is stale |
 | Date and weekend ideas | Friends and community (`#week/ideas`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | What’s open right now | Food and dining (`#open`) | 2 | Yes | Yes | Live feeds with timestamps, plus published hours | Automatic. Hides itself if a feed is stale |
@@ -88,18 +92,8 @@
 | Somewhere to sleep tonight | Emergency help (`#sos/nowhere-to-sleep-tonight`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Only when the weekly page watch opens an issue |
 | Emergency phones and AEDs | Emergency help (`#map/phone,aed`) | 2 | Yes | Yes | UCSC map data, reviewed Dec 27, 2026 | Low. Weekly data pull; a person reviews changes |
 | I think I got scammed | Emergency help (`#sos/got-scammed`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Only when the weekly page watch opens an issue |
-| About, privacy and what’s new | Student tools and calculators (`#about`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Change the banner scenery | Student tools and calculators (`#me/look`) | 1 | Yes | Yes | Works from the clock; no outside data | None |
-
-## Discoverability problems found and fixed
-
-- The date and weekend idea picker and the full opening-hours list were still in the code, but no button led to them. They're now `#week/ideas` and `#open`.
-- There was no page that listed everything. `#all` now does, and it's built from `features.js`, so new features show up on their own.
-- Search only existed on the home page and search page. It's now on every page, with a Back button.
-- The map's printer list had 3 places. It now has 12, because UCSC's computer lab pages list their print kiosks.
-- The map had 2 microwave locations. It now has 6.
-- ID Card Services was pinned at Bay Tree. UCSC moved it to Hahn 190.
-- "Last day to drop with a W" was an estimate (Feb 12). The Registrar's date is Feb 16.
+| About, privacy and what’s new | Student tools and calculators (`#about`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 
 ## Adding a feature
 

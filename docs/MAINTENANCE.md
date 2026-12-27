@@ -129,8 +129,19 @@ Every Tuesday `geo.yml` pulls UCSC's public pages and `scripts/geo/watch-pages.m
 
 **Each summer:** update `admin` dates, `meals` prices and `until` in `guides.js`. Past dates hide themselves, and the Slug Points page warns students once `until` has passed.
 
-**Every release:** run `python3 tools/stamp.py 12.0.1 .` with the new number, and set the same number in `sw.js` and `package.json`. A test fails if they differ.
+**Every release:** run `python3 tools/stamp.py 13.0.1 .` with the new number, and set the same number in `sw.js` and `package.json`. A test fails if they differ.
 
 ## After every deploy
 
 `scripts/live-check.mjs` opens the real site in Chrome at phone, tablet and desktop size and checks the version, beta label, noindex, main pages, map, search and offline copy. If it fails, GitHub emails you.
+
+## About how much work is this?
+
+| When | What | Time |
+|---|---|---|
+| Never, unless GitHub emails you | Links, live data, expired offers, past dates, deploy checks | 0 min |
+| When an issue opens | Fix a link or re-read an official page that changed | 5 to 15 min each |
+| Each summer | New academic dates, dining prices, parking rules, commencement info | 1 to 2 hours |
+| Twice a year | Re-check guides the status page marks as old | 1 to 2 hours |
+
+Open `status.html` to see what needs you. If the first card is green, nothing does.
