@@ -616,7 +616,7 @@ window.SS={
      "phone": "(831) 459-7003",
      "hours": "Crisis line Mon–Fri 11 a.m.–5 p.m.",
      "after": "Cantú outdoor pantry (24/7)",
-     "url": "https://basicneeds.ucsc.edu/food/on-campus-food.html"
+     "url": "https://basicneeds.ucsc.edu/food-security/on-campus/"
     },
     {
      "name": "211 Santa Cruz County",
@@ -636,7 +636,7 @@ window.SS={
     "https://queer.ucsc.edu/about-us/services.html",
     "https://news.ucsc.edu/2026/02/cantu-pantry-donations/",
     "https://211santacruzcounty.org/",
-    "https://basicneeds.ucsc.edu/food/on-campus-food.html"
+    "https://basicneeds.ucsc.edu/food-security/on-campus/"
    ],
    "conf": "verified",
    "note": "Stock varies and nothing is guaranteed. Cantú's indoor pantry follows building hours, which aren't published.",
@@ -662,7 +662,7 @@ window.SS={
      "phone": "(831) 459-7003",
      "hours": "Crisis line Mon–Fri 11 a.m.–5 p.m.",
      "after": "Cantú outdoor pantry (24/7)",
-     "url": "https://basicneeds.ucsc.edu/food/on-campus-food.html"
+     "url": "https://basicneeds.ucsc.edu/food-security/on-campus/"
     },
     {
      "name": "Basic Needs / Slug Support Crisis Line",
@@ -684,7 +684,7 @@ window.SS={
      "phone": "(831) 459-2963",
      "hours": null,
      "after": null,
-     "url": "https://financialaid.ucsc.edu/types-of-aid/loans/ucsc-financial-aid-emergency-advance-program.html"
+     "url": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/"
     },
     {
      "name": "Slug Support (Dean of Students)",
@@ -701,11 +701,11 @@ window.SS={
    "backup": "If you've used your two emergency requests, submit a Slug Support intake and apply for CalFresh so you have ongoing grocery money.",
    "say": "Hi, I'm a UCSC student. My financial aid hasn't arrived and I can't afford food this week. What emergency food or funding can I get?",
    "sources": [
-    "https://basicneeds.ucsc.edu/food/on-campus-food.html",
+    "https://basicneeds.ucsc.edu/food-security/on-campus/",
     "https://deanofstudents.ucsc.edu/slug-support/getting-started/",
     "https://deanofstudents.ucsc.edu/slug-support/contact/",
-    "https://financialaid.ucsc.edu/types-of-aid/loans/ucsc-financial-aid-emergency-advance-program.html",
-    "https://financialaid.ucsc.edu/types-of-aid/emergency-aid.html"
+    "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/",
+    "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/"
    ],
    "conf": "verified",
    "note": "Slug Support intakes take 3–5 business days (up to two weeks when busy). Office closed Dec 24–Jan 3.",
@@ -1767,7 +1767,7 @@ window.SS={
      "phone": null,
      "hours": "Quick pick-up hours (not listed)",
      "after": "24/7 kiosks at Quarry Plaza and Cowell SHC entrance",
-     "url": "https://shop.ucsc.edu/alcohol-other-drugs/naloxone-and-fentanyl-testing-strips-distribution-program"
+     "url": "https://shop.ucsc.edu/services/supplies/"
     },
     {
      "name": "Campus 24/7 Health Kiosks",
@@ -1784,7 +1784,7 @@ window.SS={
    "backup": "If you can't make SHOP's hours, the 24/7 kiosks at Quarry Plaza and Cowell SHC stock Narcan and test strips.",
    "say": "Hi, I finished the Narcan training quiz and I'd like to pick up a free kit.",
    "sources": [
-    "https://shop.ucsc.edu/alcohol-other-drugs/naloxone-and-fentanyl-testing-strips-distribution-program",
+    "https://shop.ucsc.edu/services/supplies/",
     "https://health.ucsc.edu/resources/kiosk/"
    ],
    "conf": "partial",
@@ -2150,7 +2150,7 @@ window.SS={
     "https://www.monarchscc.org/",
     "https://studentsuccess.ucsc.edu/get-help/",
     "https://basicneeds.ucsc.edu/health/",
-    "https://titleix.ucsc.edu/reporting/index.html"
+    "https://titleix.ucsc.edu/reporting-to-title-ix-hacer-un-informe/"
    ],
    "conf": "verified",
    "note": "Basic Needs lists Monarch at (888) 900-4232 for sexual assault forensic exams. CARE is closed holidays and campus closures.",
@@ -2209,7 +2209,7 @@ window.SS={
      "phone": "(831) 459-2462",
      "hours": null,
      "after": "CARE or Monarch for confidential support first",
-     "url": "https://titleix.ucsc.edu/reporting/index.html"
+     "url": "https://titleix.ucsc.edu/reporting-to-title-ix-hacer-un-informe/"
     }
    ],
    "backup": "If campus offices are closed, Monarch's crisis line is 24 hours. UCSC Police non-emergency: (831) 459-2231 ext. 1.",
@@ -2219,7 +2219,7 @@ window.SS={
     "https://care.ucsc.edu/",
     "https://www.monarchscc.org/",
     "https://basicneeds.ucsc.edu/health/",
-    "https://titleix.ucsc.edu/reporting/index.html",
+    "https://titleix.ucsc.edu/reporting-to-title-ix-hacer-un-informe/",
     "https://studentsuccess.ucsc.edu/get-help/"
    ],
    "conf": "verified",
@@ -2268,14 +2268,14 @@ window.SS={
      "phone": null,
      "hours": "In person Mon–Fri 1–5 PM",
      "after": null,
-     "url": "https://financialaid.ucsc.edu/types-of-aid/loans/ucsc-financial-aid-emergency-advance-program.html"
+     "url": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/"
     }
    ],
    "backup": "Use free campus food pantries meanwhile (basicneeds.ucsc.edu) and ask your landlord in writing for a short extension while aid processes.",
    "say": "Hi, I'm a UCSC student. My aid is delayed and I can't cover rent this month. I'd like to request emergency aid or an advance. What documents do you need?",
    "sources": [
     "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/",
-    "https://financialaid.ucsc.edu/types-of-aid/loans/ucsc-financial-aid-emergency-advance-program.html",
+    "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/",
     "https://financialaid.ucsc.edu/get-support/connect-with-us/",
     "https://deanofstudents.ucsc.edu/?p=271"
    ],
@@ -2325,7 +2325,7 @@ window.SS={
      "phone": "(831) 459-2394",
      "hours": null,
      "after": null,
-     "url": "https://sbs.ucsc.edu/payments_billing/payment_agreements.html"
+     "url": "https://sbs.ucsc.edu/payments-billing/"
     }
    ],
    "backup": "If no plan fits, book a Slug Support case manager (831-459-4446) to look at emergency funding and budgeting help.",
@@ -2334,7 +2334,7 @@ window.SS={
     "https://sbs.ucsc.edu/?p=231",
     "https://sbs.ucsc.edu/payments-billing/tuition-deferred-payment-plan",
     "https://sbs.ucsc.edu/faqs/faq-general-questions",
-    "https://sbs.ucsc.edu/payments_billing/payment_agreements.html",
+    "https://sbs.ucsc.edu/payments-billing/",
     "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/"
    ],
    "checked": "2026-12-26",
@@ -2362,7 +2362,7 @@ window.SS={
      "phone": "(831) 459-2231, option 1",
      "hours": "24/7",
      "after": "911 for emergencies",
-     "url": "https://its.ucsc.edu/security/scams.html"
+     "url": "https://its.ucsc.edu/get-support/it-guides/"
     },
     {
      "name": "ITS Support Center (Information Security)",
@@ -2390,8 +2390,8 @@ window.SS={
    "backup": "Lock your credit at Equifax, Experian and TransUnion, watch statements closely, and tell the DMV if your ID was exposed.",
    "say": "Hi, I'm a UCSC student and I think I was scammed through a fake job offer. I sent money and shared some personal info. What should I do next?",
    "sources": [
-    "https://its.ucsc.edu/security/scams.html",
-    "https://its.ucsc.edu/security/job-offer-scam.html",
+    "https://its.ucsc.edu/get-support/it-guides/",
+    "https://its.ucsc.edu/get-support/it-guides/",
     "https://its.ucsc.edu/get-support"
    ],
    "checked": "2026-12-26",
@@ -2497,7 +2497,7 @@ window.SS={
      "phone": "831-459-5856 (voicemail)",
      "hours": null,
      "after": null,
-     "url": "https://ombuds.ucsc.edu/contact.html"
+     "url": "https://ombuds.ucsc.edu/"
     }
    ],
    "backup": "If you can't stay safely, contact Slug Support (831-459-4446) about emergency housing options.",
@@ -2505,7 +2505,7 @@ window.SS={
    "sources": [
     "https://news.ucsc.edu/2025/03/eep-support/",
     "https://studentconduct.ucsc.edu",
-    "https://ombuds.ucsc.edu/contact.html",
+    "https://ombuds.ucsc.edu/",
     "https://www.crcsantacruz.org/housing-mediation.html"
    ],
    "checked": "2026-12-26",
@@ -2667,13 +2667,13 @@ window.SS={
      "phone": null,
      "hours": null,
      "after": null,
-     "url": "https://housing.ucsc.edu/quarter-breaks"
+     "url": "https://housing.ucsc.edu/dates-deadlines/quarter-breaks/"
     }
    ],
    "backup": "Grad and Family Student Housing stay open over breaks. Staying in a closed hall without approval can mean a $100 fee.",
    "say": "Hi, I live in [college] and I don't have a safe place to go over winter break. Can I request a late checkout or other housing option?",
    "sources": [
-    "https://housing.ucsc.edu/quarter-breaks",
+    "https://housing.ucsc.edu/dates-deadlines/quarter-breaks/",
     "https://deanofstudents.ucsc.edu/?p=271",
     "https://collegenine.ucsc.edu/residential-life/holiday-breaks/winter-break.html"
    ],
@@ -2723,7 +2723,7 @@ window.SS={
      "phone": "(831) 459-2231",
      "hours": "24/7 by phone",
      "after": "911 for emergencies",
-     "url": "https://police.ucsc.edu/quick-start/faqs.html"
+     "url": "https://police.ucsc.edu/quick-start-guides/frequently-asked-questions/"
     }
    ],
    "backup": "Safe Ride only runs on campus. Off campus, check SC METRO real-time info or call a trusted friend; call police if threatened.",
@@ -2731,7 +2731,7 @@ window.SS={
    "sources": [
     "https://transportation.ucsc.edu/?p=846",
     "https://transportation.ucsc.edu/buses-shuttles/campus-shuttles",
-    "https://police.ucsc.edu/quick-start/faqs.html"
+    "https://police.ucsc.edu/quick-start-guides/frequently-asked-questions/"
    ],
    "checked": "2026-12-26",
    "conf": "verified",
@@ -2768,7 +2768,7 @@ window.SS={
      "phone": "(831) 459-2231",
      "hours": "24/7 by phone",
      "after": "911 for emergencies",
-     "url": "https://police.ucsc.edu/quick-start/faqs.html"
+     "url": "https://police.ucsc.edu/quick-start-guides/frequently-asked-questions/"
     },
     {
      "name": "TAPS jump start / tire inflation",
@@ -2786,7 +2786,7 @@ window.SS={
    "say": "Hi, my car won't start in [lot] on campus. Can TAPS help with a jump start?",
    "sources": [
     "https://transportation.ucsc.edu/?p=162",
-    "https://police.ucsc.edu/quick-start/faqs.html",
+    "https://police.ucsc.edu/quick-start-guides/frequently-asked-questions/",
     "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/"
    ],
    "checked": "2026-12-26",
@@ -3137,7 +3137,7 @@ window.SS={
      "phone": "831-459-5856 (voicemail)",
      "hours": null,
      "after": null,
-     "url": "https://ombuds.ucsc.edu/contact.html"
+     "url": "https://ombuds.ucsc.edu/"
     },
     {
      "name": "Academic Senate grievance (Appendix C)",
@@ -3148,7 +3148,7 @@ window.SS={
      "phone": null,
      "hours": null,
      "after": null,
-     "url": "https://senate.ucsc.edu/manual/santacruz-division-manual/part-three-appendices/appendix-c/index.html"
+     "url": "https://senate.ucsc.edu/senate-division-manual/appendices/"
     },
     {
      "name": "Your college advising team",
@@ -3165,8 +3165,8 @@ window.SS={
    "backup": "If the grade involved bias based on identity, you can also report to the Office of Equity and Equal Protection (equity@ucsc.edu).",
    "say": "Hi Professor [name], I'd like to understand how my grade in [course] was calculated. Could we meet to go over [assignment]?",
    "sources": [
-    "https://senate.ucsc.edu/manual/santacruz-division-manual/part-three-appendices/appendix-c/index.html",
-    "https://ombuds.ucsc.edu/contact.html"
+    "https://senate.ucsc.edu/senate-division-manual/appendices/",
+    "https://ombuds.ucsc.edu/"
    ],
    "checked": "2026-12-26",
    "conf": "verified",
@@ -3358,7 +3358,7 @@ window.SS={
    "say": "Hi, I recently [was injured/was diagnosed with ___] and it's affecting my classes. I'd like to request accommodations. What documentation do you need?",
    "sources": [
     "https://drc.ucsc.edu/contact",
-    "https://ada.ucsc.edu/program-access/undergrad-accommodations.html",
+    "https://ada.ucsc.edu/program-access/",
     "https://health.ucsc.edu/about/contact/"
    ],
    "checked": "2026-12-26",
@@ -3396,7 +3396,7 @@ window.SS={
      "phone": null,
      "hours": null,
      "after": null,
-     "url": "https://ada.ucsc.edu/about/grievance.html"
+     "url": "https://ada.ucsc.edu/file-a-report/"
     },
     {
      "name": "Office of the Ombuds",
@@ -3407,15 +3407,15 @@ window.SS={
      "phone": "831-459-5856 (voicemail)",
      "hours": null,
      "after": null,
-     "url": "https://ombuds.ucsc.edu/contact.html"
+     "url": "https://ombuds.ucsc.edu/"
     }
    ],
    "backup": "For exam-proctoring problems, email drc_ess@ucsc.edu; for classroom issues, drcclass@ucsc.edu.",
    "say": "Hi, my approved accommodations for [course] haven't been provided on [dates]. I've reminded the instructor. Can DRC help resolve this?",
    "sources": [
     "https://drc.ucsc.edu/contact",
-    "https://ada.ucsc.edu/about/grievance.html",
-    "https://ombuds.ucsc.edu/contact.html"
+    "https://ada.ucsc.edu/file-a-report/",
+    "https://ombuds.ucsc.edu/"
    ],
    "checked": "2026-12-26",
    "conf": "verified"
@@ -3462,7 +3462,7 @@ window.SS={
      "phone": "831-459-5856 (voicemail)",
      "hours": null,
      "after": null,
-     "url": "https://ombuds.ucsc.edu/contact.html"
+     "url": "https://ombuds.ucsc.edu/"
     },
     {
      "name": "CAPS 24/7 crisis line",
@@ -3480,7 +3480,7 @@ window.SS={
    "say": "Hi, something happened to me that I think was discrimination/harassment. I'd like to understand my options before deciding whether to report.",
    "sources": [
     "https://news.ucsc.edu/2025/03/eep-support/",
-    "https://titleix.ucsc.edu/reporting/index.html",
+    "https://titleix.ucsc.edu/reporting-to-title-ix-hacer-un-informe/",
     "https://care.ucsc.edu/about/contact",
     "https://equity.ucsc.edu"
    ],
@@ -3574,7 +3574,7 @@ window.SS={
      "phone": "(831) 459-2231",
      "hours": "Mon–Fri 9 AM–4 PM",
      "after": null,
-     "url": "https://police.ucsc.edu/services/lost-and-found.html"
+     "url": "https://police.ucsc.edu/services/lost-and-found/"
     },
     {
      "name": "ID Card Services (IDCS)",
@@ -3596,15 +3596,15 @@ window.SS={
      "phone": null,
      "hours": null,
      "after": null,
-     "url": "https://dining.ucsc.edu/lost-card/index.html"
+     "url": "https://dining.ucsc.edu/plans-pricing/"
     }
    ],
    "backup": "Use the GET Mobile app to pay with Slug Points or Flexi Dollars from your phone while you wait.",
    "say": "Hi, I lost my student ID. Can I get a replacement today, and is there a fee?",
    "sources": [
     "https://idcards.ucsc.edu/?p=274",
-    "https://dining.ucsc.edu/lost-card/index.html",
-    "https://police.ucsc.edu/services/lost-and-found.html"
+    "https://dining.ucsc.edu/plans-pricing/",
+    "https://police.ucsc.edu/services/lost-and-found/"
    ],
    "checked": "2026-12-26",
    "conf": "partial",
@@ -3630,7 +3630,7 @@ window.SS={
      "phone": null,
      "hours": "Library hours",
      "after": null,
-     "url": "https://its.ucsc.edu/laptop-kiosk/index"
+     "url": "https://its.ucsc.edu/?p=8731"
     },
     {
      "name": "Campus Lost and Found (Police Dept.)",
@@ -3641,7 +3641,7 @@ window.SS={
      "phone": "(831) 459-2231",
      "hours": "Mon–Fri 9 AM–4 PM",
      "after": null,
-     "url": "https://police.ucsc.edu/services/lost-and-found.html"
+     "url": "https://police.ucsc.edu/services/lost-and-found/"
     },
     {
      "name": "UCSC Police (non-emergency, 24/7)",
@@ -3652,7 +3652,7 @@ window.SS={
      "phone": "(831) 459-2231",
      "hours": "24/7 by phone",
      "after": "911 for emergencies",
-     "url": "https://police.ucsc.edu/quick-start/faqs.html"
+     "url": "https://police.ucsc.edu/quick-start-guides/frequently-asked-questions/"
     },
     {
      "name": "SC METRO Lost and Found",
@@ -3669,9 +3669,9 @@ window.SS={
    "backup": "If the theft was off campus, report to Santa Cruz Police (831) 471-1131. A stolen ID card replacement is free with the police report.",
    "say": "Hi, I lost my [item] around [place/time]. It's [description]. Has anything like that been turned in?",
    "sources": [
-    "https://police.ucsc.edu/services/lost-and-found.html",
-    "https://police.ucsc.edu/quick-start/faqs.html",
-    "https://its.ucsc.edu/laptop-kiosk/index",
+    "https://police.ucsc.edu/services/lost-and-found/",
+    "https://police.ucsc.edu/quick-start-guides/frequently-asked-questions/",
+    "https://its.ucsc.edu/?p=8731",
     "https://scmetro.org/rider-info/customer-service/"
    ],
    "checked": "2026-12-26",
@@ -3704,7 +3704,7 @@ window.SS={
    "backup": "If you're locked out right before an exam or deadline, email your instructor right away explaining the outage, then contact ITS.",
    "say": "Hi, I'm a UCSC student locked out of my CruzID and I can't reset it through my recovery email. Can you help me regain access?",
    "sources": [
-    "https://its.ucsc.edu/cruzid-manager/passwords/pwrecovery.html",
+    "https://its.ucsc.edu/get-support/",
     "https://its.ucsc.edu/get-support"
    ],
    "checked": "2026-12-26",
@@ -3731,7 +3731,7 @@ window.SS={
      "phone": null,
      "hours": "Library hours",
      "after": null,
-     "url": "https://its.ucsc.edu/laptop-kiosk/index"
+     "url": "https://its.ucsc.edu/?p=8731"
     },
     {
      "name": "Financial Aid Emergency Aid",
@@ -3753,14 +3753,14 @@ window.SS={
      "phone": "1-877-858-7463",
      "hours": null,
      "after": null,
-     "url": "https://basicneeds.ucsc.edu/tech/index.html"
+     "url": "https://basicneeds.ucsc.edu/technology/"
     }
    ],
    "backup": "On-campus residents with internet problems can submit an ITS ticket for ResNet troubleshooting.",
    "say": "Hi Professor [name], my laptop broke and I don't have reliable internet for the exam on [date]. Can we discuss options?",
    "sources": [
-    "https://its.ucsc.edu/laptop-kiosk/index",
-    "https://basicneeds.ucsc.edu/tech/index.html",
+    "https://its.ucsc.edu/?p=8731",
+    "https://basicneeds.ucsc.edu/technology/",
     "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/"
    ],
    "checked": "2026-12-26",
@@ -4069,7 +4069,7 @@ window.SS={
    "summer": "Work-study jobs are not posted in summer; they reopen by the start of fall quarter.",
    "dreamers": "Institutional Work-Study exists for CA Dream Act applicants with active work authorization.",
    "related": "LAEP (Learning-Aligned Employment Program): state-funded, need-based, for CA residents; search 'LAEP' in Handshake.",
-   "relatedSrc": "https://careers.ucsc.edu/student/jobs-internships/student-employment/laep.html"
+   "relatedSrc": "https://careers.ucsc.edu/jobs/"
   },
   "departments": [
    {
@@ -4083,7 +4083,7 @@ window.SS={
     "id": "recreation",
     "name": "Athletics & Recreation",
     "jobs": "Lifeguards and other recreation facility and program staff",
-    "url": "https://recreation.ucsc.edu/aquatics/employment.html",
+    "url": "https://recreation.ucsc.edu/sports/2026/7/29/UCSC-aquatics",
     "how": "Postings go on Handshake; lifeguards must pass a swim skills test. Recreation site moved to goslugs.com; check page before linking."
    },
    {
@@ -4153,14 +4153,14 @@ window.SS={
     "id": "writing-center",
     "name": "Writing Center",
     "jobs": "Writing Mentors (graduate students only)",
-    "url": "https://writingcenter.ucsc.edu/employment/index.html",
+    "url": "https://ucsc.mywconline.com/",
     "how": "Graduate students email a cover letter and CV per the page. Undergrads: see LSS tutoring instead."
    },
    {
     "id": "arboretum",
     "name": "UCSC Arboretum",
     "jobs": "Student workers caring for plant collections; internships",
-    "url": "https://arboretum.ucsc.edu/education/index.html",
+    "url": "https://arboretum.ucsc.edu/get-involved/education-learning/",
     "how": "Year-round student worker program; page gives no apply steps, so check Handshake or contact the Arboretum."
    },
    {
@@ -4318,7 +4318,7 @@ window.SS={
    },
    {
     "rule": "Full-time students are encouraged to work fewer than 20 hours a week while classes are in session (guidance, not a hard cap; 2020 document).",
-    "src": "https://careers.ucsc.edu/staff/general-employment-information1.pdf"
+    "src": "https://careers.ucsc.edu/about/faculty-staff/"
    },
    {
     "rule": "F-1 international students may work on campus up to 20 hours a week during the academic year and full-time during breaks; they need an SSN and a GLACIER form.",
@@ -4512,7 +4512,7 @@ window.SS={
     "IM"
    ],
    "desc": "Using cultural analysis to interpret current local, national and global events and debates.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/anth-anthropology/upper-division/anth-110a",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/anth-anthropology/100/anth-110a",
    "checked": "2026-12-26"
   },
   {
@@ -4524,7 +4524,7 @@ window.SS={
     "IM"
    ],
    "desc": "Foundations of two-dimensional art and design, with large lectures and smaller studio sections.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-10d",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/1-99/art-10d",
    "checked": "2026-12-26"
   },
   {
@@ -4536,7 +4536,7 @@ window.SS={
     "IM"
    ],
    "desc": "Foundations of three-dimensional art and design: sculpture, public art, architecture and process.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-10e",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/1-99/art-10e",
    "checked": "2026-12-26"
   },
   {
@@ -4548,7 +4548,7 @@ window.SS={
     "IM"
    ],
    "desc": "Time-based art and design; make short works with computers, video and sound.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-10f",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/1-99/art-10f",
    "checked": "2026-12-26"
   },
   {
@@ -4560,7 +4560,7 @@ window.SS={
     "PR-C"
    ],
    "desc": "Beginning photography skills and ideas through field shooting, lab work and critiques.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-20i",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/1-99/art-20i",
    "checked": "2026-12-26"
   },
   {
@@ -4572,7 +4572,7 @@ window.SS={
     "PR-C"
    ],
    "desc": "Beginning drawing and painting, plus visual vocabulary such as value, form and color.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-20j",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/1-99/art-20j",
    "checked": "2026-12-26"
   },
   {
@@ -4584,7 +4584,7 @@ window.SS={
     "PR-C"
    ],
    "desc": "Hands-on digital art: graphics, video, web design and creative programming, with tech-art history.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-20k",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/1-99/art-20k",
    "checked": "2026-12-26"
   },
   {
@@ -4596,7 +4596,7 @@ window.SS={
     "IM"
    ],
    "desc": "Beginner photography course with non-darkroom projects, history and exercises.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-80d",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/1-99/art-80d",
    "checked": "2026-12-26"
   },
   {
@@ -4608,7 +4608,7 @@ window.SS={
     "PE-T"
    ],
    "desc": "Digital art tools with history, theory and hands-on tutorials in editing, sound, video and 3D.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/lower-division/art-80t",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/art-art/1-99/art-80t",
    "checked": "2026-12-26"
   },
   {
@@ -4656,7 +4656,7 @@ window.SS={
     "PR-E"
    ],
    "desc": "Make a digital game start to finish: teams, prototyping, production and playtesting.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/artg-art-and-design-games-and-playable-media/upper-division/artg-120",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/artg-art-and-design-games-and-playable-media/100/artg-120",
    "checked": "2026-12-26"
   },
   {
@@ -4668,7 +4668,7 @@ window.SS={
     "SI"
    ],
    "desc": "Survey of the universe and its origins: galaxies, quasars, stars, black holes and planets.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/lower-division/astr-1",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/1-99/astr-1",
    "checked": "2026-12-26"
   },
   {
@@ -4680,7 +4680,7 @@ window.SS={
     "MF"
    ],
    "desc": "Overview of galaxies, stars, pulsars and planets for non-science majors.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/lower-division/astr-2",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/1-99/astr-2",
    "checked": "2026-12-26"
   },
   {
@@ -4692,7 +4692,7 @@ window.SS={
     "MF"
    ],
    "desc": "The solar system, planet formation, comets, asteroids and the search for life elsewhere.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/lower-division/astr-3",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/1-99/astr-3",
    "checked": "2026-12-26"
   },
   {
@@ -4704,7 +4704,7 @@ window.SS={
     "SR"
    ],
    "desc": "Python programming, code repositories and plotting, using real science data to test statistical claims.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/lower-division/astr-19",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/astr-astronomy-and-astrophysics/1-99/astr-19",
    "checked": "2026-12-26"
   },
   {
@@ -4746,7 +4746,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "Physiological, behavioral and population ecology, linking ecological processes to evolution, with modeling.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bioe-biology-ecology-and-evolutionary/upper-division/bioe-107",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bioe-biology-ecology-and-evolutionary/100/bioe-107",
    "checked": "2026-12-26"
   },
   {
@@ -4756,7 +4756,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "How evolution works: selection, adaptation, speciation, molecular evolution, biogeography and macroevolution.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bioe-biology-ecology-and-evolutionary/upper-division/bioe-109",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bioe-biology-ecology-and-evolutionary/100/bioe-109",
    "checked": "2026-12-26"
   },
   {
@@ -4766,7 +4766,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "Gateway biology course covering biochemistry, cell biology, molecular biology and genetics.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/lower-division/biol-20a",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/1-99/biol-20a",
    "checked": "2026-12-26"
   },
   {
@@ -4776,7 +4776,7 @@ window.SS={
    "credits": 2,
    "ge": [],
    "desc": "Lab course teaching biology majors modern experimental techniques.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/lower-division/biol-20l",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/1-99/biol-20l",
    "checked": "2026-12-26"
   },
   {
@@ -4786,7 +4786,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "Biochemistry for biology majors: biomolecules, protein structure, membranes, bioenergetics and biosynthesis.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-100",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/100/biol-100",
    "checked": "2026-12-26"
   },
   {
@@ -4796,7 +4796,7 @@ window.SS={
    "credits": 2,
    "ge": [],
    "desc": "Getting started in biology research labs: methods, safety, data analysis and presenting results.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-100k",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/100/biol-100k",
    "checked": "2026-12-26"
   },
   {
@@ -4806,7 +4806,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "DNA replication, transcription, protein synthesis and gene regulation, plus experimental techniques.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-101",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/100/biol-101",
    "checked": "2026-12-26"
   },
   {
@@ -4816,7 +4816,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "Mendelian and molecular genetics: heredity, mutation, recombination and how genes act.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-105",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/100/biol-105",
    "checked": "2026-12-26"
   },
   {
@@ -4826,7 +4826,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "How eukaryotic cells work: organelles, membranes, trafficking, cytoskeleton and cell signaling.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-110",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/100/biol-110",
    "checked": "2026-12-26"
   },
   {
@@ -4836,7 +4836,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "Genome organization, gene expression regulation, chromosome structure and recombinant DNA.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-115",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/100/biol-115",
    "checked": "2026-12-26"
   },
   {
@@ -4846,7 +4846,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "How the major human organ systems work and are regulated together.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/upper-division/biol-130",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/biol-biology-molecular-cell-and-developmental/100/biol-130",
    "checked": "2026-12-26"
   },
   {
@@ -4880,7 +4880,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "Hands-on bioinformatics tools: genome browsers, sequence search, alignment and phylogenetics, no programming needed.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering/upper-division/bme-110",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering/100/bme-110",
    "checked": "2026-12-26"
   },
   {
@@ -4892,7 +4892,7 @@ window.SS={
     "MF"
    ],
    "desc": "Python programming and team software practices for life science research; no prior experience needed.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering/upper-division/bme-160",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering/100/bme-160",
    "checked": "2026-12-26"
   },
   {
@@ -4904,7 +4904,7 @@ window.SS={
     "IM"
    ],
    "desc": "Make publication-quality scientific figures with Python (NumPy, SciPy, Matplotlib) and Inkscape.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering/upper-division/bme-163",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/bme-biomolecular-engineering/100/bme-163",
    "checked": "2026-12-26"
   },
   {
@@ -4916,7 +4916,7 @@ window.SS={
     "SI"
    ],
    "desc": "First quarter of general chemistry: atoms, the periodic table, bonding, molecular structure and stoichiometry.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-3a",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/0-99/chem-3a",
    "checked": "2026-12-26"
   },
   {
@@ -4926,7 +4926,7 @@ window.SS={
    "credits": 7,
    "ge": [],
    "desc": "General chemistry continued: equilibrium, acids and bases, pH, buffers and kinetics, with a lab.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-3b",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/0-99/chem-3b",
    "checked": "2026-12-26"
   },
   {
@@ -4936,7 +4936,7 @@ window.SS={
    "credits": 7,
    "ge": [],
    "desc": "General chemistry continued: thermodynamics, redox, electrochemistry, phase changes and solution properties.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-3c",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/0-99/chem-3c",
    "checked": "2026-12-26"
   },
   {
@@ -4946,7 +4946,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "First organic chemistry course: how organic compounds bond, are structured and react.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-8a",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/0-99/chem-8a",
    "checked": "2026-12-26"
   },
   {
@@ -4956,7 +4956,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "Organic chemistry continued: reactions and synthesis of organic compounds.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-8b",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/0-99/chem-8b",
    "checked": "2026-12-26"
   },
   {
@@ -4966,7 +4966,7 @@ window.SS={
    "credits": 2,
    "ge": [],
    "desc": "Hands-on organic chemistry lab paired with CHEM 8A.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-8l",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/0-99/chem-8l",
    "checked": "2026-12-26"
   },
   {
@@ -4976,7 +4976,7 @@ window.SS={
    "credits": 2,
    "ge": [],
    "desc": "Organic chemistry lab paired with CHEM 8B.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/lower-division/chem-8m",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/0-99/chem-8m",
    "checked": "2026-12-26"
   },
   {
@@ -4986,7 +4986,7 @@ window.SS={
    "credits": 5,
    "ge": [],
    "desc": "Intro biochemistry: biomolecules, protein structure and function, membranes and bioenergetics.",
-   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/upper-division/chem-103",
+   "url": "https://catalog.ucsc.edu/en/current/general-catalog/courses/chem-chemistry-and-biochemistry/100-199/chem-103",
    "checked": "2026-12-26"
   },
   {
@@ -7604,7 +7604,7 @@ window.SS={
    "id": "writing-center",
    "name": "UCSC Writing Center",
    "what": "Writing help in all genres and stages for undergrads and grads; online sessions (sync or async), by appointment only — no walk-ins.",
-   "url": "https://writingcenter.ucsc.edu/",
+   "url": "https://ucsc.mywconline.com/",
    "how": "Book at https://ucsc.mywconline.com/ (register first). Undergrads in Writing 1, 1E, 2, 2H, 26 or 163 use the quarter's 'Undergrad Writing Support' schedule; other undergrads are directed to LSS Writing Study Hall. 30/60-min sessions, ≥24 h in advance, 1/day; 3 no-shows block booking for the quarter. Details: https://writingcenter.ucsc.edu/appointments",
    "per_course_url": null
   },
@@ -7652,7 +7652,7 @@ window.SS={
    "id": "eop-tap",
    "name": "EOP Textbook Access Program (TAP)",
    "what": "Quarterly textbook vouchers for students served by EOP; materials must be listed on the Bay Tree bookstore site.",
-   "url": "https://eop.ucsc.edu/eop_services/tll/index.html",
+   "url": "https://belong.ucsc.edu/",
    "how": "EOP students apply each quarter through EOP (page referenced by the library affordable-textbooks guide; the EOP page itself could not be fetched — verify details).",
    "per_course_url": null
   },
@@ -7808,13 +7808,6 @@ window.SS={
    "what": "Unofficial open-source Hugo guide for prospective and current UCSC students.",
    "url": "https://github.com/hamorrar/ucsc-guide",
    "notes": "Contributions via GitHub issues/PRs per contribution guidelines. Does not list class Discords. Not affiliated with UCSC."
-  },
-  {
-   "name": "UCSC.io Discord bot (ethanent/ucscio-pub)",
-   "kind": "student-run",
-   "what": "Student-made Discord bot covering UCSC classes and dining info for servers.",
-   "url": "https://github.com/ethanent/ucscio-pub",
-   "notes": "Inactive since Feb 2022 (last push). Bot, not a directory; no moderation info."
   },
   {
    "name": "r/UCSC subreddit",
@@ -8220,7 +8213,7 @@ window.SS={
    "funding": [
     {
      "name": "Porter College Undergraduate Fellowships/Student Project Funds (continuing Porter undergraduates)",
-     "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+     "url": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
      "amount": null
     },
     {
@@ -8339,7 +8332,7 @@ window.SS={
     {
      "name": "Slugworks creatorspace",
      "what": "3D printing farm, laser and vinyl cutters, CNC, screen printing, sewing, electronics assembly for prototyping; Jack Baskin Engineering basement; online Canvas safety certification required.",
-     "url": "https://slugworks.engineering.ucsc.edu/certification/",
+     "url": "https://slugworks.engineering.ucsc.edu/",
      "cost": "completely free"
     },
     {
@@ -8780,7 +8773,7 @@ window.SS={
     {
      "name": "Slugworks creatorspace",
      "what": "3D printing farm, electronics assembly, laser and vinyl cutters, CNC and manual machining, sheet metal; Jack Baskin Engineering basement (BE-49 to BE-55); free workshops; Canvas safety training required.",
-     "url": "https://slugworks.engineering.ucsc.edu/certification/",
+     "url": "https://slugworks.engineering.ucsc.edu/",
      "cost": "completely free"
     },
     {
@@ -8928,7 +8921,7 @@ window.SS={
     },
     {
      "name": "Porter Research Fellowships (Porter College students)",
-     "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+     "url": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
      "amount": "$700 for one quarter or $1,400 for two quarters"
     }
    ],
@@ -9028,7 +9021,7 @@ window.SS={
    "offices": [
     {
      "name": "Intramural Sports office",
-     "url": "https://recreation.ucsc.edu/intramuralsports/register.html",
+     "url": "https://recreation.ucsc.edu/sports/2025/7/17/ucsc-intramural-sports",
      "contact": "831-459-4220",
      "ask": "How do I join as a free agent if I don't have a team?"
     },
@@ -9043,7 +9036,7 @@ window.SS={
     {
      "name": "Intramural Sports membership",
      "what": "Leagues for all skill levels; register on IMLeagues, join a team or the free agent list.",
-     "url": "https://recreation.ucsc.edu/intramuralsports/register.html",
+     "url": "https://recreation.ucsc.edu/sports/2025/7/17/ucsc-intramural-sports",
      "cost": "$20.00 quarterly membership; $54.00 annual membership"
     },
     {
@@ -9159,7 +9152,7 @@ window.SS={
    "offices": [
     {
      "name": "Athletics & Recreation member services",
-     "url": "https://recreation.ucsc.edu/memberships",
+     "url": "https://recreation.ucsc.edu/sports/2026/3/5/memberships",
      "contact": "campusrec@ucsc.edu, (831) 459-2531",
      "ask": "What does my student ID cover at the Fitness Center and pool?"
     },
@@ -9174,7 +9167,7 @@ window.SS={
     {
      "name": "Fitness Center (East Field House)",
      "what": "6,500 sq ft fitness center plus an outdoor strength and cardio installation; entry with a valid UCSC Student ID; 18+ alone.",
-     "url": "https://recreation.ucsc.edu/facilities/policies.html",
+     "url": "https://recreation.ucsc.edu/facilities",
      "cost": null
     },
     {
@@ -9192,7 +9185,7 @@ window.SS={
     {
      "name": "Day-use lockers",
      "what": "Free day-use lockers at recreation facilities; rented lockers sold quarterly or annually.",
-     "url": "https://recreation.ucsc.edu/facilities/policies.html",
+     "url": "https://recreation.ucsc.edu/facilities",
      "cost": "Day-use lockers are free"
     }
    ],
@@ -9345,7 +9338,7 @@ window.SS={
     },
     {
      "name": "Porter College Undergraduate Fellowships / Student Project Funds",
-     "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+     "url": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
      "amount": null
     }
    ],
@@ -9622,17 +9615,17 @@ window.SS={
     },
     {
      "name": "Strauss Scholarship (public service)",
-     "url": "https://honors.ucsc.edu/scholarships/",
+     "url": "https://advising.ucsc.edu/?p=593",
      "amount": "$15,000"
     },
     {
      "name": "Truman Scholarship",
-     "url": "https://honors.ucsc.edu/scholarships/",
+     "url": "https://advising.ucsc.edu/?p=593",
      "amount": "$30,000 ($15,000 each for first and last years of grad school)"
     },
     {
      "name": "SOMeCA funding sources for student orgs (SUA, CEP, college funding)",
-     "url": "https://someca.ucsc.edu/resources/funding-sources.html",
+     "url": "https://getinvolved.ucsc.edu/",
      "amount": null
     }
    ],
@@ -9729,7 +9722,7 @@ window.SS={
     },
     {
      "name": "(H)ACER at College Nine and John R. Lewis College",
-     "url": "https://johnrlewis.ucsc.edu/hacer/about-hacer.html",
+     "url": "https://johnrlewis.ucsc.edu/student-opportunities/student-leadership/",
      "contact": null,
      "ask": "How do I join Alternative Spring Break or a 2-unit community internship?"
     }
@@ -9751,7 +9744,7 @@ window.SS={
    "funding": [
     {
      "name": "Strauss Scholarship (public service)",
-     "url": "https://honors.ucsc.edu/scholarships/",
+     "url": "https://advising.ucsc.edu/?p=593",
      "amount": "$15,000"
     },
     {
@@ -9761,7 +9754,7 @@ window.SS={
     },
     {
      "name": "SOMeCA funding sources for student-org projects",
-     "url": "https://someca.ucsc.edu/resources/funding-sources.html",
+     "url": "https://getinvolved.ucsc.edu/",
      "amount": null
     }
    ],
@@ -9872,7 +9865,7 @@ window.SS={
     },
     {
      "name": "UCSC Writing Center",
-     "url": "https://writingcenter.ucsc.edu/",
+     "url": "https://ucsc.mywconline.com/",
      "contact": null,
      "ask": "Can a tutor help me revise a pitch, article or personal essay?"
     },
@@ -9917,7 +9910,7 @@ window.SS={
     },
     {
      "name": "Hitchcock Modern Poetry Fund (Porter College; students apply via a faculty advisor)",
-     "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+     "url": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
      "amount": "Funds may be requested in any amount."
     },
     {
@@ -10338,7 +10331,7 @@ window.SS={
     },
     {
      "name": "Center for Agroecology (UCSC Farm)",
-     "url": "https://agroecology.ucsc.edu/get-involved/index.html",
+     "url": "https://agroecology.ucsc.edu/get-involved/",
      "contact": null,
      "ask": "Are there student jobs, internships or Food Systems Working Group openings?"
     }
@@ -10353,7 +10346,7 @@ window.SS={
     {
      "name": "Food Systems Working Group",
      "what": "Undergraduates, staff, faculty and community working to bring sustainably grown food to dining halls.",
-     "url": "https://agroecology.ucsc.edu/get-involved/index.html",
+     "url": "https://agroecology.ucsc.edu/get-involved/",
      "cost": null
     }
    ],
@@ -10370,7 +10363,7 @@ window.SS={
     },
     {
      "name": "Campus Sustainability Council funding (registered student orgs)",
-     "url": "https://someca.ucsc.edu/resources/funding-sources.html",
+     "url": "https://getinvolved.ucsc.edu/",
      "amount": null
     }
    ],
@@ -10469,7 +10462,7 @@ window.SS={
     },
     {
      "name": "Global and Community Health program office",
-     "url": "https://gch.ucsc.edu/contact-us",
+     "url": "https://gch.ucsc.edu/about/contact-us/",
      "contact": "(831) 459-3850",
      "ask": "Which pre-health student organizations and internships can I join?"
     }
@@ -10638,12 +10631,12 @@ window.SS={
     },
     {
      "name": "Truman Scholarship",
-     "url": "https://honors.ucsc.edu/scholarships/",
+     "url": "https://advising.ucsc.edu/?p=593",
      "amount": "$30,000 ($15,000 each for first and last years of grad school)"
     },
     {
      "name": "Strauss Scholarship (public service)",
-     "url": "https://honors.ucsc.edu/scholarships/",
+     "url": "https://advising.ucsc.edu/?p=593",
      "amount": "$15,000"
     }
    ],
@@ -11521,7 +11514,7 @@ window.SS={
    ],
    "url": "https://its.ucsc.edu/services/desktop-and-mobile-computing/desktop-and-mobile-device-support/library-laptop-kiosk/",
    "renew": "24-hour loans; late fee $5/day capped at $70; $1,070 if not returned after 15 days",
-   "src": "https://its.ucsc.edu/laptop-kiosk/faq.html",
+   "src": "https://its.ucsc.edu/?p=8731",
    "checked": "2026-12-26",
    "conf": "verified",
    "note": "$30 damage fee. You can check out again if a device is free and no one is waiting.",
@@ -13481,8 +13474,8 @@ window.SS={
     "Repay within about 20 days, usually from your aid disbursement"
    ],
    "when": "Rolling (during the quarter)",
-   "url": "https://financialaid.ucsc.edu/types-of-aid/loans/ucsc-financial-aid-emergency-advance-program.html",
-   "src": "https://financialaid.ucsc.edu/types-of-aid/loans/ucsc-financial-aid-emergency-advance-program.html",
+   "url": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/",
+   "src": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/",
    "checked": "2026-12-26",
    "conf": "verified",
    "note": "Basic Needs page says advances 'typically do not exceed $1,000'; Financial Aid page says usually under $500.",
@@ -13506,8 +13499,8 @@ window.SS={
     "Office reviews your situation; funds go first come, first served"
    ],
    "when": "Rolling while funds last",
-   "url": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid.html",
-   "src": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid.html",
+   "url": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/",
+   "src": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "May be a grant, advance, loan or restricted scholarship; no amounts published.",
@@ -13530,8 +13523,8 @@ window.SS={
     "Wait for review"
    ],
    "when": "Rolling",
-   "url": "https://basicneeds.ucsc.edu/finance/index.html",
-   "src": "https://basicneeds.ucsc.edu/finance/index.html",
+   "url": "https://basicneeds.ucsc.edu/financial/",
+   "src": "https://basicneeds.ucsc.edu/financial/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Application steps not published online.",
@@ -13552,8 +13545,8 @@ window.SS={
     "Reserve a day ahead at the desk if needed"
    ],
    "when": "Rolling",
-   "url": "https://basicneeds.ucsc.edu/tech/index.html",
-   "src": "https://basicneeds.ucsc.edu/tech/index.html",
+   "url": "https://basicneeds.ucsc.edu/technology/",
+   "src": "https://basicneeds.ucsc.edu/technology/",
    "checked": "2026-12-26",
    "conf": "verified",
    "note": "First come, first served; hourly late fines.",
@@ -13574,8 +13567,8 @@ window.SS={
     "Return within 24 hours, or swap in person for a new laptop daily"
    ],
    "when": "Rolling",
-   "url": "https://its.ucsc.edu/laptop-kiosk/index",
-   "src": "https://its.ucsc.edu/laptop-kiosk/faq.html",
+   "url": "https://its.ucsc.edu/?p=8731",
+   "src": "https://its.ucsc.edu/?p=8731",
    "checked": "2026-12-26",
    "conf": "verified",
    "note": "$1070 replacement fee if not returned past 15 days; $30 damage fee. Basic Needs page still says 12-hour loans.",
@@ -13721,8 +13714,8 @@ window.SS={
     "Email ucscel@ucsc.edu with questions"
    ],
    "when": "Yearly; currently exhausted",
-   "url": "https://careers.ucsc.edu/student/jobs-internships/cdofhome/index.html",
-   "src": "https://careers.ucsc.edu/student/jobs-internships/cdofhome/index.html",
+   "url": "https://careers.ucsc.edu/jobs/",
+   "src": "https://careers.ucsc.edu/jobs/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Page says 2026-27 funds exhausted; check back for reopening. Depends on room in your aid package.",
@@ -13790,8 +13783,8 @@ window.SS={
     "Submit at least 3 weeks before you need the money"
    ],
    "when": "Rolling (≥3 weeks ahead; current academic year)",
-   "url": "https://studentsuccess.ucsc.edu/request-funds/",
-   "src": "https://studentsuccess.ucsc.edu/request-funds/",
+   "url": "https://studentsuccess.ucsc.edu/resources/",
+   "src": "https://studentsuccess.ucsc.edu/resources/",
    "checked": "2026-12-26",
    "conf": "verified",
    "note": "Individuals paid via Financial Aid or fellowship payment. Contact larojas@ucsc.edu.",
@@ -13965,8 +13958,8 @@ window.SS={
     "Email lbrowne@ucsc.edu with questions"
    ],
    "when": "Annual; first day of spring quarter",
-   "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html#foley",
-   "src": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+   "url": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
+   "src": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
    "checked": "2026-12-26",
    "conf": "verified",
    "note": "Global Learning lists up to $5,000; Porter says recent awards were $1,500–$2,500. Porter page says open to enrolled undergrads in good standing.",
@@ -14009,7 +14002,7 @@ window.SS={
     "Submit the proposal by the posted deadline"
    ],
    "when": "Annual (summer research)",
-   "url": "https://ugr.ue.ucsc.edu/node/830",
+   "url": "https://undergradresearch.ucsc.edu/",
    "src": "https://globallearning.ucsc.edu/finances/gl-scholarships",
    "checked": "2026-12-26",
    "conf": "partial",
@@ -14051,7 +14044,7 @@ window.SS={
     "Apply through the American Passport Project"
    ],
    "when": "Check page",
-   "url": "https://globallearning.ucsc.edu/finances/gl-scholarships/iie-american-passport-project/",
+   "url": "https://globallearning.ucsc.edu/finances/gl-scholarships/",
    "src": "https://globallearning.ucsc.edu/finances/gl-scholarships",
    "checked": "2026-12-26",
    "conf": "partial",
@@ -14179,8 +14172,8 @@ window.SS={
     "Submit the Koret application by the deadline"
    ],
    "when": "Annual (deadline not confirmed)",
-   "url": "https://honors.ucsc.edu/scholarships/koretscholars/index.html",
-   "src": "https://honors.ucsc.edu/scholarships/koretscholars/index.html",
+   "url": "https://undergradresearch.ucsc.edu/?p=3036",
+   "src": "https://undergradresearch.ucsc.edu/?p=3036",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Paid through Financial Aid. Contact ur_hnrs@ucsc.edu.",
@@ -14222,7 +14215,7 @@ window.SS={
     "Apply through the program's posted process"
    ],
    "when": "Annual",
-   "url": "https://stemdiv.ucsc.edu/research-opportunities/camp/",
+   "url": "https://stemdiv.ucsc.edu/programs/",
    "src": "https://catalog.ucsc.edu/en/current/general-catalog/undergraduate-information/undergraduate-academic-program/undergraduate-research",
    "checked": "2026-12-26",
    "conf": "partial",
@@ -14268,8 +14261,8 @@ window.SS={
     "Email both to lbrowne@ucsc.edu by the deadline"
    ],
    "when": "First day of winter and spring quarters",
-   "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
-   "src": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+   "url": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
+   "src": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Amount not stated.",
@@ -14290,8 +14283,8 @@ window.SS={
     "Email it to Leah Browne by the first day of spring quarter"
    ],
    "when": "Annual; first day of spring quarter",
-   "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
-   "src": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+   "url": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
+   "src": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
    "checked": "2026-12-26",
    "conf": "verified",
    "note": "Requires a 2–5 unit independent study (199) each term.",
@@ -14312,8 +14305,8 @@ window.SS={
     "C&I: submit by 5 PM third Thursday of the quarter; Senate: day before a meeting"
    ],
    "when": "C&I: 3rd Thursday of fall/winter/spring; Senate: ongoing",
-   "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
-   "src": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+   "url": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
+   "src": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Amounts not stated.",
@@ -14334,8 +14327,8 @@ window.SS={
     "Email all four parts to Leah Browne by the first day of spring quarter"
    ],
    "when": "Annual; first day of spring quarter",
-   "url": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
-   "src": "https://porter.ucsc.edu/academics/undergraduate-fellowships-and-awards.html",
+   "url": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
+   "src": "https://porter.ucsc.edu/student-opportunities/student-scholarships-funds/",
    "checked": "2026-12-26",
    "conf": "verified",
    "res": null
@@ -14398,8 +14391,8 @@ window.SS={
     "Get help applying, verifying documents and renewing"
    ],
    "when": "Rolling",
-   "url": "https://basicneeds.ucsc.edu/calfresh/index.html",
-   "src": "https://basicneeds.ucsc.edu/calfresh/index.html",
+   "url": "https://basicneeds.ucsc.edu/food-security/calfresh/",
+   "src": "https://basicneeds.ucsc.edu/food-security/calfresh/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Benefit amounts set by the state, not listed on the page. Contact calfresh@ucsc.edu.",
@@ -14420,7 +14413,7 @@ window.SS={
    ],
    "when": "Rolling",
    "url": "https://basicneeds.ucsc.edu/",
-   "src": "https://agroecology.ucsc.edu/farm-to-college/basic-needs.html",
+   "src": "https://agroecology.ucsc.edu/get-involved/produce/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Locations and hours not on the page checked.",
@@ -14440,8 +14433,8 @@ window.SS={
     "Pick up a free produce box"
    ],
    "when": "October–June, twice weekly",
-   "url": "https://agroecology.ucsc.edu/farm-to-college/basic-needs.html",
-   "src": "https://agroecology.ucsc.edu/farm-to-college/basic-needs.html",
+   "url": "https://agroecology.ucsc.edu/get-involved/produce/",
+   "src": "https://agroecology.ucsc.edu/get-involved/produce/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Eligibility rules not stated on the page.",
@@ -14484,8 +14477,8 @@ window.SS={
     "Provide income documents for subsidy eligibility"
    ],
    "when": "Rolling (wait pool)",
-   "url": "https://childcare.ucsc.edu/rates/index.html",
-   "src": "https://childcare.ucsc.edu/rates/index.html",
+   "url": "https://childcare.ucsc.edu/",
+   "src": "https://childcare.ucsc.edu/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Rate figures dated 2022–2023; may have changed.",
@@ -14509,8 +14502,8 @@ window.SS={
     "If approved, get an EOP Award Notice; aid pays out"
    ],
    "when": "Rolling",
-   "url": "https://eop.ucsc.edu/undocumented_student_services/financial-aid/ab540undocumented-student-emergency-fund.html",
-   "src": "https://eop.ucsc.edu/undocumented_student_services/financial-aid/ab540undocumented-student-emergency-fund.html",
+   "url": "https://belong.ucsc.edu/",
+   "src": "https://belong.ucsc.edu/",
    "checked": "2026-12-26",
    "conf": "partial",
    "note": "Amount not published. Has covered housing, medical, food and immigration costs.",
@@ -14636,8 +14629,8 @@ window.SS={
    "helps": "Free writing tutoring for any genre, any stage; appointments mostly online.",
    "phone": null,
    "email": "writeon@ucsc.edu",
-   "contact_url": "https://writingcenter.ucsc.edu/about/contact.html",
-   "url": "https://writingcenter.ucsc.edu/",
+   "contact_url": "https://ucsc.mywconline.com/",
+   "url": "https://ucsc.mywconline.com/",
    "checked": "2026-12-26"
   },
   {
@@ -14706,7 +14699,7 @@ window.SS={
    "helps": "Confidential help resolving conflicts or concerns with faculty, staff, or university processes.",
    "phone": "831-459-5856",
    "email": "anthonyk@ucsc.edu",
-   "contact_url": "https://ombuds.ucsc.edu/contact.html",
+   "contact_url": "https://ombuds.ucsc.edu/",
    "url": "https://ombuds.ucsc.edu/",
    "checked": "2026-12-26"
   },
@@ -14726,7 +14719,7 @@ window.SS={
    "helps": "Gyms, fitness classes, intramurals, club sports, aquatics, outdoor adventure programs.",
    "phone": "(831) 459-2531",
    "email": "campusrec@ucsc.edu",
-   "contact_url": "https://recreation.ucsc.edu/about/contact.html",
+   "contact_url": "https://recreation.ucsc.edu/staff-directory",
    "url": "https://recreation.ucsc.edu/",
    "checked": "2026-12-26"
   },
@@ -14736,7 +14729,7 @@ window.SS={
    "helps": "Parking permits, bus passes, campus shuttles, bike programs, citations.",
    "phone": "(831) 459-4543",
    "email": "taps@ucsc.edu",
-   "contact_url": "https://taps.ucsc.edu/about/contact-taps.html",
+   "contact_url": "https://transportation.ucsc.edu/about-taps/contact-taps/",
    "url": "https://taps.ucsc.edu/",
    "checked": "2026-12-26"
   },
@@ -17589,7 +17582,7 @@ window.SS={
     }
    ],
    "id": "fireside",
-   "u": "https://stevenson.ucsc.edu/activities/facilities/fireside-lounge.html",
+   "u": "https://stevenson.ucsc.edu/",
    "note": "Check access rules for your college",
    "ck": "2026-12-27"
   },
@@ -17612,7 +17605,7 @@ window.SS={
     }
    ],
    "id": "arb",
-   "u": "https://arboretum.ucsc.edu/visit/admission-and-hours/index.html",
+   "u": "https://arboretum.ucsc.edu/visit/",
    "note": "Gardens open daily 9am–5pm. Free for current UCSC students. Closes for winter holidays (in 2024: Dec 24–Jan 2), so check before you go.",
    "ck": "2026-12-27"
   },
@@ -17726,7 +17719,7 @@ window.SS={
    ],
    "inQuarterOnly": true,
    "id": "popup",
-   "u": "https://basicneeds.ucsc.edu/food/on-campus-food.html",
+   "u": "https://basicneeds.ucsc.edu/food-security/on-campus/",
    "note": "Wed 11am–3pm at McHenry Library, Fri 11am–3pm at Science & Engineering Library. Closed winter break; winter quarter starts Friday, Jan 8.",
    "ck": "2026-12-27"
   },
@@ -18224,7 +18217,7 @@ window.SS={
    "t": "Free makerspace: 3D printers, laser cutters, CNC",
    "d": "Slugworks is free and open to all undergrads, any major. It has a 3D printing farm, laser cutting, CNC machining, sewing machines, screen printing and electronics assembly.",
    "h": "Complete the online certification on Canvas, plus in-person safety training for the machines you want to use.",
-   "u": "https://slugworks.engineering.ucsc.edu/certification/",
+   "u": "https://slugworks.engineering.ucsc.edu/",
    "w": [
     "stem",
     "creator"
@@ -18288,7 +18281,7 @@ window.SS={
    "t": "Borrow a laptop or power bank from a kiosk",
    "d": "Self-service kiosks lend Dell Windows laptops and power banks to current students with your CruzID. Free for the first 24 hours, then $5 a day (capped at $70). One device at a time.",
    "h": "Kiosks are on the entry-level floor of McHenry Library and the Science & Engineering Library, open during library hours. First come, first served.",
-   "u": "https://its.ucsc.edu/laptop-kiosk/index",
+   "u": "https://its.ucsc.edu/?p=8731",
    "w": [
     "budget",
     "commuter"
@@ -18345,7 +18338,7 @@ window.SS={
    "t": "Ride every Metro bus in the county for free",
    "d": "Your student ID is an unlimited Santa Cruz Metro pass. Downtown, the beach, Capitola, Watsonville. Student fees already paid for it.",
    "h": "You need the current quarter sticker on your ID (from your college office). Not valid on the Highway 17 Express.",
-   "u": "https://taps.ucsc.edu/buses-shuttles/id-card-stickers.html",
+   "u": "https://transportation.ucsc.edu/buses-shuttles/santa-cruz-metro/",
    "w": [
     "frosh",
     "commuter",
@@ -18392,7 +18385,7 @@ window.SS={
    "t": "Kayak tours of Monterey Bay",
    "d": "Adventure Rec runs kayak tours on the bay for UCSC students. No experience needed and transportation is provided.",
    "h": "Sign up through Adventure Rec.",
-   "u": "https://recreation.ucsc.edu/adventure/kayak-tours.html",
+   "u": "https://recreation.ucsc.edu/sports/2025/7/15/ucsc-adventure-recreation",
    "w": [],
    "k": [],
    "$": "cost",
@@ -18437,7 +18430,7 @@ window.SS={
    "t": "Resume feedback in 3 days, or 15 minutes drop-in",
    "d": "Submit your resume for written feedback within 3 business days, or drop in for a 15-minute session with a peer coach. No appointment needed.",
    "h": "Use the feedback form first, then book a follow-up.",
-   "u": "https://careers.ucsc.edu/student/coaching/drop-in-advising.html",
+   "u": "https://careers.ucsc.edu/toolkit/career-coach/",
    "w": [
     "stem",
     "firstgen",
@@ -18641,7 +18634,7 @@ window.SS={
    "t": "One-on-one writing tutoring",
    "d": "The Writing Center offers 30- or 60-minute sessions with a tutor for undergrads (grad students up to 1.5 hours) on papers for any class.",
    "h": "Book at ucsc.mywconline.com. One session a day. Miss 3 in a quarter and you're blocked until next quarter.",
-   "u": "https://writingcenter.ucsc.edu/appointments",
+   "u": "https://ucsc.mywconline.com/",
    "w": [
     "frosh",
     "transfer",
@@ -18888,7 +18881,7 @@ window.SS={
    "t": "The Arboretum is free for UCSC students",
    "d": "Gardens of rare plants from around the world on campus. Adults pay $10; current UCSC students get in free.",
    "h": "Open daily 9am–5pm (closed some holidays). Bring your student ID.",
-   "u": "https://arboretum.ucsc.edu/visit/admission-and-hours/index.html",
+   "u": "https://arboretum.ucsc.edu/visit/",
    "w": [],
    "k": [],
    "$": "free",
@@ -18964,7 +18957,7 @@ window.SS={
    "t": "Learn to surf with Adventure Rec",
    "d": "Adventure Rec has taught students to surf for 30+ years. Pick a 4-week class or a one-day clinic, or set up a custom clinic for your club or group.",
    "h": "Sign up through Adventure Rec registration. Rent a board and wetsuit cheap at Rec Rental if you keep going.",
-   "u": "https://recreation.ucsc.edu/adventure/surfing.html",
+   "u": "https://recreation.ucsc.edu/sports/2025/7/15/ucsc-adventure-recreation",
    "w": [
     "frosh"
    ],
@@ -19030,7 +19023,7 @@ window.SS={
    "t": "24/7 pottery studio for about $200 a year",
    "d": "The Merrill Pottery Co-op fee covers clay, glaze and firings, with 24/7 studio access during the school year (not over breaks). Spots go by lottery. Fee was $200 for students in 2024-25.",
    "h": "Attend a mandatory orientation, pass the safety quiz, enter the lottery. Members put in 5 work hours a quarter. Check or money order only.",
-   "u": "https://merrill.ucsc.edu/programs/studentinvolvement/COOP/index.html",
+   "u": "https://merrill.ucsc.edu/student-opportunities/merrill-pottery-co-op/",
    "w": [
     "creator"
    ],
@@ -19094,7 +19087,7 @@ window.SS={
    "t": "Waitlist tricks that actually work",
    "d": "You can waitlist up to 14 credits. The waitlist runs every 30 minutes through day 7. Prereqs are checked when it runs, not when you join. Use \"swap\" so you drop a class only if you get in.",
    "h": "Waitlist the less-popular sections (last listed, 8am or 8pm), go to the first class, and after day 7 ask the instructor for a permission number.",
-   "u": "https://registrar.ucsc.edu/faqs/students/wait-list",
+   "u": "https://registrar.ucsc.edu/class-enrollment/how-and-when-to-enroll/enrollment-waitlist-troubleshooting/",
    "w": [
     "frosh",
     "transfer"
@@ -19141,7 +19134,7 @@ window.SS={
    "t": "Missed a deadline? Petition it",
    "d": "Late adds, late drops and grade option changes after the deadline can be petitioned to the Academic Senate’s CCI. Late withdrawals for medical or personal reasons go through your college advising office.",
    "h": "File grade option petitions within one quarter of the course. See the list of petition types.",
-   "u": "https://senate.ucsc.edu/committees/cci-committee-on-courses-of-instruction/petitions/types_of_cci_petitions.html",
+   "u": "https://senate.ucsc.edu/committees/cci/cci-student-petitions/",
    "w": [],
    "k": [
     9
@@ -19169,7 +19162,7 @@ window.SS={
    "t": "A late-night lounge with a piano",
    "d": "Stevenson’s Fireside Lounge (Room 177) is a student lounge open 8am–2am, with a piano for practice.",
    "h": "Check the page for current access rules.",
-   "u": "https://stevenson.ucsc.edu/activities/facilities/fireside-lounge.html",
+   "u": "https://stevenson.ucsc.edu/",
    "w": [],
    "k": [],
    "$": "free",
@@ -19245,7 +19238,7 @@ window.SS={
    "t": "Zipcar for students 18 and up",
    "d": "Rent a Zipcar by the hour from $10.50, with gas, insurance and campus parking included. Open to UCSC students 18 and up.",
    "h": "Sign up through the TAPS Zipcar page. Check current membership and rates there.",
-   "u": "https://taps.ucsc.edu/commute-options/zipcar.html",
+   "u": "https://transportation.ucsc.edu/travel-commute/",
    "w": [
     "commuter"
    ],
@@ -19285,7 +19278,7 @@ window.SS={
    "t": "19th-century lime kilns on the edge of campus",
    "d": "The Cowell Lime Works historic district sits just inside the main entrance at Bay and High. Take a free self-guided tour with the Mobile Ranger app.",
    "h": "Download the free app, then walk the tour. Parking near the Barn Theater needs a $6 daily permit.",
-   "u": "https://limeworks.ucsc.edu/take-our-tour/index.html",
+   "u": "https://limeworks.ucsc.edu/tour/",
    "w": [
     "frosh"
    ],
@@ -19299,7 +19292,7 @@ window.SS={
    "t": "Free guided tours of Younger Lagoon",
    "d": "Seymour Center runs free guided tours of the Younger Lagoon Reserve, open to the public. Space is limited to 18 people, and reservations are highly recommended.",
    "h": "Tours have run on select Thursdays and Saturdays at 10:30am in summer. Check the tour page for current dates.",
-   "u": "https://seymourcenter.ucsc.edu/visit/younger-lagoon-tours/",
+   "u": "https://seymourcenter.ucsc.edu/visit/tours/",
    "w": [],
    "k": [],
    "$": "free",
@@ -19435,7 +19428,7 @@ window.SS={
    "t": "One application for paid summer research",
    "d": "STEM Diversity programs like MARC, UC LEADS and CAMP share one application and fund summer research.",
    "h": "Due the second Friday of February. Letters are due a week later.",
-   "u": "https://stemdiv.ucsc.edu/research-opportunities/summer-research-funding/",
+   "u": "https://stemdiv.ucsc.edu/programs/",
    "w": [
     "stem",
     "firstgen"
@@ -19556,7 +19549,7 @@ window.SS={
    "t": "Hidden food pantries around campus",
    "d": "Besides the big ones, there are pantries at Terry Freitas Commons (John R. Lewis College), the Women’s Center, the Ethnic Resource Center, the Cantú Queer Center and Family Student Housing.",
    "h": "Check the page for hours.",
-   "u": "https://basicneeds.ucsc.edu/food/on-campus-food.html",
+   "u": "https://basicneeds.ucsc.edu/food-security/on-campus/",
    "w": [
     "budget"
    ],
@@ -19570,7 +19563,7 @@ window.SS={
    "t": "Produce Pop-Up: cheap or free fruit and veggies",
    "d": "A pop-up farmstand with low- or no-cost produce comes to McHenry Library on Wednesdays and the Science & Engineering Library on Fridays, 11am–3pm.",
    "h": "Closed over winter break. Winter quarter starts Friday, Jan 8. Check Basic Needs for the schedule.",
-   "u": "https://basicneeds.ucsc.edu/food/on-campus-food.html",
+   "u": "https://basicneeds.ucsc.edu/food-security/on-campus/",
    "w": [
     "budget"
    ],
@@ -19584,7 +19577,7 @@ window.SS={
    "t": "Free dining hall meals when you’re short",
    "d": "Swipes for Slugs gives free meal swipes, up to twice a year, to enrolled students facing immediate food insecurity.",
    "h": "Fill out the Swipes for Slugs form on the Basic Needs page. Urgent? Call the Slug Support crisis line, 831-459-7003 (Mon–Fri 11am–5pm).",
-   "u": "https://basicneeds.ucsc.edu/food/on-campus-food.html",
+   "u": "https://basicneeds.ucsc.edu/food-security/on-campus/",
    "w": [
     "budget"
    ],
@@ -19675,7 +19668,7 @@ window.SS={
    "t": "VR headsets at the library (currently paused)",
    "d": "The library’s 2 HTC Vive VR kits (72-hour loans) are listed as temporarily unavailable, and VizLab (McHenry 0349) bookings are paused too.",
    "h": "Check the equipment page before you go. Pickup is the Media Desk, McHenry ground floor.",
-   "u": "https://guides.library.ucsc.edu/DS/Equipment/HTCVIVE",
+   "u": "https://guides.library.ucsc.edu/DS/Equipment/ForCheckout",
    "w": [
     "stem",
     "creator"
@@ -19722,7 +19715,7 @@ window.SS={
    "t": "Spend a quarter camping across California for class",
    "d": "Natural History Field Quarter is a spring course taught while camping at UC Natural Reserves. Open to all majors, and scholarships are available.",
    "h": "See the Norris Center and NHFQ sites for the application timeline.",
-   "u": "https://norriscenter.ucsc.edu/get-involved/natural-history-classes/natural-history-field-quarter.html",
+   "u": "https://norriscenter.ucsc.edu/student-opportunities/natural-history-field-quarter/",
    "w": [],
    "k": [],
    "$": "competitive",
@@ -19925,7 +19918,7 @@ window.SS={
    "t": "Financial aid late? Get an emergency advance",
    "d": "If your financial aid is delayed, an Emergency Advance (usually under $500) can cover you until it arrives. You must be registered this quarter with enough pending aid to cover it. Repay within about 20 days.",
    "h": "Get the application from the Financial Aid office, 205 Hahn.",
-   "u": "https://financialaid.ucsc.edu/types-of-aid/loans/ucsc-financial-aid-emergency-advance-program.html",
+   "u": "https://financialaid.ucsc.edu/types-of-aid/emergency-aid/",
    "w": [
     "budget"
    ],
@@ -21242,7 +21235,7 @@ window.SS={
    "d": "2027-01-12",
    "t": "Waitlists stop running (about day 7)",
    "x": "After this you need a permission number from the instructor.",
-   "u": "https://registrar.ucsc.edu/faqs/students/wait-list",
+   "u": "https://registrar.ucsc.edu/class-enrollment/how-and-when-to-enroll/enrollment-waitlist-troubleshooting/",
    "a": 1,
    "id": "waitlist"
   },
@@ -21274,7 +21267,7 @@ window.SS={
    "d": "2027-02-12",
    "t": "Paid summer research application due (MARC, UC LEADS, CAMP)",
    "x": "One application for STEM Diversity programs. Letters due a week later.",
-   "u": "https://stemdiv.ucsc.edu/research-opportunities/summer-research-funding/",
+   "u": "https://stemdiv.ucsc.edu/programs/",
    "a": 0,
    "id": "stemdiv"
   },
@@ -21549,7 +21542,7 @@ window.SS={
    "when": "Spring (apply in fall)",
    "who": "Open to all majors; ENVS majors need ENVS 100/100L",
    "d": "Camp and learn outdoors at UC Natural Reserves across California all spring. Scholarships for accepted students.",
-   "u": "https://norriscenter.ucsc.edu/get-involved/natural-history-classes/natural-history-field-quarter.html"
+   "u": "https://norriscenter.ucsc.edu/student-opportunities/natural-history-field-quarter/"
   },
   {
    "t": "Teach your own seminar",
@@ -21576,7 +21569,7 @@ window.SS={
    "when": "Fall, winter, spring",
    "who": "All students; take as many as you want",
    "d": "Learn ocean skills on Monterey Bay. PE classes don’t count toward graduation, but they’re on your record.",
-   "u": "https://recreation.ucsc.edu/boating/kayak/pe.html"
+   "u": "https://recreation.ucsc.edu/sports/2026/2/6/boating"
   },
   {
    "t": "Ecology field quarter (\"Supercourse\")",
@@ -21585,7 +21578,7 @@ window.SS={
    "when": "By application, about two quarters ahead",
    "who": "Mainly EEB majors; check requirements",
    "d": "A full quarter of field research at UC Natural Reserves, plus lectures on campus.",
-   "u": "https://eeb.ucsc.edu/academics/undergrad/field-experience/field-experience-quarters.html"
+   "u": "https://eeb.ucsc.edu/undergrad/"
   },
   {
    "t": "Letterpress printing and bookbinding",
@@ -21594,7 +21587,7 @@ window.SS={
    "when": "Winter and spring",
    "who": "See catalog",
    "d": "Learn hand-operated letterpress printing at the Cowell Press, running since 1969.",
-   "u": "https://cowell.ucsc.edu/academics/cw-related-programs/cowell-press/index.html"
+   "u": "https://cowell.ucsc.edu/student-opportunities/student-programs/"
   },
   {
    "t": "Field study for internships or your own project",
@@ -21603,7 +21596,7 @@ window.SS={
    "when": "Fall and winter",
    "who": "Contact openup@ucsc.edu",
    "d": "Earn credit for an internship or a self-designed project through Merrill College.",
-   "u": "https://merrill.ucsc.edu/academics/student_opportunities/index.html"
+   "u": "https://merrill.ucsc.edu/student-opportunities/"
   },
   {
    "t": "Play in a gamelan, mariachi or jazz ensemble",
@@ -21612,7 +21605,7 @@ window.SS={
    "when": "Audition schedule each quarter",
    "who": "Some need auditions",
    "d": "About 22 for-credit ensembles, including two gamelans, mariachi, West African drumming, jazz, orchestra and choir.",
-   "u": "https://music.ucsc.edu/ensembles"
+   "u": "https://music.ucsc.edu/academics/undergraduate_studies/ensembles/"
   },
   {
    "t": "Rainbow Theater",
@@ -21621,7 +21614,7 @@ window.SS={
    "when": "Spring (after fall auditions)",
    "who": "By audition",
    "d": "Theater by and about students of color. Accepted students take the spring course.",
-   "u": "https://aarcc.ucsc.edu/get-involved/arts-and-enrichment.html"
+   "u": "https://stevenson.ucsc.edu/events-activities/rainbow-theater/"
   },
   {
    "t": "Take a class at another UC",
@@ -21706,7 +21699,7 @@ window.SS={
   },
   {
    "n": "Merrill",
-   "u": "https://merrill.ucsc.edu/academics/student_opportunities/index.html",
+   "u": "https://merrill.ucsc.edu/student-opportunities/",
    "items": [
     {
      "t": "Paid Undergraduate Research Mentorship Program for upper-division students",
@@ -21750,7 +21743,7 @@ window.SS={
   },
   {
    "n": "Kresge",
-   "u": "https://kresge.ucsc.edu/activities/coops/index.html",
+   "u": "https://kresge.ucsc.edu/student-opportunities/",
    "items": [
     {
      "t": "Reyna Grande Scholarship (one award open to any student)",

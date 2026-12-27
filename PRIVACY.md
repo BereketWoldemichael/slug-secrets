@@ -35,3 +35,9 @@ If you suggest a secret or report a problem, that goes to a public GitHub issue.
 
 - **Search** runs entirely in your browser. What you type is never saved or sent anywhere, including searches about food, health or money.
 - **Live data** is fetched by GitHub on a schedule, not by your device, except for loading the site's own small JSON files.
+
+## Added in v10
+
+- **Your location** is asked for only when you tap "What's closest to me" or "Near me". It's used in your browser to sort the list. It's never saved and never sent to Slug Secrets.
+- **Where you parked** and your times stay in the page and are gone when you close it. Only the permit type you pick is remembered, on your device.
+- **Map background:** tiles load from OpenStreetMap, which sees your IP address and which map area you view, like any site you visit. Google Maps, Apple Maps and Google Calendar open only when you tap their links.

@@ -13,9 +13,9 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   await new Promise(r => setTimeout(r, 100));
   const w = dom.window, $ = s => w.document.querySelector(s), $$ = s => w.document.querySelectorAll(s);
   const go = h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); };
-  assert.ok($$('.sc6').length === 6 && $$('.pmo .wrow').length === 5 && $('#liveBox'), 'Today: one search, six shortcuts, Live at UCSC, Put Me On');
+  assert.ok($$('.sc6').length === 8 && $$('.pmo .wrow').length === 5 && $('#liveBox'), 'Today: one search, eight shortcuts, Live at UCSC, Put Me On');
   assert.match($('.hero3 h1').textContent, /^Everything UCSC has for you/); go('#search/burger'); assert.ok(/eat|dining|menu/i.test($('.best h2').textContent), 'burger finds food, not courses'); go('#home');
-  assert.deepEqual([...$$('.sc6')].map(b => b.dataset.act8), ['free', 'food', 'job', 'classes', 'people', 'support'], 'the six essential shortcuts');
+  assert.deepEqual([...$$('.sc6')].map(b => b.dataset.act8), ['free', 'food', 'map', 'parking', 'job', 'classes', 'people', 'support'], 'the eight essential shortcuts');
   go('#buy'); $('#buyq').value = 'camra'; $('#buyForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
   assert.ok($$('#buyOut .card').length > 0, 'Before You Buy finds a camera from a typo');
   assert.equal($$('.pmo .wrow').length, 5, 'Put Me On has five picks');
@@ -41,6 +41,12 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   go('#lost/money'); assert.ok($('#lostDetail') && $$('#lostDetail .steps li').length === 3, 'I Feel Lost shows three steps');
   for (const [h, sel] of [['#explore/secrets', '#feed .card'], ['#explore/clubs', '#clubGrid .card'], ['#money/pay', '#mgrid .card'], ['#plan/bucket', '.bi'], ['#plan/tools', '#gpaOut'], ['#help', '.sit']]) { go(h); assert.ok($$(sel).length > 0, h); }
   go('#r/econlab'); assert.equal($('#shBody .card')?.dataset.id, 'econlab', 'share link opens the secret');
+  const wait = async (f, n = 60) => { while (!f() && n--) await new Promise(r => setTimeout(r, 25)); return f(); };
+  go('#map/water'); assert.ok(await wait(() => $$('#mpList .wrow').length > 20), 'map lists water stations even without the interactive map'); assert.ok($$('.mapchips .chip').length >= 15, 'map categories');
+  go('#map/at/classroom-unit-2'); assert.ok(await wait(() => /Classroom Unit 2/.test($('#mpList')?.textContent || '')), 'a room opens on the map');
+  $('[data-pl=f]').click(); assert.match($('#shBody').innerHTML, /google\.com\/maps\/dir[^"]*travelmode=walking/, 'walking directions'); assert.match($('#shBody').innerHTML, /maps\.apple\.com/); $('#shClose').click();
+  go('#parking/sat'); assert.ok(await wait(() => $$('#pkList [data-lot]').length > 80), 'every lot is listed'); assert.match($('#v-parking').textContent, /sign at the lot always wins/i);
+  go('#parking/move/127'); assert.ok(await wait(() => $('#mvLot'))); $('#mvPermit').value = ''; $('#mvA').value = '2027-01-13T18:00'; $('#mvZ').value = '2027-01-14T09:00'; $('#mvZ').onchange(); assert.match($('#mvOut').textContent, /Move your car by Thu, Jan 14 at 7am/); assert.match($('#mvOut').innerHTML, /calendar\.google\.com[^"]*20270114T063000/, 'reminder 30 minutes before'); assert.match($('#mvOut').innerHTML, /text\/calendar/);
   assert.deepEqual(errors, []);
   w.close();
 });

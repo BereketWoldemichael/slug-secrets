@@ -545,6 +545,15 @@ DINING = dict(menuUrl='https://nutrition.sa.ucsc.edu/', hoursUrl='https://dining
     kw=KWS.get(l['id'],''), hours=HALL_HOURS.get(l['id'], []), what=('Dining hall: all-you-care-to-eat' if l.get('type')=='dining_hall' else 'Café or market')) for l in _dl])
 
 data=dict(dining=DINING,survival=SURV,jobs=JOBS,courses=COURSES,subjects=SUBJECTS,academicSupport=ACAD,directories=DIRS,into=INTS,classLinks=CLASS_LINKS,classAdvice=CLASS_ADVICE,wish=WISH,late=LATE,collections=COLL,perks=PERKS,funding=FUNDING,contacts=CONTACTS,policies=POLICIES,resNeeds=RES_NEEDS,planb=PLANB,templates=TEMPLATES,rules=RULES,ruleAreas=RULE_AREAS,grad=GRADL,gradYears=GRAD_YEARS,advice=ADVICE,stories=STORIES,buy=BUY,lost=LOST,weekly=WEEKLY,hours=HOURS,activities=ACT,interests=INTERESTS,resources=S,clubs=d['CLUBS'],clubCats=d['CCATS'],apps=d['APPS'],deadlines=DL,bucket=BUCKET,classes=CLASSES,colleges=COLLEGES,help=HELP,quarters=QUARTERS,checked='December 2026')
+# UCSC moved many pages: swap every dead address for its checked replacement (scripts/audit/moves.json)
+_mv={'https://'+k:'https://'+v for k,v in json.load(open(next(p for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)),x) for x in ('../scripts/audit/moves.json','../slug-secrets-repo/scripts/audit/moves.json')) if os.path.exists(p)))).items()}
+def _swap(v):
+    if isinstance(v,str): return _mv.get(v,_mv.get(v.rstrip('/'),v)) if v.startswith('https://') else v
+    if isinstance(v,list): return [_swap(x) for x in v]
+    if isinstance(v,dict): return {k:_swap(x) for k,x in v.items()}
+    return v
+data=_swap(data)
+data['directories']=[x for x in data['directories'] if 'ethanent' not in x.get('url','')]  # project deleted from GitHub
 js='/* Slug Secrets data. Every entry links to its source. Checked '+data['checked']+'. */\nwindow.SS='+json.dumps(data,ensure_ascii=False,indent=1).replace('<','\\u003c')+';\n'
 open('/home/claude/ss2/data.js','w').write(js)
 print(len(S),'resources',len([s for s in S if 'm' in s]),'money',len(PERKS),'perks',len(FUNDING),'funding',len(CONTACTS),'contacts',len(POLICIES),'policies',len(COURSES),'courses',len(SUBJECTS),'subjects',len(INTS),'interests',sum(len(x['courses']) for x in INTS),'int-courses',len(ACAD),'acad',len(DIRS),'dirs',len(SURV),'survival',len(JOBS.get('departments',[])) if JOBS else 0,'job-depts')

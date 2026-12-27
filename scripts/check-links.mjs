@@ -5,7 +5,7 @@ import { loadData } from './load-data.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const D = loadData();
 const urls = new Map();
-const add = (u, where) => { if (u && /^https:/.test(u)) urls.set(u, [...(urls.get(u) || []), where]); };
+const add = (u, where) => { if (u && /^https:/.test(u) && !/[{}\s]/.test(u)) urls.set(u, [...(urls.get(u) || []), where]); };
 D.resources.forEach(r => add(r.u, r.id)); D.deadlines.forEach(x => add(x.u, 'deadline: ' + x.t));
 D.classes.forEach(c => add(c.u, 'class: ' + c.t)); D.colleges.forEach(c => add(c.u, 'college: ' + c.n)); D.hours.forEach(h => add(h.u, 'hours: ' + h.t));
 (D.perks || []).forEach(p => add(p.url, 'perk: ' + p.name)); (D.funding || []).forEach(f => add(f.url, 'funding: ' + f.name));

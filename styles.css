@@ -718,3 +718,45 @@ ol.num{padding-left:22px}ol.num li{margin:6px 0}
 .livelinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.livelinks a{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}.livelinks svg{width:13px;height:13px}
 @media(max-width:1400px){.badge-indie{display:none}}
 .foodalt{margin:12px 0;border-left:4px solid var(--gold)}.mealsec h3{margin:16px 0 6px;font-size:17px}.menuitems{list-style:none;margin:0;padding:0;display:grid;gap:4px}.menuitems li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.mtag{font-size:11px;font-weight:700;color:var(--forest);background:var(--forest-bg);border-radius:6px;padding:1px 6px}
+
+/* ---------- v10: campus map and parking ---------- */
+.short6{grid-template-columns:repeat(8,1fr)}
+@media(max-width:900px){.short6{grid-template-columns:repeat(4,1fr);gap:8px}.short6 .sc6{font-size:13px;min-height:78px}}
+.maphead{margin:18px 0 10px}.maphead h1{font-size:28px}.maphead p{margin:6px 0 0}
+.mapsearch{margin:0 0 8px}.mphits:not(:empty){margin-bottom:10px}
+.mapchips{margin:8px 0;padding:3px}.mapchips .chip{display:inline-flex;align-items:center;gap:7px}.mapchips .chip i{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid #fff}
+.maptools{flex-wrap:wrap;margin:6px 0 10px}.maptools [aria-pressed=true],.pkform [aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mapwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);isolation:isolate}
+.mapbox{height:min(58vh,520px);min-height:320px;width:100%;background:var(--bg2)}
+.mapwrap.full{position:fixed;inset:0;z-index:60;border-radius:0;border:0}.mapwrap.full .mapbox{height:100%}
+body.mapopen{overflow:hidden}
+.mapfull{position:absolute;top:10px;right:10px;z-index:1000;background:var(--card)!important;box-shadow:var(--shadow)}
+.mapwrap.full .mapfull{top:calc(10px + env(safe-area-inset-top))}
+.tilefail{position:absolute;left:10px;bottom:26px;z-index:900;margin:0;padding:8px 12px;border-radius:10px;background:var(--card);color:var(--ink);font-size:13px;max-width:70%}
+.mapfail{padding:24px;margin:0}
+.leaflet-container{font:inherit}.leaflet-container .leaflet-control-attribution{font-size:11px}
+.leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px}
+.mpin span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgb(0 0 0/.35)}.mpin svg.i{width:17px;height:17px}
+.mpin.focus span{width:44px;height:44px;background:#f7c531;color:#0b2a47;border:3px solid #0b2a47}.mpin.focus svg.i{width:24px;height:24px}
+.lpin span{display:flex;align-items:center;justify-content:center;gap:4px;height:22px;border-radius:7px;background:var(--c);color:#fff;font:700 12px/1 var(--font);border:1.5px solid #fff;box-shadow:0 1px 4px rgb(0 0 0/.4)}.lpin em{font-style:normal;opacity:.95}
+.leaflet-marker-icon:focus-visible{outline:3px solid #f7c531;outline-offset:2px;border-radius:10px}
+.mdot{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}.mdot svg.i{width:17px;height:17px}
+.lotno{flex:none;min-width:52px;height:30px;padding:0 6px;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#fff;font:700 14px var(--font)}
+.mapabout{margin-top:16px}.mapabout summary,.pkfold summary,.pkmore summary{cursor:pointer;font-weight:600;min-height:32px}.mapabout ul,#v-parking .panel ul{padding-left:20px}.mapabout li,#v-parking .panel li{margin:8px 0}
+.pkchips{margin:8px 0;padding:3px}.pkform{padding:14px 16px}
+.pkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}.pkgrid[hidden]{display:none}.pkgrid label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:5px;min-width:0}.pkgrid .field{flex:none;width:100%;min-width:0;height:46px;font-size:16px}
+#pkTimes,#v-parking .pkgrid:has(#mvLot){grid-template-columns:repeat(2,1fr)}
+@media(max-width:700px){.pkgrid,#pkTimes,#v-parking .pkgrid:has(#mvLot){grid-template-columns:1fr}}
+.pksum{margin:14px 0 10px;font-size:16px}
+.pklegend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;padding:0;font-size:13px}.pklegend li{display:flex;align-items:center;gap:8px}.pklegend i{font-style:normal;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font:700 12px var(--font);flex:none}
+.note.signs,.note.warnnote{border-left:4px solid var(--gold);padding-left:12px}
+.pkfold{margin-top:12px}#v-parking .panel+.panel{margin-top:14px}#v-parking .panel h2{font-size:20px;margin-bottom:8px}
+.lotfacts{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:14px 0;font-size:15px}.lotfacts dt{font-weight:600;color:var(--mut)}.lotfacts dd{margin:0}
+@media(max-width:520px){.lotfacts{grid-template-columns:1fr;gap:2px}.lotfacts dd{margin-bottom:10px}}
+.mvres{margin-top:14px;border-left:6px solid var(--c)}.mvline{list-style:none;margin:14px 0 0;padding:0}.mvline li{display:flex;flex-direction:column;border-left:4px solid var(--c);padding:4px 0 12px 12px}.mvline span{font-size:14px;color:var(--mut)}
+.tablewrap{overflow-x:auto}.ptable{border-collapse:collapse;width:100%;font-size:15px}.ptable th,.ptable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+#v-parking .sheet .row,#v-map .row{gap:8px}
+.mapwrap{margin-top:12px}#v-parking .note+.panel,#v-parking .panel+.note{margin-top:14px}
+body.mapopen .view{animation:none!important;transform:none!important}body.mapopen .top,body.mapopen .bnav{display:none!important}
+.sheet .row{flex-wrap:wrap;margin-top:8px}
+.mapwrap.full{margin:0}

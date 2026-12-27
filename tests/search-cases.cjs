@@ -26,6 +26,10 @@ const C = [
  ['childcare', /child|parent/i], ['disability accommodations', /accommod|disab|DRC/i], ['harassment', /harass|discrimin|report/i], ['grief', /grief|death|died|family/i],
  ['email professor for research', /research|professor|message|template/i], ['recommendation letter', /recommend|letter/i], ['resume', /resume/i], ['interview clothes', /cloth|closet|interview/i],
  ['music production', /music/i], ['recording studio', /record|studio|music/i], ['get into ai', /artificial|ai|machine/i], ['film', /film|video/i],
- ['things to do this weekend', /things to do|event|fun|week/i], ['free movies', /movie|film|free/i], ['concert', /concert|music|show|event|ticket/i], ['textbook', /textbook|book|reserve/i]
+ ['things to do this weekend', /things to do|event|fun|week/i], ['free movies', /movie|film|free/i], ['concert', /concert|music|show|event|ticket/i], ['textbook', /textbook|book|reserve/i],
+ ['Where can I park for free?', /park for free/i], ['Free parking near Stevenson', /Parking near Stevenson College/i], ['Where can my parents park this weekend?', /Visitor parking this weekend/i], ['Closest microwave', /Microwave/i],
+ ['Where can I refill my water bottle?', /Water refill/i], ['Parking overnight', /park overnight/i], ['Closest free food', /Closest free food/i], ['How do I get to Classroom Unit 2?', /Get to Classroom Unit 2/i],
+ ['parking on saturday', /park on Saturday/i], ['do i need to move my car', /move my car/i], ['lot 104', /Parking lot 104/i], ['parking near e2', /Parking near Engineering/i], ['how much is parking', /Parking rules and prices/i], ['parkmobile', /by phone/i], ['accessible parking', /Accessible parking/i],
+ ['nearest bathroom', /Restroom/i], ['where is thimann lecture hall', /Thimann Lecture Hall/i], ['campus map', /Campus map/i], ['E2', /Engineering/i], ['how to get to mchenry library', /McHenry Library/i], ['closest printer', /Printer/i], ['nearest bus stop', /Bus/i], ['parking ticket', /park|ticket|citation|taps/i], ['where is the registrar', /registrar/i], ['how to get to the airport', /^(?!.*(Get to (Air|Arb))).*/i], ['wheelchair accessible entrances', /Accessible entrances/i]
 ];
 module.exports = C;

@@ -112,3 +112,13 @@ To change the source, set the `EVENTS_ICS_URL` variable in the workflow environm
 - No analytics, trackers or third-party scripts beyond Google Fonts.
 - Never log or send searches. That especially covers searches about crisis, health, money or housing.
 - Tools (GPA, budget, rent) must not save what people type.
+
+## Parking and the map
+
+- `data/live/parking.json` is refreshed three times a day. If TAPS changes a lot, its rule text or its mobile pay list, the app stops recommending what changed and one issue opens: "Parking rules changed: review needed".
+- **To review:** read the lot on the [TAPS map](https://transportation.ucsc.edu/parking/campus-parking-map/) and the [permits page](https://transportation.ucsc.edu/parking/parking-permits/). Pull the latest `data/geo/`, run `node tools/build-geo.mjs YYYY-MM-DD`, then `node --test`. The build stops if the map and the page disagree. Update prices in `parking.js` (`RATES`) and the "Rules and prices" tab in `map.js` if they changed.
+- **Every summer:** check the new holiday dates on the Registrar's calendar and update `HOLIDAYS_OK` in `parking.js`. Until then, holidays are treated as normal enforcement days.
+- If nothing has been compared for 45 days, parking advice pauses itself.
+- `geo.yml` refreshes UCSC's map layers monthly. They reach the site only after `build-geo.mjs` is run.
+- Map tiles come from OpenStreetMap's free servers, which are for light use. Before a real launch, set `tileUrl` and `tileCredit` in `config.js` to a provider with a plan.
+- **Moved links:** add old and new addresses to `scripts/audit/moves.json`, then rebuild `data.js`.

@@ -95,6 +95,9 @@ See [docs/LAUNCH.md](docs/LAUNCH.md) for the audit, deploy, QR codes and optiona
 
 ## Credits
 
+- Map and parking data: UC Santa Cruz's public map layers, TAPS, the ADA Compliance Office and the Healthy Beverage Initiative. Not endorsed by UCSC.
+- Map background © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Interactive map: [Leaflet](https://leafletjs.com) (BSD-2-Clause, license in `vendor/leaflet`).
+
 Built by **Bereket Woldemichael**. Club list from UCSC's official student organization directory. Student-built apps are credited to their makers in the app.
 
 There's no license file yet. Pick one before accepting outside contributions (MIT is common for student projects).

@@ -60,6 +60,7 @@ const P = {
   dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  car: '<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>',
   pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'
 };
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
@@ -225,7 +226,7 @@ const LEGACY = { '#secrets': 'explore/secrets', '#clubs': 'explore/clubs', '#mad
 function go(h) { if (location.hash !== '#' + h) location.hash = '#' + h; else route(); }
 function route() {
   let h = location.hash; if (LEGACY[h]) { const n = '#' + LEGACY[h]; try { history.replaceState(null, '', n); } catch (e) {} h = n; }
-  const [view0, sub] = (h.slice(1) || 'home').split('/');
+  const [view0, sub, sub2, sub3] = (h.slice(1) || 'home').split('/');
   const view = view0 === 'today' ? 'home' : view0;
   if (view === 'r' && byId[sub]) { if (document.querySelector('.view:not([hidden])')?.id !== 'v-home' || !$('v-home').innerHTML) { NAV.forEach(([k]) => { $('v-' + k).hidden = k !== 'home'; }); renderHome(); } openSheet(`<div class="grid" style="grid-template-columns:1fr">${card(byId[sub])}</div><p class="mut" style="font-size:14px;margin:12px 0 0">Shared from Slug Secrets. <a href="#explore/secrets" id="shExplore">Explore all ${R.length} secrets</a></p>`, byId[sub].t); return; }
   if (view === 'tool') { planTab = 'tools'; if (sub) toolTab = sub; }
@@ -239,18 +240,35 @@ function route() {
   if (view === 'food') { exState.tab = 'food'; }
   if (view === 'lost') { lostOpen = sub || null; }
   if (view === 'sos') { survOpen = sub || null; }
-  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' ? 'me' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) ? view : 'home';
-  [...NAV.map(n => n[0]), 'me'].forEach(k => { $('v-' + k).hidden = k !== v; }); analyticsHit(v === 'me' ? 'other' : v);
+  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' || view === 'map' || view === 'parking' ? view : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) ? view : 'home';
+  [...NAV.map(n => n[0]), 'me', 'map', 'parking'].forEach(k => { $('v-' + k).hidden = k !== v; }); analyticsHit(['me', 'map', 'parking'].includes(v) ? 'other' : v);
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'home') renderHome();
   if (v === 'explore') { if (sub && view === 'explore') exState.tab = sub; if (view === 'explore' && sub === 'collections') collOpen = null; if (view === 'explore' && sub === 'classes') { classOpen = null; } if (view === 'explore' && sub === 'into') intoOpen = null; renderExplore(); }
   if (v === 'money') { if (sub) moneyTab = sub; renderMoney(); }
   if (v === 'plan') { if (sub && view !== 'tool') planTab = sub; renderPlan(); }
   if (v === 'me') renderMe();
+  if (v === 'map' || v === 'parking') openMapView(v, [sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x));
   if (v === 'help') renderHelp(view === 'lost' ? 'lost' : view === 'sos' ? 'survival' : sub);
   if (!sub) window.scrollTo?.(0, 0);
 }
 addEventListener('hashchange', route);
+/* ---------- campus map and parking (map.js, loaded only when opened) ---------- */
+let mapLib = null;
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); }); }
+function placeOpen(p) { // only says open or closed when there is something solid behind it
+  if (p.always) return { open: true, label: 'Listed as open 24/7' }; if (p.closed) return { open: false, label: 'Temporarily closed' };
+  if (p.lib) { const l = LIVE.library && liveFresh('library') && (LIVE.library.locations || []).find(x => (p.lib === 'mchenry' ? /McHenry/ : /Science/).test(x.name)); if (!l) return null; if (/closed/i.test(l.today || '')) return { open: false, label: 'Closed today' }; const m = String(l.today || '').match(/(\d+)(?::(\d+))?\s*([ap])m?\s*[–-]\s*(\d+)(?::(\d+))?\s*([ap])m?/i); if (!m) return null; const T = (h, n, a) => (+h % 12) * 60 + +(n || 0) + (a.toLowerCase() === 'p' ? 720 : 0); const o = T(m[1], m[2], m[3]); let c = T(m[4], m[5], m[6]); if (c <= o) c += 1440; const n = L.laNow().min; const on = n >= o && n < c; return { open: on, label: (on ? 'Open now, ' : 'Closed now, ') + l.today }; }
+  if (p.m) { const l = diningLoc(p.m); if (!diningState().regular) return { open: false, label: 'Special hours or closed for ' + diningState().why }; const t = (l.hours || []).filter(h => h.days.includes(L.laNow().dow)); if (!(l.hours || []).length) return null; const on = t.find(openNow); return on ? { open: true, label: 'Usually open now' } : { open: false, label: 'Usually closed now' }; }
+  return null;
+}
+async function openMapView(v, parts) {
+  const el = $('v-' + v);
+  if (!window.SSMap) { el.innerHTML = '<p class="mut" style="padding:24px 0">Loading the map…</p>';
+    try { await (mapLib = mapLib || loadScript('map.js')); } catch (e) { mapLib = null; el.innerHTML = `<div class="panel" style="margin-top:20px"><h2>This page didn’t load</h2><p>Check your connection and try again, or use the official pages.</p><div class="row"><a class="btn small" href="https://maps.ucsc.edu/" target="_blank" rel="noopener">UCSC map ${ic('ext')}</a><a class="btn ghost small" href="https://transportation.ucsc.edu/parking/campus-parking-map/" target="_blank" rel="noopener">Parking map ${ic('ext')}</a></div></div>`; return; }
+    window.SSMap.init({ esc, ic, go, openSheet, closeSheet: closeOnboard, toast, store, placeOpen, showResource, fmtDate: iso => fmt(Dt(iso)) + ', ' + iso.slice(0, 4) }); }
+  if (el.hidden) return; (v === 'map' ? window.SSMap.renderMap : window.SSMap.renderParking)(el, ...parts);
+}
 setTimeout(() => { loadLive().then(() => { if (!$('v-home').hidden && $('liveBox')) $('liveBox').innerHTML = liveHTML(); }); }, 0);
 setTimeout(() => { if (CFG.siteUrl) loadOfferings().then(() => { if (offerings && exState.tab === 'classes' && !$('v-explore').hidden) renderExplore(); }); }, 0);
 
@@ -394,7 +412,7 @@ function closingSoon() {
 }
 const rowHTML = x => { const attrs = x.id ? `data-open="${esc(x.id)}"` : x.to ? `data-to="${esc(x.to)}"` : ''; const tag = x.u ? 'a' : 'button'; return `<${tag} class="wrow" ${x.u ? `href="${esc(x.u)}" target="_blank" rel="noopener"` : 'type="button"'} ${attrs}><span class="wk k-${esc(x.kind.toLowerCase().replace(/[^a-z]+/g, '-'))}">${esc(x.kind)}</span><span class="hmain"><b>${esc(x.t)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>${ic(x.u ? 'ext' : 'chevron')}</${tag}>`; };
 
-const SHORTCUTS = [['free', 'Free stuff', 'coin'], ['food', 'Food', 'bowl'], ['job', 'Jobs', 'brief'], ['classes', 'Classes', 'cap'], ['people', 'Meet people', 'people'], ['support', 'Get help', 'buoy']];
+const SHORTCUTS = [['free', 'Free stuff', 'coin'], ['food', 'Food', 'bowl'], ['map', 'Map', 'pin'], ['parking', 'Parking', 'car'], ['job', 'Jobs', 'brief'], ['classes', 'Classes', 'cap'], ['people', 'Meet people', 'people'], ['support', 'Get help', 'buoy']];
 function renderHome() {
   const pmo = putMeOn(); const t = today();
   const dl = D.deadlines.map(e => ({ ...e, date: Dt(e.d) })).filter(e => e.date >= t).slice(0, 3);
@@ -414,7 +432,7 @@ function renderHome() {
     <div class="panel wlist">${dl.map(e => { const d = days(t, e.date); return `<a class="wrow" href="${esc(e.u)}" target="_blank" rel="noopener"><span class="wk ${d <= 14 ? 'k-apply-soon' : 'k-try-this-week'}">${d === 0 ? 'Today' : d + ' days'}</span><span class="hmain"><b>${esc(e.t)}</b><small>${fmt(e.date)}${e.a ? ' · approx.' : ''}</small></span>${ic('ext')}</a>`; }).join('') || '<p class="mut">No dated deadlines in the next few months. <a href="#money/dates">See all dates</a>.</p>'}</div></section>`;
   const v = $('v-home');
   $('homeSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('hq').value.trim(); if (!q) return; if (CODE_RE.test(q)) return go('class/' + codeSlug(q)); go('search/' + encodeURIComponent(q)); });
-  v.querySelector('.short6').addEventListener('click', e => { const b = e.target.closest('[data-act8]'); if (!b) return; const k = b.dataset.act8; if (k === 'food') go('food'); else if (k === 'classes') go('explore/classes'); else doAction(k); });
+  v.querySelector('.short6').addEventListener('click', e => { const b = e.target.closest('[data-act8]'); if (!b) return; const k = b.dataset.act8; if (k === 'food' || k === 'map' || k === 'parking') go(k); else if (k === 'classes') go('explore/classes'); else doAction(k); });
   v.onclick = e => { const o = e.target.closest('[data-open]'); if (o && !o.closest('.card')) openResource(o.dataset.open); const t2 = e.target.closest('[data-to]'); if (t2) go(t2.dataset.to); };
   $('pmoShare').addEventListener('click', () => openStory({ kicker: 'Put me on · this week', title: 'What I’d want you to know this week', items: pmo.map(x => x.t) }, 'Put me on: this week’s UCSC finds from Slug Secrets.', 'home'));
 }
@@ -946,8 +964,8 @@ function renderGrad() {
 }
 
 /* ---------- Explore: More ---------- */
-const MORETABS = [['collections', 'Collections', 'Shareable lists: everything free, first 30 days, budget life and more.'], ['people', 'Find your people', 'Clubs by identity, interest and vibe.'], ['buy', 'Before you buy', 'Check if UCSC already has it free before you pay.'], ['colleges', 'Colleges', 'What each residential college offers.'], ['apps', 'Made by Slugs', 'Apps and tools built by UCSC students.']];
-function renderMore() { $('exBody').innerHTML = `<div class="moregrid">${MORETABS.map(([k, t, d]) => `<a class="morecard" href="#explore/${k}"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>`; }
+const MORETABS = [['collections', 'Collections', 'Shareable lists: everything free, first 30 days, budget life and more.'], ['map', 'Campus map', 'Buildings, water, restrooms, food, free pantries and accessible routes.'], ['parking', 'Where can I park?', 'Free, paid and permit lots for any time, and when to move your car.'], ['people', 'Find your people', 'Clubs by identity, interest and vibe.'], ['buy', 'Before you buy', 'Check if UCSC already has it free before you pay.'], ['colleges', 'Colleges', 'What each residential college offers.'], ['apps', 'Made by Slugs', 'Apps and tools built by UCSC students.']];
+function renderMore() { $('exBody').innerHTML = `<div class="moregrid">${MORETABS.map(([k, t, d]) => `<a class="morecard" href="#${k === 'map' || k === 'parking' ? k : 'explore/' + k}"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>`; }
 
 /* ---------- Search across everything ---------- */
 function drawAlso(q) {
@@ -999,7 +1017,7 @@ const COURSES = D.courses || [], SUBJ = Object.fromEntries((D.subjects || []).ma
 const normCode = s => (s || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim().replace(/^([A-Z]+)\s*(\d)/, '$1 $2');
 const courseBy = Object.fromEntries(COURSES.map(c => [normCode(c.code), c]));
 const codeSlug = c => normCode(c).replace(/ /g, '-');
-const CODE_RE = /^\s*([A-Za-z]{2,5})\s*-?\s*(\d{1,3}[A-Za-z]{0,2})\s*$/;
+const CODE_RE = /^\s*(?!(?:lot|cu|ss|hum)\s*-?\s*\d)([A-Za-z]{2,5})\s*-?\s*(\d{1,3}[A-Za-z]{0,2})\s*$/;
 let offerings = null; // live schedule from data/classes.json (optional, made by a GitHub Action)
 function loadOfferings() {
   if (offerings !== null || !CFG.siteUrl) return Promise.resolve(offerings);
@@ -1357,6 +1375,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-menu
 
 /* ---------- unified search index ---------- */
 let SEARCH_DOCS = null;
+const GEO = window.SS_GEO || null, PARK = window.SSPark || null, FINDER = GEO && PARK ? PARK.finder(GEO) : null;
 const FOODR = new Set(['pantries', 'swipes', 'rfm', 'calfresh', 'cowell', 'popup', 'farm', 'upick', 'slugsupport']);
 function searchDocs() {
   if (SEARCH_DOCS) return SEARCH_DOCS;
@@ -1374,6 +1393,9 @@ function searchDocs() {
   A({ type: 'action', id: 'open', title: 'What’s open right now', kw: 'open now hours closed tonight late night library hours', text: 'Usually-open hours plus official links', boost: 2, act: 'open' });
   A({ type: 'action', id: 'fun', title: 'Things to do this week', kw: 'things to do fun bored weekend tonight hang out events date ideas', text: 'Events, free fun and ideas for this week', boost: 4, go: 'explore/collections' });
   A({ type: 'action', id: 'free', title: 'Everything free at UCSC', kw: 'free stuff free things no cost', text: 'Free, or already paid for by your fees', boost: 3, go: 'c/free' });
+  if (GEO) { A({ type: 'action', id: 'map', title: 'Campus map', kw: 'map building buildings find classroom lecture hall directions walk location water restroom bathroom', text: 'Buildings, food, water, restrooms, bus stops and accessible routes', boost: 1, go: 'map' });
+    A({ type: 'action', id: 'parking', title: 'Where can I park?', kw: 'parking park car lot permit taps parkmobile free visitor overnight weekend move', text: 'Free, paid and permit lots for any time', boost: 5, go: 'parking' });
+    GEO.buildings.forEach(b => A({ type: 'place', id: b[0], title: b[0], kw: b[1], text: 'On the campus map', boost: -4, go: 'map/at/' + PARK.slugOf(b[0]) })); GEO.places.filter(p => p.c === 'class').forEach(p => A({ type: 'place', id: p.n, title: p.n, kw: p.k || '', text: 'Classroom, ' + p.d, boost: -4, go: 'map/at/' + PARK.slugOf(p.n) })); }
   (DINING.locations || []).forEach(l => A({ type: 'dining', id: l.id, title: l.name, kw: 'dining hall food eat menu ' + (l.kw || '') + ' ' + (l.building || ''), text: l.what || '', food: true, boost: 5, loc: l }));
   const mt = menuToday();
   if (mt) mt.locations.forEach(loc => (loc.meals || []).forEach(m => (m.items || []).forEach(it => A({ type: 'menu', id: loc.id + '|' + m.meal + '|' + it, title: it, kw: m.meal + ' ' + diningLoc(loc.id).name + ' ' + ((m.tags || {})[it] || []).join(' ').replace('veggie', 'vegetarian'), text: '', food: true, boost: 14, item: it, loc: loc.id, meal: m.meal }))));
@@ -1389,7 +1411,7 @@ function searchDocs() {
   (D.lost || []).forEach(l => A({ type: 'lost', id: l.id, title: l.t, kw: 'feel lost help', text: l.hi || '' }));
   return (SEARCH_DOCS = docs);
 }
-const TYPELBL = { action: 'Answer', dining: 'Dining', menu: 'On the menu', resource: 'Secret', situation: 'Help guide', perk: 'Perk', funding: 'Money', course: 'Class', club: 'Club', into: 'Get into', template: 'Message', jobdept: 'Jobs', lost: 'Guide' };
+const TYPELBL = { action: 'Answer', place: 'Map', dining: 'Dining', menu: 'On the menu', resource: 'Secret', situation: 'Help guide', perk: 'Perk', funding: 'Money', course: 'Class', club: 'Club', into: 'Get into', template: 'Message', jobdept: 'Jobs', lost: 'Guide' };
 function openDoc(d) {
   if (d.go) return go(d.go); if (d.act === 'open') return openOpen();
   if (d.type === 'resource') return showResource(d.id); if (d.type === 'perk') return showPerk(d.id);
@@ -1408,10 +1430,11 @@ let lastResults = [];
 function renderSearch(q) {
   const b = $('exBody'); const out = L.searchDocs(searchDocs(), q, { limit: 30 }); const intent = out.intent; let results = out.results;
   if (CODE_RE.test(q)) { const ALIAS = { PSYCH: 'PSYC', BIO: 'BIOL', CS: 'CSE', COMPSCI: 'CSE', STATS: 'STAT', PHYSICS: 'PHYS', SOC: 'SOCY', HIST: 'HIS', ECO: 'ECON', CHEMISTRY: 'CHEM' }; let code = normCode(q); const dp = code.split(' '); if (!courseBy[code] && ALIAS[dp[0]]) code = ALIAS[dp[0]] + ' ' + dp[1]; const c = courseBy[code]; results = [{ doc: c ? { type: 'course', id: c.code, title: c.code + ' ' + c.title, text: c.desc || '' } : { type: 'action', id: 'cls', title: 'Open the class page for ' + code, text: 'Official info, free help and class groups', go: 'class/' + codeSlug(code) }, score: 999 }, ...results.filter(r => r.doc.id !== code)]; }
+  const pi = FINDER && !intent.urgent && !CODE_RE.test(q) ? PARK.placeIntent(q, FINDER) : null; if (pi) results = [{ doc: { type: 'action', id: 'place', ...pi }, score: 998 }, ...results.filter(r => r.doc.go !== pi.go && !(r.doc.id === 'parking' && /^parking/.test(pi.go)))];
   if (intent.selfharm && !(results[0] && results[0].doc.id === 'crisis')) { const cr = searchDocs().find(d => d.id === 'crisis'); results = [{ doc: cr, score: 999 }, ...results.filter(r => r.doc !== cr)]; }
   lastResults = results;
   const top = results[0];
-  const foodNoMenu = intent.food && !results.some(r => r.doc.type === 'menu');
+  const foodNoMenu = intent.food && !pi && !results.some(r => r.doc.type === 'menu');
   const dineRows = foodNoMenu ? (DINING.locations || []).slice(0, 6) : [];
   b.innerHTML = `<form class="paybox" id="gsForm" role="search" autocomplete="off"><label class="sr" for="gsq">Search Slug Secrets</label><input id="gsq" class="field" type="search" value="${esc(q)}" placeholder="Search anything"><button class="btn gold" type="submit">Search</button></form>
   ${intent.urgent ? `<div class="crisis mini"><b>If you might hurt yourself or someone else, or you’re in danger, reach out now.</b> <a class="btn small" href="tel:+18314592628">${ic('phone')} CAPS 24/7</a> <a class="btn small" href="tel:988">${ic('phone')} 988</a> <a class="btn small" href="tel:911">${ic('phone')} 911</a></div>` : ''}
@@ -1949,6 +1972,8 @@ function renderWrapped() {
 
 /* ---------- About, privacy, roadmap ---------- */
 const CHANGELOG = [
+  ['v10 · Dec 2026', 'Campus map (buildings, classrooms, water, restrooms, food, pantries, bus stops, AEDs and accessible routes from UCSC’s own map data), Where can I park? for any time, Do I need to move my car? with reminders, dining menus inside the app with clear break and closure messages, and about 110 moved UCSC links fixed.'],
+  ['v9 · Dec 2026', 'A simpler home page, one search for everything, a food page, and live weather, library, dining and event data.'],
   ['v8 · Dec 2026', 'Student Survival Center (59 real situations with steps, tap-to-call numbers, hours, Plan B and what to say), Find a Job hub, a simpler home page with the eight essentials, and automatic upkeep: expired offers and past deadlines hide themselves, and old info is labeled.'],
   ['v7 · Dec 2026', 'Class Connect (249 courses, any course code opens a page with official info, free help, moderated class groups and student advice), I want to get into… (20 roadmaps from zero with a 30-day plan), and My UCSC (classes, goals, deadlines, saved items and perks in one private dashboard).'],
   ['v6 · Dec 2026', 'What your @ucsc.edu unlocks (verified perks plus a private wallet), Can UCSC pay for this?, What do I say? message templates, the Unwritten Rules (official policy vs advice), Before you graduate, a Plan B on every resource, private “It helped” reports, and a simpler home page.'],

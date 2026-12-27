@@ -1,5 +1,14 @@
 # Changelog
 
+## v10.0.0 (Dec 2026, private testing beta): Map and parking
+
+- **Campus map:** 334 buildings, 87 classrooms, dining, free food, study spaces, 132 water stations, all-gender restrooms, bus and shuttle stops, AEDs, emergency phones, offices, accessible entrances and 577 accessible route lines, all from UCSC's public map layers. Search by name, nickname or abbreviation. Uses your location only when you ask. Walking directions in Google or Apple Maps, "open now" only where hours are confirmed, full screen, and a list with everything on the map.
+- **Where can I park?:** all 86 TAPS lots, colored for the time you choose, with permits, mobile pay limits and cost, weekend, evening, overnight, holiday and visitor rules.
+- **Do I need to move my car?:** checks the whole stay and gives a calendar reminder 30 minutes before restrictions begin.
+- **Safety net:** every sync compares TAPS' lots and rule text with what was reviewed. Anything that changed turns gray and opens one GitHub issue.
+- **Dining:** menus open inside the app, breaks and closures are explained, and there's always somewhere else to get food.
+- **Links:** checked all 957. About 110 UCSC pages had moved or used an old catalog address; all now point to checked replacements (`scripts/audit/moves.json`).
+
 ## v9.0.0 (Dec 2026): Simpler, smarter, live
 
 - **Home:** a compact banner, one search bar, six shortcuts (Free stuff, Food, Jobs, Classes, Meet people, Get help), Live at UCSC, Put Me On, and upcoming deadlines. Everything else lives in the navigation.
