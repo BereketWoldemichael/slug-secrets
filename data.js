@@ -1112,7 +1112,7 @@ window.SS={
      "cost": "Varies: sliding fee schedule linked; not detailed",
      "elig": "County residents; see benefit programs page",
      "where": "1080 Emeline Ave, Santa Cruz",
-     "phone": "(831) 454-4100",
+     "phone": "(831) 454-4100 (we couldn’t re-check this number)",
      "hours": "Mon–Fri 8 a.m.–5 p.m.",
      "after": "Nurse line (831) 459-2591 for UCSC students",
      "url": "https://santacruzhealth.org/healthcenters.aspx"
@@ -1170,7 +1170,7 @@ window.SS={
      "cost": "Varies: sliding fee schedule linked; not detailed",
      "elig": "County residents; see benefit programs page",
      "where": "1080 Emeline Ave, Santa Cruz",
-     "phone": "(831) 454-4100",
+     "phone": "(831) 454-4100 (we couldn’t re-check this number)",
      "hours": "Mon–Fri 8 a.m.–5 p.m.",
      "after": "Nurse line (831) 459-2591 for UCSC students",
      "url": "https://santacruzhealth.org/healthcenters.aspx"
@@ -1606,7 +1606,7 @@ window.SS={
      "cost": "Varies: sliding fee schedule linked; not detailed",
      "elig": "County residents; see benefit programs page",
      "where": "1080 Emeline Ave, Santa Cruz",
-     "phone": "(831) 454-4100",
+     "phone": "(831) 454-4100 (we couldn’t re-check this number)",
      "hours": "Mon–Fri 8 a.m.–5 p.m.",
      "after": "Nurse line (831) 459-2591 for UCSC students",
      "url": "https://santacruzhealth.org/healthcenters.aspx"
@@ -1673,7 +1673,7 @@ window.SS={
      "cost": "Varies: sliding fee schedule linked; not detailed",
      "elig": "County residents; see benefit programs page",
      "where": "1080 Emeline Ave, Santa Cruz",
-     "phone": "(831) 454-4100",
+     "phone": "(831) 454-4100 (we couldn’t re-check this number)",
      "hours": "Mon–Fri 8 a.m.–5 p.m.",
      "after": "Nurse line (831) 459-2591 for UCSC students",
      "url": "https://santacruzhealth.org/healthcenters.aspx"
@@ -3762,7 +3762,7 @@ window.SS={
      "cost": null,
      "elig": "Eligible low-income households",
      "where": "Phone",
-     "phone": "1-877-858-7463",
+     "phone": "1-877-858-7463 (we couldn’t re-check this number)",
      "hours": null,
      "after": null,
      "url": "https://basicneeds.ucsc.edu/technology/"
@@ -17697,7 +17697,7 @@ window.SS={
   },
   {
    "t": "KZSC 88.1 FM office",
-   "where": "Phone 831-459-2811",
+   "where": "Phone 831-459-2811 (we couldn’t re-check this number)",
    "rules": [
     {
      "days": [
@@ -19018,7 +19018,7 @@ window.SS={
    "c": "Create",
    "t": "Get your own show on KZSC 88.1 FM",
    "d": "The campus radio station trains volunteers: go to a weekly volunteer tour, volunteer 20 hours in a quarter, pass the Intro to Radio course (students get priority), then submit a show proposal.",
-   "h": "Email the Volunteer Coordinator for the tour schedule. Office: 831-459-2811, Mon–Fri 10am–5pm.",
+   "h": "Email the Volunteer Coordinator for the tour schedule. Office: 831-459-2811 (we couldn’t re-check this number), Mon–Fri 10am–5pm.",
    "u": "https://kzsc.org/volunteer/",
    "w": [
     "creator"
