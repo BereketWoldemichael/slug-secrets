@@ -1,33 +1,7 @@
 {
- "fetchedAt": "2026-12-27T23:02:21.738Z",
+ "fetchedAt": "2026-12-28T07:06:05.222Z",
  "source": "https://events.ucsc.edu/",
  "events": [
-  {
-   "uid": "10015795",
-   "title": "Carlos Motta: When Time Stands Still",
-   "start": "2026-12-27T20:00:00Z",
-   "end": "2026-12-28T01:00:00Z",
-   "allDay": false,
-   "location": "Institute of the Arts and Sciences",
-   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2026-12-27/",
-   "categories": [
-    "Exhibits"
-   ],
-   "food": false
-  },
-  {
-   "uid": "10016094",
-   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
-   "start": "2026-12-27T20:00:00Z",
-   "end": "2026-12-28T01:00:00Z",
-   "allDay": false,
-   "location": "Institute of the Arts and Sciences",
-   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2026-12-27/",
-   "categories": [
-    "Exhibits"
-   ],
-   "food": false
-  },
   {
    "uid": "10016365",
    "title": "Santa Cruz Pickwick Club presents: Christie Mysteries",

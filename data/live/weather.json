@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-28T02:05:29.374Z",
+ "updated": "2026-12-28T07:06:02.876Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 56,
+  "temp": 52,
   "unit": "F",
-  "short": "Mostly Cloudy"
+  "short": "Partly Cloudy"
  },
  "today": {
   "name": "Tonight",
-  "text": "Mostly cloudy, with a low around 47. South wind 1 to 8 mph, with gusts as high as 20 mph. New rainfall amounts less than a tenth of an inch possible."
+  "text": "Mostly cloudy, with a low around 47. Southeast wind around 7 mph, with gusts as high as 18 mph."
  },
  "alerts": [
   {
-   "title": "Beach Hazards Statement issued December 27 at 4:07PM PST until December 31 at 12:00AM PST by NWS San Francisco CA",
+   "title": "Beach Hazards Statement issued December 27 at 8:21PM PST until December 31 at 12:00AM PST by NWS San Francisco CA",
    "until": "2026-12-31T00:00:00-08:00"
   },
   {
