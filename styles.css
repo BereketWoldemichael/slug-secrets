@@ -1065,3 +1065,11 @@ main{min-height:calc(100vh - 62px)}.leaflet-control-attribution a{text-decoratio
 #sf{flex-wrap:nowrap}#sf .field{min-width:0}.megrid{margin-top:0}.fold .megrid{margin-top:8px}.fold .megrid .mecard{box-shadow:none}
 #onboard .grid .card>h3{display:none}
 @media(max-width:520px){.hero3 .sbox>.i{display:none}.hero3 .sbox input{padding-left:14px}.hero3 .sbox input::placeholder{font-size:15px}}
+
+/* v16: the welcome, and small first-time tips */
+.wl{display:flex;flex-direction:column;gap:12px}.wl>*{margin:0}.wl p{font-size:17px;line-height:1.5}.wl p.small{font-size:14px}.wl-hi{display:flex;justify-content:center;padding:14px 0 4px;border-radius:var(--r);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 20%,transparent),transparent)}.wl-slug{width:min(210px,56vw);height:auto;animation:wlin .5s ease both}
+@keyframes wlin{from{transform:translateY(10px);opacity:0}}@media(prefers-reduced-motion:reduce){.wl-slug{animation:none}}
+.wl .chips{display:flex;flex-wrap:wrap;gap:8px;overflow:visible!important}.wl .chip{min-height:44px;font-size:16px}.wl-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;bottom:-1px;background:var(--card);padding:10px 0 4px}.wl-f .btn{min-height:48px}.wl-f .wl-help{flex-basis:100%;margin:0}.wl .tdots{margin:0;justify-content:center}
+.wl .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.wl .two .fl{display:grid;gap:4px;font-size:14px;font-weight:600}@media(max-width:480px){.wl .two{grid-template-columns:1fr}.wl[data-step="0"] .wl-f .btn{flex:1 1 100%}}
+#obTitle:focus{outline:none}.hint1{margin:12px 0 0}.hint1[hidden]{display:none}.forme .flist{margin-top:8px}.usedrow{flex-wrap:wrap}.usedrow .chip{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.wl{clear:both}.forme .flist{padding:0}.forme .sechead h2{flex:1}

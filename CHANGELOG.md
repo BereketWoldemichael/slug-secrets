@@ -1,5 +1,18 @@
 # Changelog
 
+## v16.0.0 (Dec 2026, private testing beta): a first visit that helps
+
+A tester loved it but said a new student might not know where to start.
+
+- **Welcome:** four short screens for new visitors, with Skip and a link straight to Help. It opens once, only on the home page, and never after someone came for help, a search or a shared link. `welcome.js`.
+- **Picked for you:** answers change home shortcuts, daily picks, weekly picks, deadlines, suggested searches, clubs and Hidden UCSC. Nothing is hidden because of an answer.
+- **People who already use it** get one small card they can dismiss. My UCSC has "Make it yours" and "Replay the welcome".
+- **My UCSC:** For you this week, and the tools you use most.
+- **First-time tips:** one line the first time you open the map, parking, My Day, classes or the passport.
+- **Replaces** the old four-step tour and the long personalization form that were buried in Settings. Saved answers carry over.
+- **Feedback form script:** adds a five-question check-in. Still hidden until a form is connected.
+- **Usage counts (still off):** can count welcomes finished or skipped, and tools people leave within 5 seconds.
+
 ## v15.0.0 (Dec 2026, private testing beta): less at once
 
 A tester said there was too much on screen. Nothing was removed. It just opens up when you ask.

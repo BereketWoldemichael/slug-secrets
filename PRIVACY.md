@@ -44,12 +44,13 @@ If you suggest a secret or report a problem, that goes to a public GitHub issue.
 
 ## Added in v11
 
-- **Shortcuts, recent pages, "where are you" and the tour** are saved only in your browser. Recent pages never include help, health, emergency, pantry or money-trouble pages, and you can clear them on the home page.
+- **Shortcuts, recent pages and "where are you"** are saved only in your browser. Recent pages never include help, health, emergency, pantry or money-trouble pages, and you can clear them on the home page.
 - **Questions you type** are answered in your browser. They aren't saved or sent.
 - **Rooms, Slug Points and times** typed into the new tools aren't saved.
 
 ## Added in v12
 
+- **The welcome:** your year, college, major and what you want out of UCSC are saved only in your browser, and are only used to choose what to show first. So are which tips you've seen, which resources you've opened and which tools you use most. Help, health and need-based pages are never included. Clear it all in My UCSC.
 - **Banner scenery** you pick is saved only in your browser. The scene uses the time in Santa Cruz, not your location.
 
 ## Added in v13

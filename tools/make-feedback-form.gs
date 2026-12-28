@@ -5,11 +5,20 @@ function makeForm() {
   f.setDescription('Thanks for helping. No sign-in, no name needed. Only Bereket reads this. Please leave out private or medical details. In an emergency call 911. CAPS answers any time at 831-459-2628.');
   f.setCollectEmail(false);
   try { f.setRequireLogin(false); } catch (e) {} // school accounts may only allow sign-in; use a personal Gmail so everyone can answer
-  const kind = f.addMultipleChoiceItem().setTitle('What’s it about?').setRequired(true)
-    .setChoiceValues(['Report a bug', 'Incorrect information', 'Suggest a resource', 'Suggest a feature', 'Something I couldn’t find', 'General feedback']);
+  const kind = f.addMultipleChoiceItem().setTitle('What’s it about?').setRequired(true);
+  // the five-question check-in: every question is optional
+  const check = f.addPageBreakItem().setTitle('Quick check-in');
+  f.addParagraphTextItem().setTitle('What were you looking for?').setHelpText('Skip anything private.');
+  f.addMultipleChoiceItem().setTitle('Did you find it?').setChoiceValues(['Yes', 'Partly', 'No', 'I was just looking around']);
+  f.addParagraphTextItem().setTitle('Was anything confusing?');
+  f.addParagraphTextItem().setTitle('What would make you come back?');
+  f.addParagraphTextItem().setTitle('What should I improve?');
+  // everything else: skip the check-in and go here
+  const rest = f.addPageBreakItem().setTitle('Tell me more').setGoToPage(FormApp.PageNavigationType.SUBMIT); // the check-in ends before this page
   f.addParagraphTextItem().setTitle('What happened, or what should I know?').setRequired(true);
   const page = f.addTextItem().setTitle('Page (filled in for you, okay to delete)');
   f.addTextItem().setTitle('Want a reply? Leave an email or Instagram (optional)');
+  kind.setChoices(['Report a bug', 'Incorrect information', 'Suggest a resource', 'Suggest a feature', 'Something I couldn’t find', 'General feedback'].map(c => kind.createChoice(c, rest)).concat(kind.createChoice('Quick check-in', check)));
   f.setConfirmationMessage('Got it. Thank you for making this better for the next Slug.');
   try { f.setPublished(true); } catch (e) {}
   ScriptApp.newTrigger('tellMe').forForm(f).onFormSubmit().create();

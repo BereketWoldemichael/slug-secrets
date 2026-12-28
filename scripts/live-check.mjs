@@ -13,7 +13,7 @@ for (let i = 0; i < 12; i++) { // Pages can take a minute to show the new copy
 for (const u of ['s/sos/car-towed.html', 's/r/laptop.html', '404.html', 'icons/og.jpg']) { const r = await fetch(URL_ + u, { cache: 'no-store' }).catch(() => null); if (!r || !r.ok) bad.push(u + ' ' + (r ? r.status : 'failed')); else if (u.startsWith('s/')) { const t = await r.text(); if (!/og:title/.test(t) || !/noindex/.test(t)) bad.push(u + ' has no preview or noindex'); } }
 const b = await chromium.launch({ channel: 'chrome' });
 for (const [name, width, height, colorScheme] of [['phone', 390, 844, 'light'], ['phone dark', 390, 844, 'dark'], ['tablet', 820, 1180, 'light'], ['desktop', 1366, 900, 'dark']]) {
-  const c = await b.newContext({ viewport: { width, height }, colorScheme }), p = await c.newPage(), errs = []; let offline = false; // classes.json and gym.json are optional and off by default
+  const c = await b.newContext({ viewport: { width, height }, colorScheme }), p = await c.newPage(), errs = []; let offline = false; await p.addInitScript(() => { try { if (!localStorage.ss_ob) localStorage.ss_ob = '{"s":"skip"}'; } catch (e) { } }); // the welcome has its own check in browser-check.mjs. // classes.json and gym.json are optional and off by default
   p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
   p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(URL_) && !/data\/(classes|live\/gym)\.json/.test(r.url()) && !offline) errs.push(r.status() + ' ' + r.url()); });
   await p.goto(URL_, { waitUntil: 'load' }); await wait(2500);

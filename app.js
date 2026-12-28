@@ -22,6 +22,7 @@ let saved = store.get('saved', null) ?? legacy('slugSecretsSaved') ?? {};
 let bucket = store.get('bucket', {});       // title -> 1
 let savings = store.get('savings', {});     // id -> dollars (user-entered)
 let apps = store.get('apps', {});           // id -> status
+const USED = (() => { try { return Object.keys(localStorage).some(k => /^ss_/.test(k)); } catch (e) { return false; } })(); // has this browser used Slug Secrets before?
 let profile = store.get('profile', null);
 let plans = store.get('plans', {});         // quarter name -> {items, done}
 const persist = () => { store.set('marks', marks); store.set('saved', saved); store.set('bucket', bucket); store.set('savings', savings); store.set('apps', apps); store.set('profile', profile); store.set('plans', plans); };
@@ -97,6 +98,9 @@ const GOALS = [
   { k: 'people', t: 'Meet people', i: 'people', f: r => /club|slug start|audition|theater|volunteer|team|trip|co-op|welcome|events/.test(txt(r)) }
 ];
 const goalBy = Object.fromEntries(GOALS.map(g => [g.k, g]));
+/* the welcome uses a few more goals than the old list; these say which old ones they match */
+const GOALMAP = { free: ['save', 'food'], job: ['intern'], involved: ['people'], hidden: ['explore', 'fund'], figure: ['grades', 'people'], all: [] };
+const oldGoals = () => [...new Set((profile?.goals || []).flatMap(g => goalBy[g] ? [g] : GOALMAP[g] || []))];
 
 /* ---------- quarter clock ---------- */
 const Dt = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -125,11 +129,11 @@ function copy(text, okMsg = 'Copied') { (navigator.clipboard?.writeText(text) ||
 function whoTags() {
   if (!profile) return [];
   const t = [];
-  if (profile.year === 'frosh') t.push('frosh');
+  if (['frosh', 'incoming'].includes(profile.year)) t.push('frosh');
   if (profile.year === 'transfer' || profile.flags?.includes('transfer')) t.push('transfer');
   if (['cs', 'sci'].includes(profile.major)) t.push('stem');
   if (profile.goals?.includes('create') || profile.goals?.includes('music') || profile.major === 'arts') t.push('creator');
-  if (profile.budget === 'tight') t.push('budget');
+  if (profile.budget === 'tight' || profile.goals?.some(g => ['save', 'free'].includes(g))) t.push('budget');
   if (profile.flags?.includes('firstgen')) t.push('firstgen');
   if (['off', 'commute'].includes(profile.living)) t.push('commuter');
   return t;
@@ -137,7 +141,7 @@ function whoTags() {
 function score(r) {
   let s = 0; const tags = whoTags();
   s += r.w.filter(w => tags.includes(w)).length * 2;
-  (profile?.goals || []).forEach(g => { if (goalBy[g]?.f(r)) s += 3; });
+  oldGoals().forEach(g => { if (goalBy[g].f(r)) s += 3; });
   if (r.top) s += 1;
   if (profile?.budget === 'tight') { if (['free', 'fees', 'need', 'paid', 'save'].includes(r.$)) s += 1; if (r.$ === 'cost') s -= 3; }
   const n = quarterNow(); if (n && !n.before && r.k.includes(wkBucket(n.week))) s += 1;
@@ -242,7 +246,7 @@ function route() {
   const [view0, sub, sub2, sub3] = (h.slice(1) || 'home').split('/');
   const view = view0 === 'today' ? 'home' : view0;
   if (skipRoute) { skipRoute = false; return; }
-  if (view === 'r' && byId[sub]) { if (lastHash === null) { NAV.forEach(([k]) => { $('v-' + k).hidden = k !== 'home'; }); renderHome(); } else rDepth++; openSheet(`<div class="grid" style="grid-template-columns:1fr">${card(byId[sub])}</div><p class="mut" style="font-size:14px;margin:12px 0 0"><a href="#explore/secrets" id="shExplore">See all ${R.length} secrets</a></p>`, byId[sub].t); return; }
+  if (view === 'r' && byId[sub]) { if (byId[sub].c !== 'Health' && byId[sub].$ !== 'need') { const o = store.get('opened', []); if (!o.includes(sub)) store.set('opened', [...o, sub].slice(-80)); } if (lastHash === null) { NAV.forEach(([k]) => { $('v-' + k).hidden = k !== 'home'; }); renderHome(); } else rDepth++; openSheet(`<div class="grid" style="grid-template-columns:1fr">${card(byId[sub])}</div><p class="mut" style="font-size:14px;margin:12px 0 0"><a href="#explore/secrets" id="shExplore">See all ${R.length} secrets</a></p>`, byId[sub].t); return; }
   if (rDepth) { rDepth = 0; const same = (h.slice(1) || 'home') === lastHash; $('onboard').hidden = true; if (same) return; }
   if (view === 'about') { if (lastHash === null) { NAV.forEach(([k]) => { $('v-' + k).hidden = k !== 'home'; }); renderHome(); } openAbout(); chrome('home', h.slice(1)); return; }
   if (view === 'tool') { planTab = 'tools'; if (sub) toolTab = sub; }
@@ -376,7 +380,7 @@ function spell(q) { const v = searchDocs()._vocab || (L.searchDocs(searchDocs(),
 const placeFor = t => { if (!FINDER) return null; const x = FINDER.find(t, 1, 4)[0]; return x && x.y ? x : null; };
 function findAnswer(q) { const g = window.SSIntent.guess(q); return FT.walkAnswer(q, placeFor) || (g && /^i-(breakup|safety|intl|hikeclub|scamlist|keys)$/.test(g.id) ? g : null) || ((a, strong) => a && strong && /^(new|missing|gap|lostfeel|hiddenplaces|date|friends|job|nearme|foodnear|charger|missing)$/.test(a.id) ? g : a)(FT.answer(q), g && g.score >= 3) || g; } // exact answers first, then our best reading of what they mean
 function suggestions(q) {
-  q = spell(q.trim()).q; if (!q) return TRY.map(x => ({ kind: 'Try', t: x, act: () => runSearch(x) })); if (q.length < 2) return []; const out = [], seen = new Set(); const add = (kind, t, act) => { const k = t.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push({ kind, t, act }); } };
+  q = spell(q.trim()).q; if (!q) return [...new Set([...WEL.tries(), ...TRY])].slice(0, 6).map(x => ({ kind: 'Try', t: x, act: () => runSearch(x) })); if (q.length < 2) return []; const out = [], seen = new Set(); const add = (kind, t, act) => { const k = t.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push({ kind, t, act }); } };
   if (CODE_RE.test(q)) add('Class', normCode(q), () => go('class/' + codeSlug(q)));
   const a = findAnswer(q); if (a) add('Answer', a.t, () => runSearch(q));
   const n = L.norm(q); TRY.concat(EXAMPLES).filter(x => L.norm(x).includes(n)).slice(0, 2).forEach(x => add('Try asking', x, () => runSearch(x)));
@@ -446,11 +450,12 @@ const rowHTML = x => { const attrs = x.id ? `data-open="${esc(x.id)}"` : x.to ? 
 
 /* ---------- favorites, recents, back, related (all on this device) ---------- */
 const FAV_DEFAULT = ['free', 'food', 'map', 'parking', 'jobs', 'classes', 'friends', 'help'];
-const getFavs = () => { const f = (store.get('favs', null) || FAV_DEFAULT).filter(id => FT.byId[id]); return f.length ? f : FAV_DEFAULT; };
-const FSHORT = { day: 'My Day', near: 'Near me', missing: 'What am I missing?', friend: 'Help a friend', buy: 'Before you spend', free: 'Free stuff', food: 'Food', map: 'Map', parking: 'Parking', jobs: 'Jobs', classes: 'Classes', friends: 'Meet people', help: 'Get help', spots: 'Study spots', walk: 'Can I make it?', bored: 'Between classes', mealplan: 'Slug Points', perks: 'Student perks', admin: 'Life Admin', first: 'First times', pantry: 'Pantries' };
+const getFavs = () => { const f = (store.get('favs', null) || WEL.favs() || FAV_DEFAULT).filter(id => FT.byId[id]); return f.length ? f : FAV_DEFAULT; };
+const FSHORT = { day: 'My Day', near: 'Near me', missing: 'What am I missing?', friend: 'Help a friend', buy: 'Before you spend', free: 'Free stuff', food: 'Food', map: 'Map', parking: 'Parking', jobs: 'Jobs', classes: 'Classes', friends: 'Meet people', help: 'Get help', spots: 'Study spots', walk: 'Can I make it?', bored: 'Between classes', mealplan: 'Slug Points', perks: 'Student perks', admin: 'Life Admin', first: 'First times', pantry: 'Pantries', 'r-cuip': 'Internships', finder: 'Scholarships', hidden: 'Hidden spots', into: 'Get into it', clubs: 'Clubs' };
+const mostUsed = () => Object.entries(store.get('uses', {})).filter(([id, n]) => n > 1 && FT.byId[id]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([id]) => FT.byId[id]);
 let navs = 0, lastHash = null;
 function featureFor(h) { const c = FT.list.filter(f => h === f.go || h.startsWith(f.go + '/')).sort((a, b) => b.go.length - a.go.length)[0]; if (c) return c; const v = h.split('/')[0]; return FT.byId[{ class: 'classes', into: 'into', tool: 'gpa', lost: 'lost', sos: 'sos', say: 'say', c: 'collections', plan: 'quarter', money: 'finder', explore: 'secrets', first: 'first', map: 'map', parking: 'parking', today: null }[v]] || null; }
-function remember(h) { const f = FT.list.find(x => x.go === h); if (!f || f.s || f.c.includes('sos') || f.c.includes('health') || ['about', 'me', 'day', 'friend', 'missing', 'c-broke', 'pantry', 'everyday', 'first', 'finder'].includes(f.id)) return; store.set('recent', [f.id, ...store.get('recent', []).filter(x => x !== f.id)].slice(0, 6)); }
+function remember(h) { const f = FT.list.find(x => x.go === h); if (!f || f.s || f.c.includes('sos') || f.c.includes('health') || ['about', 'me', 'day', 'friend', 'missing', 'c-broke', 'pantry', 'everyday', 'first', 'finder'].includes(f.id)) return; const u = store.get('uses', {}); u[f.id] = (u[f.id] || 0) + 1; store.set('uses', u); store.set('recent', [f.id, ...store.get('recent', []).filter(x => x !== f.id)].slice(0, 6)); }
 // Long rows of topics fold to two lines on phones, with one button for the rest. The chosen one is always visible.
 const unfolded = new Set();
 function foldChips() {
@@ -481,7 +486,7 @@ function dress(f, tries = 0) {
   const ph = v.querySelector('.pagehead:not(.mehead)'); if (!ph && tries < 12 && /^v-(map|parking)$/.test(v.id)) setTimeout(() => dress(f, tries + 1), 150); if (ph && f && !ph.querySelector('.phi')) ph.insertAdjacentHTML('afterbegin', `<span class="phi" data-c="${f.c[0]}" aria-hidden="true">${ic(f.i)}</span>`);
 }
 function chrome(v, h) {
-  if (lastHash !== null && lastHash !== h) navs++; lastHash = h; remember(h);
+  if (lastHash !== null && lastHash !== h) navs++; lastHash = h; remember(h); WEL.hush(h); hint1(h);
   const g = $('gbar'), r = $('rel'); if (!g || !r) return; const home = v === 'home'; g.hidden = home; $('gform').hidden = /^search/.test(h); if (!/^search/.test(h)) $('gq').value = '';
   const f = /^search/.test(h) ? { i: 'search', c: ['tools'] } : /^all/.test(h) ? { i: 'compass', c: ['hidden'] } : featureFor(h); dress(f);
   if (home || /^(search|all$|all\/|explore$|money$|me$|me\/|help|sos$|lost)/.test(h)) { r.innerHTML = ''; return; } // hubs already are the list
@@ -504,12 +509,6 @@ function surprise() {
   openSheet(`${x.r ? `<div class="grid one">${card(x.r)}</div>` : x.p ? `<div class="grid one">${perkCard(x.p)}</div>` : `<div class="panel"><h3>${esc(x.f.n)}</h3><p>${esc(x.f.d)}</p><button type="button" class="btn gold small" id="spGo">Open it</button></div>`}<div class="row stickyrow"><button type="button" class="btn gold" id="spNext">${ic('dice')} Show me another</button><a class="btn ghost" href="#all" id="spAll">See everything</a></div>`, 'Did you know?');
   $('spNext').onclick = surprise; $('spAll').onclick = closeOnboard; if ($('spGo')) $('spGo').onclick = () => { closeOnboard(); go(x.f.go); };
 }
-/* a 30-second tour, only if the student asks for it */
-const TOUR = [['Just ask', 'Type what’s going on, like you’d text a friend. “I’m hungry and everything is closed” works.', 'I’m hungry and everything is closed'], ['See everything', 'The Everything page lists every tool, guide and map. The button is on every page.', null], ['Help is one tap away', 'The Help button is always in the menu. No account, no explaining yourself.', null], ['Make it yours', 'My UCSC keeps what you save, your classes and your plans. You can change your home shortcuts there too. It all stays on your device.', null]];
-function tour(i = 0) {
-  store.set('tour', 1); const [t, d, q] = TOUR[i]; openSheet(`<div class="tourb">${slug('slug tour-slug')}<p>${esc(d)}</p></div>${q ? `<button type="button" class="btn ghost small" id="tTry">Try “${esc(q)}”</button>` : ''}<div class="tdots" aria-label="Step ${i + 1} of ${TOUR.length}">${TOUR.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div><div class="row"><button type="button" class="btn gold" id="tNext">${i < TOUR.length - 1 ? 'Next' : 'Start exploring'}</button><button type="button" class="btn ghost" id="tSkip">Skip</button></div>`, t);
-  $('tNext').onclick = () => i < TOUR.length - 1 ? tour(i + 1) : (closeOnboard(), go('all')); $('tSkip').onclick = () => { closeOnboard(); if (!$('v-home').hidden) renderHome(); }; if ($('tTry')) $('tTry').onclick = () => { closeOnboard(); go('search/' + encodeURIComponent(q)); };
-}
 const TRY = ['I have $10 left until Friday', 'I’m failing two classes', 'I need a job ASAP', 'I don’t have any friends', 'Where can I park overnight?', 'I have two hours between classes'];
 /* scenery follows Santa Cruz time in light and dark mode, and My UCSC has a switch */
 const skyNow = () => { const pick = store.get('sky', 'auto'); if (pick !== 'auto') return pick; const n = L.laNow(); return window.SSScene.sky(n.min, +n.date.slice(5, 7) - 1); };
@@ -517,6 +516,12 @@ const paintSky = () => { const h = document.querySelector('.hero3'); if (h) h.da
 setInterval(paintSky, 5 * 60000);
 function picks3() { // three things worth knowing, new ones every day, never something already marked as known
   const d = Math.floor(Date.parse(L.laNow().date) / 864e5), cs = closingSoon().slice(0, 3), P = R.filter(r => ['free', 'fees', 'paid'].includes(r.$) && marks[r.id] !== 'knew' && r.c !== 'Health'), h = DISC.find();
+  if (WEL.has()) { // one from what they asked for, one free thing they haven't opened, one deadline or hidden place that fits
+    const open = store.get('opened', []), mine = WEL.picks(1, d)[0], fit = cs.filter(c => WEL.deadlineFits(c.r)), out = mine ? [['' + mine.u, mine.t, mine.why]] : [];
+    const fresh = P.filter(r => !open.includes(r.id) && out.every(o => o[0] !== 'r/' + r.id)).map(r => [score(r), r]).sort((x, y) => y[0] - x[0]).slice(0, 12).map(x => x[1]), f = fresh[d % fresh.length]; if (f) out.push(['r/' + f.id, f.t, TYPES[f.$][0] + ', and new to you']);
+    const c = d % 3 ? fit[d % (fit.length || 1)] : null, hp = DISC.find(WEL.placeTags()); if (c && out.every(o => o[0] !== 'r/' + c.r.id)) out.push(['r/' + c.r.id, c.t, `${fmt(c.date)}${c.a ? ', approx.' : ''}`]); else out.push(['hidden/' + hp.id, hp.n, 'Hidden UCSC']);
+    if (out.length === 3) return out;
+  }
   const out = []; const a = P[(d * 7) % P.length]; if (a) out.push(['r/' + a.id, a.t, TYPES[a.$][0]]); out.push(['hidden/' + h.id, h.n, 'Hidden UCSC']);
   const c = cs.length ? cs[d % cs.length] : null, b = P[(d * 7 + 31) % P.length]; if (c && c.r.id !== a?.id) out.push(['r/' + c.r.id, c.t, `${fmt(c.date)}${c.a ? ', approx.' : ''}`]); else if (b) out.push(['r/' + b.id, b.t, TYPES[b.$][0]]); return out;
 }
@@ -532,10 +537,10 @@ function renderHome() {
   </section>
   <nav class="short6" aria-label="Shortcuts">${getFavs().map(id => FT.byId[id]).map(f => `<a class="sc6${f.id === 'help' ? ' sos' : ''}" data-c="${f.c[0]}" href="#${esc(f.go)}"><span class="ai">${ic(f.i)}</span><span>${esc(FSHORT[f.id] || f.n)}</span></a>`).join('')}</nav>
   <section class="sec" aria-labelledby="liveh"><h2 id="liveh">Live at UCSC</h2><div id="liveBox">${liveHTML()}</div></section>
-  <section class="sec"><h2>Discover something new</h2><div class="panel flist one pmo">${picks3().map(([u, t, d]) => `<a class="frow" href="#${esc(u)}"><span class="hmain"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic('chevron')}</a>`).join('')}</div></section>
+  ${WEL.invite()}<section class="sec"><div class="sechead"><h2>${WEL.has() ? 'Picked for you today' : 'Discover something new'}</h2>${WEL.has() ? '<a href="#me">Change</a>' : ''}</div><div class="panel flist one pmo">${picks3().map(([u, t, d]) => `<a class="frow" href="#${esc(u)}"><span class="hmain"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic('chevron')}</a>`).join('')}</div></section>
   <a class="btn gold big allbtn" href="#all">${ic('compass')} See everything</a>`;
   $('homeSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('hq').value.trim(); if (!q) return; if (CODE_RE.test(q)) return go('class/' + codeSlug(q)); go('search/' + encodeURIComponent(q)); });
-  attachSuggest($('hq')); $('v-home').onclick = e => { const t2 = e.target.closest('[data-to]'); if (t2) go(t2.dataset.to); };
+  WEL.wire(); attachSuggest($('hq')); $('v-home').onclick = e => { const t2 = e.target.closest('[data-to]'); if (t2) go(t2.dataset.to); };
 }
 
 /* ---------- Before You Buy ---------- */
@@ -709,7 +714,7 @@ function renderAdvice() {
   if (advTab === 'say') { renderSay(a); return; }
   if (false) {
   } else if (advTab === 'late') {
-    const yr = lateYr || (['junior', 'senior', 'transfer'].includes(profile?.year) ? 'late' : 'early');
+    const yr = lateYr || (['junior', 'senior', 'transfer', 'grad'].includes(profile?.year) ? 'late' : 'early');
     const g = D.late.find(x => x.id === lateArea);
     const steps = g.steps.filter(s => s.yrs === 'all' || s.yrs === yr);
     a.innerHTML = `${buddy('It’s not too late. I promise. Pick where you feel behind and we’ll start from where you are.')}
@@ -1042,7 +1047,7 @@ function planBox(r) {
 }
 
 /* ---------- Before You Graduate ---------- */
-const YRMAP = { frosh: 'first', soph: 'second', junior: 'third', senior: 'senior', transfer: 'transfer' };
+const YRMAP = { incoming: 'first', grad: 'senior', frosh: 'first', soph: 'second', junior: 'third', senior: 'senior', transfer: 'transfer' };
 let gradYr = null;
 function renderGrad() {
   const G = D.grad || []; const yr = gradYr || YRMAP[profile?.year] || 'first';
@@ -1280,7 +1285,7 @@ function renderIntoPage(it) {
 function renderMe() {
   const el = $('v-me'); const t = today(); const n = quarterNow(); const pmo = putMeOn();
   const mine = Object.entries(myClasses);
-  const dl = D.deadlines.map(e => ({ ...e, date: Dt(e.d) })).filter(e => e.date >= t).slice(0, 5);
+  const dl = D.deadlines.map(e => ({ ...e, date: Dt(e.d) })).filter(e => e.date >= t && (!e.id || !byId[e.id] || !(byId[e.id].m || ['competitive', 'paid'].includes(byId[e.id].$)) || saved[e.id] || apps[e.id] || WEL.deadlineFits(byId[e.id]))).slice(0, 5); // every date stays under All dates
   const tracked = Object.entries(apps).filter(([id, v]) => v && byId[id]);
   const savedR = R.filter(r => saved[r.id]), savedP = PK.filter(p => saved['p:' + p.id]);
   const claimed = PK.filter(p => perkState[p.id]).length;
@@ -1288,6 +1293,8 @@ function renderMe() {
   const gy = YRMAP[profile?.year] || 'first'; const gItems = (D.grad || []).map((g, i) => ({ ...g, key: 'g' + i })).filter(g => g.yr === gy); const gDone = gItems.filter(g => gradDone[g.key]).length;
   const intoGoal = id => { const it = (D.into || []).find(x => x.id === id); if (!it) return ''; const tot = (it.plan || []).flat().length; const d = intoProg[id] ? Object.keys(intoProg[id]).length : 0; return `<span class="mut small">${d}/${tot} of the 30-day plan</span>`; };
   el.innerHTML = `<div class="pagehead mehead"><div>${slug('slug me-slug')}</div><div><h1>My UCSC</h1><p>${esc(quarterLine())}. Everything here lives only on this device. No account, nothing shared.</p></div></div>
+  <section class="panel sec forme" id="forMe">${WEL.has() ? `<div class="sechead"><h2>For you this week</h2><button type="button" class="linkbtn" id="meWel">Change</button></div><p class="mut small">${esc(WEL.summary())}</p><div class="flist one">${WEL.picks(4, weekIndex()).map(p => `<a class="frow" href="#${esc(p.u)}"><span class="hmain"><b>${esc(p.t)}</b><small>${esc(p.why)}</small></span>${ic('chevron')}</a>`).join('')}</div>` : `<div class="sechead"><h2>Make it yours</h2></div><p class="mut">Three quick taps and I’ll pick things for you. No account.</p><button type="button" class="btn gold" id="meWel">Get my picks</button>`}</section>
+  ${mostUsed().length > 1 ? `<section class="sec hubs"><h2>You use these most</h2><div class="row usedrow">${mostUsed().map(f => `<a class="chip" href="#${esc(f.go)}">${esc(FSHORT[f.id] || f.n)}</a>`).join('')}</div></section>` : ''}
   <section class="sec hubs"><h2>Plan</h2><div class="panel flist">${[['day', 'My Day', 'Classes, food and what’s due'], ['missing', 'What am I missing?', 'Six taps to find out'], ['quarter', 'Build my quarter', 'A simple ten-week plan'], ['ifi', 'If I were you', 'Tell me what’s up, get a plan'], ['roadmap', 'Four-year roadmap', 'What to do each year'], ['grad', 'Before you graduate', 'Checklist and bucket list'], ['passport', 'Adventure Passport', 'Small adventures, just for you'], ['gpa', 'Calculators', 'GPA, finals, rent and budget']].map(hubRow).join('')}</div></section>
   <h2 class="sec meh">Your stuff</h2>
   <div class="megrid">
@@ -1308,12 +1315,12 @@ function renderMe() {
     <section class="panel mecard"><div class="sechead"><h2>Before you graduate</h2><a href="#plan/grad">Open</a></div><p>${esc((D.gradYears || []).find(y => y[0] === gy)?.[1] || '')}: <b>${gDone}/${gItems.length}</b> done · Bucket list: <b>${D.bucket.filter(x => bucket[x.t]).length}/${D.bucket.length}</b></p>
       ${n && !n.before ? `<p class="mut small">It’s week ${n.week}. ${n.week <= 2 ? 'Good time to find tutoring and join one thing.' : n.week <= 6 ? 'Drop-with-W deadline is week 6. Check in on every class.' : n.week <= 9 ? 'Pass/No Pass switch closes in week 9.' : 'Finals are close. Book a study room early.'}</p>` : ''}</section>
   </div></details>
-  <details class="fold panel sec" id="mePicks"><summary>Picks for this week</summary><p class="mut">What I’d tell you if we grabbed coffee.</p><div class="wlist pmo2">${pmo.map(rowHTML).join('')}</div><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></details>
-  <details class="fold panel sec" id="meSet"${/^#me\/look/.test(location.hash) ? ' open' : ''}><summary>Settings and backup</summary><section class="sec"><h2>Home shortcuts</h2><p class="mut">Pick the eight you use most.</p><div class="row"><button type="button" class="btn ghost small" id="favEdit">Edit shortcuts</button><button type="button" class="btn ghost small" id="tourGo">Take the 30-second tour</button></div></section><section class="sec" id="look"><h2>Home banner</h2><p class="mut">The scenery follows Santa Cruz time. Or pick your favorite and it stays.</p><div class="chips wrapx" id="skyPick" role="group" aria-label="Home banner scenery">${[['auto', 'Follow the time'], ['dawn', 'Foggy morning'], ['day', 'Daytime'], ['sunset', 'Sunset'], ['night', 'Night']].map(([k, t]) => `<button type="button" class="chip" data-sky2="${k}" aria-pressed="${store.get('sky', 'auto') === k}">${t}</button>`).join('')}</div></section>
+  <details class="fold panel sec" id="mePicks"><summary>More picks for this week</summary><p class="mut">What I’d tell you if we grabbed coffee.</p><div class="wlist pmo2">${pmo.map(rowHTML).join('')}</div><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></details>
+  <details class="fold panel sec" id="meSet"${/^#me\/look/.test(location.hash) ? ' open' : ''}><summary>Settings and backup</summary><section class="sec"><h2>Home shortcuts</h2><p class="mut">Pick the eight you use most.</p><div class="row"><button type="button" class="btn ghost small" id="favEdit">Edit shortcuts</button><button type="button" class="btn ghost small" id="tourGo">Replay the welcome</button></div></section><section class="sec" id="look"><h2>Home banner</h2><p class="mut">The scenery follows Santa Cruz time. Or pick your favorite and it stays.</p><div class="chips wrapx" id="skyPick" role="group" aria-label="Home banner scenery">${[['auto', 'Follow the time'], ['dawn', 'Foggy morning'], ['day', 'Daytime'], ['sunset', 'Sunset'], ['night', 'Night']].map(([k, t]) => `<button type="button" class="chip" data-sky2="${k}" aria-pressed="${store.get('sky', 'auto') === k}">${t}</button>`).join('')}</div></section>
   ${installed() ? '' : `<section class="sec"><h2>Put it on your phone</h2><p class="mut">Opens like an app and works offline.</p><button type="button" class="btn small" id="meInst">Show me how</button></section>`}
   <section class="sec"><h2>Your data</h2><p class="mut">Your goals, classes and progress are stored in this browser only. Clearing your browser data erases them.</p>
-    <div class="row"><button type="button" class="btn ghost small" id="meEdit">Edit year and interests</button><button type="button" class="btn ghost small" id="meExport">${ic('copy')} Copy a backup</button><button type="button" class="btn ghost small" id="meImport">Restore a backup</button><button type="button" class="btn ghost small danger" id="meClear">Clear everything</button></div></section></details>`;
-  $('favEdit').onclick = editFavs; $('tourGo').onclick = () => tour(0); $('pmoShare').onclick = () => openStory({ kicker: 'Put me on · this week', title: 'What I’d want you to know this week', items: pmo.map(x => x.t) }, 'Put me on: this week’s UCSC finds from Slug Secrets.', 'home');
+    <div class="row"><button type="button" class="btn ghost small" id="meEdit">More about me</button><button type="button" class="btn ghost small" id="meExport">${ic('copy')} Copy a backup</button><button type="button" class="btn ghost small" id="meImport">Restore a backup</button><button type="button" class="btn ghost small danger" id="meClear">Clear everything</button></div></section></details>`;
+  $('meWel').onclick = () => WEL.start(WEL.has() ? 1 : 0); $('favEdit').onclick = editFavs; $('tourGo').onclick = () => WEL.start(0); $('pmoShare').onclick = () => openStory({ kicker: 'Put me on · this week', title: 'What I’d want you to know this week', items: pmo.map(x => x.t) }, 'Put me on: this week’s UCSC finds from Slug Secrets.', 'home');
   el.querySelectorAll('[data-goal]').forEach(x => x.onchange = () => { goals[+x.dataset.goal].done = x.checked; persist7(); x.closest('.bi').classList.toggle('done', x.checked); if (x.checked) { x.closest('.bi').classList.add('pop'); toast('Nice. That counts.'); } });
   el.querySelectorAll('[data-goaldel]').forEach(x => x.onclick = () => { goals.splice(+x.dataset.goaldel, 1); persist7(); renderMe(); });
   $('goalForm').onsubmit = e => { e.preventDefault(); const v = $('goalIn').value.trim(); if (!v) return; goals.push({ t: v.slice(0, 120), done: false }); persist7(); renderMe(); };
@@ -1321,7 +1328,7 @@ function renderMe() {
   el.querySelectorAll('[data-sky2]').forEach(b => b.onclick = () => { store.set('sky', b.dataset.sky2); el.querySelectorAll('[data-sky2]').forEach(x => x.setAttribute('aria-pressed', x === b)); toast('Banner updated'); });
   if ($('meInst')) $('meInst').onclick = openInstall;
   $('meEdit').onclick = () => openOnboard();
-  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky', 'pass']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
+  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky', 'pass', 'ob', 'obx', 'uses', 'opened', 'hints']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
   $('meImport').onclick = () => { const body = openSheet(`<p>Paste a backup you copied from My UCSC. It replaces what’s on this device.</p><label class="sr" for="bkIn">Backup</label><textarea id="bkIn" class="field" rows="6"></textarea><div class="row"><button type="button" class="btn gold" id="bkGo">Restore</button></div>`, 'Restore a backup'); $('bkGo').onclick = () => { try { const j = JSON.parse($('bkIn').value); if (!j.slugSecretsBackup || typeof j.data !== 'object') throw 0; Object.entries(j.data).forEach(([k, v]) => { if (v !== null && /^[a-zA-Z]+$/.test(k)) store.set(k, v); }); toast('Restored. Reloading…'); setTimeout(() => location.reload(), 600); } catch (e) { toast('That doesn’t look like a Slug Secrets backup.'); } }; };
   $('meClear').onclick = () => { const body = openSheet(`<p><b>This erases everything Slug Secrets saved on this device:</b> goals, classes, saved items, claimed perks, checklists and preferences. It can’t be undone. Copy a backup first if you want to keep anything.</p><div class="row"><button type="button" class="btn danger" id="clrGo">Erase everything</button><button type="button" class="btn ghost" id="clrNo">Cancel</button></div>`, 'Clear everything?'); $('clrNo').onclick = closeOnboard; $('clrGo').onclick = () => { try { Object.keys(localStorage).filter(k => k.startsWith('ss_')).forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); }; };
   wireLinks(el);
@@ -1626,6 +1633,13 @@ const DISC = window.SSDiscover({ D, G: GEO, E: window.SS_D, L, ic, esc, slug, st
 const DAILY = window.SSDaily({ disc: DISC, D, G: GEO, L, W: window.SSWalk, C: window.SS_C, ic, esc, slug, store, go, toast, copy, byId, PK, FUND, Dt, days, today, fmt, $, openSheet, closeSheet: closeOnboard, rooms: MORE.rooms, byRoom: MORE.byRoom, slugOf: PARK ? PARK.slugOf : x => x, placeOpen, shareUrl, evTime, menuToday, dayIdea, quarterLine, ago: agoText,
   json: u => fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), live: k => liveFresh(k) && LIVE[k] && (k !== 'weather' || LIVE[k].now) ? LIVE[k] : null, events: upcomingEvents, savedList: () => R.filter(r => saved[r.id]), marks: () => marks, profile: () => profile,
   onClose: f => { sheetClosed = f; }, save: ids => { ids.forEach(i => { saved[i] = 1; }); persist(); }, setProfile: p => { profile = { goals: [], flags: [], ...(profile || {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== null)) }; persist(); } });
+const WEL = window.SSWelcome({ D, FT, E: window.SS_D, G: window.SS_G, L, ic, esc, slug, store, go, $, byId, used: USED, landed: /^#?(home)?$/.test(location.hash), profile: () => profile, setProfile: p => { profile = p; persist(); }, cost: r => TYPES[r.$] ? TYPES[r.$][0] : r.c, knew: id => marks[id] === 'knew', count: n => STATS.welcome(n), close: closeOnboard, sheet: openSheet, onClose: f => { sheetClosed = f; }, home: () => { if (!$('v-home').hidden) renderHome(); else if (!$('v-me').hidden) renderMe(); } });
+/* one short tip the first time someone opens a bigger tool, then never again */
+const HINTS = [[/^map$/, 'map', 'Tap Food, Study or any other button to choose which pins show.'], [/^parking$/, 'parking', 'Pick your permit and time, and I’ll show where you can legally park. The posted sign always wins.'], [/^day$/, 'day', 'Add your classes once. Then this page shows your day, your walks and where to eat.'], [/^explore\/classes$/, 'classes', 'Type a class like CSE 30 to see tutoring, textbooks and study groups in one place.'], [/^passport$/, 'passport', 'Do something small, then check it off. It’s just for you.']];
+function hint1(h) {
+  const el = $('hint1'); if (!el) return; const x = HINTS.find(([re]) => re.test(h)), seen = store.get('hints', {}); if (!x || seen[x[1]]) { el.hidden = true; el.innerHTML = ''; return; }
+  store.set('hints', { ...seen, [x[1]]: 1 }); el.innerHTML = `${slug('slug tour-mini')}<p>${esc(x[2])}</p><button type="button" class="btn small ghost">Got it</button>`; el.hidden = false; el.querySelector('button').onclick = () => { el.hidden = true; };
+}
 let exState = { tab: 'secrets', q: '', cat: 'All', who: 'all', type: 'all', goal: null, hideKnown: false, saved: false, ccat: 'All', cq: '' };
 const EXTABS = [['secrets', 'All secrets'], ['classes', 'Classes'], ['into', 'Get into…'], ['advice', 'Big sibling'], ['clubs', 'Clubs & people'], ['more', 'More']];
 const isMore = t => MORETABS.some(m => m[0] === t);
@@ -1836,7 +1850,7 @@ function buildPlan(opts) {
 }
 function renderQuarter() {
   const q = planQuarter(); const p = plans[q.n];
-  const g0 = p?.opts.goals || profile?.goals || [];
+  const g0 = p?.opts.goals || oldGoals();
   $('pBody').innerHTML = `<div class="panel" style="margin-top:14px"><form class="form" id="qf">
     <div><h2 style="font-size:20px">Build my ${esc(q.n)}</h2><p class="mut" style="margin:4px 0 0">We mix real deadlines, week-by-week academic cutoffs and opportunities that match your goals. Nothing is made up; every item links to its source.</p></div>
     <fieldset><legend>What do you want out of this quarter?</legend><div class="chips">${GOALS.map(g => `<button type="button" class="chip" data-qg="${g.k}" aria-pressed="${g0.includes(g.k)}">${esc(g.t)}</button>`).join('')}</div></fieldset>
@@ -1872,7 +1886,7 @@ const ROAD = {
 };
 const ROAD_STEM = { 1: [['Make something in the free makerspace', 'slugworks'], ['Join a tech club (Google Developer Group, ACM-W, NSBE, SASE, HPC)', '#clubs:STEM & tech']], 2: [['Apply for paid summer research through STEM Diversity (Feb)', 'stemdiv'], ['Build tech for social good with CITRIS funding', 'citris']], 3: [['Go to the STEM Career & Internship Fair (January)', '#dates']], 4: [] };
 function renderRoadmap() {
-  const yrMap = { frosh: 1, soph: 2, junior: 3, senior: 4, transfer: 3 };
+  const yrMap = { incoming: 1, grad: 4, frosh: 1, soph: 2, junior: 3, senior: 4, transfer: 3 };
   let yr = store.get('roadYear', yrMap[profile?.year] || 1); let stem = store.get('roadStem', ['cs', 'sci'].includes(profile?.major));
   const draw = () => {
     const steps = [...ROAD[yr], ...(stem ? ROAD_STEM[yr] : [])];
@@ -1933,10 +1947,6 @@ function renderHelp(open) {
 
 /* ---------- ONBOARDING ---------- */
 const OB = [
-  ['year', 'Year', [['frosh', 'First year'], ['soph', 'Second year'], ['junior', 'Third year'], ['senior', 'Fourth year+'], ['transfer', 'Transfer']]],
-  ['college', 'Residential college', [...D.colleges.map(c => [c.n, c.n]), ['', 'Not sure']]],
-  ['major', 'What do you study?', [['cs', 'CS / Engineering'], ['sci', 'Science / Math'], ['soc', 'Social science'], ['hum', 'Humanities'], ['arts', 'Arts / Film / Music'], ['und', 'Undecided']]],
-  ['goals', 'What do you want more of? (pick any)', GOALS.map(g => [g.k, g.t]), true],
   ['budget', 'Budget', [['tight', 'Tight'], ['ok', 'Some room']]],
   ['living', 'Where do you live?', [['on', 'On campus'], ['off', 'Off campus in Santa Cruz'], ['commute', 'I commute']]],
   ['time', 'Free time each week', [['few', 'A little'], ['some', 'Some'], ['lots', 'Lots']]],
@@ -1944,14 +1954,14 @@ const OB = [
 ];
 function openOnboard() {
   lastFocus = document.activeElement; const m = $('onboard'); const p = profile || { goals: [], flags: [] };
-  m.innerHTML = `<div class="sheet"><button type="button" class="iconbtn x" id="obClose" aria-label="Close">${ic('x')}</button><h2 id="obTitle">Make Slug Secrets yours</h2><p class="mut">Everything here is optional and stays on this device. No account, nothing sent anywhere.</p>
+  m.innerHTML = `<div class="sheet"><button type="button" class="iconbtn x" id="obClose" aria-label="Close">${ic('x')}</button><h2 id="obTitle">More about me</h2><p class="mut">Everything here is optional and stays on this device. No account, nothing sent anywhere.</p>
   <form class="form" id="obForm">${OB.map(([k, t, opts, multi]) => `<fieldset><legend>${esc(t)}</legend><div class="chips">${opts.map(([v, l]) => `<button type="button" class="chip" data-f="${k}" data-v="${esc(v)}" data-multi="${multi ? 1 : 0}" aria-pressed="${multi ? (p[k] || []).includes(v) : p[k] === v}">${esc(l)}</button>`).join('')}</div></fieldset>`).join('')}
   <div class="row"><button type="submit" class="btn gold">Save</button>${profile ? '<button type="button" class="btn ghost" id="obReset">Clear my profile</button>' : '<button type="button" class="btn ghost" id="obSkip">Not now</button>'}</div></form></div>`;
   m.hidden = false; $('obClose').focus();
   const f = $('obForm');
   f.addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; if (c.dataset.multi === '1') c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); else f.querySelectorAll(`[data-f="${c.dataset.f}"]`).forEach(x => x.setAttribute('aria-pressed', x === c && x.getAttribute('aria-pressed') !== 'true')); });
-  f.addEventListener('submit', e => { e.preventDefault(); const np = { goals: [], flags: [] }; OB.forEach(([k, , , multi]) => { const on = [...f.querySelectorAll(`[data-f="${k}"][aria-pressed=true]`)].map(x => x.dataset.v); np[k] = multi ? on : (on[0] ?? null); }); profile = np; persist(); closeOnboard(); toast('Personalized. Your home page is updated.'); route(); });
-  $('obReset')?.addEventListener('click', () => { profile = null; persist(); closeOnboard(); toast('Profile cleared'); route(); });
+  f.addEventListener('submit', e => { e.preventDefault(); const np = { goals: [], flags: [], ...(profile || {}) }; OB.forEach(([k, , , multi]) => { const on = [...f.querySelectorAll(`[data-f="${k}"][aria-pressed=true]`)].map(x => x.dataset.v); np[k] = multi ? on : (on[0] ?? null); }); profile = np; persist(); closeOnboard(); toast('Saved'); route(); });
+  $('obReset')?.addEventListener('click', () => { profile = null; persist(); store.set('ob', { s: 'skip' }); closeOnboard(); toast('Profile cleared'); route(); });
   $('obSkip')?.addEventListener('click', closeOnboard); $('obClose').addEventListener('click', closeOnboard);
   m.onclick = e => { if (e.target === m) closeOnboard(); };
 }
@@ -1959,7 +1969,8 @@ let lastFocus = null;
 let sheetClosed = null;
 function closeOnboard() { $('onboard').hidden = true; { const f = sheetClosed; sheetClosed = null; if (f) setTimeout(f, 0); } if (/^#r\//.test(location.hash)) { if (rDepth) { const n = rDepth; rDepth = 0; skipRoute = true; history.go(-n); } else { try { history.replaceState(null, '', '#home'); lastHash = 'home'; } catch (e) {} } } (lastFocus && document.contains(lastFocus) ? lastFocus : $('profileBtn')).focus?.(); }
 function openSheet(html, title) { sheetClosed = null; lastFocus = document.activeElement; const m = $('onboard'); m.innerHTML = `<div class="sheet"><button type="button" class="iconbtn x" id="shClose" aria-label="Close">${ic('x')}</button><h2 id="obTitle">${esc(title || 'Details')}</h2><div id="shBody" style="margin-top:14px">${html}</div></div>`; m.hidden = false; $('shClose').addEventListener('click', closeOnboard); m.onclick = e => { if (e.target === m) closeOnboard(); }; $('shExplore')?.addEventListener('click', closeOnboard); $('shClose').focus(); return $('shBody'); }
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('onboard').hidden) closeOnboard(); });
+addEventListener('keydown', e => { const m = $('onboard'); if (m.hidden) return; if (e.key === 'Escape') return closeOnboard(); if (e.key !== 'Tab') return; // keep the keyboard inside an open sheet
+  const l = [...m.querySelectorAll('a[href],button,input,select,textarea,summary')].filter(x => !x.disabled && x.offsetParent), a = document.activeElement; if (!l.length) return; if (e.shiftKey ? a === l[0] || !l.includes(a) && a.id !== 'obTitle' : a === l[l.length - 1] || !m.contains(a)) { e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus(); } });
 
 /* ---------- sharing & feedback ---------- */
 function shareUrl(path) { return CFG.siteUrl ? CFG.siteUrl.replace(/\/$/, '') + (/^(r|sos|friend|c|hidden|passport)\/[\w-]+$/.test(path) ? '/s/' + path + '.html' : '/#' + path) : ''; } // guides get their own link preview (scripts/make-share.mjs)
@@ -2018,7 +2029,7 @@ function openBored(mode) {
 }
 
 /* ---------- Find your people ---------- */
-let people = { sel: new Set(profile?.goals?.includes('music') ? ['music'] : []), shy: false };
+let people = { sel: new Set([['music', 'music'], ['create', 'art'], ['active', 'outdoors']].filter(([g]) => profile?.goals?.includes(g)).map(x => x[1])), shy: false };
 function renderPeople() {
   const b = $('exBody');
   const draw = () => {
@@ -2136,6 +2147,7 @@ function renderWrapped() {
 
 /* ---------- About, privacy, roadmap ---------- */
 const CHANGELOG = [
+  ['v16 (December 2026)', 'A 20-second welcome that asks what you want out of UCSC and picks things for you. It’s optional, needs no account and stays on your device. Change your answers anytime in My UCSC.'],
   ['v15 (December 2026)', 'Much simpler. A calm home page, five clear sections, short lists that open up when you want more, and one main answer when you search. Ask Slug understands slang, typos and vague questions far better, asks when it isn’t sure, and says so when it doesn’t know. Nothing was removed.'],
   ['v14.1 (December 2026)', 'Clearer home page, a private way to send feedback, and a fresh check of phone numbers and campus stories. UC SHIP questions now go to 831-502-8440.'],
   ['v14 (December 2026)', 'Hidden UCSC: over 40 places to find by mood, each with its source. UCSC through the years, who your college is named after, and which campus legends are true. The Adventure Passport, with stamps only you can see. My Day has a daily find. New guides for missing paychecks, burnout, breakups, job offers and what happens to your files after you graduate.'],
@@ -2210,4 +2222,5 @@ $('gform').onsubmit = e => { e.preventDefault(); const q = $('gq').value.trim();
 addEventListener('keydown', e => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') && $('onboard').hidden) { e.preventDefault(); ($('gbar').hidden ? $('hq') : $('gform').hidden ? $('gsq') : $('gq'))?.focus(); } });
 document.querySelector('.foot').insertAdjacentHTML('beforebegin', window.SSScene.ridge());
 route();
+WEL.maybe();
 })();

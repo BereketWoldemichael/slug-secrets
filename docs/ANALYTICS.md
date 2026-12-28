@@ -10,6 +10,9 @@ Nothing is sent unless `analytics.provider` is set **and** `analytics.approved` 
 | Popular resources | `resource-<id>` |
 | Official link clicks | `official-link-<id>` |
 | Sharing | `shared`. Never what was shared |
+| Welcome | `welcome-finished` or `welcome-skipped`. Never the answers |
+| Confusing pages | `left-quickly-<id>`: a tool someone opened and left within 5 seconds |
+| Overlooked features | Features in `features.js` with a low or missing `feature-<id>` count |
 | Failed searches | `search-no-results`. A number only, never the words |
 
 **Never counted:** search words, anything typed, help pages, survival guides, Help a Friend, health or need-based resources, My UCSC, My Day, class pages, the quiz, message templates.
