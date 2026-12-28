@@ -22,5 +22,8 @@ window.SS_CONFIG = {
   reportFormUrl: '',
   impactMinCount: 20,
   communitySubmissions: false, // true = allow public GitHub issue forms for class groups and advice (only when someone moderates)
-  analytics: { provider: '', code: '', domain: '' }
+  // Private feedback (docs/FEEDBACK.md). Empty = the feedback button stays hidden.
+  feedback: { url: '', kindField: '', pageField: '' },
+  // Usage counts (docs/ANALYTICS.md). Nothing is sent unless provider is set AND approved is true.
+  analytics: { approved: false, provider: '', code: '', domain: '' }
 };

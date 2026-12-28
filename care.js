@@ -52,8 +52,8 @@
       'Don’t pay it yet, and don’t ignore it. Call the number on the bill and ask for an itemized bill.',
       'Ask one question: “Do you have financial assistance or charity care, and how do I apply?”',
       'Have UC SHIP? Ask them if the claim was sent to insurance first.'], [
-      O('Dominican Hospital financial assistance', 'Free or discounted care for patients who qualify. You apply with proof of income.', { cost: 'Free to apply', elig: 'Uninsured and underinsured patients who meet income rules', where: '1555 Soquel Drive, Santa Cruz', phone: '831-457-7001', url: 'https://www.commonspirit.org/patient-resources/dignity-health-bay-financial-assistance' }),
-      O('UC SHIP insurance help', 'Questions about what your student plan covers.', { elig: 'Students on UC SHIP', phone: '(831) 459-2389', url: 'https://health.ucsc.edu/' }),
+      O('Dominican Hospital financial assistance', 'Free or discounted care for patients who qualify. You apply with proof of income.', { cost: 'Free to apply', elig: 'Uninsured and underinsured patients who meet income rules', where: '1555 Soquel Drive, Santa Cruz', phone: '831-462-7700', url: 'https://www.commonspirit.org/patient-resources/dignity-health-bay-financial-assistance' }),
+      O('UC SHIP insurance help', 'Questions about what your student plan covers.', { elig: 'Students on UC SHIP', phone: '(831) 502-8440', url: 'https://health.ucsc.edu/' }),
       O('Medi-Cal through Santa Cruz County', 'Free or low-cost coverage. Ask if it can help with recent bills.', { cost: 'Free to apply', elig: 'County residents who meet income rules', phone: '1-888-421-8080', url: 'https://santacruzhumanservices.org/EmploymentBenefits/Medi-CalHealthBenefits/WheredoIapply' }), AID],
       'If a California hospital didn’t follow its own assistance rules, the state takes complaints through the Hospital Bill Complaint Program (hcai.ca.gov).',
       'Hi, I’m a student and I can’t afford this bill. Can you send me an itemized bill and your financial assistance application, and pause collections while I apply?', ['https://www.commonspirit.org/patient-resources/dignity-health-bay-financial-assistance', 'https://hcai.ca.gov/affordability/hospital-billing-policies/dominican-hospital/'], { conf: 'partial' }),
@@ -95,7 +95,7 @@
       'Ask what happens to your housing, health insurance and aid.'], [
       O('Leave of absence', 'Time away with your spot saved. You pick a return date 1 to 6 quarters out.', { cost: '$70 fee', elig: 'At least one quarter done, and making satisfactory progress', url: OFF }),
       O('Withdrawal', 'Leaving without a return date. You can still come back with a Request to Return ($70).', { url: OFF }), ADV,
-      O('UC SHIP insurance help', 'Your coverage can change when you leave. Ask before you file.', { phone: '(831) 459-2389', url: 'https://health.ucsc.edu/' })],
+      O('UC SHIP insurance help', 'Your coverage can change when you leave. Ask before you file.', { phone: '(831) 502-8440', url: 'https://health.ucsc.edu/' })],
       'Already in the middle of the quarter? You can withdraw without proof until the deadline on the calendar. After that you need documented medical or emergency reasons. International students should talk to ISSP first, because it affects your visa.',
       'Hi, I’m thinking about taking ___ quarter off because ___. What happens to my aid, housing and insurance, and what’s the best date to file?', [OFF],
       { intro: 'Taking time off is a real option, and you can come back.' }),

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
-<meta name="app-version" content="14.0.0">
+<meta name="app-version" content="14.1.0">
 <title>Slug Secrets</title>
 <meta name="description" content="Slug Secrets: a student-made guide to everything UC Santa Cruz offers that students miss. Free equipment, funding, deadlines, clubs, hidden classes, help when you need it, and a plan for your quarter.">
 <meta name="claude:search" content="Slug Secrets, a student-made guide to UC Santa Cruz. Home dashboard personalized to the student, a searchable directory of 115 verified campus resources with free/fee/need-based labels, a Free Money Finder with application tracking and deadlines, a 10-week Build My Quarter planner, career roadmaps, a 30-item bucket list, all 196 clubs, hidden classes, residential college perks, and an I Need Help section with crisis lines. Navy, gold and redwood, mobile bottom navigation.">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="styles.css?v=14.0.0">
+<link rel="stylesheet" href="styles.css?v=14.1.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="icons/icon-192.png">
@@ -47,7 +47,7 @@
 </div></nav>
 
 <main id="main" class="wrap">
-  <section class="view" id="v-home" aria-label="Home"><div class="hero3" data-sky="day"><div class="h3-in"><h1>Everything UCSC has for you, <span>in one place.</span></h1><p class="h3-sub">You shouldn’t have to know the right people to know what’s available to you.</p><noscript><p class="h3-sub">Slug Secrets needs JavaScript. If you need help right now: call 911 in an emergency, CAPS any time at 831-459-2628, or 988.</p></noscript></div></div></section>
+  <section class="view" id="v-home" aria-label="Home"><div class="hero3" data-sky="day"><div class="h3-in"><h1>Everything UCSC has for you, <span>in one place.</span></h1><p class="h3-sub">Free and made by a student. You shouldn’t have to know the right people to know what’s available to you.</p><noscript><p class="h3-sub">Slug Secrets needs JavaScript. If you need help right now: call 911 in an emergency, CAPS any time at 831-459-2628, or 988.</p></noscript></div></div></section>
   <section class="view" id="v-explore" aria-label="Explore" hidden></section>
   <section class="view" id="v-money" aria-label="Money" hidden></section>
   <section class="view" id="v-plan" aria-label="Plan" hidden></section>
@@ -63,30 +63,32 @@
   <div class="wrap">
     <p><b>Built by Bereket Woldemichael, a first-generation Computer Science student at UC Santa Cruz.</b> <a href="#" id="aboutLink">Why I built this, privacy and roadmap</a>. Slug Secrets is independent and student-made. It is not affiliated with or endorsed by UC Santa Cruz.</p>
     <p class="closing">Learn the secrets. Share the knowledge. Help the next Slug.</p>
-    <p class="betanote"><b>Private testing beta.</b> You’re seeing this early to help test it, so please don’t share it widely yet. Everything links to its official source. Anything marked “couldn’t be confirmed” or “may be out of date” should be double-checked there. Spotted a mistake? <a href="https://github.com/BereketWoldemichael/slug-secrets/issues/new?template=report-outdated.yml" target="_blank" rel="noopener">Report it</a>.</p>
-    <p>Every resource links to its official source. Information was checked in <span id="checkedDate"></span>; items marked "approx." are estimates from past years. Hours, prices and rules change, so confirm on the linked page. Your profile, saved items and progress stay on this device only.</p>
+    <p class="betanote"><b>Private testing beta.</b> You’re seeing this early, so please don’t share it widely yet.<span id="ghRep"> Spotted a mistake? <a href="https://github.com/BereketWoldemichael/slug-secrets/issues/new?template=report-outdated.yml" target="_blank" rel="noopener">Report it on GitHub</a> (reports there are public).</span><span id="fbFoot" hidden> Spotted a mistake? <button type="button" class="linkbtn" data-fb>Give feedback</button></span></p>
+    <p>Checked in <span id="checkedDate"></span>. Hours, prices and rules change, so confirm on the linked official page. What you save here stays on this device.</p>
   </div>
 </footer>
 
 <nav class="bnav" aria-label="Main" id="bottomnav"></nav>
 
 <div class="modal" id="onboard" role="dialog" aria-modal="true" aria-labelledby="obTitle" hidden></div>
+<button type="button" class="fbbtn" id="fbBtn" data-fb hidden>Give feedback</button>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="config.js?v=14.0.0"></script>
-<script src="lib.js?v=14.0.0"></script>
-<script src="parking.js?v=14.0.0"></script>
-<script src="data.js?v=14.0.0"></script>
-<script src="geo.js?v=14.0.0"></script>
-<script src="features.js?v=14.0.0"></script>
-<script src="guides.js?v=14.0.0"></script>
-<script src="care.js?v=14.0.0"></script>
-<script src="explore.js?v=14.0.0"></script>
-<script src="walk.js?v=14.0.0"></script>
-<script src="more.js?v=14.0.0"></script>
-<script src="daily.js?v=14.0.0"></script>
-<script src="discover.js?v=14.0.0"></script>
-<script src="scene.js?v=14.0.0"></script>
-<script src="app.js?v=14.0.0"></script>
+<script src="config.js?v=14.1.0"></script>
+<script src="lib.js?v=14.1.0"></script>
+<script src="beta.js?v=14.1.0"></script>
+<script src="parking.js?v=14.1.0"></script>
+<script src="data.js?v=14.1.0"></script>
+<script src="geo.js?v=14.1.0"></script>
+<script src="features.js?v=14.1.0"></script>
+<script src="guides.js?v=14.1.0"></script>
+<script src="care.js?v=14.1.0"></script>
+<script src="explore.js?v=14.1.0"></script>
+<script src="walk.js?v=14.1.0"></script>
+<script src="more.js?v=14.1.0"></script>
+<script src="daily.js?v=14.1.0"></script>
+<script src="discover.js?v=14.1.0"></script>
+<script src="scene.js?v=14.1.0"></script>
+<script src="app.js?v=14.1.0"></script>
 </body>
 </html>

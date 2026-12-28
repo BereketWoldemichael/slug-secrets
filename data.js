@@ -9034,7 +9034,7 @@ window.SS={
     {
      "name": "Intramural Sports office",
      "url": "https://recreation.ucsc.edu/sports/2025/7/17/ucsc-intramural-sports",
-     "contact": "831-459-4220",
+     "contact": "",
      "ask": "How do I join as a free agent if I don't have a team?"
     },
     {
@@ -9729,7 +9729,7 @@ window.SS={
     {
      "name": "Student Volunteer Center (Dean of Students Office)",
      "url": "https://getinvolved.ucsc.edu/volunteer-opportunities/",
-     "contact": "volunteer@ucsc.edu / (831) 459-3363",
+     "contact": "volunteer@ucsc.edu",
      "ask": "What volunteer placements match my skills and schedule?"
     },
     {
@@ -14699,7 +14699,7 @@ window.SS={
    "id": "soar",
    "name": "SOAR (Student Organization Advising & Resources)",
    "helps": "Registering and advising student orgs, event planning, org policy and hazing concerns.",
-   "phone": "(831) 459-2934",
+   "phone": "",
    "email": "soar@ucsc.edu",
    "contact_url": "https://getinvolved.ucsc.edu/student-organizations/get-help/",
    "url": "https://getinvolved.ucsc.edu/",

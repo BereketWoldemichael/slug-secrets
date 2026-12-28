@@ -1,16 +1,19 @@
-# Analytics (optional, off by default)
+# Usage counts (optional, off)
 
-Slug Secrets works without any analytics. If you want to know whether people actually use it (useful for showing impact to the university), turn on one of these privacy-friendly, cookie-free options in `config.js`.
+Nothing is sent unless `analytics.provider` is set **and** `analytics.approved` is `true` in `config.js`. The rules are in `beta.js` and tested in `tests/beta.test.mjs`.
 
-| Option | Cost | Setup |
-|---|---|---|
-| **GoatCounter** (recommended) | Free for non-commercial use | Sign up at goatcounter.com, pick a code, set `analytics: { provider: 'goatcounter', code: 'yourcode' }` |
-| **Plausible** | Paid | Add your site, set `analytics: { provider: 'plausible', domain: 'your.site' }` |
+| Question | What is counted |
+|---|---|
+| Unique visitors | The provider's own daily visitor count |
+| Returning visitors | `visit-new` or `visit-returning`, from a yes/no kept on the device. No ID |
+| Most-used features | `feature-food`, `feature-map`, and so on |
+| Popular resources | `resource-<id>` |
+| Official link clicks | `official-link-<id>` |
+| Sharing | `shared`. Never what was shared |
+| Failed searches | `search-no-results`. A number only, never the words |
 
-## What gets counted
+**Never counted:** search words, anything typed, help pages, survival guides, Help a Friend, health or need-based resources, My UCSC, My Day, class pages, the quiz, message templates.
+**Always respected:** Do Not Track, Global Privacy Control, and the "Don't count me" box in About.
+**Know this first:** like any website, the counting service sees the visitor's IP address when a count arrives. GoatCounter says it doesn't store it. In GoatCounter's settings, turn off location, language, screen size and individual pageviews. "Returning" resets if someone clears their browser.
 
-- Only the **top-level section** a visitor opens: `/home`, `/explore`, `/money`, `/plan`, or `/other`.
-- **Never**: the Help section, search terms, anything typed, which resources someone opened, profile choices, or the If I Were You / I Feel Lost pages.
-- No cookies, no cross-site tracking, no personal data.
-
-If you turn analytics on, the About page's privacy text updates automatically. Also update `PRIVACY.md`.
+To turn on: make a free account at goatcounter.com, then set `analytics: { approved: true, provider: 'goatcounter', code: 'yourcode', domain: '' }` and update PRIVACY.md.

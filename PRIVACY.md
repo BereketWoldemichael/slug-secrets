@@ -63,3 +63,8 @@ If you suggest a secret or report a problem, that goes to a public GitHub issue.
 
 - **Adventure Passport stamps** (`ss_pass`) stay in your browser. They're included in the backup you copy yourself. Nobody can see them, and shared lists never include them.
 - **Walking directions** open Google Maps with the place's location only. We never send yours.
+
+## Added in v14.1
+
+- **Feedback** opens a private Google Form in a new tab. No sign-in or email needed. The page name is filled in so problems can be found, but never for help, search, My UCSC, My Day or class pages.
+- **Usage counts are off.** If they are ever turned on, this page and the About page will say so first. See docs/ANALYTICS.md.

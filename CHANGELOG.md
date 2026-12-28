@@ -1,5 +1,13 @@
 # Changelog
 
+## v14.1.0 (Dec 2026, private testing beta): trust and first impressions
+
+- **Home:** says it's free and student-made, shows Hidden UCSC and My Day, no repeated deadline, labels line up on phones, shorter footer.
+- **Feedback:** a private form flow with six kinds, on every page. Hidden until a form is connected (docs/FEEDBACK.md).
+- **Usage counts:** rebuilt, off, and need explicit approval (docs/ANALYTICS.md). Never counts searches, help or health pages.
+- **Phone numbers:** `scripts/check-contacts.mjs` checks every number against its official page monthly. UC SHIP and Dominican Hospital updated, four unconfirmed numbers removed.
+- **Stories:** corrected the Porter Squiggle and "Take Five" histories.
+
 ## v14.0.0 (Dec 2026, private testing beta): explore the place you go to school
 
 - **Hidden UCSC** (`#hidden`): 42 places to find by mood, each with cost, hours, rules, a source and a checked date. Nearby pins are labelled as nearby. Closed places (Empire Cave) are told as stories, never as directions.

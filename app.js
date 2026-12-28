@@ -255,7 +255,7 @@ function route() {
   if (view === 'lost') { lostOpen = sub || null; }
   if (view === 'sos') { survOpen = sub || null; }
   const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' || view === 'map' || view === 'parking' ? view : MORE.pages.includes(view) || DAILY.pages[view] || DISC.pages[view] ? 'more' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) ? view : 'home';
-  [...NAV.map(n => n[0]), 'me', 'map', 'parking', 'more'].forEach(k => { $('v-' + k).hidden = k !== v; }); analyticsHit(['me', 'map', 'parking', 'more'].includes(v) ? 'other' : v);
+  [...NAV.map(n => n[0]), 'me', 'map', 'parking', 'more'].forEach(k => { $('v-' + k).hidden = k !== v; }); STATS.page(location.hash);
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'home') renderHome();
   if (v === 'explore') { if (sub && view === 'explore') exState.tab = sub; if (view === 'explore' && sub === 'collections') collOpen = null; if (view === 'explore' && sub === 'classes') { classOpen = null; } if (view === 'explore' && sub === 'into') intoOpen = null; renderExplore(); }
@@ -504,13 +504,13 @@ const paintSky = () => { const h = document.querySelector('.hero3'); if (h) h.da
 setInterval(paintSky, 5 * 60000);
 function renderHome() {
   const pmo = putMeOn(); const t = today();
-  const dl = D.deadlines.map(e => ({ ...e, date: Dt(e.d) })).filter(e => e.date >= t).slice(0, 3);
+  const said = new Set(pmo.map(x => x.t)); const dl = D.deadlines.map(e => ({ ...e, date: Dt(e.d) })).filter(e => e.date >= t && !said.has(e.t)).slice(0, 3);
   $('v-home').innerHTML = `
   <section class="hero3" aria-label="Welcome" data-sky="${skyNow()}">
     ${window.SSScene.svg(SLUG_INNER)}
     <div class="h3-in"><span class="qstat"><i></i>${esc(quarterLine())}</span>
       <h1>Everything UCSC has for you, <span>in one place.</span></h1>
-      <p class="h3-sub">You shouldn’t have to know the right people to know what’s available to you.</p>
+      <p class="h3-sub">Free and made by a student. You shouldn’t have to know the right people to know what’s available to you.</p>
       <form class="search2" id="homeSearch" role="search" autocomplete="off"><label class="sr" for="hq">Search Slug Secrets</label>
         <div class="sbox">${ic('search')}<input id="hq" type="search" placeholder="Ask Slug anything" autocomplete="off"><button type="submit" class="btn gold">Search</button></div></form></div>
   </section>
@@ -519,7 +519,7 @@ function renderHome() {
   ${(() => { const rc = store.get('recent', []).map(i => FT.byId[i]).filter(f => f && !getFavs().includes(f.id)).slice(0, 3); return rc.length ? `<div class="recent"><span class="mut">Recent:</span>${rc.map(f => `<a class="chip" href="#${esc(f.go)}">${esc(f.n)}</a>`).join('')}<button type="button" class="linkbtn" id="recClr">Clear</button></div>` : ''; })()}</section>
   ${store.get('tour', 0) || store.get('sched', []).length ? DAILY.homeCard() : ''}
   ${store.get('tour', 0) ? '' : `<div class="tourcard">${slug('slug tour-mini')}<p><b>First time here?</b> Take the 30-second tour.</p><button type="button" class="btn small ghost" id="tourGo">Show me</button><button type="button" class="iconbtn sm" id="tourNo" aria-label="Hide the tour">${ic('x')}</button></div>`}
-  <nav class="start4" aria-label="Good places to start">${[['missing', 'What am I missing?', 'Six taps to find out'], ['near', 'Near me', 'Food, water, restrooms'], ['buy', 'Before you spend', 'It might be free'], ['friend', 'Help a friend', 'What to do and say']].map(([i, t, d]) => { const f = FT.byId[i]; return `<a href="#${esc(f.go)}" class="s4" data-c="${f.c[0]}"><span class="fi">${ic(f.i)}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`; }).join('')}</nav>
+  <nav class="start4" aria-label="Good places to start">${[['missing', 'What am I missing?', 'Six taps to find out'], ['near', 'Near me', 'Food, water, restrooms'], ['buy', 'Before you spend', 'It might be free'], ['hidden', 'Hidden UCSC', 'Places to go on campus'], ['friend', 'Help a friend', 'What to do and say'], ['day', 'My Day', 'Classes, food, what’s due']].map(([i, t, d]) => { const f = FT.byId[i]; return `<a href="#${esc(f.go)}" class="s4" data-c="${f.c[0]}"><span class="fi">${ic(f.i)}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`; }).join('')}</nav>
   <div class="bigtwo"><a class="btn gold big" href="#all">${ic('compass')} See everything</a><button type="button" class="btn ghost big" id="surBtn">${ic('dice')} Show me something I didn’t know</button></div>
   <section class="sec" aria-labelledby="liveh"><div class="sechead"><h2 id="liveh">Live at UCSC</h2></div><div id="liveBox">${liveHTML()}</div></section>
   <section class="sec"><div class="sechead"><h2>Put me on</h2><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></div>
@@ -1089,7 +1089,7 @@ function drawAlso(q) {
 /* ---------- Privacy-respecting analytics (off unless configured) ---------- */
 let anaReady = false;
 function analyticsInit() {
-  const a = CFG.analytics || {}; if (!a.provider || anaReady) return; anaReady = true;
+  const a = CFG.analytics || {}; if (!STATS.on() || anaReady) return; anaReady = true;
   try {
     const s = document.createElement('script'); s.async = true;
     if (a.provider === 'goatcounter' && a.code) { s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = `https://${a.code}.goatcounter.com/count`; s.dataset.goatcounterSettings = '{"no_onload":true}'; }
@@ -1098,12 +1098,10 @@ function analyticsInit() {
     document.head.appendChild(s);
   } catch (e) {}
 }
-function analyticsHit(view) {
-  // Only top-level sections are counted. Never searches, never help/crisis pages, never anything typed.
-  const a = CFG.analytics || {}; if (!a.provider || view === 'help') return;
-  const path = '/' + (['home', 'explore', 'money', 'plan'].includes(view) ? view : 'other');
-  try { if (a.provider === 'goatcounter') window.goatcounter?.count?.({ path, title: path }); else if (a.provider === 'plausible') window.plausible?.('pageview', { u: location.origin + path }); } catch (e) {}
-}
+const FB = window.SSBeta.connected(CFG.feedback);
+const STATS = window.SSBeta.make({ cfg: CFG.analytics, store, nav: navigator, features: FT.list, resources: byId, send: (path, title) => { // referrer is blanked so the place someone came from isn't recorded
+  const a = CFG.analytics; try { if (a.provider === 'goatcounter') window.goatcounter?.count?.({ path, title, event: true, referrer: '' }); else if (a.provider === 'plausible') window.plausible?.(path); } catch (e) {} } });
+document.addEventListener('click', e => { const l = e.target.closest?.('a[target="_blank"]'); if (!l) return; const c = l.closest('[data-id]'), r = /^#r\/([\w-]+)$/.exec(location.hash); if (c) STATS.out(c.dataset.id); else if (r && !/issues\/new|forms/.test(l.href)) STATS.out(r[1]); });
 
 
 /* ======================= v7: Class Connect, I want to get into…, My UCSC ======================= */
@@ -1560,6 +1558,7 @@ function renderSearch(q0) {
   ${ans ? `<div class="best ans"><div class="askh">${slug('slug ask-slug', '', ans.s ? 'care' : '')}<span>Here’s what I’d do</span><span class="wk sr">Answer</span></div><h2>${esc(ans.t)}</h2><p>${esc(ans.say)}</p>${askSteps(ans)}${MORE.btns(ans.a.map(([t, u]) => [t, u]))}${askFacts(ans)}</div>${FT.also(q, ans).map(x => `<div class="best ans second"><p class="lbl">You also mentioned</p><h3>${esc(x.t)}</h3><p>${esc(x.say)}</p>${MORE.btns(x.a.slice(0, 2))}</div>`).join('')}` : top ? `<p class="lbl">Best match</p><div class="best" data-sr="0"><span class="wk ${top.doc.food ? 'k-free-and-yours' : 'k-try-this-week'}">${esc(TYPELBL[top.doc.type])}</span><h2>${esc(top.doc.title)}</h2><p>${esc(top.doc.type === 'menu' ? diningLoc(top.doc.loc).name + ' · ' + top.doc.meal + ' · today' : top.doc.text || '')}</p><span class="fcta">Open ${ic('chevron')}</span></div>` : `<div class="empty2 slim">${slug('slug es-slug', '', q ? 'look' : '')}<p><b>${q ? `I don’t have a page for “${esc(q)}” yet.` : 'What’s going on?'}</b> Try saying it another way, like “I need a job” or “free food”. Or pick one of these:</p></div><div class="panel flist two">${['everyday', 'first', 'sos', 'secrets', 'friends', 'admin'].map(i => MORE.frow(FT.byId[i])).join('')}</div><div class="panel"><p><b>Want a real person?</b> Slug Support can help with almost anything, and will tell you who to ask if they can’t.</p>${MORE.btns([['Slug Support', 'r/slugsupport'], ['See everything', 'all']])}</div>`}
   ${foodNoMenu ? `<div class="panel note2"><p><b>${menuToday() ? `“${esc(q)}” isn’t on today’s posted menus.` : esc(menuWhy())}</b></p><div class="row"><button type="button" class="btn small gold" data-to="food">Food at UCSC</button><a class="btn ghost small" href="${esc(DINING.hoursUrl)}" target="_blank" rel="noopener">Official hours ${ic('ext')}</a></div></div>${menuToday() ? '' : foodAltHTML()}` : ''}
   ${results.length > 1 ? `<p class="lbl">${ans ? 'Also useful' : 'More results'}</p><div class="panel wlist">${results.slice(1, 16).map((r, i) => rowFor(r, i + 1)).join('')}</div>` : ''}`;
+  if (!ans && !top && !intent.urgent) { if (renderSearch.miss !== q) { renderSearch.miss = q; STATS.searchMiss(); } if (FB) b.insertAdjacentHTML('beforeend', '<p class="mut">Think this should be here? <button type="button" class="linkbtn" data-fb="Something I couldn’t find">Tell Bereket</button></p>'); }
   attachSuggest($('gsq')); $('gsForm').onsubmit = e => { e.preventDefault(); const v = $('gsq').value.trim(); if (v) go('search/' + encodeURIComponent(v)); };
   b.onclick = e => { const x = e.target.closest('[data-sr]'); if (x && lastResults[+x.dataset.sr]) openDoc({ ...lastResults[+x.dataset.sr].doc, doc: lastResults[+x.dataset.sr].doc }); };
 }
@@ -1933,7 +1932,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('onboard').hidde
 /* ---------- sharing & feedback ---------- */
 function shareUrl(path) { return CFG.siteUrl ? CFG.siteUrl.replace(/\/$/, '') + (/^(r|sos|friend|c|hidden|passport)\/[\w-]+$/.test(path) ? '/s/' + path + '.html' : '/#' + path) : ''; } // guides get their own link preview (scripts/make-share.mjs)
 function shareThing(title, path, text, fallbackUrl) {
-  const url = shareUrl(path) || fallbackUrl || '';
+  STATS.shared(); const url = shareUrl(path) || fallbackUrl || '';
   if (navigator.share && url) { navigator.share({ title, text, url }).catch(() => {}); return; }
   copy(text + (url ? ' ' + url : ''), 'Link copied. Send it to a friend.');
 }
@@ -2105,6 +2104,7 @@ function renderWrapped() {
 
 /* ---------- About, privacy, roadmap ---------- */
 const CHANGELOG = [
+  ['v14.1 (December 2026)', 'Clearer home page, a private way to send feedback, and a fresh check of phone numbers and campus stories. UC SHIP questions now go to 831-502-8440.'],
   ['v14 (December 2026)', 'Hidden UCSC: over 40 places to find by mood, each with its source. UCSC through the years, who your college is named after, and which campus legends are true. The Adventure Passport, with stamps only you can see. My Day has a daily find. New guides for missing paychecks, burnout, breakups, job offers and what happens to your files after you graduate.'],
   ['v13 (December 2026)', 'Ask Slug: search now answers with your next steps, cost, who qualifies and who to call, and catches when you mention two problems at once. New: My Day, Near me, What am I missing?, and Help a friend. Fourteen new survival guides, like a towed car, a cheating accusation and losing aid. Before you spend now covers 50 kinds of purchases. A simpler Everything page, shared links with previews, and the app updates itself.'],
   ['v12 (December 2026)', 'A new look inspired by Santa Cruz: redwoods, fog and the bay on the home page, changing with the time of day. Warmer light mode, charcoal dark mode, and a quiet color for each topic. Help guides now open straight to the steps, details open over the page you’re on, and scholarships have their own tab.'],
@@ -2129,14 +2129,15 @@ function openInstall() {
   openSheet(`<div class="tourb">${slug('slug tour-slug', '', 'yay')}<p>It opens like an app and still works when the Wi-Fi doesn’t. No app store, no account.</p></div><ol class="asks">${(ios ? ['Open this page in Safari.', 'Tap the Share button.', 'Choose “Add to Home Screen”, then “Add”.'] : ['Open your browser’s menu (the three dots).', 'Choose “Install app” or “Add to Home screen”.', 'Tap “Install”.']).map(x => `<li>${x}</li>`).join('')}</ol>`, 'Put it on your phone');
 }
 function openAbout() {
-  const fb = CFG.repoUrl ? `<div class="row" style="margin-top:10px"><a class="btn small" href="${esc(issueUrl('suggest-secret.yml', 'Suggest: '))}" target="_blank" rel="noopener">Suggest a secret</a><a class="btn ghost small" href="${esc(issueUrl('report-outdated.yml', 'Outdated: '))}" target="_blank" rel="noopener">Report outdated info</a></div><p class="mut" style="font-size:13px">Submissions are public on GitHub and reviewed before anything changes on the site.</p>` : `<p class="mut">Suggestions and corrections open when the site launches publicly. Every submission will be reviewed before anything changes.</p>`;
+  const fb = FB ? `<div class="row" style="margin-top:10px"><button type="button" class="btn small" data-fb>Give feedback</button></div><p class="mut" style="font-size:13px">Private. Only Bereket reads it.</p>` : CFG.repoUrl ? `<div class="row" style="margin-top:10px"><a class="btn small" href="${esc(issueUrl('suggest-secret.yml', 'Suggest: '))}" target="_blank" rel="noopener">Suggest a secret</a><a class="btn ghost small" href="${esc(issueUrl('report-outdated.yml', 'Outdated: '))}" target="_blank" rel="noopener">Report outdated info</a></div><p class="mut" style="font-size:13px">Submissions are public on GitHub and reviewed before anything changes on the site.</p>` : `<p class="mut">Suggestions and corrections open when the site launches publicly. Every submission will be reviewed before anything changes.</p>`;
   openSheet(`<div class="about">
     <p class="mline">You shouldn’t have to know the right people to know what’s available to you.</p>
     <div class="mission">${slug('slug m-slug')}<div><blockquote>“I built Slug Secrets because I believe every student deserves the opportunity to make the most of their college experience, regardless of where they come from or what they’re going through. As a first-generation college student, I know how much of college you end up figuring out on your own. I wanted to create something that makes that journey a little easier for the next person.”</blockquote><p class="sig">Bereket Woldemichael, founder</p></div></div>
     <p>When I got here, I didn’t know I could book a study room on spaces.ucsc.edu, get free tutoring through LSS, or borrow a camera to shoot a music video. Nobody tells you until someone does. So this is me telling you, and everyone after you.</p>
     <p><b>No gatekeeping. No judgment. Nobody should feel like everyone else knows something they don’t.</b></p>
     <h3>How information is checked</h3><p>Every resource links to its official source and was checked in ${esc(D.checked)}. Dates marked “approx.” are estimates from past years. Nothing here is made up: no fake events, reviews or live data. If something’s wrong, it gets fixed.</p>
-    <h3>Your privacy</h3><p>No account${CFG.analytics?.provider ? ', no ads, and only anonymous page counts (never searches or anything you type)' : ', no tracking, no analytics, no ads'}. Your profile, saved items and progress live only in this browser. Searches are never recorded, including anything about health, money or a crisis. Numbers typed into the tools aren’t saved at all.</p>
+    <h3>Your privacy</h3><p>No account${CFG.analytics?.approved && CFG.analytics?.provider ? ', no ads, and only anonymous counts of which tools get used (never searches, help pages or anything you type)' : ', no tracking, no analytics, no ads'}. Your profile, saved items and progress live only in this browser. Searches are never recorded, including anything about health, money or a crisis. Numbers typed into the tools aren’t saved at all.</p>
+    ${CFG.analytics?.approved && CFG.analytics?.provider ? `<p><label><input type="checkbox" id="anaOff"${store.get('noana', 0) ? ' checked' : ''}> Don’t count me</label></p>` : ''}
     ${impactHTML()}
     <h3>Help shape it</h3>${fb}
     <p class="small"><a href="status.html" target="_blank" rel="noopener">Site status (for maintainers)</a></p>
@@ -2146,6 +2147,13 @@ function openAbout() {
     <p class="mut" style="font-size:13px">Independent and student-made. Not affiliated with or endorsed by UC Santa Cruz.</p></div>`, 'About Slug Secrets');
 }
 $('aboutBtn')?.addEventListener('click', openAbout);
+/* private feedback: shows up only once config.js points at a real form */
+function openFeedback(kind) {
+  const page = location.hash, v = document.querySelector('meta[name=app-version]')?.content || ''; const list = kind ? [window.SSBeta.KINDS.find(k => k[0] === kind)] : window.SSBeta.KINDS;
+  openSheet(`<p>What’s it about? It opens a short private form. No sign-in, no name needed.</p><div class="panel wlist">${list.map(([t, d]) => `<a class="wrow" href="${esc(window.SSBeta.link(CFG.feedback, t, page, v))}" target="_blank" rel="noopener"><span class="hmain"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic('ext')}</a>`).join('')}</div><p class="mut small">Only Bereket reads these. Please don’t include private or medical details. If you need help right now, <a href="#help">go here</a>.</p>`, 'Give feedback');
+}
+if (FB) { $('fbBtn').hidden = false; $('fbFoot').hidden = false; $('ghRep').hidden = true; }
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-fb]'); if (b) { e.preventDefault(); openFeedback(b.dataset.fb); } if (e.target.id === 'anaOff') store.set('noana', e.target.checked ? 1 : 0); });
 $('aboutLink')?.addEventListener('click', e => { e.preventDefault(); openAbout(); });
 $('aboutBtn') && ($('aboutBtn').innerHTML = ic('info'));
 
