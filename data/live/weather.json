@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-28T07:06:02.876Z",
+ "updated": "2026-12-28T09:45:52.700Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 52,
+  "temp": 50,
   "unit": "F",
   "short": "Partly Cloudy"
  },
  "today": {
-  "name": "Tonight",
+  "name": "Overnight",
   "text": "Mostly cloudy, with a low around 47. Southeast wind around 7 mph, with gusts as high as 18 mph."
  },
  "alerts": [
