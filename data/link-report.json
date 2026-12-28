@@ -1,9 +1,13 @@
 {
- "checked": "2026-12-27",
- "total": 1023,
+ "checked": "2026-12-28",
+ "total": 1062,
  "bad": [],
  "persistent": [],
  "blocked": [
+  {
+   "url": "https://ucsc.mywconline.com/",
+   "status": 403
+  },
   {
    "url": "https://library.ucsc.edu/news/new-browse-feature-for-finding-streaming-videos",
    "status": 403
@@ -73,7 +77,7 @@
    "status": 403
   },
   {
-   "url": "https://www.ucsc.edu/",
+   "url": "https://www.ucsc.edu/campus-destinations/",
    "status": 403
   },
   {
@@ -89,6 +93,10 @@
    "status": 403
   },
   {
+   "url": "https://www.ucsc.edu/campus/mascot/",
+   "status": 403
+  },
+  {
    "url": "https://events.ucsc.edu/?p=10014972",
    "status": 403
   },
@@ -97,7 +105,15 @@
    "status": 403
   },
   {
+   "url": "https://www.ucsc.edu/60-years/timeline/",
+   "status": 403
+  },
+  {
    "url": "https://news.ucsc.edu/2023/10/slugworks-launch/",
+   "status": 403
+  },
+  {
+   "url": "https://www.ucsc.edu/",
    "status": 403
   },
   {
@@ -114,6 +130,22 @@
   },
   {
    "url": "https://news.ucsc.edu/2026/12/new-campus-privacy-pods",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2025/04/kenny-farrell-and-the-making-of-a-50-year-old-uc-santa-cruz-steel-icon/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2015/08/kiebert-sculpture-dedication/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/?p=40805",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/?p=37574",
    "status": 403
   }
  ],
