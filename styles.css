@@ -23,7 +23,7 @@
   --r:16px;
   --shadow:0 1px 2px rgb(0 0 0/.04),0 6px 20px rgb(0 0 0/.06);
   --font:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
-  --display:'Archivo',system-ui,sans-serif;
+  --display:'National Park','Archivo',system-ui,sans-serif;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -1073,3 +1073,70 @@ main{min-height:calc(100vh - 62px)}.leaflet-control-attribution a{text-decoratio
 .wl .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.wl .two .fl{display:grid;gap:4px;font-size:14px;font-weight:600}@media(max-width:480px){.wl .two{grid-template-columns:1fr}.wl[data-step="0"] .wl-f .btn{flex:1 1 100%}}
 #obTitle:focus{outline:none}.hint1{margin:12px 0 0}.hint1[hidden]{display:none}.forme .flist{margin-top:8px}.usedrow{flex-wrap:wrap}.usedrow .chip{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .wl{clear:both}.forme .flist{padding:0}.forme .sechead h2{flex:1}
+
+/* ---------- v17: trail signs, not tiles ----------
+   Headings use National Park, the open font drawn from the routed wooden signs in parks. Each topic has its own drawing (art.js).
+   Boxes are kept for things that act like objects: a card you save, a form, a sheet. Lists sit on the page. */
+@font-face{font-family:'National Park';src:url(fonts/national-park.woff2) format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--grass:light-dark(#7da873,#5c8a63);--steam:light-dark(#b6ad95,#8f9389);--hill:light-dark(#dfeadb,#2f3f37);--r:12px;--goldg:var(--gold);
+  --wood:#5a3422;--wood2:#4b2a1b;--routed:#ffd768}
+h1,h2,h3{letter-spacing:0}.pagehead h1{font-weight:800;letter-spacing:-.005em;font-size:clamp(31px,5vw,46px);line-height:1.04}.hero3 h1{letter-spacing:-.004em;line-height:1.02}
+.sechead h2,#v-home>.sec>h2,.hubs>h2,.meh{font-size:25px;font-weight:700;letter-spacing:0}.brand b{font-size:21px;letter-spacing:0}
+.a-hill{fill:var(--hill)}[data-c] .a-hill,.a-hill[data-c]{fill:light-dark(color-mix(in srgb,var(--c) 17%,var(--bg)),color-mix(in srgb,var(--c) 26%,var(--bg)))}
+.art{display:block;overflow:visible}
+
+/* the eight shortcuts: drawings standing on the page */
+.short6{gap:6px 10px}.sc6{border:0;background:none;box-shadow:none;min-height:112px;padding:6px 2px 8px;gap:6px;justify-content:flex-start;font:700 16px/1.15 var(--display);border-radius:12px}
+.sc6 .art{width:min(86px,100%);height:auto}.sc6.sos{border:0;color:var(--redwood)}
+@media(max-width:900px){.short6 .sc6{font-size:14.5px;min-height:96px}.sc6 .art{width:min(74px,92%)}}
+@media(hover:hover){a.sc6:hover{transform:none;box-shadow:none;border:0;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--gold);text-underline-offset:5px}}
+
+/* small movements that say what the thing is. Off for anyone who asks for less motion. */
+.art [class^=a-]{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.art [class^=a-]{transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-lid{transform:translate(-3px,-5px) rotate(-9deg)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-pop{transform:translateY(-4px)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-pin{transform:translateY(-5px)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-car{transform:translateX(3px)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-wheel{transform:translateX(3px) rotate(200deg)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-cap{transform:translateY(-5px) rotate(-5deg)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-mid{transform:translateY(-3px)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-ring{transform:rotate(45deg)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-sign1{transform:translateX(3px)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-sign2{transform:translateX(-3px)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-ball{transform:translateY(-6px) rotate(30deg)}
+  :is(a,button):is(:hover,:active,:focus-visible) .art .a-steam{transform:translateY(-4px)}
+}
+
+/* page headers: the drawing is the header's face */
+.phi{width:84px;height:auto;background:none;border-radius:0;display:block}.phi .art{width:100%;height:auto}.pagehead:has(>.phi){grid-template-columns:auto 1fr;column-gap:14px}
+@media(min-width:700px){.pagehead>.phi{width:128px;height:auto;border-radius:0;background:none;align-self:center}.pagehead:has(>.phi) h1{align-self:end}.pagehead:has(>.phi) p{align-self:start}}
+
+/* lists live on the page, split by a rule in the topic's color */
+/* no colored stripes down the side of cards */
+.intent,.card.buy,.sibcard.s1,.sibcard.s2,.sibcard.s3,.adv,.story,.planb,.clink,.firstproj,.panel.say,.jobhero,.panel.note2,.panel.foodalt{border-left:1px solid var(--line)}
+.hubs>.panel.flist,#v-home .panel.pmo,.related .panel,#rel .panel.flist{background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.hubs{margin-top:32px}.hubs>h2{padding-bottom:8px;margin-bottom:0;border-bottom:3px solid var(--ink)}#v-home .pmo{border-top:3px solid var(--ink)}
+.frow .fi{background:none;width:30px;height:30px;border-radius:0}.frow .fi svg.i{width:25px;height:25px}.frow{min-height:64px}.frow b{font-weight:650}
+.frow>.art{width:58px;height:auto;flex:none}
+
+/* Live at UCSC: a routed wooden sign, like the ones at the campus entrances */
+.lgrid{background:var(--wood);border:0;border-radius:7px;box-shadow:inset 0 0 0 3px var(--wood2),inset 0 0 0 4px rgb(255 224 160/.16),0 3px 0 var(--wood2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='90'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.13' stroke-width='1.500'%3E%3Cpath d='M0 14C90 8 150 24 230 15S360 10 420 14M0 38C70 44 120 30 200 38S350 46 420 38M0 62C80 56 170 72 260 62S370 58 420 62M0 80C100 86 210 74 300 82S390 78 420 80'/%3E%3C/g%3E%3C/svg%3E")}
+.lb,.lb:hover{color:#fff4dd}.lb b{color:var(--routed);font:700 18px/1.15 var(--display)}.lb small{color:#f3e2c4!important;opacity:1}.lb svg,.lb svg.i{color:var(--routed)}.lb,.lb:nth-child(n){border-color:rgb(255 224 160/.2)}
+
+/* fewer pills, shadows and gradients */
+.btn{border-radius:9px}.btn.big{border-radius:10px}.btn.small{border-radius:8px}.btn.gold{box-shadow:inset 0 -3px 0 #d79f16}.btn.gold:active{box-shadow:inset 0 -1px 0 #d79f16}
+.chip{border-radius:9px}.iconbtn{border-radius:10px}.panel,.card,.pcard,.morecard,.lcard,.tourcard{box-shadow:none}
+@media(hover:hover){.btn.gold:hover{box-shadow:inset 0 -3px 0 #c48f10;filter:none}.btn:hover{box-shadow:none}}
+.wl-hi{background:var(--hill);border-radius:12px}.hero3,.scn,.hero3::after{border-radius:14px!important}
+.hubs>h2{border-bottom-color:var(--sec,var(--ink))}#v-explore,#v-more{--sec:var(--forest)}#v-money{--sec:light-dark(#d79f16,#f7c531)}#v-me{--sec:var(--navy-ink)}#v-help{--sec:var(--redwood)}#v-home{--sec:var(--forest)}#v-home .pmo{border-top-color:var(--sec)}
+
+/* Slug Pickup (off unless config.js turns it on) */
+.pkl{display:grid;gap:14px;margin-top:16px}@media(min-width:760px){.pkl{grid-template-columns:1fr 1fr}}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}.pkg p{margin:0}.pkg.pkex{border-style:dashed;margin-top:6px;max-width:560px}.pkhit{outline:3px solid var(--gold);outline-offset:2px}
+.pkh{display:flex;gap:14px;align-items:center}.pkh .art{width:76px;flex:none}.pkh h3{font-size:21px}.pkw{font-weight:700}.pkn{font-size:17px}.pkpre{background:light-dark(#fdf1cd,#3a3114);border-radius:9px;padding:12px 14px;margin:16px 0 0}.pktop{margin-top:18px;align-items:center}
+.pkno{display:flex;gap:18px;align-items:center;margin:22px 0}.pkno .slug{width:120px;flex:none}.pkno h2{font-size:23px;margin-bottom:4px}.pkno p{margin:0}@media(max-width:480px){.pkno .slug{width:84px}}
+.pkin{display:flex;align-items:center;gap:14px;margin:18px 0 4px;padding:8px 0;border-block:3px solid var(--sec,var(--ink));color:var(--ink);text-decoration:none}.pkin .art{width:74px}.pkin span{flex:1;display:flex;flex-direction:column}.pkin b{font:700 20px/1.2 var(--display)}.pkin small{font-size:15px;color:var(--mut)}
+.pkf{display:grid;gap:16px}.pkf .chips{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}.pkf .chip{min-height:42px}.pkf .field{width:100%}.pk3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:480px){.pk3{grid-template-columns:1fr 1fr}}.pkerr{color:var(--redwood);font-weight:600;margin:0}.pkerr:empty{display:none}
+.rule a svg.i,.meta a svg.i,p a svg.i{width:14px;height:14px;vertical-align:-2px}@media(max-width:480px){.short6{gap:6px 4px}.short6 .sc6{font-size:14px;letter-spacing:-.012em;padding-inline:0}}
+@media(max-width:360px){.phi{width:62px}.pagehead:has(>.phi){column-gap:10px}.pagehead h1{font-size:27px;overflow-wrap:anywhere}.pk3{grid-template-columns:1fr}}.pagehead>*{min-width:0}

@@ -24,6 +24,8 @@ window.SS_CONFIG = {
   communitySubmissions: false, // true = allow public GitHub issue forms for class groups and advice (only when someone moderates)
   // Private feedback (docs/FEEDBACK.md). Empty = the feedback button stays hidden.
   feedback: { url: '', kindField: '', pageField: '' },
+  // Slug Pickup (docs/PICKUP.md). Off. 'preview' = this device only. 'live' = needs url and key, and the database must be open too.
+  pickup: { on: false, mode: 'preview', url: '', key: '' },
   // Usage counts (docs/ANALYTICS.md). Nothing is sent unless provider is set AND approved is true.
   analytics: { approved: false, provider: '', code: '', domain: '' }
 };

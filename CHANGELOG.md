@@ -1,5 +1,16 @@
 # Changelog
 
+## v17.0.0 (Dec 2026, private testing beta): trail signs, not tiles
+
+Two testers liked everything but said some icons and boxes felt generic.
+
+- **Drawings:** 18 original illustrations in `art.js`, in the slug's ink and colors. One for each home shortcut and one at the top of each page. They move a little when touched, and stay still for people who ask for less motion.
+- **Lettering:** headings use National Park, an open font drawn from routed park signs. Hosted with the site (`fonts/`), so there is one less font from Google.
+- **Live at UCSC** is a wooden sign. Lists sit on the page instead of in boxes. Gradients, shadows and colored card stripes are gone, corners are smaller.
+- **Kept:** scenery, skies, slug, colors, navigation, search, onboarding and saved data.
+- **Slug Pickup** is built but off. See `docs/PICKUP.md`.
+- **Going back:** branch `saved-v16` is the whole previous version. To undo only the look, delete the `v17` part of `styles.css`.
+
 ## v16.0.0 (Dec 2026, private testing beta): a first visit that helps
 
 A tester loved it but said a new student might not know where to start.

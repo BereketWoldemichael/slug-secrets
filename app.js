@@ -260,7 +260,7 @@ function route() {
   if (view === 'food') { exState.tab = 'food'; }
   if (view === 'lost') { lostOpen = sub || null; }
   if (view === 'sos') { survOpen = sub || null; }
-  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' || view === 'map' || view === 'parking' ? view : MORE.pages.includes(view) || DAILY.pages[view] || DISC.pages[view] ? 'more' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) || view === 'plan' ? view : 'home';
+  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' || view === 'map' || view === 'parking' ? view : MORE.pages.includes(view) || view === 'pickup' || DAILY.pages[view] || DISC.pages[view] ? 'more' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) || view === 'plan' ? view : 'home';
   [...new Set([...NAV.map(n => n[0]), 'plan', 'map', 'parking', 'more'])].forEach(k => { $('v-' + k).hidden = k !== v; }); STATS.page(location.hash);
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === (v === 'plan' || /^(day|passport|missing)/.test(view) ? 'me' : v === 'more' || v === 'map' || v === 'parking' ? 'explore' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'home') renderHome();
@@ -271,7 +271,7 @@ function route() {
   if (v === 'me') { renderMe(); if (sub === 'look') setTimeout(() => $('look')?.scrollIntoView?.({ block: 'center' }), 60); }
   if (v === 'map' || v === 'parking') openMapView(v, [sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x));
   if (v === 'help') renderHelp(view === 'lost' ? 'lost' : view === 'sos' ? 'survival' : sub);
-  if (v === 'more') { const pg = DAILY.pages[view] || DISC.pages[view]; if (pg) { pg(sub ? decodeURIComponent(sub) : sub); $('v-more').onclick = e => { const k = e.target.closest('[data-copy]'); if (k) return copy(k.dataset.copy); const o = e.target.closest('[data-open]'); if (o) showResource(o.dataset.open); }; } else MORE.render(view, ...[sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x)); window.scrollTo?.(0, 0); }
+  if (v === 'more') { const pg = view === 'pickup' ? pickup : DAILY.pages[view] || DISC.pages[view]; if (pg) { pg(sub ? decodeURIComponent(sub) : sub); $('v-more').onclick = e => { const k = e.target.closest('[data-copy]'); if (k) return copy(k.dataset.copy); const o = e.target.closest('[data-open]'); if (o) showResource(o.dataset.open); }; } else { MORE.render(view, ...[sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x)); if (PKON && view === 'friends') $('fro')?.insertAdjacentHTML('beforebegin', `<a class="pkin" href="#pickup">${ART.draw('ball')}<span><b>Slug Pickup</b><small>Basketball and other casual games. Come alone.</small></span>${ic('chevron')}</a>`); } window.scrollTo?.(0, 0); }
   chrome(v, h.slice(1) || 'home');
   if (!sub) window.scrollTo?.(0, 0);
 }
@@ -453,6 +453,11 @@ const FAV_DEFAULT = ['free', 'food', 'map', 'parking', 'jobs', 'classes', 'frien
 const getFavs = () => { const f = (store.get('favs', null) || WEL.favs() || FAV_DEFAULT).filter(id => FT.byId[id]); return f.length ? f : FAV_DEFAULT; };
 const FSHORT = { day: 'My Day', near: 'Near me', missing: 'What am I missing?', friend: 'Help a friend', buy: 'Before you spend', free: 'Free stuff', food: 'Food', map: 'Map', parking: 'Parking', jobs: 'Jobs', classes: 'Classes', friends: 'Meet people', help: 'Get help', spots: 'Study spots', walk: 'Can I make it?', bored: 'Between classes', mealplan: 'Slug Points', perks: 'Student perks', admin: 'Life Admin', first: 'First times', pantry: 'Pantries', 'r-cuip': 'Internships', finder: 'Scholarships', hidden: 'Hidden spots', into: 'Get into it', clubs: 'Clubs' };
 const mostUsed = () => Object.entries(store.get('uses', {})).filter(([id, n]) => n > 1 && FT.byId[id]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([id]) => FT.byId[id]);
+/* Slug Pickup is off unless config.js turns it on, and 'live' also needs a backend address. When off, nothing links to it and its file is never downloaded. */
+const PKC = CFG.pickup || {}, PKON = PKC.on === true && (PKC.mode === 'preview' || (PKC.mode === 'live' && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(PKC.url || '') && !!PKC.key));
+if (PKON) { const f = { id: 'pickup', n: 'Slug Pickup', d: 'Casual games you can join alone', c: ['people', 'health'], i: 'run', go: 'pickup', k: 'pickup basketball soccer volleyball tennis pickleball badminton spikeball frisbee sports game play court run hoop' }; FT.list.push(f); FT.byId.pickup = f; FT.answers.unshift({ id: 'pickup', re: /pick ?-?up (game|basketball|soccer|sport|volleyball|ball|frisbee)|(play|playing|join|find).{0,18}(basketball|soccer|volleyball|pickleball|badminton|spikeball|ultimate|hoop|tennis)/, t: 'Find a pickup game', say: 'Casual games other students posted. You can come alone.', a: [['See games', 'pickup'], ['Campus rec', 'r/gym']], s: 0 }); }
+let PKAPP = null; const pickup = async id => { if (!PKON) return go('friends'); if (!PKAPP) { if (!window.SSPickup) { $('v-more').innerHTML = '<p class="mut">Loading…</p>'; await loadScript('pickup.js'); } PKAPP = window.SSPickup({ cfg: PKC, ic, esc, slug, store, go, toast, sheet: openSheet, close: closeOnboard, $, shareThing, L, home: CFG.siteUrl }); } return PKAPP.render(id); };
+const ART = window.SSArt; const artFor = u => { const m = /^r\/(.+)$/.exec(u), k = m && byId[m[1]] && RCAT[byId[m[1]].c]; return /^hidden|^passport/.test(u) ? 'sign' : ART.CAT[k] || (ART.ID[(FT.list.find(f => f.go === u) || {}).id]) || ART.of(FT.list.find(f => f.go === u)); };
 let navs = 0, lastHash = null;
 function featureFor(h) { const c = FT.list.filter(f => h === f.go || h.startsWith(f.go + '/')).sort((a, b) => b.go.length - a.go.length)[0]; if (c) return c; const v = h.split('/')[0]; return FT.byId[{ class: 'classes', into: 'into', tool: 'gpa', lost: 'lost', sos: 'sos', say: 'say', c: 'collections', plan: 'quarter', money: 'finder', explore: 'secrets', first: 'first', map: 'map', parking: 'parking', today: null }[v]] || null; }
 function remember(h) { const f = FT.list.find(x => x.go === h); if (!f || f.s || f.c.includes('sos') || f.c.includes('health') || ['about', 'me', 'day', 'friend', 'missing', 'c-broke', 'pantry', 'everyday', 'first', 'finder'].includes(f.id)) return; const u = store.get('uses', {}); u[f.id] = (u[f.id] || 0) + 1; store.set('uses', u); store.set('recent', [f.id, ...store.get('recent', []).filter(x => x !== f.id)].slice(0, 6)); }
@@ -483,7 +488,7 @@ function dress(f, tries = 0) {
   const v = document.querySelector('.view:not([hidden])'); if (!v || v.id === 'v-home') return;
   v.querySelectorAll('.seg,.chips,.scrollchips,.evcats').forEach(s => { const on = s.querySelector('[aria-pressed=true],[aria-current]'); if (on && s.scrollWidth > s.clientWidth && on.offsetLeft - s.offsetLeft + on.offsetWidth > s.clientWidth - 30) s.scrollLeft = Math.max(0, on.offsetLeft - s.offsetLeft - 24); });
   let lv = 1; v.querySelectorAll('h1,h2,h3,h4').forEach(x => { const n = +x.tagName[1]; if (n > lv + 1) x.setAttribute('aria-level', lv + 1); lv = Math.min(n, lv + 1); });
-  const ph = v.querySelector('.pagehead:not(.mehead)'); if (!ph && tries < 12 && /^v-(map|parking)$/.test(v.id)) setTimeout(() => dress(f, tries + 1), 150); if (ph && f && !ph.querySelector('.phi')) ph.insertAdjacentHTML('afterbegin', `<span class="phi" data-c="${f.c[0]}" aria-hidden="true">${ic(f.i)}</span>`);
+  const ph = v.querySelector('.pagehead:not(.mehead)'); if (!ph && tries < 12 && /^v-(map|parking)$/.test(v.id)) setTimeout(() => dress(f, tries + 1), 150); if (ph && f && !ph.querySelector('.phi')) ph.insertAdjacentHTML('afterbegin', `<span class="phi" data-c="${f.c[0]}" aria-hidden="true">${f.art || f.id ? ART.draw(f.art || ART.of(f)) : ART.draw('sign')}</span>`);
 }
 function chrome(v, h) {
   if (lastHash !== null && lastHash !== h) navs++; lastHash = h; remember(h); WEL.hush(h); hint1(h);
@@ -535,9 +540,9 @@ function renderHome() {
         <div class="sbox">${ic('search')}<input id="hq" type="search" placeholder="Ask Slug anything about UCSC..." autocomplete="off"><button type="submit" class="btn gold" aria-label="Search"><span class="sbt">Search</span>${ic('search')}</button></div></form>
       <p class="h3-hint">You don’t need to know what it’s called. Just tell me what you need.</p></div>
   </section>
-  <nav class="short6" aria-label="Shortcuts">${getFavs().map(id => FT.byId[id]).map(f => `<a class="sc6${f.id === 'help' ? ' sos' : ''}" data-c="${f.c[0]}" href="#${esc(f.go)}"><span class="ai">${ic(f.i)}</span><span>${esc(FSHORT[f.id] || f.n)}</span></a>`).join('')}</nav>
+  <nav class="short6" aria-label="Shortcuts">${getFavs().map(id => FT.byId[id]).map(f => `<a class="sc6${f.id === 'help' ? ' sos' : ''}" data-c="${f.c[0]}" href="#${esc(f.go)}">${ART.draw(ART.of(f))}<span>${esc(FSHORT[f.id] || f.n)}</span></a>`).join('')}</nav>
   <section class="sec" aria-labelledby="liveh"><h2 id="liveh">Live at UCSC</h2><div id="liveBox">${liveHTML()}</div></section>
-  ${WEL.invite()}<section class="sec"><div class="sechead"><h2>${WEL.has() ? 'Picked for you today' : 'Discover something new'}</h2>${WEL.has() ? '<a href="#me">Change</a>' : ''}</div><div class="panel flist one pmo">${picks3().map(([u, t, d]) => `<a class="frow" href="#${esc(u)}"><span class="hmain"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic('chevron')}</a>`).join('')}</div></section>
+  ${WEL.invite()}<section class="sec"><div class="sechead"><h2>${WEL.has() ? 'Picked for you today' : 'Discover something new'}</h2>${WEL.has() ? '<a href="#me">Change</a>' : ''}</div><div class="panel flist one pmo">${picks3().map(([u, t, d]) => `<a class="frow" href="#${esc(u)}">${ART.draw(artFor(u))}<span class="hmain"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic('chevron')}</a>`).join('')}</div></section>
   <a class="btn gold big allbtn" href="#all">${ic('compass')} See everything</a>`;
   $('homeSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('hq').value.trim(); if (!q) return; if (CODE_RE.test(q)) return go('class/' + codeSlug(q)); go('search/' + encodeURIComponent(q)); });
   WEL.wire(); attachSuggest($('hq')); $('v-home').onclick = e => { const t2 = e.target.closest('[data-to]'); if (t2) go(t2.dataset.to); };
@@ -1651,7 +1656,7 @@ function renderExplore() {
   const el = $('v-explore');
   if (exState.tab === 'hub') { el.innerHTML = hub('Explore', 'What are you in the mood for?', [
     ['Go somewhere', [['hidden', 'Hidden UCSC', 'Sunsets, quiet spots, art and gardens'], ['week', 'This week', 'Events and free things to do'], ['bored', 'Between classes', 'Fill 20 minutes or two hours']]],
-    ['Find your people', [['friends', 'Meet people', 'Easy to join alone'], ['clubs', 'Clubs', 'Every student organization'], ['colleges', 'Your college', 'Perks only your college has']]],
+    ['Find your people', [['friends', 'Meet people', 'Easy to join alone'], ...(PKON ? [['pickup', 'Slug Pickup', 'Casual games you can join alone']] : []), ['clubs', 'Clubs', 'Every student organization'], ['colleges', 'Your college', 'Perks only your college has']]],
     ['Learn or make something', [['classes', 'Classes', 'Look one up and get help'], ['into', 'Start something new', 'Music, film, coding, research'], ['secrets', 'All UCSC resources', 'The full list, with filters'], ['advice', 'Big sibling advice', 'What older Slugs wish they knew']]]]); el.querySelector('.row:last-child').insertAdjacentHTML('beforeend', `<button type="button" class="btn ghost" id="surBtn">${ic('dice')} Surprise me</button>`); $('surBtn').onclick = surprise; return; }
   const solo = exState.tab === 'search' || exState.tab === 'food', T = exState.tab, open = (T === 'into' && intoOpen) || (T === 'collections' && collOpen) || (T === 'classes' && classOpen);
   const [ht, hd] = { food: ['Food at UCSC', ''], search: ['Ask Slug', ''], secrets: ['All UCSC resources', `${R.length} things students miss, each with its official page.`], classes: ['Class Connect', ''], into: ['Get into something new', ''], clubs: ['Clubs', `All ${D.clubs.length} student organizations and how to join.`], people: ['Find your people', 'Clubs and communities by interest, identity and vibe.'], buy: ['Before you spend money', 'It might be free, borrowable or cheaper for students.'], collections: ['Collections', 'Short lists for real situations.'], colleges: ['Your college', 'What each college offers.'], apps: ['Made by Slugs', 'Built by UCSC students, for UCSC students.'], more: ['More to explore', ''],
@@ -2147,6 +2152,7 @@ function renderWrapped() {
 
 /* ---------- About, privacy, roadmap ---------- */
 const CHANGELOG = [
+  ['v17 (December 2026)', 'Hand-drawn pictures for every section, lettering inspired by park trail signs, a wooden sign for what’s live, and fewer boxes.'],
   ['v16 (December 2026)', 'A 20-second welcome that asks what you want out of UCSC and picks things for you. It’s optional, needs no account and stays on your device. Change your answers anytime in My UCSC.'],
   ['v15 (December 2026)', 'Much simpler. A calm home page, five clear sections, short lists that open up when you want more, and one main answer when you search. Ask Slug understands slang, typos and vague questions far better, asks when it isn’t sure, and says so when it doesn’t know. Nothing was removed.'],
   ['v14.1 (December 2026)', 'Clearer home page, a private way to send feedback, and a fresh check of phone numbers and campus stories. UC SHIP questions now go to 831-502-8440.'],
@@ -2221,6 +2227,7 @@ $('gback').innerHTML = ic('chevron') + '<span>Back</span>'; $('gback').onclick =
 $('gform').onsubmit = e => { e.preventDefault(); const q = $('gq').value.trim(); if (q) CODE_RE.test(q) ? go('class/' + codeSlug(q)) : runSearch(q); }; attachSuggest($('gq'));
 addEventListener('keydown', e => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') && $('onboard').hidden) { e.preventDefault(); ($('gbar').hidden ? $('hq') : $('gform').hidden ? $('gsq') : $('gq'))?.focus(); } });
 document.querySelector('.foot').insertAdjacentHTML('beforebegin', window.SSScene.ridge());
+{ const q = new URLSearchParams(location.search), code = q.get('code'); if (PKON && PKC.mode === 'live' && (code || q.get('error'))) { history.replaceState(null, '', location.pathname + '#pickup'); loadScript('pickup.js').then(() => { const x = window.SSPickup({ cfg: PKC, ic, esc, slug, store, go, toast, sheet: openSheet, close: closeOnboard, $, shareThing, L, home: CFG.siteUrl }); PKAPP = x; return code ? x.land(code) : toast('Sign-in didn’t finish. Use your @ucsc.edu account.'); }).catch(() => toast('Sign-in didn’t work. Use your @ucsc.edu account.')).then(() => go('pickup')); } }
 route();
 WEL.maybe();
 })();
