@@ -4,7 +4,7 @@
 
 Two testers liked everything but said some icons and boxes felt generic.
 
-- **Drawings:** 18 original illustrations in `art.js`, in the slug's ink and colors. One for each home shortcut and one at the top of each page. They move a little when touched, and stay still for people who ask for less motion.
+- **Drawings:** 17 original illustrations in `art.js`, in the slug's ink and colors. One for each home shortcut and one at the top of each page. They move a little when touched, and stay still for people who ask for less motion.
 - **Lettering:** headings use National Park, an open font drawn from routed park signs. Hosted with the site (`fonts/`), so there is one less font from Google.
 - **Live at UCSC** is a wooden sign. Lists sit on the page instead of in boxes. Gradients, shadows and colored card stripes are gone, corners are smaller.
 - **Kept:** scenery, skies, slug, colors, navigation, search, onboarding and saved data.
