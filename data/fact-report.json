@@ -1,0 +1,160 @@
+{
+ "at": "2026-12-28T00:01:38.699Z",
+ "total": 77,
+ "ok": 56,
+ "open": [
+  {
+   "id": "labyrinth date",
+   "u": "https://news.ucsc.edu/2024/11/labyrinth-dedication/",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "squiggle",
+   "u": "https://news.ucsc.edu/2025/04/kenny-farrell-and-the-making-of-a-50-year-old-uc-santa-cruz-steel-icon/",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "kiebert",
+   "u": "https://news.ucsc.edu/2015/08/kiebert-sculpture-dedication/",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "take five",
+   "u": "https://news.ucsc.edu/?p=40805",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "quarry 2017",
+   "u": "https://www.ucsc.edu/60-years/timeline/",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "campus destinations",
+   "u": "https://www.ucsc.edu/campus-destinations/",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "sea lions 1980",
+   "u": "https://www.ucsc.edu/campus/mascot/",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "reflection",
+   "u": "https://studentsuccess.ucsc.edu/community/spaces/",
+   "state": "missing",
+   "miss": [
+    "/reflection/i"
+   ],
+   "see": ""
+  },
+  {
+   "id": "yoga room",
+   "u": "https://studentsuccess.ucsc.edu/community/spaces/",
+   "state": "missing",
+   "miss": [
+    "/yoga/i"
+   ],
+   "see": ""
+  },
+  {
+   "id": "living rooms",
+   "u": "https://studentsuccess.ucsc.edu/community/spaces/",
+   "state": "missing",
+   "miss": [
+    "/mchenry/i"
+   ],
+   "see": ""
+  },
+  {
+   "id": "reptiles",
+   "u": "https://news.ucsc.edu/?p=44799",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "kent",
+   "u": "https://news.ucsc.edu/?p=37574",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "kepler",
+   "u": "https://news.ucsc.edu/?p=37574",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "huffman",
+   "u": "https://news.ucsc.edu/?p=37574",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "timeline names",
+   "u": "https://www.ucsc.edu/60-years/timeline/",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "college names",
+   "u": "https://news.ucsc.edu/?p=37574",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "falcons",
+   "u": "https://news.ucsc.edu/?p=37574",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "franzen carver warhol",
+   "u": "https://news.ucsc.edu/?p=37574",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "seals antarctica",
+   "u": "https://news.ucsc.edu/?p=37574",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "arboretum 1964",
+   "u": "https://news.ucsc.edu/?p=37574",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "empire",
+   "u": "https://news.ucsc.edu/2023/08/empire-cave/",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  }
+ ]
+}
