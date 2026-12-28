@@ -4,6 +4,11 @@ const U = process.env.SITE || 'https://bereketwoldemichael.github.io/slug-secret
 for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']], ['iPad (WebKit)', webkit, devices['iPad Mini']], ['Mac Safari (WebKit)', webkit, { viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }], ['Firefox', firefox, { viewport: { width: 1280, height: 800 } }]]) {
   const b = await eng.launch(), c = await b.newContext(opt), p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
   await p.goto(U, { waitUntil: 'load' }); await wait(2500);
+  { // the suggestions under the home search must sit on top of everything (a friend found them hidden behind the page, Dec 27 2026). Animations stay on here on purpose.
+    await p.locator('#hq').click(); await wait(600);
+    const hid = await p.evaluate(() => { const l = document.getElementById('hq-sug'), o = [...(l?.children || [])]; if (!l || l.hidden || !o.length) return 'no suggestions'; let n = 0; for (const e of o) { const r = e.getBoundingClientRect(), y = r.top + r.height / 2; if (y > innerHeight - 90) continue; for (const f of [.05, .5, .95]) if (!l.contains(document.elementFromPoint(r.left + r.width * f, y))) n++; } return n; });
+    if (hid) bad.push(`${name}: search suggestions covered (${hid})`); await p.evaluate(() => document.activeElement?.blur());
+  }
   await p.fill('#hq', 'im hungry and everything is closed'); await p.press('#hq', 'Enter'); await wait(500);
   if (!/pantry/i.test(await p.locator('.best').first().innerText().catch(() => ''))) bad.push(name + ': search answer missing');
   for (const r of ['home', 'all', 'day', 'near/water', 'missing', 'friend/money', 'explore/secrets', 'explore/buy', 'money/perks', 'plan', 'help', 'sos/car-towed', 'food', 'map', 'parking', 'me', 'r/laptop']) {

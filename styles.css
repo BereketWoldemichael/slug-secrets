@@ -1042,3 +1042,5 @@ main{min-height:calc(100vh - 62px)}.leaflet-control-attribution a{text-decoratio
 .sechead .linkbtn svg{width:15px;height:15px;vertical-align:-2px}
 @media(min-width:761px){.start4{grid-template-columns:repeat(3,1fr)!important}}
 @media(max-width:560px){.pmo .wrow{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:1px}.pmo .wrow .wk{grid-column:1;width:auto;max-width:none;padding:0}.pmo .wrow .hmain{grid-column:1}.pmo .wrow>svg{grid-column:2;grid-row:1/3;align-self:center}}
+/* v14.1.2: the home sections fade in, which puts each on its own layer. Keep the search box and its suggestions above them, and below the header (20). */
+.hero3{z-index:5}

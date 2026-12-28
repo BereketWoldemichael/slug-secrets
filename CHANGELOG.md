@@ -1,5 +1,9 @@
 # Changelog
 
+## v14.1.2 (Dec 2026, private testing beta)
+
+- **Fixed:** home search suggestions showed up behind the shortcuts when animations were on. Found by a tester. Now checked in Chrome, Safari's engine and Firefox after every release.
+
 ## v14.1.0 (Dec 2026, private testing beta): trust and first impressions
 
 - **Home:** says it's free and student-made, shows Hidden UCSC and My Day, no repeated deadline, labels line up on phones, shorter footer.
