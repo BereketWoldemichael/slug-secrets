@@ -1,20 +1,7 @@
 {
- "fetchedAt": "2026-12-28T07:06:05.222Z",
+ "fetchedAt": "2026-12-28T23:52:58.218Z",
  "source": "https://events.ucsc.edu/",
  "events": [
-  {
-   "uid": "10016365",
-   "title": "Santa Cruz Pickwick Club presents: Christie Mysteries",
-   "start": "2026-12-27T21:00:00Z",
-   "end": "2027-09-26T23:00:00Z",
-   "allDay": false,
-   "location": null,
-   "url": "https://events.ucsc.edu/event/santa-cruz-pickwick-club-presents-christie-mysteries/2026-12-27/",
-   "categories": [
-    "Lectures &amp; Presentations"
-   ],
-   "food": false
-  },
   {
    "uid": "10017808",
    "title": "Plant Keying Workshop at the UCSC Arboretum & Botanic Garden",
@@ -397,6 +384,58 @@
    "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2027-01-10/",
    "categories": [
     "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "15972",
+   "title": "The State of Latin American and Latinx Studies in the United States and the United Kingdom in 2027: Prospects for Transatlantic Collaboration",
+   "start": "2027-01-11T20:30:00Z",
+   "end": "2027-01-11T22:00:00Z",
+   "allDay": false,
+   "location": "Huerta Center Conference Room (Casa Latina)",
+   "url": "https://events.ucsc.edu/event/the-state-of-latin-american-and-latinx-studies/",
+   "categories": [
+    "Lectures &amp; Presentations"
+   ],
+   "food": false
+  },
+  {
+   "uid": "15897",
+   "title": "Environmental Studies Seminar Series | Lightning talks by three ENVS postdocs! Iris Rivera, Evelyn Valdez Ward, Adrien Coquereau",
+   "start": "2027-01-11T21:25:00Z",
+   "end": "2027-01-11T22:30:00Z",
+   "allDay": false,
+   "location": "Interdisciplinary Sciences Building",
+   "url": "https://events.ucsc.edu/event/environmental-studies-seminar-series-lightning-talks-by-three-envs-postdocs-iris-rivera-evelyn-valdez-ward-adrien-coquereau/",
+   "categories": [
+    "Lectures &amp; Presentations"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16300",
+   "title": "Info Session: Global Seminar Revitalizing Amazonian Ecosystems and Indigenous Knowledge in Peru",
+   "start": "2027-01-11T23:00:00Z",
+   "end": "2027-01-12T00:00:00Z",
+   "allDay": false,
+   "location": "Interdisciplinary Sciences Building",
+   "url": "https://events.ucsc.edu/event/info-session-global-seminar-revitalizing-amazonian-ecosystems-and-indigenous-knowledge-in-peru/",
+   "categories": [
+    "Meetings &amp; Conferences"
+   ],
+   "food": false
+  },
+  {
+   "uid": "15969",
+   "title": "The Politics of Gathering: Race-Making and International Conferences in Latin America, 1929-1954",
+   "start": "2027-01-11T23:30:00Z",
+   "end": "2027-01-12T01:00:00Z",
+   "allDay": false,
+   "location": "Humanities 1, Room 210",
+   "url": "https://events.ucsc.edu/event/the-politics-of-gathering/",
+   "categories": [
+    "Lectures &amp; Presentations"
    ],
    "food": false
   }
