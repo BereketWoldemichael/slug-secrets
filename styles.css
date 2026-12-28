@@ -1044,3 +1044,24 @@ main{min-height:calc(100vh - 62px)}.leaflet-control-attribution a{text-decoratio
 @media(max-width:560px){.pmo .wrow{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:1px}.pmo .wrow .wk{grid-column:1;width:auto;max-width:none;padding:0}.pmo .wrow .hmain{grid-column:1}.pmo .wrow>svg{grid-column:2;grid-row:1/3;align-self:center}}
 /* v14.1.2: the home sections fade in, which puts each on its own layer. Keep the search box and its suggestions above them, and below the header (20). */
 .hero3{z-index:5}
+
+/* ---------- v15: less at once ---------- */
+.later{display:none!important}.moreb{display:block;margin:14px auto 0}
+.fold>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;color:var(--navy-ink)}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:2px;transition:transform .15s}.fold[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.fold.panel{padding:6px 18px}.fold.panel[open]{padding-bottom:18px}.fold.panel>summary{font:800 18px/1.3 var(--display);color:var(--ink);justify-content:space-between}
+.card .fold,.pcard .fold{border-top:1px solid var(--line);margin-top:4px}.card .golink{margin:4px 0}.go2{align-self:flex-start}
+#v-home>.short6{margin-top:18px}#v-home>.sec{margin-top:34px}#v-home>.sec>h2{font-size:21px;font-weight:800;margin:0 0 10px}.allbtn{display:flex;justify-content:center;align-items:center;gap:9px;margin:34px auto 8px;max-width:420px}
+.h3-hint{margin:2px 0 0;font-size:15px;color:#fff;text-shadow:0 1px 8px rgb(4 24 46/.6)}
+.lgrid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}.lb{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:14px 16px;color:var(--ink);text-decoration:none;min-width:0;border-left:1px solid var(--line)}.lb:first-child{border-left:0}.lb svg{width:20px;height:20px;grid-row:1/3;color:var(--navy-ink)}.lb b{font-size:16px;line-height:1.25;overflow-wrap:anywhere}.lb small{color:var(--mut);font-size:13.500px;line-height:1.3}.lb:hover b{text-decoration:underline}
+@media(max-width:760px){.lgrid{grid-template-columns:1fr 1fr}.lb:nth-child(odd){border-left:0}.lb:nth-child(n+3){border-top:1px solid var(--line)}}
+#v-home .fold{margin-top:4px}#v-home .fold>summary{font-size:15px}
+.flist.one{display:block}.hubs>h2,.meh{font-size:20px;font-weight:800;margin-bottom:8px}.hubs{margin-top:28px}
+.orl{margin:16px 0 6px!important}.clarg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.clarg .btn{justify-content:center;text-align:center;min-height:52px;white-space:normal}@media(max-width:380px){.clarg{grid-template-columns:1fr}}
+.best .fold{margin-top:10px;border-top:1px solid var(--line)}.fold.more{margin-top:14px}
+@media(max-width:640px){.hero3{padding-bottom:74px}}
+.iconbtn[hidden]{display:none!important}
+.sbox .btn .i{display:none}@media(max-width:520px){.sbox .btn .sbt{display:none}.sbox .btn .i{display:block;width:20px;height:20px}.sbox .btn{padding:0 14px}.sbox input{font-size:16px}.hero3 .sbox input{letter-spacing:-.01em}}
+.hubs+.row{margin-top:22px}.pagehead .crumb,.crumb a{display:inline-flex;min-height:32px;align-items:center}.crumb a::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-right:7px}
+#sf{flex-wrap:nowrap}#sf .field{min-width:0}.megrid{margin-top:0}.fold .megrid{margin-top:8px}.fold .megrid .mecard{box-shadow:none}
+#onboard .grid .card>h3{display:none}
+@media(max-width:520px){.hero3 .sbox>.i{display:none}.hero3 .sbox input{padding-left:14px}.hero3 .sbox input::placeholder{font-size:15px}}

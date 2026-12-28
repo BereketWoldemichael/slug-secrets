@@ -177,7 +177,7 @@
     const course = COURSE_CUES.test(q);
     return {
       urgent: /\b(suicid|kill myself|want to die|end my life|self.?harm|overdos|assault|rape|danger|unsafe|abuse|911|crisis)\w*/i.test(q),
-      selfharm: /\b(suicid|kill myself|want to die|end my life|self.?harm|hurt myself|overdos)\w*/i.test(q),
+      selfharm: /\b(suicid|kill(ing)? (myself|my self)|(want|wanna|wish|ready) (to |i was |i were )?(die|dead)|better off dead|end (my life|it all)|want to end it|(dont|don't|don’t) (want|wanna) (to )?(be (here|alive)|live|exist|wake up)( anymore)?|self.?harm|(hurt|hurting|cut|cutting|harm|harming) myself|overdos)\w*/i.test(q),
       food: foodHit && !course, foodCourse: foodHit && course, course,
       job: /\b(job|jobs|work study|work-study|hiring|employment|part.?time|paid position|handshake|internship)s?\b/i.test(q),
       money: /\b(money|broke|afford|pay for|scholarship|grant|fafsa|financial aid|loan|rent|tuition|bill)s?\b/i.test(q),

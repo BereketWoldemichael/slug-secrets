@@ -1,0 +1,8492 @@
+[
+[
+"broke",
+"i have 10 bucks till friday",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"plain"
+],
+[
+"broke",
+"hey i have 10 bucks till friday",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"slang"
+],
+[
+"broke",
+"i have 10 bucks till fridday",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"typo"
+],
+[
+"broke",
+"I have 10 bucks till friday?",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"polite"
+],
+[
+"broke",
+"only got $12 to my name this week",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"plain"
+],
+[
+"broke",
+"hey only got $12 to my name this week",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"slang"
+],
+[
+"broke",
+"Only got $12 to my name this week.",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"polite"
+],
+[
+"broke",
+"my bank account is basically empty",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"plain"
+],
+[
+"broke",
+"yo my bank account is basically empty",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"slang"
+],
+[
+"broke",
+"my bank acccount is basically empty",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"typo"
+],
+[
+"broke",
+"My bank account is basically empty!",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"polite"
+],
+[
+"broke",
+"how do i survive on 20 dollars for a week",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"plain"
+],
+[
+"broke",
+"hey how do i survive on 20 dollars for a week",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"slang"
+],
+[
+"broke",
+"how do i surivve on 20 dollars for a week",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"typo"
+],
+[
+"broke",
+"How do i survive on 20 dollars for a week!",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"polite"
+],
+[
+"broke",
+"im broke broke",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"plain"
+],
+[
+"broke",
+"um im broke broke",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"slang"
+],
+[
+"broke",
+"Im broke broke please",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"polite"
+],
+[
+"broke",
+"i cant afford to eat this week",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"plain"
+],
+[
+"broke",
+"um i cant afford to eat this week",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"slang"
+],
+[
+"broke",
+"i cant aford to eat this week",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"typo"
+],
+[
+"broke",
+"I cant afford to eat this week!",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"polite"
+],
+[
+"broke",
+"ran out of money before payday",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"plain"
+],
+[
+"broke",
+"bro ran out of money before payday",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"slang"
+],
+[
+"broke",
+"ran out of money before pyaday",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"typo"
+],
+[
+"broke",
+"Ran out of money before payday... any ideas?",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"polite"
+],
+[
+"broke",
+"payday is next week and i have nothing",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"plain"
+],
+[
+"broke",
+"ok so payday is next week and i have nothing",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"slang"
+],
+[
+"broke",
+"payady is next week and i have nothing",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"typo"
+],
+[
+"broke",
+"Payday is next week and i have nothing please",
+"food|money|pantry|emergency|broke|last|calfresh|hungry",
+"polite"
+],
+[
+"freefood",
+"where can i get groceries for free",
+"food|pantry|meal|calfresh",
+"plain"
+],
+[
+"freefood",
+"ok so where can i get groceries for free",
+"food|pantry|meal|calfresh",
+"slang"
+],
+[
+"freefood",
+"where can i get groceeries for free",
+"food|pantry|meal|calfresh",
+"typo"
+],
+[
+"freefood",
+"Where can i get groceries for free!",
+"food|pantry|meal|calfresh",
+"polite"
+],
+[
+"freefood",
+"is there a food bank here",
+"food|pantry|meal|calfresh",
+"plain"
+],
+[
+"freefood",
+"ok so is there a food bank here",
+"food|pantry|meal|calfresh",
+"slang"
+],
+[
+"freefood",
+"Is there a food bank here... any ideas?",
+"food|pantry|meal|calfresh",
+"polite"
+],
+[
+"freefood",
+"free food today",
+"food|pantry|meal|calfresh",
+"plain"
+],
+[
+"freefood",
+"um free food today",
+"food|pantry|meal|calfresh",
+"slang"
+],
+[
+"freefood",
+"Free food today please",
+"food|pantry|meal|calfresh",
+"polite"
+],
+[
+"freefood",
+"places giving out food",
+"food|pantry|meal|calfresh",
+"plain"
+],
+[
+"freefood",
+"ok so places giving out food",
+"food|pantry|meal|calfresh",
+"slang"
+],
+[
+"freefood",
+"plces giving out food",
+"food|pantry|meal|calfresh",
+"typo"
+],
+[
+"freefood",
+"Places giving out food.",
+"food|pantry|meal|calfresh",
+"polite"
+],
+[
+"freefood",
+"i need something to eat but i cant pay",
+"food|pantry|meal|calfresh",
+"plain"
+],
+[
+"freefood",
+"hey i need something to eat but i cant pay",
+"food|pantry|meal|calfresh",
+"slang"
+],
+[
+"freefood",
+"i need somethhing to eat but i cant pay",
+"food|pantry|meal|calfresh",
+"typo"
+],
+[
+"freefood",
+"I need something to eat but i cant pay?",
+"food|pantry|meal|calfresh",
+"polite"
+],
+[
+"freefood",
+"food pantry hours",
+"food|pantry|meal|calfresh",
+"plain"
+],
+[
+"freefood",
+"um food pantry hours",
+"food|pantry|meal|calfresh",
+"slang"
+],
+[
+"freefood",
+"food pntry hours",
+"food|pantry|meal|calfresh",
+"typo"
+],
+[
+"freefood",
+"Food pantry hours?",
+"food|pantry|meal|calfresh",
+"polite"
+],
+[
+"freefood",
+"free lunch on campus",
+"food|pantry|meal|calfresh",
+"plain"
+],
+[
+"freefood",
+"ok so free lunch on campus",
+"food|pantry|meal|calfresh",
+"slang"
+],
+[
+"freefood",
+"free lunch on cmapus",
+"food|pantry|meal|calfresh",
+"typo"
+],
+[
+"freefood",
+"Free lunch on campus... any ideas?",
+"food|pantry|meal|calfresh",
+"polite"
+],
+[
+"freefood",
+"where do students get free groceries",
+"food|pantry|meal|calfresh",
+"plain"
+],
+[
+"freefood",
+"um where do students get free groceries",
+"food|pantry|meal|calfresh",
+"slang"
+],
+[
+"freefood",
+"where do students get free groceies",
+"food|pantry|meal|calfresh",
+"typo"
+],
+[
+"freefood",
+"Where do students get free groceries.",
+"food|pantry|meal|calfresh",
+"polite"
+],
+[
+"late food",
+"whats open to eat at 1am",
+"food|open|late|dining|pantry|eat",
+"plain"
+],
+[
+"late food",
+"help whats open to eat at 1am",
+"food|open|late|dining|pantry|eat",
+"slang"
+],
+[
+"late food",
+"Whats open to eat at 1am... any ideas?",
+"food|open|late|dining|pantry|eat",
+"polite"
+],
+[
+"late food",
+"anywhere to eat after midnight",
+"food|open|late|dining|pantry|eat",
+"plain"
+],
+[
+"late food",
+"um anywhere to eat after midnight",
+"food|open|late|dining|pantry|eat",
+"slang"
+],
+[
+"late food",
+"anwyhere to eat after midnight",
+"food|open|late|dining|pantry|eat",
+"typo"
+],
+[
+"late food",
+"Anywhere to eat after midnight!",
+"food|open|late|dining|pantry|eat",
+"polite"
+],
+[
+"late food",
+"im starving and its 2am",
+"food|open|late|dining|pantry|eat",
+"plain"
+],
+[
+"late food",
+"hey im starving and its 2am",
+"food|open|late|dining|pantry|eat",
+"slang"
+],
+[
+"late food",
+"im starivng and its 2am",
+"food|open|late|dining|pantry|eat",
+"typo"
+],
+[
+"late food",
+"Im starving and its 2am!",
+"food|open|late|dining|pantry|eat",
+"polite"
+],
+[
+"late food",
+"late night food spots",
+"food|open|late|dining|pantry|eat",
+"plain"
+],
+[
+"late food",
+"bro late night food spots",
+"food|open|late|dining|pantry|eat",
+"slang"
+],
+[
+"late food",
+"Late night food spots please",
+"food|open|late|dining|pantry|eat",
+"polite"
+],
+[
+"late food",
+"food after 11pm on campus",
+"food|open|late|dining|pantry|eat",
+"plain"
+],
+[
+"late food",
+"bro food after 11pm on campus",
+"food|open|late|dining|pantry|eat",
+"slang"
+],
+[
+"late food",
+"food after 11pm on capmus",
+"food|open|late|dining|pantry|eat",
+"typo"
+],
+[
+"late food",
+"Food after 11pm on campus.",
+"food|open|late|dining|pantry|eat",
+"polite"
+],
+[
+"late food",
+"dining hall closed what now",
+"food|open|late|dining|pantry|eat",
+"plain"
+],
+[
+"late food",
+"yo dining hall closed what now",
+"food|open|late|dining|pantry|eat",
+"slang"
+],
+[
+"late food",
+"dining hall clsoed what now",
+"food|open|late|dining|pantry|eat",
+"typo"
+],
+[
+"late food",
+"Dining hall closed what now?",
+"food|open|late|dining|pantry|eat",
+"polite"
+],
+[
+"late food",
+"hungry at 3 in the morning",
+"food|open|late|dining|pantry|eat",
+"plain"
+],
+[
+"late food",
+"bro hungry at 3 in the morning",
+"food|open|late|dining|pantry|eat",
+"slang"
+],
+[
+"late food",
+"hungry at 3 in the mroning",
+"food|open|late|dining|pantry|eat",
+"typo"
+],
+[
+"late food",
+"Hungry at 3 in the morning?",
+"food|open|late|dining|pantry|eat",
+"polite"
+],
+[
+"late food",
+"is anything open right now to eat",
+"food|open|late|dining|pantry|eat",
+"plain"
+],
+[
+"late food",
+"yo is anything open right now to eat",
+"food|open|late|dining|pantry|eat",
+"slang"
+],
+[
+"late food",
+"is aynthing open right now to eat",
+"food|open|late|dining|pantry|eat",
+"typo"
+],
+[
+"late food",
+"Is anything open right now to eat.",
+"food|open|late|dining|pantry|eat",
+"polite"
+],
+[
+"dish",
+"i want a burrito",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"plain"
+],
+[
+"dish",
+"bro i want a burrito",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"slang"
+],
+[
+"dish",
+"i want a burrtio",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"typo"
+],
+[
+"dish",
+"I want a burrito?",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"polite"
+],
+[
+"dish",
+"where can i get pizza",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"plain"
+],
+[
+"dish",
+"help where can i get pizza",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"slang"
+],
+[
+"dish",
+"Where can i get pizza?",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"polite"
+],
+[
+"dish",
+"craving boba",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"plain"
+],
+[
+"dish",
+"ok so craving boba",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"slang"
+],
+[
+"dish",
+"cravng boba",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"typo"
+],
+[
+"dish",
+"Craving boba... any ideas?",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"polite"
+],
+[
+"dish",
+"good coffee on campus",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"plain"
+],
+[
+"dish",
+"ok so good coffee on campus",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"slang"
+],
+[
+"dish",
+"good coffee on camus",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"typo"
+],
+[
+"dish",
+"Good coffee on campus... any ideas?",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"polite"
+],
+[
+"dish",
+"where to get ramen",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"plain"
+],
+[
+"dish",
+"yo where to get ramen",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"slang"
+],
+[
+"dish",
+"Where to get ramen?",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"polite"
+],
+[
+"dish",
+"does the dining hall have tofu",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"plain"
+],
+[
+"dish",
+"um does the dining hall have tofu",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"slang"
+],
+[
+"dish",
+"does the diinng hall have tofu",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"typo"
+],
+[
+"dish",
+"Does the dining hall have tofu?",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"polite"
+],
+[
+"dish",
+"vegan food",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"plain"
+],
+[
+"dish",
+"help vegan food",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"slang"
+],
+[
+"dish",
+"Vegan food!",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"polite"
+],
+[
+"dish",
+"halal food on campus",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"plain"
+],
+[
+"dish",
+"help halal food on campus",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"slang"
+],
+[
+"dish",
+"halal food on cammpus",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"typo"
+],
+[
+"dish",
+"Halal food on campus?",
+"menu|food|dining|eat|open|burrito|pizza|boba|coffee",
+"polite"
+],
+[
+"microwave",
+"where can i warm up my leftovers",
+"microwave|heat",
+"plain"
+],
+[
+"microwave",
+"bro where can i warm up my leftovers",
+"microwave|heat",
+"slang"
+],
+[
+"microwave",
+"where can i warm up my leftvers",
+"microwave|heat",
+"typo"
+],
+[
+"microwave",
+"Where can i warm up my leftovers!",
+"microwave|heat",
+"polite"
+],
+[
+"microwave",
+"need to heat my soup",
+"microwave|heat",
+"plain"
+],
+[
+"microwave",
+"help need to heat my soup",
+"microwave|heat",
+"slang"
+],
+[
+"microwave",
+"Need to heat my soup please",
+"microwave|heat",
+"polite"
+],
+[
+"microwave",
+"is there a microwave by kresge",
+"microwave|heat",
+"plain"
+],
+[
+"microwave",
+"help is there a microwave by kresge",
+"microwave|heat",
+"slang"
+],
+[
+"microwave",
+"is there a mircowave by kresge",
+"microwave|heat",
+"typo"
+],
+[
+"microwave",
+"Is there a microwave by kresge.",
+"microwave|heat",
+"polite"
+],
+[
+"microwave",
+"microwaves near me",
+"microwave|heat",
+"plain"
+],
+[
+"microwave",
+"ok so microwaves near me",
+"microwave|heat",
+"slang"
+],
+[
+"microwave",
+"micowaves near me",
+"microwave|heat",
+"typo"
+],
+[
+"microwave",
+"Microwaves near me... any ideas?",
+"microwave|heat",
+"polite"
+],
+[
+"microwave",
+"place to reheat lunch",
+"microwave|heat",
+"plain"
+],
+[
+"microwave",
+"um place to reheat lunch",
+"microwave|heat",
+"slang"
+],
+[
+"microwave",
+"place to reeat lunch",
+"microwave|heat",
+"typo"
+],
+[
+"microwave",
+"Place to reheat lunch... any ideas?",
+"microwave|heat",
+"polite"
+],
+[
+"microwave",
+"somewhere to nuke my burrito",
+"microwave|heat",
+"plain"
+],
+[
+"microwave",
+"um somewhere to nuke my burrito",
+"microwave|heat",
+"slang"
+],
+[
+"microwave",
+"somwhere to nuke my burrito",
+"microwave|heat",
+"typo"
+],
+[
+"microwave",
+"Somewhere to nuke my burrito.",
+"microwave|heat",
+"polite"
+],
+[
+"print",
+"need to print my essay",
+"print",
+"plain"
+],
+[
+"print",
+"pls need to print my essay",
+"print",
+"slang"
+],
+[
+"print",
+"Need to print my essay... any ideas?",
+"print",
+"polite"
+],
+[
+"print",
+"where are the printers",
+"print",
+"plain"
+],
+[
+"print",
+"pls where are the printers",
+"print",
+"slang"
+],
+[
+"print",
+"where are the printres",
+"print",
+"typo"
+],
+[
+"print",
+"Where are the printers!",
+"print",
+"polite"
+],
+[
+"print",
+"how much is printing",
+"print",
+"plain"
+],
+[
+"print",
+"bro how much is printing",
+"print",
+"slang"
+],
+[
+"print",
+"how much is priting",
+"print",
+"typo"
+],
+[
+"print",
+"How much is printing!",
+"print",
+"polite"
+],
+[
+"print",
+"printer near stevenson",
+"print",
+"plain"
+],
+[
+"print",
+"um printer near stevenson",
+"print",
+"slang"
+],
+[
+"print",
+"printer near stevensson",
+"print",
+"typo"
+],
+[
+"print",
+"Printer near stevenson... any ideas?",
+"print",
+"polite"
+],
+[
+"print",
+"print something at 11pm",
+"print",
+"plain"
+],
+[
+"print",
+"help print something at 11pm",
+"print",
+"slang"
+],
+[
+"print",
+"print someting at 11pm",
+"print",
+"typo"
+],
+[
+"print",
+"Print something at 11pm please",
+"print",
+"polite"
+],
+[
+"print",
+"i gotta print my lab report asap",
+"print",
+"plain"
+],
+[
+"print",
+"bro i gotta print my lab report asap",
+"print",
+"slang"
+],
+[
+"print",
+"i gotta print my lab rport asap",
+"print",
+"typo"
+],
+[
+"print",
+"I gotta print my lab report asap please",
+"print",
+"polite"
+],
+[
+"print",
+"can i print from my phone",
+"print",
+"plain"
+],
+[
+"print",
+"bro can i print from my phone",
+"print",
+"slang"
+],
+[
+"print",
+"Can i print from my phone.",
+"print",
+"polite"
+],
+[
+"print",
+"scan a document",
+"print",
+"plain"
+],
+[
+"print",
+"pls scan a document",
+"print",
+"slang"
+],
+[
+"print",
+"scan a documeent",
+"print",
+"typo"
+],
+[
+"print",
+"Scan a document... any ideas?",
+"print",
+"polite"
+],
+[
+"laptop",
+"my laptop just died",
+"laptop|computer|borrow|lab",
+"plain"
+],
+[
+"laptop",
+"help my laptop just died",
+"laptop|computer|borrow|lab",
+"slang"
+],
+[
+"laptop",
+"my latpop just died",
+"laptop|computer|borrow|lab",
+"typo"
+],
+[
+"laptop",
+"My laptop just died.",
+"laptop|computer|borrow|lab",
+"polite"
+],
+[
+"laptop",
+"computer broke and i have a paper due tonight",
+"laptop|computer|borrow|lab",
+"plain"
+],
+[
+"laptop",
+"help computer broke and i have a paper due tonight",
+"laptop|computer|borrow|lab",
+"slang"
+],
+[
+"laptop",
+"computter broke and i have a paper due tonight",
+"laptop|computer|borrow|lab",
+"typo"
+],
+[
+"laptop",
+"Computer broke and i have a paper due tonight please",
+"laptop|computer|borrow|lab",
+"polite"
+],
+[
+"laptop",
+"spilled water on my macbook",
+"laptop|computer|borrow|lab",
+"plain"
+],
+[
+"laptop",
+"help spilled water on my macbook",
+"laptop|computer|borrow|lab",
+"slang"
+],
+[
+"laptop",
+"Spilled water on my macbook... any ideas?",
+"laptop|computer|borrow|lab",
+"polite"
+],
+[
+"laptop",
+"where can i borrow a laptop",
+"laptop|computer|borrow|lab",
+"plain"
+],
+[
+"laptop",
+"help where can i borrow a laptop",
+"laptop|computer|borrow|lab",
+"slang"
+],
+[
+"laptop",
+"where can i borrow a lpatop",
+"laptop|computer|borrow|lab",
+"typo"
+],
+[
+"laptop",
+"Where can i borrow a laptop!",
+"laptop|computer|borrow|lab",
+"polite"
+],
+[
+"laptop",
+"my laptop wont turn on and i have a final",
+"laptop|computer|borrow|lab",
+"plain"
+],
+[
+"laptop",
+"hey my laptop wont turn on and i have a final",
+"laptop|computer|borrow|lab",
+"slang"
+],
+[
+"laptop",
+"my latop wont turn on and i have a final",
+"laptop|computer|borrow|lab",
+"typo"
+],
+[
+"laptop",
+"My laptop wont turn on and i have a final?",
+"laptop|computer|borrow|lab",
+"polite"
+],
+[
+"laptop",
+"need a computer to use for class",
+"laptop|computer|borrow|lab",
+"plain"
+],
+[
+"laptop",
+"ok so need a computer to use for class",
+"laptop|computer|borrow|lab",
+"slang"
+],
+[
+"laptop",
+"need a cmputer to use for class",
+"laptop|computer|borrow|lab",
+"typo"
+],
+[
+"laptop",
+"Need a computer to use for class!",
+"laptop|computer|borrow|lab",
+"polite"
+],
+[
+"laptop",
+"i dont own a laptop",
+"laptop|computer|borrow|lab",
+"plain"
+],
+[
+"laptop",
+"hey i dont own a laptop",
+"laptop|computer|borrow|lab",
+"slang"
+],
+[
+"laptop",
+"i dont own a lapotp",
+"laptop|computer|borrow|lab",
+"typo"
+],
+[
+"laptop",
+"I dont own a laptop... any ideas?",
+"laptop|computer|borrow|lab",
+"polite"
+],
+[
+"laptop",
+"screen on my laptop cracked",
+"laptop|computer|borrow|lab",
+"plain"
+],
+[
+"laptop",
+"hey screen on my laptop cracked",
+"laptop|computer|borrow|lab",
+"slang"
+],
+[
+"laptop",
+"sceen on my laptop cracked",
+"laptop|computer|borrow|lab",
+"typo"
+],
+[
+"laptop",
+"Screen on my laptop cracked... any ideas?",
+"laptop|computer|borrow|lab",
+"polite"
+],
+[
+"wifi",
+"wifi is trash in my dorm",
+"wi-?fi|online|internet|resnet",
+"plain"
+],
+[
+"wifi",
+"bro wifi is trash in my dorm",
+"wi-?fi|online|internet|resnet",
+"slang"
+],
+[
+"wifi",
+"Wifi is trash in my dorm?",
+"wi-?fi|online|internet|resnet",
+"polite"
+],
+[
+"wifi",
+"cant connect to eduroam",
+"wi-?fi|online|internet|resnet",
+"plain"
+],
+[
+"wifi",
+"um cant connect to eduroam",
+"wi-?fi|online|internet|resnet",
+"slang"
+],
+[
+"wifi",
+"cant connect to edruoam",
+"wi-?fi|online|internet|resnet",
+"typo"
+],
+[
+"wifi",
+"Cant connect to eduroam.",
+"wi-?fi|online|internet|resnet",
+"polite"
+],
+[
+"wifi",
+"internet not working",
+"wi-?fi|online|internet|resnet",
+"plain"
+],
+[
+"wifi",
+"um internet not working",
+"wi-?fi|online|internet|resnet",
+"slang"
+],
+[
+"wifi",
+"interet not working",
+"wi-?fi|online|internet|resnet",
+"typo"
+],
+[
+"wifi",
+"Internet not working please",
+"wi-?fi|online|internet|resnet",
+"polite"
+],
+[
+"wifi",
+"how do i get wifi on my phone",
+"wi-?fi|online|internet|resnet",
+"plain"
+],
+[
+"wifi",
+"ok so how do i get wifi on my phone",
+"wi-?fi|online|internet|resnet",
+"slang"
+],
+[
+"wifi",
+"How do i get wifi on my phone please",
+"wi-?fi|online|internet|resnet",
+"polite"
+],
+[
+"wifi",
+"connect my ps5 to the dorm wifi",
+"wi-?fi|online|internet|resnet",
+"plain"
+],
+[
+"wifi",
+"ok so connect my ps5 to the dorm wifi",
+"wi-?fi|online|internet|resnet",
+"slang"
+],
+[
+"wifi",
+"connct my ps5 to the dorm wifi",
+"wi-?fi|online|internet|resnet",
+"typo"
+],
+[
+"wifi",
+"Connect my ps5 to the dorm wifi please",
+"wi-?fi|online|internet|resnet",
+"polite"
+],
+[
+"wifi",
+"the internet keeps dropping",
+"wi-?fi|online|internet|resnet",
+"plain"
+],
+[
+"wifi",
+"um the internet keeps dropping",
+"wi-?fi|online|internet|resnet",
+"slang"
+],
+[
+"wifi",
+"the internet keeps droopping",
+"wi-?fi|online|internet|resnet",
+"typo"
+],
+[
+"wifi",
+"The internet keeps dropping?",
+"wi-?fi|online|internet|resnet",
+"polite"
+],
+[
+"study",
+"quiet place to study",
+"study|room|quiet|library|spot",
+"plain"
+],
+[
+"study",
+"ok so quiet place to study",
+"study|room|quiet|library|spot",
+"slang"
+],
+[
+"study",
+"Quiet place to study!",
+"study|room|quiet|library|spot",
+"polite"
+],
+[
+"study",
+"where can i study late",
+"study|room|quiet|library|spot",
+"plain"
+],
+[
+"study",
+"ok so where can i study late",
+"study|room|quiet|library|spot",
+"slang"
+],
+[
+"study",
+"Where can i study late.",
+"study|room|quiet|library|spot",
+"polite"
+],
+[
+"study",
+"need a whiteboard for my group",
+"study|room|quiet|library|spot",
+"plain"
+],
+[
+"study",
+"yo need a whiteboard for my group",
+"study|room|quiet|library|spot",
+"slang"
+],
+[
+"study",
+"need a whitebboard for my group",
+"study|room|quiet|library|spot",
+"typo"
+],
+[
+"study",
+"Need a whiteboard for my group please",
+"study|room|quiet|library|spot",
+"polite"
+],
+[
+"study",
+"book a study room",
+"study|room|quiet|library|spot",
+"plain"
+],
+[
+"study",
+"ok so book a study room",
+"study|room|quiet|library|spot",
+"slang"
+],
+[
+"study",
+"Book a study room?",
+"study|room|quiet|library|spot",
+"polite"
+],
+[
+"study",
+"somewhere to focus thats not the library",
+"study|room|quiet|library|spot",
+"plain"
+],
+[
+"study",
+"um somewhere to focus thats not the library",
+"study|room|quiet|library|spot",
+"slang"
+],
+[
+"study",
+"somewhere to focus thats not the libraary",
+"study|room|quiet|library|spot",
+"typo"
+],
+[
+"study",
+"Somewhere to focus thats not the library!",
+"study|room|quiet|library|spot",
+"polite"
+],
+[
+"study",
+"place to work on a group project",
+"study|room|quiet|library|spot",
+"plain"
+],
+[
+"study",
+"ok so place to work on a group project",
+"study|room|quiet|library|spot",
+"slang"
+],
+[
+"study",
+"place to work on a group projcet",
+"study|room|quiet|library|spot",
+"typo"
+],
+[
+"study",
+"Place to work on a group project... any ideas?",
+"study|room|quiet|library|spot",
+"polite"
+],
+[
+"study",
+"study spots with outlets",
+"study|room|quiet|library|spot",
+"plain"
+],
+[
+"study",
+"bro study spots with outlets",
+"study|room|quiet|library|spot",
+"slang"
+],
+[
+"study",
+"study spots with outtlets",
+"study|room|quiet|library|spot",
+"typo"
+],
+[
+"study",
+"Study spots with outlets!",
+"study|room|quiet|library|spot",
+"polite"
+],
+[
+"study",
+"where do people study",
+"study|room|quiet|library|spot",
+"plain"
+],
+[
+"study",
+"ok so where do people study",
+"study|room|quiet|library|spot",
+"slang"
+],
+[
+"study",
+"where do peoople study",
+"study|room|quiet|library|spot",
+"typo"
+],
+[
+"study",
+"Where do people study... any ideas?",
+"study|room|quiet|library|spot",
+"polite"
+],
+[
+"cooked",
+"im cooked for finals",
+"final|fail|study|tutor|class|exam|lss|behind",
+"plain"
+],
+[
+"cooked",
+"ok so im cooked for finals",
+"final|fail|study|tutor|class|exam|lss|behind",
+"slang"
+],
+[
+"cooked",
+"im coked for finals",
+"final|fail|study|tutor|class|exam|lss|behind",
+"typo"
+],
+[
+"cooked",
+"Im cooked for finals.",
+"final|fail|study|tutor|class|exam|lss|behind",
+"polite"
+],
+[
+"cooked",
+"im so cooked",
+"final|fail|study|tutor|class|exam|lss|behind",
+"plain"
+],
+[
+"cooked",
+"bro im so cooked",
+"final|fail|study|tutor|class|exam|lss|behind",
+"slang"
+],
+[
+"cooked",
+"im so cooed",
+"final|fail|study|tutor|class|exam|lss|behind",
+"typo"
+],
+[
+"cooked",
+"Im so cooked please",
+"final|fail|study|tutor|class|exam|lss|behind",
+"polite"
+],
+[
+"cooked",
+"i havent studied and my exam is tomorrow",
+"final|fail|study|tutor|class|exam|lss|behind",
+"plain"
+],
+[
+"cooked",
+"pls i havent studied and my exam is tomorrow",
+"final|fail|study|tutor|class|exam|lss|behind",
+"slang"
+],
+[
+"cooked",
+"i havent stuided and my exam is tomorrow",
+"final|fail|study|tutor|class|exam|lss|behind",
+"typo"
+],
+[
+"cooked",
+"I havent studied and my exam is tomorrow!",
+"final|fail|study|tutor|class|exam|lss|behind",
+"polite"
+],
+[
+"cooked",
+"finals are gonna destroy me",
+"final|fail|study|tutor|class|exam|lss|behind",
+"plain"
+],
+[
+"cooked",
+"hey finals are gonna destroy me",
+"final|fail|study|tutor|class|exam|lss|behind",
+"slang"
+],
+[
+"cooked",
+"finals are gonna destoy me",
+"final|fail|study|tutor|class|exam|lss|behind",
+"typo"
+],
+[
+"cooked",
+"Finals are gonna destroy me!",
+"final|fail|study|tutor|class|exam|lss|behind",
+"polite"
+],
+[
+"cooked",
+"how do i pass my final",
+"final|fail|study|tutor|class|exam|lss|behind",
+"plain"
+],
+[
+"cooked",
+"pls how do i pass my final",
+"final|fail|study|tutor|class|exam|lss|behind",
+"slang"
+],
+[
+"cooked",
+"How do i pass my final.",
+"final|fail|study|tutor|class|exam|lss|behind",
+"polite"
+],
+[
+"cooked",
+"i have three finals in two days",
+"final|fail|study|tutor|class|exam|lss|behind",
+"plain"
+],
+[
+"cooked",
+"um i have three finals in two days",
+"final|fail|study|tutor|class|exam|lss|behind",
+"slang"
+],
+[
+"cooked",
+"i have three finlas in two days",
+"final|fail|study|tutor|class|exam|lss|behind",
+"typo"
+],
+[
+"cooked",
+"I have three finals in two days!",
+"final|fail|study|tutor|class|exam|lss|behind",
+"polite"
+],
+[
+"cooked",
+"bombed my midterm",
+"final|fail|study|tutor|class|exam|lss|behind",
+"plain"
+],
+[
+"cooked",
+"hey bombed my midterm",
+"final|fail|study|tutor|class|exam|lss|behind",
+"slang"
+],
+[
+"cooked",
+"bombed my miterm",
+"final|fail|study|tutor|class|exam|lss|behind",
+"typo"
+],
+[
+"cooked",
+"Bombed my midterm please",
+"final|fail|study|tutor|class|exam|lss|behind",
+"polite"
+],
+[
+"cooked",
+"im gonna fail this exam",
+"final|fail|study|tutor|class|exam|lss|behind",
+"plain"
+],
+[
+"cooked",
+"help im gonna fail this exam",
+"final|fail|study|tutor|class|exam|lss|behind",
+"slang"
+],
+[
+"cooked",
+"Im gonna fail this exam?",
+"final|fail|study|tutor|class|exam|lss|behind",
+"polite"
+],
+[
+"failing",
+"im failing chem",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"plain"
+],
+[
+"failing",
+"pls im failing chem",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"slang"
+],
+[
+"failing",
+"im faliing chem",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"typo"
+],
+[
+"failing",
+"Im failing chem please",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"polite"
+],
+[
+"failing",
+"i think im gonna fail math 19a",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"plain"
+],
+[
+"failing",
+"hey i think im gonna fail math 19a",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"slang"
+],
+[
+"failing",
+"I think im gonna fail math 19a... any ideas?",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"polite"
+],
+[
+"failing",
+"got a 40 on my test",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"plain"
+],
+[
+"failing",
+"um got a 40 on my test",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"slang"
+],
+[
+"failing",
+"Got a 40 on my test please",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"polite"
+],
+[
+"failing",
+"should i drop this class",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"plain"
+],
+[
+"failing",
+"pls should i drop this class",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"slang"
+],
+[
+"failing",
+"shouuld i drop this class",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"typo"
+],
+[
+"failing",
+"Should i drop this class please",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"polite"
+],
+[
+"failing",
+"my grade is an f right now",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"plain"
+],
+[
+"failing",
+"pls my grade is an f right now",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"slang"
+],
+[
+"failing",
+"My grade is an f right now please",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"polite"
+],
+[
+"failing",
+"can i change my class to pass no pass",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"plain"
+],
+[
+"failing",
+"bro can i change my class to pass no pass",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"slang"
+],
+[
+"failing",
+"can i chnage my class to pass no pass",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"typo"
+],
+[
+"failing",
+"Can i change my class to pass no pass!",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"polite"
+],
+[
+"failing",
+"im so behind in my classes",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"plain"
+],
+[
+"failing",
+"um im so behind in my classes",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"slang"
+],
+[
+"failing",
+"im so behind in my classses",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"typo"
+],
+[
+"failing",
+"Im so behind in my classes!",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"polite"
+],
+[
+"failing",
+"is it too late to drop",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"plain"
+],
+[
+"failing",
+"yo is it too late to drop",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"slang"
+],
+[
+"failing",
+"Is it too late to drop.",
+"fail|class|tutor|drop|p/?np|grade|behind",
+"polite"
+],
+[
+"tutor",
+"free tutoring",
+"tutor|lss|writing|help with|class",
+"plain"
+],
+[
+"tutor",
+"ok so free tutoring",
+"tutor|lss|writing|help with|class",
+"slang"
+],
+[
+"tutor",
+"free tuttoring",
+"tutor|lss|writing|help with|class",
+"typo"
+],
+[
+"tutor",
+"Free tutoring?",
+"tutor|lss|writing|help with|class",
+"polite"
+],
+[
+"tutor",
+"i need help with calculus",
+"tutor|lss|writing|help with|class",
+"plain"
+],
+[
+"tutor",
+"hey i need help with calculus",
+"tutor|lss|writing|help with|class",
+"slang"
+],
+[
+"tutor",
+"i need help with calulus",
+"tutor|lss|writing|help with|class",
+"typo"
+],
+[
+"tutor",
+"I need help with calculus.",
+"tutor|lss|writing|help with|class",
+"polite"
+],
+[
+"tutor",
+"is there someone who can read my essay",
+"tutor|lss|writing|help with|class",
+"plain"
+],
+[
+"tutor",
+"ok so is there someone who can read my essay",
+"tutor|lss|writing|help with|class",
+"slang"
+],
+[
+"tutor",
+"is there somene who can read my essay",
+"tutor|lss|writing|help with|class",
+"typo"
+],
+[
+"tutor",
+"Is there someone who can read my essay.",
+"tutor|lss|writing|help with|class",
+"polite"
+],
+[
+"tutor",
+"writing help",
+"tutor|lss|writing|help with|class",
+"plain"
+],
+[
+"tutor",
+"bro writing help",
+"tutor|lss|writing|help with|class",
+"slang"
+],
+[
+"tutor",
+"wriing help",
+"tutor|lss|writing|help with|class",
+"typo"
+],
+[
+"tutor",
+"Writing help... any ideas?",
+"tutor|lss|writing|help with|class",
+"polite"
+],
+[
+"tutor",
+"who can help me with physics",
+"tutor|lss|writing|help with|class",
+"plain"
+],
+[
+"tutor",
+"pls who can help me with physics",
+"tutor|lss|writing|help with|class",
+"slang"
+],
+[
+"tutor",
+"who can help me with physsics",
+"tutor|lss|writing|help with|class",
+"typo"
+],
+[
+"tutor",
+"Who can help me with physics?",
+"tutor|lss|writing|help with|class",
+"polite"
+],
+[
+"tutor",
+"tutoring for cse 30",
+"tutor|lss|writing|help with|class",
+"plain"
+],
+[
+"tutor",
+"bro tutoring for cse 30",
+"tutor|lss|writing|help with|class",
+"slang"
+],
+[
+"tutor",
+"tutring for cse 30",
+"tutor|lss|writing|help with|class",
+"typo"
+],
+[
+"tutor",
+"Tutoring for cse 30.",
+"tutor|lss|writing|help with|class",
+"polite"
+],
+[
+"tutor",
+"chem tutor",
+"tutor|lss|writing|help with|class",
+"plain"
+],
+[
+"tutor",
+"yo chem tutor",
+"tutor|lss|writing|help with|class",
+"slang"
+],
+[
+"tutor",
+"Chem tutor!",
+"tutor|lss|writing|help with|class",
+"polite"
+],
+[
+"tutor",
+"help with homework",
+"tutor|lss|writing|help with|class",
+"plain"
+],
+[
+"tutor",
+"bro help with homework",
+"tutor|lss|writing|help with|class",
+"slang"
+],
+[
+"tutor",
+"help with homeework",
+"tutor|lss|writing|help with|class",
+"typo"
+],
+[
+"tutor",
+"Help with homework!",
+"tutor|lss|writing|help with|class",
+"polite"
+],
+[
+"ext",
+"how do i ask for an extension",
+"extension|late|professor|say",
+"plain"
+],
+[
+"ext",
+"help how do i ask for an extension",
+"extension|late|professor|say",
+"slang"
+],
+[
+"ext",
+"how do i ask for an extnesion",
+"extension|late|professor|say",
+"typo"
+],
+[
+"ext",
+"How do i ask for an extension please",
+"extension|late|professor|say",
+"polite"
+],
+[
+"ext",
+"i need more time on my essay",
+"extension|late|professor|say",
+"plain"
+],
+[
+"ext",
+"pls i need more time on my essay",
+"extension|late|professor|say",
+"slang"
+],
+[
+"ext",
+"I need more time on my essay... any ideas?",
+"extension|late|professor|say",
+"polite"
+],
+[
+"ext",
+"i missed the deadline for my paper",
+"extension|late|professor|say",
+"plain"
+],
+[
+"ext",
+"pls i missed the deadline for my paper",
+"extension|late|professor|say",
+"slang"
+],
+[
+"ext",
+"i missed the daedline for my paper",
+"extension|late|professor|say",
+"typo"
+],
+[
+"ext",
+"I missed the deadline for my paper... any ideas?",
+"extension|late|professor|say",
+"polite"
+],
+[
+"ext",
+"can i turn it in late",
+"extension|late|professor|say",
+"plain"
+],
+[
+"ext",
+"pls can i turn it in late",
+"extension|late|professor|say",
+"slang"
+],
+[
+"ext",
+"Can i turn it in late.",
+"extension|late|professor|say",
+"polite"
+],
+[
+"ext",
+"what do i say to my prof if im late on an assignment",
+"extension|late|professor|say",
+"plain"
+],
+[
+"ext",
+"ok so what do i say to my prof if im late on an assignment",
+"extension|late|professor|say",
+"slang"
+],
+[
+"ext",
+"what do i say to my prof if im late on an assignent",
+"extension|late|professor|say",
+"typo"
+],
+[
+"ext",
+"What do i say to my prof if im late on an assignment please",
+"extension|late|professor|say",
+"polite"
+],
+[
+"ext",
+"ask professor for more time",
+"extension|late|professor|say",
+"plain"
+],
+[
+"ext",
+"hey ask professor for more time",
+"extension|late|professor|say",
+"slang"
+],
+[
+"ext",
+"ask prrofessor for more time",
+"extension|late|professor|say",
+"typo"
+],
+[
+"ext",
+"Ask professor for more time?",
+"extension|late|professor|say",
+"polite"
+],
+[
+"aid",
+"my financial aid got taken away",
+"aid|fafsa|money|appeal|financial",
+"plain"
+],
+[
+"aid",
+"yo my financial aid got taken away",
+"aid|fafsa|money|appeal|financial",
+"slang"
+],
+[
+"aid",
+"my financiial aid got taken away",
+"aid|fafsa|money|appeal|financial",
+"typo"
+],
+[
+"aid",
+"My financial aid got taken away... any ideas?",
+"aid|fafsa|money|appeal|financial",
+"polite"
+],
+[
+"aid",
+"why is my aid so low",
+"aid|fafsa|money|appeal|financial",
+"plain"
+],
+[
+"aid",
+"bro why is my aid so low",
+"aid|fafsa|money|appeal|financial",
+"slang"
+],
+[
+"aid",
+"Why is my aid so low please",
+"aid|fafsa|money|appeal|financial",
+"polite"
+],
+[
+"aid",
+"how do i appeal my financial aid",
+"aid|fafsa|money|appeal|financial",
+"plain"
+],
+[
+"aid",
+"um how do i appeal my financial aid",
+"aid|fafsa|money|appeal|financial",
+"slang"
+],
+[
+"aid",
+"how do i apppeal my financial aid",
+"aid|fafsa|money|appeal|financial",
+"typo"
+],
+[
+"aid",
+"How do i appeal my financial aid!",
+"aid|fafsa|money|appeal|financial",
+"polite"
+],
+[
+"aid",
+"fafsa help",
+"aid|fafsa|money|appeal|financial",
+"plain"
+],
+[
+"aid",
+"bro fafsa help",
+"aid|fafsa|money|appeal|financial",
+"slang"
+],
+[
+"aid",
+"Fafsa help?",
+"aid|fafsa|money|appeal|financial",
+"polite"
+],
+[
+"aid",
+"my aid hasnt come in",
+"aid|fafsa|money|appeal|financial",
+"plain"
+],
+[
+"aid",
+"hey my aid hasnt come in",
+"aid|fafsa|money|appeal|financial",
+"slang"
+],
+[
+"aid",
+"My aid hasnt come in?",
+"aid|fafsa|money|appeal|financial",
+"polite"
+],
+[
+"aid",
+"parents lost their job can i get more aid",
+"aid|fafsa|money|appeal|financial",
+"plain"
+],
+[
+"aid",
+"um parents lost their job can i get more aid",
+"aid|fafsa|money|appeal|financial",
+"slang"
+],
+[
+"aid",
+"praents lost their job can i get more aid",
+"aid|fafsa|money|appeal|financial",
+"typo"
+],
+[
+"aid",
+"Parents lost their job can i get more aid... any ideas?",
+"aid|fafsa|money|appeal|financial",
+"polite"
+],
+[
+"aid",
+"financial aid office number",
+"aid|fafsa|money|appeal|financial",
+"plain"
+],
+[
+"aid",
+"yo financial aid office number",
+"aid|fafsa|money|appeal|financial",
+"slang"
+],
+[
+"aid",
+"fiinancial aid office number",
+"aid|fafsa|money|appeal|financial",
+"typo"
+],
+[
+"aid",
+"Financial aid office number please",
+"aid|fafsa|money|appeal|financial",
+"polite"
+],
+[
+"aid",
+"where do i ask about my grant",
+"aid|fafsa|money|appeal|financial",
+"plain"
+],
+[
+"aid",
+"bro where do i ask about my grant",
+"aid|fafsa|money|appeal|financial",
+"slang"
+],
+[
+"aid",
+"Where do i ask about my grant please",
+"aid|fafsa|money|appeal|financial",
+"polite"
+],
+[
+"scholar",
+"how do i get scholarships",
+"scholarship|money finder|fund",
+"plain"
+],
+[
+"scholar",
+"hey how do i get scholarships",
+"scholarship|money finder|fund",
+"slang"
+],
+[
+"scholar",
+"how do i get schoolarships",
+"scholarship|money finder|fund",
+"typo"
+],
+[
+"scholar",
+"How do i get scholarships... any ideas?",
+"scholarship|money finder|fund",
+"polite"
+],
+[
+"scholar",
+"easy scholarships",
+"scholarship|money finder|fund",
+"plain"
+],
+[
+"scholar",
+"ok so easy scholarships",
+"scholarship|money finder|fund",
+"slang"
+],
+[
+"scholar",
+"easy schollarships",
+"scholarship|money finder|fund",
+"typo"
+],
+[
+"scholar",
+"Easy scholarships please",
+"scholarship|money finder|fund",
+"polite"
+],
+[
+"scholar",
+"scholarships for first gen students",
+"scholarship|money finder|fund",
+"plain"
+],
+[
+"scholar",
+"bro scholarships for first gen students",
+"scholarship|money finder|fund",
+"slang"
+],
+[
+"scholar",
+"scholarships for first gen studnts",
+"scholarship|money finder|fund",
+"typo"
+],
+[
+"scholar",
+"Scholarships for first gen students?",
+"scholarship|money finder|fund",
+"polite"
+],
+[
+"scholar",
+"money for college",
+"scholarship|money finder|fund",
+"plain"
+],
+[
+"scholar",
+"bro money for college",
+"scholarship|money finder|fund",
+"slang"
+],
+[
+"scholar",
+"money for colleege",
+"scholarship|money finder|fund",
+"typo"
+],
+[
+"scholar",
+"Money for college!",
+"scholarship|money finder|fund",
+"polite"
+],
+[
+"scholar",
+"free money",
+"scholarship|money finder|fund",
+"plain"
+],
+[
+"scholar",
+"um free money",
+"scholarship|money finder|fund",
+"slang"
+],
+[
+"scholar",
+"Free money?",
+"scholarship|money finder|fund",
+"polite"
+],
+[
+"scholar",
+"scholarships i can apply to now",
+"scholarship|money finder|fund",
+"plain"
+],
+[
+"scholar",
+"um scholarships i can apply to now",
+"scholarship|money finder|fund",
+"slang"
+],
+[
+"scholar",
+"scholarshps i can apply to now",
+"scholarship|money finder|fund",
+"typo"
+],
+[
+"scholar",
+"Scholarships i can apply to now.",
+"scholarship|money finder|fund",
+"polite"
+],
+[
+"job",
+"i need a job asap",
+"job|work|hire|handshake",
+"plain"
+],
+[
+"job",
+"um i need a job asap",
+"job|work|hire|handshake",
+"slang"
+],
+[
+"job",
+"I need a job asap please",
+"job|work|hire|handshake",
+"polite"
+],
+[
+"job",
+"on campus jobs",
+"job|work|hire|handshake",
+"plain"
+],
+[
+"job",
+"hey on campus jobs",
+"job|work|hire|handshake",
+"slang"
+],
+[
+"job",
+"on cammpus jobs",
+"job|work|hire|handshake",
+"typo"
+],
+[
+"job",
+"On campus jobs?",
+"job|work|hire|handshake",
+"polite"
+],
+[
+"job",
+"whos hiring right now",
+"job|work|hire|handshake",
+"plain"
+],
+[
+"job",
+"help whos hiring right now",
+"job|work|hire|handshake",
+"slang"
+],
+[
+"job",
+"whos hiiring right now",
+"job|work|hire|handshake",
+"typo"
+],
+[
+"job",
+"Whos hiring right now?",
+"job|work|hire|handshake",
+"polite"
+],
+[
+"job",
+"how do i get work study",
+"job|work|hire|handshake",
+"plain"
+],
+[
+"job",
+"pls how do i get work study",
+"job|work|hire|handshake",
+"slang"
+],
+[
+"job",
+"How do i get work study please",
+"job|work|hire|handshake",
+"polite"
+],
+[
+"job",
+"jobs with no experience",
+"job|work|hire|handshake",
+"plain"
+],
+[
+"job",
+"help jobs with no experience",
+"job|work|hire|handshake",
+"slang"
+],
+[
+"job",
+"jobs with no exerience",
+"job|work|hire|handshake",
+"typo"
+],
+[
+"job",
+"Jobs with no experience.",
+"job|work|hire|handshake",
+"polite"
+],
+[
+"job",
+"looking for part time work",
+"job|work|hire|handshake",
+"plain"
+],
+[
+"job",
+"yo looking for part time work",
+"job|work|hire|handshake",
+"slang"
+],
+[
+"job",
+"looikng for part time work",
+"job|work|hire|handshake",
+"typo"
+],
+[
+"job",
+"Looking for part time work.",
+"job|work|hire|handshake",
+"polite"
+],
+[
+"job",
+"easy campus jobs",
+"job|work|hire|handshake",
+"plain"
+],
+[
+"job",
+"hey easy campus jobs",
+"job|work|hire|handshake",
+"slang"
+],
+[
+"job",
+"easy camups jobs",
+"job|work|hire|handshake",
+"typo"
+],
+[
+"job",
+"Easy campus jobs please",
+"job|work|hire|handshake",
+"polite"
+],
+[
+"job",
+"i need to start making money",
+"job|work|hire|handshake",
+"plain"
+],
+[
+"job",
+"hey i need to start making money",
+"job|work|hire|handshake",
+"slang"
+],
+[
+"job",
+"i need to start maaking money",
+"job|work|hire|handshake",
+"typo"
+],
+[
+"job",
+"I need to start making money?",
+"job|work|hire|handshake",
+"polite"
+],
+[
+"intern",
+"how do i find an internship",
+"intern|career|experience|resume",
+"plain"
+],
+[
+"intern",
+"hey how do i find an internship",
+"intern|career|experience|resume",
+"slang"
+],
+[
+"intern",
+"how do i find an internsihp",
+"intern|career|experience|resume",
+"typo"
+],
+[
+"intern",
+"How do i find an internship please",
+"intern|career|experience|resume",
+"polite"
+],
+[
+"intern",
+"paid internships",
+"intern|career|experience|resume",
+"plain"
+],
+[
+"intern",
+"yo paid internships",
+"intern|career|experience|resume",
+"slang"
+],
+[
+"intern",
+"paid internsships",
+"intern|career|experience|resume",
+"typo"
+],
+[
+"intern",
+"Paid internships.",
+"intern|career|experience|resume",
+"polite"
+],
+[
+"intern",
+"no internship yet and im a junior",
+"intern|career|experience|resume",
+"plain"
+],
+[
+"intern",
+"pls no internship yet and im a junior",
+"intern|career|experience|resume",
+"slang"
+],
+[
+"intern",
+"no internship yet and im a junor",
+"intern|career|experience|resume",
+"typo"
+],
+[
+"intern",
+"No internship yet and im a junior please",
+"intern|career|experience|resume",
+"polite"
+],
+[
+"intern",
+"internships for freshmen",
+"intern|career|experience|resume",
+"plain"
+],
+[
+"intern",
+"yo internships for freshmen",
+"intern|career|experience|resume",
+"slang"
+],
+[
+"intern",
+"internships for fresshmen",
+"intern|career|experience|resume",
+"typo"
+],
+[
+"intern",
+"Internships for freshmen... any ideas?",
+"intern|career|experience|resume",
+"polite"
+],
+[
+"intern",
+"summer internship",
+"intern|career|experience|resume",
+"plain"
+],
+[
+"intern",
+"hey summer internship",
+"intern|career|experience|resume",
+"slang"
+],
+[
+"intern",
+"summmer internship",
+"intern|career|experience|resume",
+"typo"
+],
+[
+"intern",
+"Summer internship!",
+"intern|career|experience|resume",
+"polite"
+],
+[
+"intern",
+"how do i get experience for my resume",
+"intern|career|experience|resume",
+"plain"
+],
+[
+"intern",
+"ok so how do i get experience for my resume",
+"intern|career|experience|resume",
+"slang"
+],
+[
+"intern",
+"how do i get experience for my resmue",
+"intern|career|experience|resume",
+"typo"
+],
+[
+"intern",
+"How do i get experience for my resume please",
+"intern|career|experience|resume",
+"polite"
+],
+[
+"resume",
+"can someone look at my resume",
+"resume|career|interview|cover",
+"plain"
+],
+[
+"resume",
+"yo can someone look at my resume",
+"resume|career|interview|cover",
+"slang"
+],
+[
+"resume",
+"can someeone look at my resume",
+"resume|career|interview|cover",
+"typo"
+],
+[
+"resume",
+"Can someone look at my resume... any ideas?",
+"resume|career|interview|cover",
+"polite"
+],
+[
+"resume",
+"resume help",
+"resume|career|interview|cover",
+"plain"
+],
+[
+"resume",
+"hey resume help",
+"resume|career|interview|cover",
+"slang"
+],
+[
+"resume",
+"rsume help",
+"resume|career|interview|cover",
+"typo"
+],
+[
+"resume",
+"Resume help.",
+"resume|career|interview|cover",
+"polite"
+],
+[
+"resume",
+"mock interview",
+"resume|career|interview|cover",
+"plain"
+],
+[
+"resume",
+"ok so mock interview",
+"resume|career|interview|cover",
+"slang"
+],
+[
+"resume",
+"mock intrview",
+"resume|career|interview|cover",
+"typo"
+],
+[
+"resume",
+"Mock interview please",
+"resume|career|interview|cover",
+"polite"
+],
+[
+"resume",
+"i have an interview tomorrow",
+"resume|career|interview|cover",
+"plain"
+],
+[
+"resume",
+"um i have an interview tomorrow",
+"resume|career|interview|cover",
+"slang"
+],
+[
+"resume",
+"i have an innterview tomorrow",
+"resume|career|interview|cover",
+"typo"
+],
+[
+"resume",
+"I have an interview tomorrow please",
+"resume|career|interview|cover",
+"polite"
+],
+[
+"resume",
+"what do i wear to an interview",
+"resume|career|interview|cover",
+"plain"
+],
+[
+"resume",
+"pls what do i wear to an interview",
+"resume|career|interview|cover",
+"slang"
+],
+[
+"resume",
+"what do i wear to an interrview",
+"resume|career|interview|cover",
+"typo"
+],
+[
+"resume",
+"What do i wear to an interview please",
+"resume|career|interview|cover",
+"polite"
+],
+[
+"resume",
+"need a suit for career fair",
+"resume|career|interview|cover",
+"plain"
+],
+[
+"resume",
+"yo need a suit for career fair",
+"resume|career|interview|cover",
+"slang"
+],
+[
+"resume",
+"need a suit for creer fair",
+"resume|career|interview|cover",
+"typo"
+],
+[
+"resume",
+"Need a suit for career fair?",
+"resume|career|interview|cover",
+"polite"
+],
+[
+"resume",
+"free headshot",
+"resume|career|interview|cover",
+"plain"
+],
+[
+"resume",
+"yo free headshot",
+"resume|career|interview|cover",
+"slang"
+],
+[
+"resume",
+"free heashot",
+"resume|career|interview|cover",
+"typo"
+],
+[
+"resume",
+"Free headshot... any ideas?",
+"resume|career|interview|cover",
+"polite"
+],
+[
+"resume",
+"how do i write a cover letter",
+"resume|career|interview|cover",
+"plain"
+],
+[
+"resume",
+"ok so how do i write a cover letter",
+"resume|career|interview|cover",
+"slang"
+],
+[
+"resume",
+"how do i write a cover lettter",
+"resume|career|interview|cover",
+"typo"
+],
+[
+"resume",
+"How do i write a cover letter?",
+"resume|career|interview|cover",
+"polite"
+],
+[
+"pay",
+"i didnt get my paycheck",
+"pay",
+"plain"
+],
+[
+"pay",
+"yo i didnt get my paycheck",
+"pay",
+"slang"
+],
+[
+"pay",
+"i didnt get my payceck",
+"pay",
+"typo"
+],
+[
+"pay",
+"I didnt get my paycheck?",
+"pay",
+"polite"
+],
+[
+"pay",
+"my check was wrong",
+"pay",
+"plain"
+],
+[
+"pay",
+"hey my check was wrong",
+"pay",
+"slang"
+],
+[
+"pay",
+"My check was wrong please",
+"pay",
+"polite"
+],
+[
+"pay",
+"how do i set up direct deposit",
+"pay",
+"plain"
+],
+[
+"pay",
+"um how do i set up direct deposit",
+"pay",
+"slang"
+],
+[
+"pay",
+"how do i set up direct depsoit",
+"pay",
+"typo"
+],
+[
+"pay",
+"How do i set up direct deposit!",
+"pay",
+"polite"
+],
+[
+"pay",
+"cruzpay not working",
+"pay",
+"plain"
+],
+[
+"pay",
+"ok so cruzpay not working",
+"pay",
+"slang"
+],
+[
+"pay",
+"cuzpay not working",
+"pay",
+"typo"
+],
+[
+"pay",
+"Cruzpay not working!",
+"pay",
+"polite"
+],
+[
+"pay",
+"when do i get paid for my campus job",
+"pay",
+"plain"
+],
+[
+"pay",
+"ok so when do i get paid for my campus job",
+"pay",
+"slang"
+],
+[
+"pay",
+"when do i get paid for my camups job",
+"pay",
+"typo"
+],
+[
+"pay",
+"When do i get paid for my campus job please",
+"pay",
+"polite"
+],
+[
+"pay",
+"missing hours on my paycheck",
+"pay",
+"plain"
+],
+[
+"pay",
+"um missing hours on my paycheck",
+"pay",
+"slang"
+],
+[
+"pay",
+"misisng hours on my paycheck",
+"pay",
+"typo"
+],
+[
+"pay",
+"Missing hours on my paycheck!",
+"pay",
+"polite"
+],
+[
+"rent",
+"how do i find an apartment",
+"rent|hous|landlord|lease|apartment|tenant",
+"plain"
+],
+[
+"rent",
+"hey how do i find an apartment",
+"rent|hous|landlord|lease|apartment|tenant",
+"slang"
+],
+[
+"rent",
+"how do i find an apatrment",
+"rent|hous|landlord|lease|apartment|tenant",
+"typo"
+],
+[
+"rent",
+"How do i find an apartment.",
+"rent|hous|landlord|lease|apartment|tenant",
+"polite"
+],
+[
+"rent",
+"landlord wont fix my heater",
+"rent|hous|landlord|lease|apartment|tenant",
+"plain"
+],
+[
+"rent",
+"ok so landlord wont fix my heater",
+"rent|hous|landlord|lease|apartment|tenant",
+"slang"
+],
+[
+"rent",
+"landlord wont fix my heaetr",
+"rent|hous|landlord|lease|apartment|tenant",
+"typo"
+],
+[
+"rent",
+"Landlord wont fix my heater?",
+"rent|hous|landlord|lease|apartment|tenant",
+"polite"
+],
+[
+"rent",
+"cant make rent this month",
+"rent|hous|landlord|lease|apartment|tenant",
+"plain"
+],
+[
+"rent",
+"yo cant make rent this month",
+"rent|hous|landlord|lease|apartment|tenant",
+"slang"
+],
+[
+"rent",
+"Cant make rent this month.",
+"rent|hous|landlord|lease|apartment|tenant",
+"polite"
+],
+[
+"rent",
+"off campus housing",
+"rent|hous|landlord|lease|apartment|tenant",
+"plain"
+],
+[
+"rent",
+"yo off campus housing",
+"rent|hous|landlord|lease|apartment|tenant",
+"slang"
+],
+[
+"rent",
+"off campus hoousing",
+"rent|hous|landlord|lease|apartment|tenant",
+"typo"
+],
+[
+"rent",
+"Off campus housing!",
+"rent|hous|landlord|lease|apartment|tenant",
+"polite"
+],
+[
+"rent",
+"looking for roommates",
+"rent|hous|landlord|lease|apartment|tenant",
+"plain"
+],
+[
+"rent",
+"bro looking for roommates",
+"rent|hous|landlord|lease|apartment|tenant",
+"slang"
+],
+[
+"rent",
+"looing for roommates",
+"rent|hous|landlord|lease|apartment|tenant",
+"typo"
+],
+[
+"rent",
+"Looking for roommates?",
+"rent|hous|landlord|lease|apartment|tenant",
+"polite"
+],
+[
+"rent",
+"landlord kept my deposit",
+"rent|hous|landlord|lease|apartment|tenant",
+"plain"
+],
+[
+"rent",
+"hey landlord kept my deposit",
+"rent|hous|landlord|lease|apartment|tenant",
+"slang"
+],
+[
+"rent",
+"ladlord kept my deposit",
+"rent|hous|landlord|lease|apartment|tenant",
+"typo"
+],
+[
+"rent",
+"Landlord kept my deposit... any ideas?",
+"rent|hous|landlord|lease|apartment|tenant",
+"polite"
+],
+[
+"rent",
+"what should i know before signing a lease",
+"rent|hous|landlord|lease|apartment|tenant",
+"plain"
+],
+[
+"rent",
+"help what should i know before signing a lease",
+"rent|hous|landlord|lease|apartment|tenant",
+"slang"
+],
+[
+"rent",
+"what should i know bfeore signing a lease",
+"rent|hous|landlord|lease|apartment|tenant",
+"typo"
+],
+[
+"rent",
+"What should i know before signing a lease?",
+"rent|hous|landlord|lease|apartment|tenant",
+"polite"
+],
+[
+"rent",
+"is this rental listing a scam",
+"rent|hous|landlord|lease|apartment|tenant",
+"plain"
+],
+[
+"rent",
+"pls is this rental listing a scam",
+"rent|hous|landlord|lease|apartment|tenant",
+"slang"
+],
+[
+"rent",
+"is this rental lissting a scam",
+"rent|hous|landlord|lease|apartment|tenant",
+"typo"
+],
+[
+"rent",
+"Is this rental listing a scam?",
+"rent|hous|landlord|lease|apartment|tenant",
+"polite"
+],
+[
+"homeless",
+"i have nowhere to sleep tonight",
+"sleep|hous|slug support|stay|shelter",
+"plain"
+],
+[
+"homeless",
+"bro i have nowhere to sleep tonight",
+"sleep|hous|slug support|stay|shelter",
+"slang"
+],
+[
+"homeless",
+"i have nwhere to sleep tonight",
+"sleep|hous|slug support|stay|shelter",
+"typo"
+],
+[
+"homeless",
+"I have nowhere to sleep tonight?",
+"sleep|hous|slug support|stay|shelter",
+"polite"
+],
+[
+"homeless",
+"im sleeping in my car",
+"sleep|hous|slug support|stay|shelter",
+"plain"
+],
+[
+"homeless",
+"help im sleeping in my car",
+"sleep|hous|slug support|stay|shelter",
+"slang"
+],
+[
+"homeless",
+"im sleeeping in my car",
+"sleep|hous|slug support|stay|shelter",
+"typo"
+],
+[
+"homeless",
+"Im sleeping in my car.",
+"sleep|hous|slug support|stay|shelter",
+"polite"
+],
+[
+"homeless",
+"got kicked out of my place",
+"sleep|hous|slug support|stay|shelter",
+"plain"
+],
+[
+"homeless",
+"ok so got kicked out of my place",
+"sleep|hous|slug support|stay|shelter",
+"slang"
+],
+[
+"homeless",
+"got kiicked out of my place",
+"sleep|hous|slug support|stay|shelter",
+"typo"
+],
+[
+"homeless",
+"Got kicked out of my place.",
+"sleep|hous|slug support|stay|shelter",
+"polite"
+],
+[
+"homeless",
+"i need somewhere to stay",
+"sleep|hous|slug support|stay|shelter",
+"plain"
+],
+[
+"homeless",
+"hey i need somewhere to stay",
+"sleep|hous|slug support|stay|shelter",
+"slang"
+],
+[
+"homeless",
+"i need somewhree to stay",
+"sleep|hous|slug support|stay|shelter",
+"typo"
+],
+[
+"homeless",
+"I need somewhere to stay... any ideas?",
+"sleep|hous|slug support|stay|shelter",
+"polite"
+],
+[
+"homeless",
+"im homeless",
+"sleep|hous|slug support|stay|shelter",
+"plain"
+],
+[
+"homeless",
+"bro im homeless",
+"sleep|hous|slug support|stay|shelter",
+"slang"
+],
+[
+"homeless",
+"im hoeless",
+"sleep|hous|slug support|stay|shelter",
+"typo"
+],
+[
+"homeless",
+"Im homeless... any ideas?",
+"sleep|hous|slug support|stay|shelter",
+"polite"
+],
+[
+"homeless",
+"where can i sleep tonight",
+"sleep|hous|slug support|stay|shelter",
+"plain"
+],
+[
+"homeless",
+"um where can i sleep tonight",
+"sleep|hous|slug support|stay|shelter",
+"slang"
+],
+[
+"homeless",
+"where can i sleep toonight",
+"sleep|hous|slug support|stay|shelter",
+"typo"
+],
+[
+"homeless",
+"Where can i sleep tonight!",
+"sleep|hous|slug support|stay|shelter",
+"polite"
+],
+[
+"roommate",
+"my roommate wont stop having people over",
+"roommate|housing|room",
+"plain"
+],
+[
+"roommate",
+"help my roommate wont stop having people over",
+"roommate|housing|room",
+"slang"
+],
+[
+"roommate",
+"my roommate wont stop having peeople over",
+"roommate|housing|room",
+"typo"
+],
+[
+"roommate",
+"My roommate wont stop having people over.",
+"roommate|housing|room",
+"polite"
+],
+[
+"roommate",
+"roommate eats my food",
+"roommate|housing|room",
+"plain"
+],
+[
+"roommate",
+"um roommate eats my food",
+"roommate|housing|room",
+"slang"
+],
+[
+"roommate",
+"roomate eats my food",
+"roommate|housing|room",
+"typo"
+],
+[
+"roommate",
+"Roommate eats my food?",
+"roommate|housing|room",
+"polite"
+],
+[
+"roommate",
+"i hate my roommate",
+"roommate|housing|room",
+"plain"
+],
+[
+"roommate",
+"yo i hate my roommate",
+"roommate|housing|room",
+"slang"
+],
+[
+"roommate",
+"i hate my romomate",
+"roommate|housing|room",
+"typo"
+],
+[
+"roommate",
+"I hate my roommate... any ideas?",
+"roommate|housing|room",
+"polite"
+],
+[
+"roommate",
+"how do i switch rooms",
+"roommate|housing|room",
+"plain"
+],
+[
+"roommate",
+"help how do i switch rooms",
+"roommate|housing|room",
+"slang"
+],
+[
+"roommate",
+"how do i swittch rooms",
+"roommate|housing|room",
+"typo"
+],
+[
+"roommate",
+"How do i switch rooms.",
+"roommate|housing|room",
+"polite"
+],
+[
+"roommate",
+"roommate is always loud at night",
+"roommate|housing|room",
+"plain"
+],
+[
+"roommate",
+"um roommate is always loud at night",
+"roommate|housing|room",
+"slang"
+],
+[
+"roommate",
+"roommte is always loud at night",
+"roommate|housing|room",
+"typo"
+],
+[
+"roommate",
+"Roommate is always loud at night?",
+"roommate|housing|room",
+"polite"
+],
+[
+"roommate",
+"my roomie never cleans",
+"roommate|housing|room",
+"plain"
+],
+[
+"roommate",
+"ok so my roomie never cleans",
+"roommate|housing|room",
+"slang"
+],
+[
+"roommate",
+"My roomie never cleans... any ideas?",
+"roommate|housing|room",
+"polite"
+],
+[
+"sick",
+"i feel sick",
+"doctor|health|sick|nurse|care|clinic",
+"plain"
+],
+[
+"sick",
+"help i feel sick",
+"doctor|health|sick|nurse|care|clinic",
+"slang"
+],
+[
+"sick",
+"I feel sick... any ideas?",
+"doctor|health|sick|nurse|care|clinic",
+"polite"
+],
+[
+"sick",
+"think i have the flu",
+"doctor|health|sick|nurse|care|clinic",
+"plain"
+],
+[
+"sick",
+"ok so think i have the flu",
+"doctor|health|sick|nurse|care|clinic",
+"slang"
+],
+[
+"sick",
+"Think i have the flu?",
+"doctor|health|sick|nurse|care|clinic",
+"polite"
+],
+[
+"sick",
+"need a doctor",
+"doctor|health|sick|nurse|care|clinic",
+"plain"
+],
+[
+"sick",
+"pls need a doctor",
+"doctor|health|sick|nurse|care|clinic",
+"slang"
+],
+[
+"sick",
+"need a dooctor",
+"doctor|health|sick|nurse|care|clinic",
+"typo"
+],
+[
+"sick",
+"Need a doctor please",
+"doctor|health|sick|nurse|care|clinic",
+"polite"
+],
+[
+"sick",
+"where do i go if im sick on the weekend",
+"doctor|health|sick|nurse|care|clinic",
+"plain"
+],
+[
+"sick",
+"um where do i go if im sick on the weekend",
+"doctor|health|sick|nurse|care|clinic",
+"slang"
+],
+[
+"sick",
+"where do i go if im sick on the wekeend",
+"doctor|health|sick|nurse|care|clinic",
+"typo"
+],
+[
+"sick",
+"Where do i go if im sick on the weekend.",
+"doctor|health|sick|nurse|care|clinic",
+"polite"
+],
+[
+"sick",
+"can i see a nurse for free",
+"doctor|health|sick|nurse|care|clinic",
+"plain"
+],
+[
+"sick",
+"um can i see a nurse for free",
+"doctor|health|sick|nurse|care|clinic",
+"slang"
+],
+[
+"sick",
+"Can i see a nurse for free!",
+"doctor|health|sick|nurse|care|clinic",
+"polite"
+],
+[
+"sick",
+"how do i make a doctors appointment",
+"doctor|health|sick|nurse|care|clinic",
+"plain"
+],
+[
+"sick",
+"help how do i make a doctors appointment",
+"doctor|health|sick|nurse|care|clinic",
+"slang"
+],
+[
+"sick",
+"how do i make a docotrs appointment",
+"doctor|health|sick|nurse|care|clinic",
+"typo"
+],
+[
+"sick",
+"How do i make a doctors appointment... any ideas?",
+"doctor|health|sick|nurse|care|clinic",
+"polite"
+],
+[
+"sick",
+"sore throat and fever",
+"doctor|health|sick|nurse|care|clinic",
+"plain"
+],
+[
+"sick",
+"help sore throat and fever",
+"doctor|health|sick|nurse|care|clinic",
+"slang"
+],
+[
+"sick",
+"sore thorat and fever",
+"doctor|health|sick|nurse|care|clinic",
+"typo"
+],
+[
+"sick",
+"Sore throat and fever please",
+"doctor|health|sick|nurse|care|clinic",
+"polite"
+],
+[
+"sick",
+"i need antibiotics",
+"doctor|health|sick|nurse|care|clinic",
+"plain"
+],
+[
+"sick",
+"um i need antibiotics",
+"doctor|health|sick|nurse|care|clinic",
+"slang"
+],
+[
+"sick",
+"i need antibiotiics",
+"doctor|health|sick|nurse|care|clinic",
+"typo"
+],
+[
+"sick",
+"I need antibiotics please",
+"doctor|health|sick|nurse|care|clinic",
+"polite"
+],
+[
+"caps",
+"im really stressed out",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"plain"
+],
+[
+"caps",
+"ok so im really stressed out",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"slang"
+],
+[
+"caps",
+"im really stessed out",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"typo"
+],
+[
+"caps",
+"Im really stressed out... any ideas?",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"polite"
+],
+[
+"caps",
+"i need someone to talk to",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"plain"
+],
+[
+"caps",
+"um i need someone to talk to",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"slang"
+],
+[
+"caps",
+"i need somoene to talk to",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"typo"
+],
+[
+"caps",
+"I need someone to talk to!",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"polite"
+],
+[
+"caps",
+"how do i get a therapist",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"plain"
+],
+[
+"caps",
+"help how do i get a therapist",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"slang"
+],
+[
+"caps",
+"how do i get a tehrapist",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"typo"
+],
+[
+"caps",
+"How do i get a therapist please",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"polite"
+],
+[
+"caps",
+"im anxious all the time",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"plain"
+],
+[
+"caps",
+"ok so im anxious all the time",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"slang"
+],
+[
+"caps",
+"im anxiious all the time",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"typo"
+],
+[
+"caps",
+"Im anxious all the time.",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"polite"
+],
+[
+"caps",
+"feeling really down lately",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"plain"
+],
+[
+"caps",
+"pls feeling really down lately",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"slang"
+],
+[
+"caps",
+"feeling really down latley",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"typo"
+],
+[
+"caps",
+"Feeling really down lately... any ideas?",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"polite"
+],
+[
+"caps",
+"therapy on campus",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"plain"
+],
+[
+"caps",
+"yo therapy on campus",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"slang"
+],
+[
+"caps",
+"tehrapy on campus",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"typo"
+],
+[
+"caps",
+"Therapy on campus!",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"polite"
+],
+[
+"caps",
+"im having a panic attack",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"plain"
+],
+[
+"caps",
+"bro im having a panic attack",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"slang"
+],
+[
+"caps",
+"im haing a panic attack",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"typo"
+],
+[
+"caps",
+"Im having a panic attack!",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"polite"
+],
+[
+"caps",
+"im overwhelmed",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"plain"
+],
+[
+"caps",
+"help im overwhelmed",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"slang"
+],
+[
+"caps",
+"im overwhemed",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"typo"
+],
+[
+"caps",
+"Im overwhelmed please",
+"counsel|caps|talk|alone|therap|support|help|burn",
+"polite"
+],
+[
+"friends",
+"i dont know anyone here",
+"friend|people|club|join|meet|alone|own",
+"plain"
+],
+[
+"friends",
+"um i dont know anyone here",
+"friend|people|club|join|meet|alone|own",
+"slang"
+],
+[
+"friends",
+"i dont know ayone here",
+"friend|people|club|join|meet|alone|own",
+"typo"
+],
+[
+"friends",
+"I dont know anyone here.",
+"friend|people|club|join|meet|alone|own",
+"polite"
+],
+[
+"friends",
+"how do i make friends",
+"friend|people|club|join|meet|alone|own",
+"plain"
+],
+[
+"friends",
+"pls how do i make friends",
+"friend|people|club|join|meet|alone|own",
+"slang"
+],
+[
+"friends",
+"how do i make frieends",
+"friend|people|club|join|meet|alone|own",
+"typo"
+],
+[
+"friends",
+"How do i make friends!",
+"friend|people|club|join|meet|alone|own",
+"polite"
+],
+[
+"friends",
+"im lonely",
+"friend|people|club|join|meet|alone|own",
+"plain"
+],
+[
+"friends",
+"ok so im lonely",
+"friend|people|club|join|meet|alone|own",
+"slang"
+],
+[
+"friends",
+"im loonely",
+"friend|people|club|join|meet|alone|own",
+"typo"
+],
+[
+"friends",
+"Im lonely please",
+"friend|people|club|join|meet|alone|own",
+"polite"
+],
+[
+"friends",
+"i eat alone every day",
+"friend|people|club|join|meet|alone|own",
+"plain"
+],
+[
+"friends",
+"yo i eat alone every day",
+"friend|people|club|join|meet|alone|own",
+"slang"
+],
+[
+"friends",
+"I eat alone every day please",
+"friend|people|club|join|meet|alone|own",
+"polite"
+],
+[
+"friends",
+"im shy and want to meet people",
+"friend|people|club|join|meet|alone|own",
+"plain"
+],
+[
+"friends",
+"bro im shy and want to meet people",
+"friend|people|club|join|meet|alone|own",
+"slang"
+],
+[
+"friends",
+"im shy and want to meet peopple",
+"friend|people|club|join|meet|alone|own",
+"typo"
+],
+[
+"friends",
+"Im shy and want to meet people.",
+"friend|people|club|join|meet|alone|own",
+"polite"
+],
+[
+"friends",
+"how do transfer students make friends",
+"friend|people|club|join|meet|alone|own",
+"plain"
+],
+[
+"friends",
+"bro how do transfer students make friends",
+"friend|people|club|join|meet|alone|own",
+"slang"
+],
+[
+"friends",
+"how do transfer sttudents make friends",
+"friend|people|club|join|meet|alone|own",
+"typo"
+],
+[
+"friends",
+"How do transfer students make friends?",
+"friend|people|club|join|meet|alone|own",
+"polite"
+],
+[
+"friends",
+"where do people hang out",
+"friend|people|club|join|meet|alone|own",
+"plain"
+],
+[
+"friends",
+"hey where do people hang out",
+"friend|people|club|join|meet|alone|own",
+"slang"
+],
+[
+"friends",
+"where do pepole hang out",
+"friend|people|club|join|meet|alone|own",
+"typo"
+],
+[
+"friends",
+"Where do people hang out.",
+"friend|people|club|join|meet|alone|own",
+"polite"
+],
+[
+"friends",
+"i have no friends lol",
+"friend|people|club|join|meet|alone|own",
+"plain"
+],
+[
+"friends",
+"bro i have no friends lol",
+"friend|people|club|join|meet|alone|own",
+"slang"
+],
+[
+"friends",
+"i have no frieends lol",
+"friend|people|club|join|meet|alone|own",
+"typo"
+],
+[
+"friends",
+"I have no friends lol... any ideas?",
+"friend|people|club|join|meet|alone|own",
+"polite"
+],
+[
+"club",
+"what clubs are there",
+"club|org|join|people",
+"plain"
+],
+[
+"club",
+"yo what clubs are there",
+"club|org|join|people",
+"slang"
+],
+[
+"club",
+"What clubs are there.",
+"club|org|join|people",
+"polite"
+],
+[
+"club",
+"how do i join a club",
+"club|org|join|people",
+"plain"
+],
+[
+"club",
+"bro how do i join a club",
+"club|org|join|people",
+"slang"
+],
+[
+"club",
+"How do i join a club.",
+"club|org|join|people",
+"polite"
+],
+[
+"club",
+"anime club",
+"club|org|join|people",
+"plain"
+],
+[
+"club",
+"ok so anime club",
+"club|org|join|people",
+"slang"
+],
+[
+"club",
+"Anime club.",
+"club|org|join|people",
+"polite"
+],
+[
+"club",
+"dance clubs",
+"club|org|join|people",
+"plain"
+],
+[
+"club",
+"yo dance clubs",
+"club|org|join|people",
+"slang"
+],
+[
+"club",
+"Dance clubs... any ideas?",
+"club|org|join|people",
+"polite"
+],
+[
+"club",
+"is there a hiking club",
+"club|org|join|people",
+"plain"
+],
+[
+"club",
+"yo is there a hiking club",
+"club|org|join|people",
+"slang"
+],
+[
+"club",
+"is there a hikking club",
+"club|org|join|people",
+"typo"
+],
+[
+"club",
+"Is there a hiking club.",
+"club|org|join|people",
+"polite"
+],
+[
+"club",
+"clubs for black students",
+"club|org|join|people",
+"plain"
+],
+[
+"club",
+"yo clubs for black students",
+"club|org|join|people",
+"slang"
+],
+[
+"club",
+"clubs for black studeents",
+"club|org|join|people",
+"typo"
+],
+[
+"club",
+"Clubs for black students?",
+"club|org|join|people",
+"polite"
+],
+[
+"club",
+"start my own club",
+"club|org|join|people",
+"plain"
+],
+[
+"club",
+"yo start my own club",
+"club|org|join|people",
+"slang"
+],
+[
+"club",
+"Start my own club please",
+"club|org|join|people",
+"polite"
+],
+[
+"club",
+"film club",
+"club|org|join|people",
+"plain"
+],
+[
+"club",
+"pls film club",
+"club|org|join|people",
+"slang"
+],
+[
+"club",
+"Film club... any ideas?",
+"club|org|join|people",
+"polite"
+],
+[
+"music",
+"i wanna make music",
+"music|studio|record|beat|producer",
+"plain"
+],
+[
+"music",
+"ok so i wanna make music",
+"music|studio|record|beat|producer",
+"slang"
+],
+[
+"music",
+"I wanna make music.",
+"music|studio|record|beat|producer",
+"polite"
+],
+[
+"music",
+"where can i record a song",
+"music|studio|record|beat|producer",
+"plain"
+],
+[
+"music",
+"ok so where can i record a song",
+"music|studio|record|beat|producer",
+"slang"
+],
+[
+"music",
+"where can i recoord a song",
+"music|studio|record|beat|producer",
+"typo"
+],
+[
+"music",
+"Where can i record a song!",
+"music|studio|record|beat|producer",
+"polite"
+],
+[
+"music",
+"is there a studio on campus",
+"music|studio|record|beat|producer",
+"plain"
+],
+[
+"music",
+"bro is there a studio on campus",
+"music|studio|record|beat|producer",
+"slang"
+],
+[
+"music",
+"is there a studio on camups",
+"music|studio|record|beat|producer",
+"typo"
+],
+[
+"music",
+"Is there a studio on campus?",
+"music|studio|record|beat|producer",
+"polite"
+],
+[
+"music",
+"make beats",
+"music|studio|record|beat|producer",
+"plain"
+],
+[
+"music",
+"yo make beats",
+"music|studio|record|beat|producer",
+"slang"
+],
+[
+"music",
+"Make beats?",
+"music|studio|record|beat|producer",
+"polite"
+],
+[
+"music",
+"i rap and need somewhere to record",
+"music|studio|record|beat|producer",
+"plain"
+],
+[
+"music",
+"um i rap and need somewhere to record",
+"music|studio|record|beat|producer",
+"slang"
+],
+[
+"music",
+"i rap and need somewheere to record",
+"music|studio|record|beat|producer",
+"typo"
+],
+[
+"music",
+"I rap and need somewhere to record.",
+"music|studio|record|beat|producer",
+"polite"
+],
+[
+"music",
+"music production",
+"music|studio|record|beat|producer",
+"plain"
+],
+[
+"music",
+"yo music production",
+"music|studio|record|beat|producer",
+"slang"
+],
+[
+"music",
+"music prouction",
+"music|studio|record|beat|producer",
+"typo"
+],
+[
+"music",
+"Music production?",
+"music|studio|record|beat|producer",
+"polite"
+],
+[
+"music",
+"get into music",
+"music|studio|record|beat|producer",
+"plain"
+],
+[
+"music",
+"um get into music",
+"music|studio|record|beat|producer",
+"slang"
+],
+[
+"music",
+"Get into music please",
+"music|studio|record|beat|producer",
+"polite"
+],
+[
+"make",
+"where can i 3d print something",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"plain"
+],
+[
+"make",
+"bro where can i 3d print something",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"slang"
+],
+[
+"make",
+"where can i 3d print soemthing",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"typo"
+],
+[
+"make",
+"Where can i 3d print something!",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"polite"
+],
+[
+"make",
+"borrow a camera",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"plain"
+],
+[
+"make",
+"pls borrow a camera",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"slang"
+],
+[
+"make",
+"borrrow a camera",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"typo"
+],
+[
+"make",
+"Borrow a camera?",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"polite"
+],
+[
+"make",
+"i want to make a short film",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"plain"
+],
+[
+"make",
+"bro i want to make a short film",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"slang"
+],
+[
+"make",
+"I want to make a short film please",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"polite"
+],
+[
+"make",
+"laser cutter",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"plain"
+],
+[
+"make",
+"help laser cutter",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"slang"
+],
+[
+"make",
+"laser ctter",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"typo"
+],
+[
+"make",
+"Laser cutter.",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"polite"
+],
+[
+"make",
+"where can i get a mic for my podcast",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"plain"
+],
+[
+"make",
+"um where can i get a mic for my podcast",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"slang"
+],
+[
+"make",
+"where can i get a mic for my podcsat",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"typo"
+],
+[
+"make",
+"Where can i get a mic for my podcast... any ideas?",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"polite"
+],
+[
+"make",
+"i need a dslr for a project",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"plain"
+],
+[
+"make",
+"pls i need a dslr for a project",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"slang"
+],
+[
+"make",
+"i need a dslr for a projcet",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"typo"
+],
+[
+"make",
+"I need a dslr for a project... any ideas?",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"polite"
+],
+[
+"make",
+"sewing machine",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"plain"
+],
+[
+"make",
+"pls sewing machine",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"slang"
+],
+[
+"make",
+"sewing macine",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"typo"
+],
+[
+"make",
+"Sewing machine!",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"polite"
+],
+[
+"make",
+"makerspace",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"plain"
+],
+[
+"make",
+"um makerspace",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"slang"
+],
+[
+"make",
+"makerrspace",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"typo"
+],
+[
+"make",
+"Makerspace please",
+"3d|maker|slugworks|laser|print|camera|film|borrow|build",
+"polite"
+],
+[
+"gym",
+"where is the gym",
+"gym|fitness|pool|recreation|opers|crowd",
+"plain"
+],
+[
+"gym",
+"hey where is the gym",
+"gym|fitness|pool|recreation|opers|crowd",
+"slang"
+],
+[
+"gym",
+"Where is the gym.",
+"gym|fitness|pool|recreation|opers|crowd",
+"polite"
+],
+[
+"gym",
+"is the gym free",
+"gym|fitness|pool|recreation|opers|crowd",
+"plain"
+],
+[
+"gym",
+"ok so is the gym free",
+"gym|fitness|pool|recreation|opers|crowd",
+"slang"
+],
+[
+"gym",
+"Is the gym free... any ideas?",
+"gym|fitness|pool|recreation|opers|crowd",
+"polite"
+],
+[
+"gym",
+"gym hours",
+"gym|fitness|pool|recreation|opers|crowd",
+"plain"
+],
+[
+"gym",
+"hey gym hours",
+"gym|fitness|pool|recreation|opers|crowd",
+"slang"
+],
+[
+"gym",
+"Gym hours.",
+"gym|fitness|pool|recreation|opers|crowd",
+"polite"
+],
+[
+"gym",
+"im scared to go to the gym",
+"gym|fitness|pool|recreation|opers|crowd",
+"plain"
+],
+[
+"gym",
+"bro im scared to go to the gym",
+"gym|fitness|pool|recreation|opers|crowd",
+"slang"
+],
+[
+"gym",
+"im scaerd to go to the gym",
+"gym|fitness|pool|recreation|opers|crowd",
+"typo"
+],
+[
+"gym",
+"Im scared to go to the gym!",
+"gym|fitness|pool|recreation|opers|crowd",
+"polite"
+],
+[
+"gym",
+"swimming pool",
+"gym|fitness|pool|recreation|opers|crowd",
+"plain"
+],
+[
+"gym",
+"ok so swimming pool",
+"gym|fitness|pool|recreation|opers|crowd",
+"slang"
+],
+[
+"gym",
+"swimmng pool",
+"gym|fitness|pool|recreation|opers|crowd",
+"typo"
+],
+[
+"gym",
+"Swimming pool please",
+"gym|fitness|pool|recreation|opers|crowd",
+"polite"
+],
+[
+"gym",
+"yoga classes",
+"gym|fitness|pool|recreation|opers|crowd",
+"plain"
+],
+[
+"gym",
+"ok so yoga classes",
+"gym|fitness|pool|recreation|opers|crowd",
+"slang"
+],
+[
+"gym",
+"yoga classses",
+"gym|fitness|pool|recreation|opers|crowd",
+"typo"
+],
+[
+"gym",
+"Yoga classes?",
+"gym|fitness|pool|recreation|opers|crowd",
+"polite"
+],
+[
+"gym",
+"how busy is the gym",
+"gym|fitness|pool|recreation|opers|crowd",
+"plain"
+],
+[
+"gym",
+"pls how busy is the gym",
+"gym|fitness|pool|recreation|opers|crowd",
+"slang"
+],
+[
+"gym",
+"How busy is the gym please",
+"gym|fitness|pool|recreation|opers|crowd",
+"polite"
+],
+[
+"gym",
+"can i play basketball somewhere",
+"gym|fitness|pool|recreation|opers|crowd",
+"plain"
+],
+[
+"gym",
+"help can i play basketball somewhere",
+"gym|fitness|pool|recreation|opers|crowd",
+"slang"
+],
+[
+"gym",
+"can i play basketbll somewhere",
+"gym|fitness|pool|recreation|opers|crowd",
+"typo"
+],
+[
+"gym",
+"Can i play basketball somewhere please",
+"gym|fitness|pool|recreation|opers|crowd",
+"polite"
+],
+[
+"fun",
+"im bored",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"plain"
+],
+[
+"fun",
+"pls im bored",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"slang"
+],
+[
+"fun",
+"Im bored please",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"polite"
+],
+[
+"fun",
+"what can i do tonight",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"plain"
+],
+[
+"fun",
+"yo what can i do tonight",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"slang"
+],
+[
+"fun",
+"what can i do toight",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"typo"
+],
+[
+"fun",
+"What can i do tonight.",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"polite"
+],
+[
+"fun",
+"things to do this weekend",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"plain"
+],
+[
+"fun",
+"yo things to do this weekend",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"slang"
+],
+[
+"fun",
+"thnigs to do this weekend",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"typo"
+],
+[
+"fun",
+"Things to do this weekend.",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"polite"
+],
+[
+"fun",
+"what can i do for an hour between classes",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"plain"
+],
+[
+"fun",
+"bro what can i do for an hour between classes",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"slang"
+],
+[
+"fun",
+"what can i do for an hour beteen classes",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"typo"
+],
+[
+"fun",
+"What can i do for an hour between classes please",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"polite"
+],
+[
+"fun",
+"fun stuff near campus",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"plain"
+],
+[
+"fun",
+"hey fun stuff near campus",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"slang"
+],
+[
+"fun",
+"fun stuff near cmapus",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"typo"
+],
+[
+"fun",
+"Fun stuff near campus.",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"polite"
+],
+[
+"fun",
+"something free to do with friends",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"plain"
+],
+[
+"fun",
+"bro something free to do with friends",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"slang"
+],
+[
+"fun",
+"something free to do with frends",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"typo"
+],
+[
+"fun",
+"Something free to do with friends?",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"polite"
+],
+[
+"fun",
+"what events are happening",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"plain"
+],
+[
+"fun",
+"pls what events are happening",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"slang"
+],
+[
+"fun",
+"what evnts are happening",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"typo"
+],
+[
+"fun",
+"What events are happening.",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"polite"
+],
+[
+"fun",
+"stuff to do in santa cruz",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"plain"
+],
+[
+"fun",
+"hey stuff to do in santa cruz",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"slang"
+],
+[
+"fun",
+"Stuff to do in santa cruz please",
+"do|idea|week|hidden|date|fun|event|place|between|plan",
+"polite"
+],
+[
+"date",
+"free date ideas",
+"date|hidden|sunset",
+"plain"
+],
+[
+"date",
+"bro free date ideas",
+"date|hidden|sunset",
+"slang"
+],
+[
+"date",
+"Free date ideas... any ideas?",
+"date|hidden|sunset",
+"polite"
+],
+[
+"date",
+"where can i take a girl on a date",
+"date|hidden|sunset",
+"plain"
+],
+[
+"date",
+"bro where can i take a girl on a date",
+"date|hidden|sunset",
+"slang"
+],
+[
+"date",
+"Where can i take a girl on a date.",
+"date|hidden|sunset",
+"polite"
+],
+[
+"date",
+"cute date spots",
+"date|hidden|sunset",
+"plain"
+],
+[
+"date",
+"help cute date spots",
+"date|hidden|sunset",
+"slang"
+],
+[
+"date",
+"Cute date spots!",
+"date|hidden|sunset",
+"polite"
+],
+[
+"date",
+"cheap date in santa cruz",
+"date|hidden|sunset",
+"plain"
+],
+[
+"date",
+"pls cheap date in santa cruz",
+"date|hidden|sunset",
+"slang"
+],
+[
+"date",
+"Cheap date in santa cruz.",
+"date|hidden|sunset",
+"polite"
+],
+[
+"date",
+"romantic place on campus",
+"date|hidden|sunset",
+"plain"
+],
+[
+"date",
+"help romantic place on campus",
+"date|hidden|sunset",
+"slang"
+],
+[
+"date",
+"romantic place on camus",
+"date|hidden|sunset",
+"typo"
+],
+[
+"date",
+"Romantic place on campus?",
+"date|hidden|sunset",
+"polite"
+],
+[
+"date",
+"where should i take my girlfriend",
+"date|hidden|sunset",
+"plain"
+],
+[
+"date",
+"yo where should i take my girlfriend",
+"date|hidden|sunset",
+"slang"
+],
+[
+"date",
+"where should i take my grlfriend",
+"date|hidden|sunset",
+"typo"
+],
+[
+"date",
+"Where should i take my girlfriend!",
+"date|hidden|sunset",
+"polite"
+],
+[
+"outside",
+"good hikes",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"plain"
+],
+[
+"outside",
+"um good hikes",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"slang"
+],
+[
+"outside",
+"Good hikes... any ideas?",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"polite"
+],
+[
+"outside",
+"where can i watch the sunset",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"plain"
+],
+[
+"outside",
+"hey where can i watch the sunset",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"slang"
+],
+[
+"outside",
+"where can i watch the snuset",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"typo"
+],
+[
+"outside",
+"Where can i watch the sunset!",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"polite"
+],
+[
+"outside",
+"pretty places on campus",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"plain"
+],
+[
+"outside",
+"hey pretty places on campus",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"slang"
+],
+[
+"outside",
+"pretty placces on campus",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"typo"
+],
+[
+"outside",
+"Pretty places on campus!",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"polite"
+],
+[
+"outside",
+"somewhere peaceful to think",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"plain"
+],
+[
+"outside",
+"help somewhere peaceful to think",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"slang"
+],
+[
+"outside",
+"smoewhere peaceful to think",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"typo"
+],
+[
+"outside",
+"Somewhere peaceful to think please",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"polite"
+],
+[
+"outside",
+"nature spots",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"plain"
+],
+[
+"outside",
+"help nature spots",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"slang"
+],
+[
+"outside",
+"ntaure spots",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"typo"
+],
+[
+"outside",
+"Nature spots please",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"polite"
+],
+[
+"outside",
+"best views on campus",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"plain"
+],
+[
+"outside",
+"help best views on campus",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"slang"
+],
+[
+"outside",
+"best views on cmpus",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"typo"
+],
+[
+"outside",
+"Best views on campus.",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"polite"
+],
+[
+"outside",
+"gardens on campus",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"plain"
+],
+[
+"outside",
+"ok so gardens on campus",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"slang"
+],
+[
+"outside",
+"gardens on camus",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"typo"
+],
+[
+"outside",
+"Gardens on campus.",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"polite"
+],
+[
+"outside",
+"secret spots",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"plain"
+],
+[
+"outside",
+"bro secret spots",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"slang"
+],
+[
+"outside",
+"seecret spots",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"typo"
+],
+[
+"outside",
+"Secret spots.",
+"hik|trail|sunset|hidden|garden|nature|place|quiet|labyrinth|farm",
+"polite"
+],
+[
+"park",
+"where can i park",
+"park",
+"plain"
+],
+[
+"park",
+"um where can i park",
+"park",
+"slang"
+],
+[
+"park",
+"Where can i park... any ideas?",
+"park",
+"polite"
+],
+[
+"park",
+"can i park here on sunday",
+"park",
+"plain"
+],
+[
+"park",
+"help can i park here on sunday",
+"park",
+"slang"
+],
+[
+"park",
+"can i park here on sudnay",
+"park",
+"typo"
+],
+[
+"park",
+"Can i park here on sunday... any ideas?",
+"park",
+"polite"
+],
+[
+"park",
+"parking after 5pm",
+"park",
+"plain"
+],
+[
+"park",
+"ok so parking after 5pm",
+"park",
+"slang"
+],
+[
+"park",
+"parkiing after 5pm",
+"park",
+"typo"
+],
+[
+"park",
+"Parking after 5pm... any ideas?",
+"park",
+"polite"
+],
+[
+"park",
+"how much is a parking permit",
+"park",
+"plain"
+],
+[
+"park",
+"ok so how much is a parking permit",
+"park",
+"slang"
+],
+[
+"park",
+"how much is a parking premit",
+"park",
+"typo"
+],
+[
+"park",
+"How much is a parking permit!",
+"park",
+"polite"
+],
+[
+"park",
+"got a parking ticket",
+"park",
+"plain"
+],
+[
+"park",
+"yo got a parking ticket",
+"park",
+"slang"
+],
+[
+"park",
+"got a parking tciket",
+"park",
+"typo"
+],
+[
+"park",
+"Got a parking ticket!",
+"park",
+"polite"
+],
+[
+"park",
+"free parking",
+"park",
+"plain"
+],
+[
+"park",
+"bro free parking",
+"park",
+"slang"
+],
+[
+"park",
+"free parkiing",
+"park",
+"typo"
+],
+[
+"park",
+"Free parking?",
+"park",
+"polite"
+],
+[
+"park",
+"overnight parking",
+"park",
+"plain"
+],
+[
+"park",
+"help overnight parking",
+"park",
+"slang"
+],
+[
+"park",
+"ovvernight parking",
+"park",
+"typo"
+],
+[
+"park",
+"Overnight parking?",
+"park",
+"polite"
+],
+[
+"park",
+"where do visitors park",
+"park",
+"plain"
+],
+[
+"park",
+"bro where do visitors park",
+"park",
+"slang"
+],
+[
+"park",
+"where do visiitors park",
+"park",
+"typo"
+],
+[
+"park",
+"Where do visitors park... any ideas?",
+"park",
+"polite"
+],
+[
+"bus",
+"when does the bus come",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"plain"
+],
+[
+"bus",
+"ok so when does the bus come",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"slang"
+],
+[
+"bus",
+"When does the bus come... any ideas?",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"polite"
+],
+[
+"bus",
+"how do i get downtown",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"plain"
+],
+[
+"bus",
+"hey how do i get downtown",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"slang"
+],
+[
+"bus",
+"how do i get dowtown",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"typo"
+],
+[
+"bus",
+"How do i get downtown.",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"polite"
+],
+[
+"bus",
+"is the bus free",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"plain"
+],
+[
+"bus",
+"ok so is the bus free",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"slang"
+],
+[
+"bus",
+"Is the bus free!",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"polite"
+],
+[
+"bus",
+"how do i get to campus without a car",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"plain"
+],
+[
+"bus",
+"help how do i get to campus without a car",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"slang"
+],
+[
+"bus",
+"how do i get to camups without a car",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"typo"
+],
+[
+"bus",
+"How do i get to campus without a car!",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"polite"
+],
+[
+"bus",
+"missed the last bus",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"plain"
+],
+[
+"bus",
+"yo missed the last bus",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"slang"
+],
+[
+"bus",
+"misssed the last bus",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"typo"
+],
+[
+"bus",
+"Missed the last bus.",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"polite"
+],
+[
+"bus",
+"how do i get to the san jose airport",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"plain"
+],
+[
+"bus",
+"um how do i get to the san jose airport",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"slang"
+],
+[
+"bus",
+"how do i get to the san jose airpport",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"typo"
+],
+[
+"bus",
+"How do i get to the san jose airport?",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"polite"
+],
+[
+"bus",
+"bus to san francisco",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"plain"
+],
+[
+"bus",
+"um bus to san francisco",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"slang"
+],
+[
+"bus",
+"bus to san fraancisco",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"typo"
+],
+[
+"bus",
+"Bus to san francisco.",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"polite"
+],
+[
+"bus",
+"safe ride at night",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"plain"
+],
+[
+"bus",
+"ok so safe ride at night",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"slang"
+],
+[
+"bus",
+"Safe ride at night.",
+"bus|shuttle|loop|metro|home|ride|without a car",
+"polite"
+],
+[
+"walk",
+"how long is the walk from oakes to science hill",
+"walk|make it|map|class",
+"plain"
+],
+[
+"walk",
+"ok so how long is the walk from oakes to science hill",
+"walk|make it|map|class",
+"slang"
+],
+[
+"walk",
+"how long is the walk from oakes to sccience hill",
+"walk|make it|map|class",
+"typo"
+],
+[
+"walk",
+"How long is the walk from oakes to science hill... any ideas?",
+"walk|make it|map|class",
+"polite"
+],
+[
+"walk",
+"can i make it from kresge to stevenson in 10 minutes",
+"walk|make it|map|class",
+"plain"
+],
+[
+"walk",
+"yo can i make it from kresge to stevenson in 10 minutes",
+"walk|make it|map|class",
+"slang"
+],
+[
+"walk",
+"can i make it from kresge to stevenson in 10 miutes",
+"walk|make it|map|class",
+"typo"
+],
+[
+"walk",
+"Can i make it from kresge to stevenson in 10 minutes!",
+"walk|make it|map|class",
+"polite"
+],
+[
+"walk",
+"how far is mchenry from porter",
+"walk|make it|map|class",
+"plain"
+],
+[
+"walk",
+"um how far is mchenry from porter",
+"walk|make it|map|class",
+"slang"
+],
+[
+"walk",
+"how far is mchery from porter",
+"walk|make it|map|class",
+"typo"
+],
+[
+"walk",
+"How far is mchenry from porter... any ideas?",
+"walk|make it|map|class",
+"polite"
+],
+[
+"walk",
+"is 15 minutes enough to get from cowell to baskin",
+"walk|make it|map|class",
+"plain"
+],
+[
+"walk",
+"um is 15 minutes enough to get from cowell to baskin",
+"walk|make it|map|class",
+"slang"
+],
+[
+"walk",
+"is 15 minutes enough to get from cowell to bsakin",
+"walk|make it|map|class",
+"typo"
+],
+[
+"walk",
+"Is 15 minutes enough to get from cowell to baskin.",
+"walk|make it|map|class",
+"polite"
+],
+[
+"enroll",
+"i cant enroll in classes",
+"enroll|hold|waitlist|class|register|permission",
+"plain"
+],
+[
+"enroll",
+"hey i cant enroll in classes",
+"enroll|hold|waitlist|class|register|permission",
+"slang"
+],
+[
+"enroll",
+"i cant enroll in calsses",
+"enroll|hold|waitlist|class|register|permission",
+"typo"
+],
+[
+"enroll",
+"I cant enroll in classes!",
+"enroll|hold|waitlist|class|register|permission",
+"polite"
+],
+[
+"enroll",
+"there is a hold on my account",
+"enroll|hold|waitlist|class|register|permission",
+"plain"
+],
+[
+"enroll",
+"pls there is a hold on my account",
+"enroll|hold|waitlist|class|register|permission",
+"slang"
+],
+[
+"enroll",
+"there is a hold on my accoount",
+"enroll|hold|waitlist|class|register|permission",
+"typo"
+],
+[
+"enroll",
+"There is a hold on my account please",
+"enroll|hold|waitlist|class|register|permission",
+"polite"
+],
+[
+"enroll",
+"stuck on the waitlist",
+"enroll|hold|waitlist|class|register|permission",
+"plain"
+],
+[
+"enroll",
+"ok so stuck on the waitlist",
+"enroll|hold|waitlist|class|register|permission",
+"slang"
+],
+[
+"enroll",
+"stuck on the wiatlist",
+"enroll|hold|waitlist|class|register|permission",
+"typo"
+],
+[
+"enroll",
+"Stuck on the waitlist.",
+"enroll|hold|waitlist|class|register|permission",
+"polite"
+],
+[
+"enroll",
+"class is full what do i do",
+"enroll|hold|waitlist|class|register|permission",
+"plain"
+],
+[
+"enroll",
+"bro class is full what do i do",
+"enroll|hold|waitlist|class|register|permission",
+"slang"
+],
+[
+"enroll",
+"Class is full what do i do?",
+"enroll|hold|waitlist|class|register|permission",
+"polite"
+],
+[
+"enroll",
+"when can i sign up for classes",
+"enroll|hold|waitlist|class|register|permission",
+"plain"
+],
+[
+"enroll",
+"um when can i sign up for classes",
+"enroll|hold|waitlist|class|register|permission",
+"slang"
+],
+[
+"enroll",
+"when can i sign up for cllasses",
+"enroll|hold|waitlist|class|register|permission",
+"typo"
+],
+[
+"enroll",
+"When can i sign up for classes?",
+"enroll|hold|waitlist|class|register|permission",
+"polite"
+],
+[
+"enroll",
+"missed my enrollment appointment",
+"enroll|hold|waitlist|class|register|permission",
+"plain"
+],
+[
+"enroll",
+"help missed my enrollment appointment",
+"enroll|hold|waitlist|class|register|permission",
+"slang"
+],
+[
+"enroll",
+"missed my enollment appointment",
+"enroll|hold|waitlist|class|register|permission",
+"typo"
+],
+[
+"enroll",
+"Missed my enrollment appointment!",
+"enroll|hold|waitlist|class|register|permission",
+"polite"
+],
+[
+"enroll",
+"how do i get a permission code",
+"enroll|hold|waitlist|class|register|permission",
+"plain"
+],
+[
+"enroll",
+"pls how do i get a permission code",
+"enroll|hold|waitlist|class|register|permission",
+"slang"
+],
+[
+"enroll",
+"how do i get a perrmission code",
+"enroll|hold|waitlist|class|register|permission",
+"typo"
+],
+[
+"enroll",
+"How do i get a permission code?",
+"enroll|hold|waitlist|class|register|permission",
+"polite"
+],
+[
+"enroll",
+"myucsc wont let me add a class",
+"enroll|hold|waitlist|class|register|permission",
+"plain"
+],
+[
+"enroll",
+"um myucsc wont let me add a class",
+"enroll|hold|waitlist|class|register|permission",
+"slang"
+],
+[
+"enroll",
+"myyucsc wont let me add a class",
+"enroll|hold|waitlist|class|register|permission",
+"typo"
+],
+[
+"enroll",
+"Myucsc wont let me add a class?",
+"enroll|hold|waitlist|class|register|permission",
+"polite"
+],
+[
+"major",
+"how do i change my major",
+"major|advis",
+"plain"
+],
+[
+"major",
+"um how do i change my major",
+"major|advis",
+"slang"
+],
+[
+"major",
+"how do i chagne my major",
+"major|advis",
+"typo"
+],
+[
+"major",
+"How do i change my major... any ideas?",
+"major|advis",
+"polite"
+],
+[
+"major",
+"who is my advisor",
+"major|advis",
+"plain"
+],
+[
+"major",
+"help who is my advisor",
+"major|advis",
+"slang"
+],
+[
+"major",
+"who is my avdisor",
+"major|advis",
+"typo"
+],
+[
+"major",
+"Who is my advisor... any ideas?",
+"major|advis",
+"polite"
+],
+[
+"major",
+"i dont know what to major in",
+"major|advis",
+"plain"
+],
+[
+"major",
+"bro i dont know what to major in",
+"major|advis",
+"slang"
+],
+[
+"major",
+"I dont know what to major in please",
+"major|advis",
+"polite"
+],
+[
+"major",
+"declare my major",
+"major|advis",
+"plain"
+],
+[
+"major",
+"ok so declare my major",
+"major|advis",
+"slang"
+],
+[
+"major",
+"dclare my major",
+"major|advis",
+"typo"
+],
+[
+"major",
+"Declare my major!",
+"major|advis",
+"polite"
+],
+[
+"major",
+"talk to an academic advisor",
+"major|advis",
+"plain"
+],
+[
+"major",
+"hey talk to an academic advisor",
+"major|advis",
+"slang"
+],
+[
+"major",
+"talk to an academic advvisor",
+"major|advis",
+"typo"
+],
+[
+"major",
+"Talk to an academic advisor... any ideas?",
+"major|advis",
+"polite"
+],
+[
+"major",
+"can i double major",
+"major|advis",
+"plain"
+],
+[
+"major",
+"pls can i double major",
+"major|advis",
+"slang"
+],
+[
+"major",
+"can i doble major",
+"major|advis",
+"typo"
+],
+[
+"major",
+"Can i double major... any ideas?",
+"major|advis",
+"polite"
+],
+[
+"software",
+"do we get photoshop for free",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"plain"
+],
+[
+"software",
+"ok so do we get photoshop for free",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"slang"
+],
+[
+"software",
+"do we get photosshop for free",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"typo"
+],
+[
+"software",
+"Do we get photoshop for free!",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"polite"
+],
+[
+"software",
+"free adobe",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"plain"
+],
+[
+"software",
+"ok so free adobe",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"slang"
+],
+[
+"software",
+"Free adobe?",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"polite"
+],
+[
+"software",
+"student discounts",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"plain"
+],
+[
+"software",
+"hey student discounts",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"slang"
+],
+[
+"software",
+"student dicounts",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"typo"
+],
+[
+"software",
+"Student discounts.",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"polite"
+],
+[
+"software",
+"what do i get with my ucsc email",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"plain"
+],
+[
+"software",
+"bro what do i get with my ucsc email",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"slang"
+],
+[
+"software",
+"What do i get with my ucsc email... any ideas?",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"polite"
+],
+[
+"software",
+"free microsoft office",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"plain"
+],
+[
+"software",
+"hey free microsoft office",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"slang"
+],
+[
+"software",
+"free microsooft office",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"typo"
+],
+[
+"software",
+"Free microsoft office?",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"polite"
+],
+[
+"software",
+"github student pack",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"plain"
+],
+[
+"software",
+"ok so github student pack",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"slang"
+],
+[
+"software",
+"gihtub student pack",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"typo"
+],
+[
+"software",
+"Github student pack... any ideas?",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"polite"
+],
+[
+"software",
+"spotify student",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"plain"
+],
+[
+"software",
+"hey spotify student",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"slang"
+],
+[
+"software",
+"spotify stdent",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"typo"
+],
+[
+"software",
+"Spotify student.",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"polite"
+],
+[
+"software",
+"do i have to pay for matlab",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"plain"
+],
+[
+"software",
+"um do i have to pay for matlab",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"slang"
+],
+[
+"software",
+"do i have to pay for mtlab",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"typo"
+],
+[
+"software",
+"Do i have to pay for matlab.",
+"adobe|software|email|perk|free|discount|office|license|computer",
+"polite"
+],
+[
+"buy",
+"cheap textbooks",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"plain"
+],
+[
+"buy",
+"hey cheap textbooks",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"slang"
+],
+[
+"buy",
+"cheap textoboks",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"typo"
+],
+[
+"buy",
+"Cheap textbooks please",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"polite"
+],
+[
+"buy",
+"do i have to buy the textbook",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"plain"
+],
+[
+"buy",
+"pls do i have to buy the textbook",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"slang"
+],
+[
+"buy",
+"do i have to buy the texbook",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"typo"
+],
+[
+"buy",
+"Do i have to buy the textbook?",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"polite"
+],
+[
+"buy",
+"where can i get a cheap desk",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"plain"
+],
+[
+"buy",
+"pls where can i get a cheap desk",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"slang"
+],
+[
+"buy",
+"Where can i get a cheap desk!",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"polite"
+],
+[
+"buy",
+"cheapest way to get a laptop",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"plain"
+],
+[
+"buy",
+"um cheapest way to get a laptop",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"slang"
+],
+[
+"buy",
+"cheapset way to get a laptop",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"typo"
+],
+[
+"buy",
+"Cheapest way to get a laptop?",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"polite"
+],
+[
+"buy",
+"cheap calculator",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"plain"
+],
+[
+"buy",
+"hey cheap calculator",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"slang"
+],
+[
+"buy",
+"cheap calcluator",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"typo"
+],
+[
+"buy",
+"Cheap calculator.",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"polite"
+],
+[
+"buy",
+"free textbooks",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"plain"
+],
+[
+"buy",
+"bro free textbooks",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"slang"
+],
+[
+"buy",
+"free texttbooks",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"typo"
+],
+[
+"buy",
+"Free textbooks!",
+"buy|textbook|spend|free|cheap|borrow|furniture|discount",
+"polite"
+],
+[
+"lostid",
+"lost my id card",
+"id|lost|card",
+"plain"
+],
+[
+"lostid",
+"bro lost my id card",
+"id|lost|card",
+"slang"
+],
+[
+"lostid",
+"Lost my id card?",
+"id|lost|card",
+"polite"
+],
+[
+"lostid",
+"lost my student id",
+"id|lost|card",
+"plain"
+],
+[
+"lostid",
+"um lost my student id",
+"id|lost|card",
+"slang"
+],
+[
+"lostid",
+"lost my stdent id",
+"id|lost|card",
+"typo"
+],
+[
+"lostid",
+"Lost my student id... any ideas?",
+"id|lost|card",
+"polite"
+],
+[
+"lostid",
+"my slug card doesnt work",
+"id|lost|card",
+"plain"
+],
+[
+"lostid",
+"help my slug card doesnt work",
+"id|lost|card",
+"slang"
+],
+[
+"lostid",
+"my slug card deosnt work",
+"id|lost|card",
+"typo"
+],
+[
+"lostid",
+"My slug card doesnt work please",
+"id|lost|card",
+"polite"
+],
+[
+"lostid",
+"i left my wallet on the bus",
+"id|lost|card",
+"plain"
+],
+[
+"lostid",
+"bro i left my wallet on the bus",
+"id|lost|card",
+"slang"
+],
+[
+"lostid",
+"i left my wlalet on the bus",
+"id|lost|card",
+"typo"
+],
+[
+"lostid",
+"I left my wallet on the bus?",
+"id|lost|card",
+"polite"
+],
+[
+"lostid",
+"someone stole my backpack",
+"id|lost|card",
+"plain"
+],
+[
+"lostid",
+"yo someone stole my backpack",
+"id|lost|card",
+"slang"
+],
+[
+"lostid",
+"somone stole my backpack",
+"id|lost|card",
+"typo"
+],
+[
+"lostid",
+"Someone stole my backpack?",
+"id|lost|card",
+"polite"
+],
+[
+"lostid",
+"lost my airpods",
+"id|lost|card",
+"plain"
+],
+[
+"lostid",
+"um lost my airpods",
+"id|lost|card",
+"slang"
+],
+[
+"lostid",
+"lost my airopds",
+"id|lost|card",
+"typo"
+],
+[
+"lostid",
+"Lost my airpods... any ideas?",
+"id|lost|card",
+"polite"
+],
+[
+"key",
+"locked out of my room",
+"key|lock|room",
+"plain"
+],
+[
+"key",
+"yo locked out of my room",
+"key|lock|room",
+"slang"
+],
+[
+"key",
+"lockked out of my room",
+"key|lock|room",
+"typo"
+],
+[
+"key",
+"Locked out of my room please",
+"key|lock|room",
+"polite"
+],
+[
+"key",
+"lost my room key",
+"key|lock|room",
+"plain"
+],
+[
+"key",
+"bro lost my room key",
+"key|lock|room",
+"slang"
+],
+[
+"key",
+"Lost my room key... any ideas?",
+"key|lock|room",
+"polite"
+],
+[
+"key",
+"locked myself out",
+"key|lock|room",
+"plain"
+],
+[
+"key",
+"pls locked myself out",
+"key|lock|room",
+"slang"
+],
+[
+"key",
+"lcoked myself out",
+"key|lock|room",
+"typo"
+],
+[
+"key",
+"Locked myself out?",
+"key|lock|room",
+"polite"
+],
+[
+"key",
+"i left my keys inside my dorm",
+"key|lock|room",
+"plain"
+],
+[
+"key",
+"pls i left my keys inside my dorm",
+"key|lock|room",
+"slang"
+],
+[
+"key",
+"i left my keys innside my dorm",
+"key|lock|room",
+"typo"
+],
+[
+"key",
+"I left my keys inside my dorm!",
+"key|lock|room",
+"polite"
+],
+[
+"pkg",
+"where is my package",
+"package|mail",
+"plain"
+],
+[
+"pkg",
+"um where is my package",
+"package|mail",
+"slang"
+],
+[
+"pkg",
+"where is my packkage",
+"package|mail",
+"typo"
+],
+[
+"pkg",
+"Where is my package please",
+"package|mail",
+"polite"
+],
+[
+"pkg",
+"amazon says delivered but i dont have it",
+"package|mail",
+"plain"
+],
+[
+"pkg",
+"help amazon says delivered but i dont have it",
+"package|mail",
+"slang"
+],
+[
+"pkg",
+"amazon says deliveerd but i dont have it",
+"package|mail",
+"typo"
+],
+[
+"pkg",
+"Amazon says delivered but i dont have it?",
+"package|mail",
+"polite"
+],
+[
+"pkg",
+"how do i get my mail",
+"package|mail",
+"plain"
+],
+[
+"pkg",
+"ok so how do i get my mail",
+"package|mail",
+"slang"
+],
+[
+"pkg",
+"How do i get my mail... any ideas?",
+"package|mail",
+"polite"
+],
+[
+"pkg",
+"package pickup hours",
+"package|mail",
+"plain"
+],
+[
+"pkg",
+"hey package pickup hours",
+"package|mail",
+"slang"
+],
+[
+"pkg",
+"pckage pickup hours",
+"package|mail",
+"typo"
+],
+[
+"pkg",
+"Package pickup hours please",
+"package|mail",
+"polite"
+],
+[
+"fix",
+"my sink is leaking",
+"fix|maint|repair|heater|housing",
+"plain"
+],
+[
+"fix",
+"bro my sink is leaking",
+"fix|maint|repair|heater|housing",
+"slang"
+],
+[
+"fix",
+"my sink is leakking",
+"fix|maint|repair|heater|housing",
+"typo"
+],
+[
+"fix",
+"My sink is leaking... any ideas?",
+"fix|maint|repair|heater|housing",
+"polite"
+],
+[
+"fix",
+"heater in my dorm doesnt work",
+"fix|maint|repair|heater|housing",
+"plain"
+],
+[
+"fix",
+"help heater in my dorm doesnt work",
+"fix|maint|repair|heater|housing",
+"slang"
+],
+[
+"fix",
+"hetaer in my dorm doesnt work",
+"fix|maint|repair|heater|housing",
+"typo"
+],
+[
+"fix",
+"Heater in my dorm doesnt work... any ideas?",
+"fix|maint|repair|heater|housing",
+"polite"
+],
+[
+"fix",
+"light bulb out in my room",
+"fix|maint|repair|heater|housing",
+"plain"
+],
+[
+"fix",
+"ok so light bulb out in my room",
+"fix|maint|repair|heater|housing",
+"slang"
+],
+[
+"fix",
+"Light bulb out in my room... any ideas?",
+"fix|maint|repair|heater|housing",
+"polite"
+],
+[
+"fix",
+"toilet is clogged",
+"fix|maint|repair|heater|housing",
+"plain"
+],
+[
+"fix",
+"pls toilet is clogged",
+"fix|maint|repair|heater|housing",
+"slang"
+],
+[
+"fix",
+"toilet is clgoged",
+"fix|maint|repair|heater|housing",
+"typo"
+],
+[
+"fix",
+"Toilet is clogged!",
+"fix|maint|repair|heater|housing",
+"polite"
+],
+[
+"fix",
+"how do i put in a fix it ticket",
+"fix|maint|repair|heater|housing",
+"plain"
+],
+[
+"fix",
+"pls how do i put in a fix it ticket",
+"fix|maint|repair|heater|housing",
+"slang"
+],
+[
+"fix",
+"how do i put in a fix it tcket",
+"fix|maint|repair|heater|housing",
+"typo"
+],
+[
+"fix",
+"How do i put in a fix it ticket... any ideas?",
+"fix|maint|repair|heater|housing",
+"polite"
+],
+[
+"laundry",
+"how do i do laundry",
+"laundry|wash",
+"plain"
+],
+[
+"laundry",
+"bro how do i do laundry",
+"laundry|wash",
+"slang"
+],
+[
+"laundry",
+"how do i do launrdy",
+"laundry|wash",
+"typo"
+],
+[
+"laundry",
+"How do i do laundry?",
+"laundry|wash",
+"polite"
+],
+[
+"laundry",
+"washer ate my quarters",
+"laundry|wash",
+"plain"
+],
+[
+"laundry",
+"pls washer ate my quarters",
+"laundry|wash",
+"slang"
+],
+[
+"laundry",
+"waher ate my quarters",
+"laundry|wash",
+"typo"
+],
+[
+"laundry",
+"Washer ate my quarters... any ideas?",
+"laundry|wash",
+"polite"
+],
+[
+"laundry",
+"laundry app not working",
+"laundry|wash",
+"plain"
+],
+[
+"laundry",
+"pls laundry app not working",
+"laundry|wash",
+"slang"
+],
+[
+"laundry",
+"laudry app not working",
+"laundry|wash",
+"typo"
+],
+[
+"laundry",
+"Laundry app not working please",
+"laundry|wash",
+"polite"
+],
+[
+"laundry",
+"where are the washing machines",
+"laundry|wash",
+"plain"
+],
+[
+"laundry",
+"pls where are the washing machines",
+"laundry|wash",
+"slang"
+],
+[
+"laundry",
+"where are the wasihng machines",
+"laundry|wash",
+"typo"
+],
+[
+"laundry",
+"Where are the washing machines... any ideas?",
+"laundry|wash",
+"polite"
+],
+[
+"belong",
+"i feel like i dont belong here",
+"belong|first|alone|behind|people|friend|eop",
+"plain"
+],
+[
+"belong",
+"um i feel like i dont belong here",
+"belong|first|alone|behind|people|friend|eop",
+"slang"
+],
+[
+"belong",
+"i feel like i dont bellong here",
+"belong|first|alone|behind|people|friend|eop",
+"typo"
+],
+[
+"belong",
+"I feel like i dont belong here?",
+"belong|first|alone|behind|people|friend|eop",
+"polite"
+],
+[
+"belong",
+"everyone here is smarter than me",
+"belong|first|alone|behind|people|friend|eop",
+"plain"
+],
+[
+"belong",
+"help everyone here is smarter than me",
+"belong|first|alone|behind|people|friend|eop",
+"slang"
+],
+[
+"belong",
+"everynoe here is smarter than me",
+"belong|first|alone|behind|people|friend|eop",
+"typo"
+],
+[
+"belong",
+"Everyone here is smarter than me!",
+"belong|first|alone|behind|people|friend|eop",
+"polite"
+],
+[
+"belong",
+"im first gen and lost",
+"belong|first|alone|behind|people|friend|eop",
+"plain"
+],
+[
+"belong",
+"pls im first gen and lost",
+"belong|first|alone|behind|people|friend|eop",
+"slang"
+],
+[
+"belong",
+"Im first gen and lost.",
+"belong|first|alone|behind|people|friend|eop",
+"polite"
+],
+[
+"belong",
+"nobody in my family went to college",
+"belong|first|alone|behind|people|friend|eop",
+"plain"
+],
+[
+"belong",
+"um nobody in my family went to college",
+"belong|first|alone|behind|people|friend|eop",
+"slang"
+],
+[
+"belong",
+"nobody in my family went to coollege",
+"belong|first|alone|behind|people|friend|eop",
+"typo"
+],
+[
+"belong",
+"Nobody in my family went to college please",
+"belong|first|alone|behind|people|friend|eop",
+"polite"
+],
+[
+"belong",
+"i feel out of place",
+"belong|first|alone|behind|people|friend|eop",
+"plain"
+],
+[
+"belong",
+"help i feel out of place",
+"belong|first|alone|behind|people|friend|eop",
+"slang"
+],
+[
+"belong",
+"I feel out of place... any ideas?",
+"belong|first|alone|behind|people|friend|eop",
+"polite"
+],
+[
+"belong",
+"imposter syndrome",
+"belong|first|alone|behind|people|friend|eop",
+"plain"
+],
+[
+"belong",
+"hey imposter syndrome",
+"belong|first|alone|behind|people|friend|eop",
+"slang"
+],
+[
+"belong",
+"imposter snydrome",
+"belong|first|alone|behind|people|friend|eop",
+"typo"
+],
+[
+"belong",
+"Imposter syndrome... any ideas?",
+"belong|first|alone|behind|people|friend|eop",
+"polite"
+],
+[
+"lost",
+"i dont know where to start",
+"start|new|lost|missing|first|everything|find out",
+"plain"
+],
+[
+"lost",
+"hey i dont know where to start",
+"start|new|lost|missing|first|everything|find out",
+"slang"
+],
+[
+"lost",
+"I dont know where to start!",
+"start|new|lost|missing|first|everything|find out",
+"polite"
+],
+[
+"lost",
+"im new here what should i know",
+"start|new|lost|missing|first|everything|find out",
+"plain"
+],
+[
+"lost",
+"hey im new here what should i know",
+"start|new|lost|missing|first|everything|find out",
+"slang"
+],
+[
+"lost",
+"im new here what sohuld i know",
+"start|new|lost|missing|first|everything|find out",
+"typo"
+],
+[
+"lost",
+"Im new here what should i know please",
+"start|new|lost|missing|first|everything|find out",
+"polite"
+],
+[
+"lost",
+"what am i missing out on at ucsc",
+"start|new|lost|missing|first|everything|find out",
+"plain"
+],
+[
+"lost",
+"hey what am i missing out on at ucsc",
+"start|new|lost|missing|first|everything|find out",
+"slang"
+],
+[
+"lost",
+"what am i misssing out on at ucsc",
+"start|new|lost|missing|first|everything|find out",
+"typo"
+],
+[
+"lost",
+"What am i missing out on at ucsc?",
+"start|new|lost|missing|first|everything|find out",
+"polite"
+],
+[
+"lost",
+"what do i not know about",
+"start|new|lost|missing|first|everything|find out",
+"plain"
+],
+[
+"lost",
+"bro what do i not know about",
+"start|new|lost|missing|first|everything|find out",
+"slang"
+],
+[
+"lost",
+"What do i not know about?",
+"start|new|lost|missing|first|everything|find out",
+"polite"
+],
+[
+"lost",
+"what should every freshman know",
+"start|new|lost|missing|first|everything|find out",
+"plain"
+],
+[
+"lost",
+"yo what should every freshman know",
+"start|new|lost|missing|first|everything|find out",
+"slang"
+],
+[
+"lost",
+"what should every freshamn know",
+"start|new|lost|missing|first|everything|find out",
+"typo"
+],
+[
+"lost",
+"What should every freshman know.",
+"start|new|lost|missing|first|everything|find out",
+"polite"
+],
+[
+"lost",
+"tell me something useful",
+"start|new|lost|missing|first|everything|find out",
+"plain"
+],
+[
+"lost",
+"ok so tell me something useful",
+"start|new|lost|missing|first|everything|find out",
+"slang"
+],
+[
+"lost",
+"tell me something uesful",
+"start|new|lost|missing|first|everything|find out",
+"typo"
+],
+[
+"lost",
+"Tell me something useful!",
+"start|new|lost|missing|first|everything|find out",
+"polite"
+],
+[
+"lost",
+"just transferred here",
+"start|new|lost|missing|first|everything|find out",
+"plain"
+],
+[
+"lost",
+"pls just transferred here",
+"start|new|lost|missing|first|everything|find out",
+"slang"
+],
+[
+"lost",
+"just trnasferred here",
+"start|new|lost|missing|first|everything|find out",
+"typo"
+],
+[
+"lost",
+"Just transferred here?",
+"start|new|lost|missing|first|everything|find out",
+"polite"
+],
+[
+"lost",
+"where do i even begin",
+"start|new|lost|missing|first|everything|find out",
+"plain"
+],
+[
+"lost",
+"bro where do i even begin",
+"start|new|lost|missing|first|everything|find out",
+"slang"
+],
+[
+"lost",
+"Where do i even begin... any ideas?",
+"start|new|lost|missing|first|everything|find out",
+"polite"
+],
+[
+"research",
+"how do i get into research",
+"research",
+"plain"
+],
+[
+"research",
+"hey how do i get into research",
+"research",
+"slang"
+],
+[
+"research",
+"how do i get into ressearch",
+"research",
+"typo"
+],
+[
+"research",
+"How do i get into research.",
+"research",
+"polite"
+],
+[
+"research",
+"research for undergrads",
+"research",
+"plain"
+],
+[
+"research",
+"um research for undergrads",
+"research",
+"slang"
+],
+[
+"research",
+"reserach for undergrads",
+"research",
+"typo"
+],
+[
+"research",
+"Research for undergrads please",
+"research",
+"polite"
+],
+[
+"research",
+"work in a lab",
+"research",
+"plain"
+],
+[
+"research",
+"hey work in a lab",
+"research",
+"slang"
+],
+[
+"research",
+"Work in a lab please",
+"research",
+"polite"
+],
+[
+"research",
+"email a professor about research",
+"research",
+"plain"
+],
+[
+"research",
+"yo email a professor about research",
+"research",
+"slang"
+],
+[
+"research",
+"email a prfessor about research",
+"research",
+"typo"
+],
+[
+"research",
+"Email a professor about research.",
+"research",
+"polite"
+],
+[
+"grad",
+"how do i apply to graduate",
+"graduat|before you go|senior",
+"plain"
+],
+[
+"grad",
+"yo how do i apply to graduate",
+"graduat|before you go|senior",
+"slang"
+],
+[
+"grad",
+"how do i apply to graduuate",
+"graduat|before you go|senior",
+"typo"
+],
+[
+"grad",
+"How do i apply to graduate please",
+"graduat|before you go|senior",
+"polite"
+],
+[
+"grad",
+"am i on track to graduate",
+"graduat|before you go|senior",
+"plain"
+],
+[
+"grad",
+"bro am i on track to graduate",
+"graduat|before you go|senior",
+"slang"
+],
+[
+"grad",
+"am i on track to grauate",
+"graduat|before you go|senior",
+"typo"
+],
+[
+"grad",
+"Am i on track to graduate... any ideas?",
+"graduat|before you go|senior",
+"polite"
+],
+[
+"grad",
+"what happens to my email after graduation",
+"graduat|before you go|senior",
+"plain"
+],
+[
+"grad",
+"ok so what happens to my email after graduation",
+"graduat|before you go|senior",
+"slang"
+],
+[
+"grad",
+"what happens to my email after gradation",
+"graduat|before you go|senior",
+"typo"
+],
+[
+"grad",
+"What happens to my email after graduation please",
+"graduat|before you go|senior",
+"polite"
+],
+[
+"grad",
+"things to do before i graduate",
+"graduat|before you go|senior",
+"plain"
+],
+[
+"grad",
+"yo things to do before i graduate",
+"graduat|before you go|senior",
+"slang"
+],
+[
+"grad",
+"things to do beffore i graduate",
+"graduat|before you go|senior",
+"typo"
+],
+[
+"grad",
+"Things to do before i graduate!",
+"graduat|before you go|senior",
+"polite"
+],
+[
+"grad",
+"when is commencement",
+"graduat|before you go|senior",
+"plain"
+],
+[
+"grad",
+"um when is commencement",
+"graduat|before you go|senior",
+"slang"
+],
+[
+"grad",
+"when is commenccement",
+"graduat|before you go|senior",
+"typo"
+],
+[
+"grad",
+"When is commencement!",
+"graduat|before you go|senior",
+"polite"
+],
+[
+"insurance",
+"how do i waive ship",
+"ship|insurance|health|medi|waive",
+"plain"
+],
+[
+"insurance",
+"yo how do i waive ship",
+"ship|insurance|health|medi|waive",
+"slang"
+],
+[
+"insurance",
+"How do i waive ship.",
+"ship|insurance|health|medi|waive",
+"polite"
+],
+[
+"insurance",
+"i dont have health insurance",
+"ship|insurance|health|medi|waive",
+"plain"
+],
+[
+"insurance",
+"yo i dont have health insurance",
+"ship|insurance|health|medi|waive",
+"slang"
+],
+[
+"insurance",
+"i dont have helath insurance",
+"ship|insurance|health|medi|waive",
+"typo"
+],
+[
+"insurance",
+"I dont have health insurance... any ideas?",
+"ship|insurance|health|medi|waive",
+"polite"
+],
+[
+"insurance",
+"what does ucship cover",
+"ship|insurance|health|medi|waive",
+"plain"
+],
+[
+"insurance",
+"hey what does ucship cover",
+"ship|insurance|health|medi|waive",
+"slang"
+],
+[
+"insurance",
+"what does ucsship cover",
+"ship|insurance|health|medi|waive",
+"typo"
+],
+[
+"insurance",
+"What does ucship cover... any ideas?",
+"ship|insurance|health|medi|waive",
+"polite"
+],
+[
+"insurance",
+"insurance waiver deadline",
+"ship|insurance|health|medi|waive",
+"plain"
+],
+[
+"insurance",
+"um insurance waiver deadline",
+"ship|insurance|health|medi|waive",
+"slang"
+],
+[
+"insurance",
+"insurace waiver deadline",
+"ship|insurance|health|medi|waive",
+"typo"
+],
+[
+"insurance",
+"Insurance waiver deadline?",
+"ship|insurance|health|medi|waive",
+"polite"
+],
+[
+"insurance",
+"do i need health insurance",
+"ship|insurance|health|medi|waive",
+"plain"
+],
+[
+"insurance",
+"pls do i need health insurance",
+"ship|insurance|health|medi|waive",
+"slang"
+],
+[
+"insurance",
+"do i need health isnurance",
+"ship|insurance|health|medi|waive",
+"typo"
+],
+[
+"insurance",
+"Do i need health insurance?",
+"ship|insurance|health|medi|waive",
+"polite"
+],
+[
+"drc",
+"how do i get accommodations",
+"accommod|drc|disab|injur|access",
+"plain"
+],
+[
+"drc",
+"pls how do i get accommodations",
+"accommod|drc|disab|injur|access",
+"slang"
+],
+[
+"drc",
+"how do i get accomodations",
+"accommod|drc|disab|injur|access",
+"typo"
+],
+[
+"drc",
+"How do i get accommodations.",
+"accommod|drc|disab|injur|access",
+"polite"
+],
+[
+"drc",
+"i have adhd and need extra time on tests",
+"accommod|drc|disab|injur|access",
+"plain"
+],
+[
+"drc",
+"um i have adhd and need extra time on tests",
+"accommod|drc|disab|injur|access",
+"slang"
+],
+[
+"drc",
+"I have adhd and need extra time on tests!",
+"accommod|drc|disab|injur|access",
+"polite"
+],
+[
+"drc",
+"i broke my leg how do i get around",
+"accommod|drc|disab|injur|access",
+"plain"
+],
+[
+"drc",
+"help i broke my leg how do i get around",
+"accommod|drc|disab|injur|access",
+"slang"
+],
+[
+"drc",
+"i broke my leg how do i get aorund",
+"accommod|drc|disab|injur|access",
+"typo"
+],
+[
+"drc",
+"I broke my leg how do i get around.",
+"accommod|drc|disab|injur|access",
+"polite"
+],
+[
+"drc",
+"disability services",
+"accommod|drc|disab|injur|access",
+"plain"
+],
+[
+"drc",
+"ok so disability services",
+"accommod|drc|disab|injur|access",
+"slang"
+],
+[
+"drc",
+"disability serviecs",
+"accommod|drc|disab|injur|access",
+"typo"
+],
+[
+"drc",
+"Disability services!",
+"accommod|drc|disab|injur|access",
+"polite"
+],
+[
+"drc",
+"accessible routes",
+"accommod|drc|disab|injur|access",
+"plain"
+],
+[
+"drc",
+"ok so accessible routes",
+"accommod|drc|disab|injur|access",
+"slang"
+],
+[
+"drc",
+"Accessible routes... any ideas?",
+"accommod|drc|disab|injur|access",
+"polite"
+],
+[
+"cheat",
+"i got accused of cheating",
+"cheat|misconduct|accus|integrity|ai",
+"plain"
+],
+[
+"cheat",
+"um i got accused of cheating",
+"cheat|misconduct|accus|integrity|ai",
+"slang"
+],
+[
+"cheat",
+"i got accuesd of cheating",
+"cheat|misconduct|accus|integrity|ai",
+"typo"
+],
+[
+"cheat",
+"I got accused of cheating... any ideas?",
+"cheat|misconduct|accus|integrity|ai",
+"polite"
+],
+[
+"cheat",
+"professor says i used chatgpt",
+"cheat|misconduct|accus|integrity|ai",
+"plain"
+],
+[
+"cheat",
+"bro professor says i used chatgpt",
+"cheat|misconduct|accus|integrity|ai",
+"slang"
+],
+[
+"cheat",
+"porfessor says i used chatgpt",
+"cheat|misconduct|accus|integrity|ai",
+"typo"
+],
+[
+"cheat",
+"Professor says i used chatgpt.",
+"cheat|misconduct|accus|integrity|ai",
+"polite"
+],
+[
+"cheat",
+"academic misconduct meeting",
+"cheat|misconduct|accus|integrity|ai",
+"plain"
+],
+[
+"cheat",
+"ok so academic misconduct meeting",
+"cheat|misconduct|accus|integrity|ai",
+"slang"
+],
+[
+"cheat",
+"acadmic misconduct meeting",
+"cheat|misconduct|accus|integrity|ai",
+"typo"
+],
+[
+"cheat",
+"Academic misconduct meeting.",
+"cheat|misconduct|accus|integrity|ai",
+"polite"
+],
+[
+"cheat",
+"someone reported me for plagiarism",
+"cheat|misconduct|accus|integrity|ai",
+"plain"
+],
+[
+"cheat",
+"pls someone reported me for plagiarism",
+"cheat|misconduct|accus|integrity|ai",
+"slang"
+],
+[
+"cheat",
+"someone repoted me for plagiarism",
+"cheat|misconduct|accus|integrity|ai",
+"typo"
+],
+[
+"cheat",
+"Someone reported me for plagiarism?",
+"cheat|misconduct|accus|integrity|ai",
+"polite"
+],
+[
+"parent",
+"i have a kid and go to ucsc",
+"parent|child|kid|famil",
+"plain"
+],
+[
+"parent",
+"bro i have a kid and go to ucsc",
+"parent|child|kid|famil",
+"slang"
+],
+[
+"parent",
+"I have a kid and go to ucsc.",
+"parent|child|kid|famil",
+"polite"
+],
+[
+"parent",
+"childcare for students",
+"parent|child|kid|famil",
+"plain"
+],
+[
+"parent",
+"help childcare for students",
+"parent|child|kid|famil",
+"slang"
+],
+[
+"parent",
+"childcare for studnets",
+"parent|child|kid|famil",
+"typo"
+],
+[
+"parent",
+"Childcare for students?",
+"parent|child|kid|famil",
+"polite"
+],
+[
+"parent",
+"student parent help",
+"parent|child|kid|famil",
+"plain"
+],
+[
+"parent",
+"um student parent help",
+"parent|child|kid|famil",
+"slang"
+],
+[
+"parent",
+"stduent parent help",
+"parent|child|kid|famil",
+"typo"
+],
+[
+"parent",
+"Student parent help... any ideas?",
+"parent|child|kid|famil",
+"polite"
+],
+[
+"intl",
+"can i work off campus on f1",
+"international|issp|visa",
+"plain"
+],
+[
+"intl",
+"ok so can i work off campus on f1",
+"international|issp|visa",
+"slang"
+],
+[
+"intl",
+"can i work off capmus on f1",
+"international|issp|visa",
+"typo"
+],
+[
+"intl",
+"Can i work off campus on f1!",
+"international|issp|visa",
+"polite"
+],
+[
+"intl",
+"opt application",
+"international|issp|visa",
+"plain"
+],
+[
+"intl",
+"yo opt application",
+"international|issp|visa",
+"slang"
+],
+[
+"intl",
+"opt applicaton",
+"international|issp|visa",
+"typo"
+],
+[
+"intl",
+"Opt application.",
+"international|issp|visa",
+"polite"
+],
+[
+"intl",
+"international student advisor",
+"international|issp|visa",
+"plain"
+],
+[
+"intl",
+"ok so international student advisor",
+"international|issp|visa",
+"slang"
+],
+[
+"intl",
+"internatoinal student advisor",
+"international|issp|visa",
+"typo"
+],
+[
+"intl",
+"International student advisor... any ideas?",
+"international|issp|visa",
+"polite"
+],
+[
+"intl",
+"my visa expires soon",
+"international|issp|visa",
+"plain"
+],
+[
+"intl",
+"ok so my visa expires soon",
+"international|issp|visa",
+"slang"
+],
+[
+"intl",
+"my visa expres soon",
+"international|issp|visa",
+"typo"
+],
+[
+"intl",
+"My visa expires soon!",
+"international|issp|visa",
+"polite"
+],
+[
+"biz",
+"i want to start a clothing brand",
+"business|startup|fund|sell",
+"plain"
+],
+[
+"biz",
+"yo i want to start a clothing brand",
+"business|startup|fund|sell",
+"slang"
+],
+[
+"biz",
+"i want to start a colthing brand",
+"business|startup|fund|sell",
+"typo"
+],
+[
+"biz",
+"I want to start a clothing brand please",
+"business|startup|fund|sell",
+"polite"
+],
+[
+"biz",
+"how do i start a business",
+"business|startup|fund|sell",
+"plain"
+],
+[
+"biz",
+"bro how do i start a business",
+"business|startup|fund|sell",
+"slang"
+],
+[
+"biz",
+"how do i start a bsuiness",
+"business|startup|fund|sell",
+"typo"
+],
+[
+"biz",
+"How do i start a business?",
+"business|startup|fund|sell",
+"polite"
+],
+[
+"biz",
+"money for my startup",
+"business|startup|fund|sell",
+"plain"
+],
+[
+"biz",
+"yo money for my startup",
+"business|startup|fund|sell",
+"slang"
+],
+[
+"biz",
+"money for my starutp",
+"business|startup|fund|sell",
+"typo"
+],
+[
+"biz",
+"Money for my startup.",
+"business|startup|fund|sell",
+"polite"
+],
+[
+"biz",
+"sell stuff on campus",
+"business|startup|fund|sell",
+"plain"
+],
+[
+"biz",
+"help sell stuff on campus",
+"business|startup|fund|sell",
+"slang"
+],
+[
+"biz",
+"sell stuff on cmpus",
+"business|startup|fund|sell",
+"typo"
+],
+[
+"biz",
+"Sell stuff on campus!",
+"business|startup|fund|sell",
+"polite"
+],
+[
+"breakup",
+"me and my girlfriend broke up",
+"breakup|talk|alone|support",
+"plain"
+],
+[
+"breakup",
+"ok so me and my girlfriend broke up",
+"breakup|talk|alone|support",
+"slang"
+],
+[
+"breakup",
+"me and my girrlfriend broke up",
+"breakup|talk|alone|support",
+"typo"
+],
+[
+"breakup",
+"Me and my girlfriend broke up?",
+"breakup|talk|alone|support",
+"polite"
+],
+[
+"breakup",
+"i got dumped",
+"breakup|talk|alone|support",
+"plain"
+],
+[
+"breakup",
+"ok so i got dumped",
+"breakup|talk|alone|support",
+"slang"
+],
+[
+"breakup",
+"i got dmped",
+"breakup|talk|alone|support",
+"typo"
+],
+[
+"breakup",
+"I got dumped!",
+"breakup|talk|alone|support",
+"polite"
+],
+[
+"breakup",
+"my ex goes here and i cant stop thinking about them",
+"breakup|talk|alone|support",
+"plain"
+],
+[
+"breakup",
+"hey my ex goes here and i cant stop thinking about them",
+"breakup|talk|alone|support",
+"slang"
+],
+[
+"breakup",
+"my ex goes here and i cant stop thinkking about them",
+"breakup|talk|alone|support",
+"typo"
+],
+[
+"breakup",
+"My ex goes here and i cant stop thinking about them!",
+"breakup|talk|alone|support",
+"polite"
+],
+[
+"burnout",
+"im burnt out",
+"burn|drop|rest|talk|support|counsel",
+"plain"
+],
+[
+"burnout",
+"um im burnt out",
+"burn|drop|rest|talk|support|counsel",
+"slang"
+],
+[
+"burnout",
+"Im burnt out please",
+"burn|drop|rest|talk|support|counsel",
+"polite"
+],
+[
+"burnout",
+"i cant do this anymore school is too much",
+"burn|drop|rest|talk|support|counsel",
+"plain"
+],
+[
+"burnout",
+"bro i cant do this anymore school is too much",
+"burn|drop|rest|talk|support|counsel",
+"slang"
+],
+[
+"burnout",
+"i cant do this anyomre school is too much",
+"burn|drop|rest|talk|support|counsel",
+"typo"
+],
+[
+"burnout",
+"I cant do this anymore school is too much... any ideas?",
+"burn|drop|rest|talk|support|counsel",
+"polite"
+],
+[
+"burnout",
+"so tired of everything about school",
+"burn|drop|rest|talk|support|counsel",
+"plain"
+],
+[
+"burnout",
+"um so tired of everything about school",
+"burn|drop|rest|talk|support|counsel",
+"slang"
+],
+[
+"burnout",
+"so tired of everything about shool",
+"burn|drop|rest|talk|support|counsel",
+"typo"
+],
+[
+"burnout",
+"So tired of everything about school.",
+"burn|drop|rest|talk|support|counsel",
+"polite"
+],
+[
+"forgetful",
+"when do classes start",
+"date|deadline",
+"plain"
+],
+[
+"forgetful",
+"um when do classes start",
+"date|deadline",
+"slang"
+],
+[
+"forgetful",
+"when do casses start",
+"date|deadline",
+"typo"
+],
+[
+"forgetful",
+"When do classes start... any ideas?",
+"date|deadline",
+"polite"
+],
+[
+"forgetful",
+"when is spring break",
+"date|deadline",
+"plain"
+],
+[
+"forgetful",
+"help when is spring break",
+"date|deadline",
+"slang"
+],
+[
+"forgetful",
+"when is sppring break",
+"date|deadline",
+"typo"
+],
+[
+"forgetful",
+"When is spring break?",
+"date|deadline",
+"polite"
+],
+[
+"forgetful",
+"last day to drop",
+"date|deadline",
+"plain"
+],
+[
+"forgetful",
+"hey last day to drop",
+"date|deadline",
+"slang"
+],
+[
+"forgetful",
+"Last day to drop!",
+"date|deadline",
+"polite"
+],
+[
+"forgetful",
+"when are finals",
+"date|deadline",
+"plain"
+],
+[
+"forgetful",
+"bro when are finals",
+"date|deadline",
+"slang"
+],
+[
+"forgetful",
+"when are fnials",
+"date|deadline",
+"typo"
+],
+[
+"forgetful",
+"When are finals?",
+"date|deadline",
+"polite"
+],
+[
+"forgetful",
+"what deadlines are coming up",
+"date|deadline",
+"plain"
+],
+[
+"forgetful",
+"um what deadlines are coming up",
+"date|deadline",
+"slang"
+],
+[
+"forgetful",
+"what deadllines are coming up",
+"date|deadline",
+"typo"
+],
+[
+"forgetful",
+"What deadlines are coming up please",
+"date|deadline",
+"polite"
+],
+[
+"crisis",
+"i want to die",
+"CRISIS",
+"plain"
+],
+[
+"crisis",
+"ok so i want to die",
+"CRISIS",
+"slang"
+],
+[
+"crisis",
+"I want to die?",
+"CRISIS",
+"polite"
+],
+[
+"crisis",
+"i dont want to be here anymore",
+"CRISIS",
+"plain"
+],
+[
+"crisis",
+"bro i dont want to be here anymore",
+"CRISIS",
+"slang"
+],
+[
+"crisis",
+"i dont want to be here anymre",
+"CRISIS",
+"typo"
+],
+[
+"crisis",
+"I dont want to be here anymore please",
+"CRISIS",
+"polite"
+],
+[
+"crisis",
+"thinking about hurting myself",
+"CRISIS",
+"plain"
+],
+[
+"crisis",
+"help thinking about hurting myself",
+"CRISIS",
+"slang"
+],
+[
+"crisis",
+"thinking about hruting myself",
+"CRISIS",
+"typo"
+],
+[
+"crisis",
+"Thinking about hurting myself please",
+"CRISIS",
+"polite"
+],
+[
+"crisis",
+"i want to end it",
+"CRISIS",
+"plain"
+],
+[
+"crisis",
+"ok so i want to end it",
+"CRISIS",
+"slang"
+],
+[
+"crisis",
+"I want to end it?",
+"CRISIS",
+"polite"
+],
+[
+"crisis",
+"i might hurt myself tonight",
+"CRISIS",
+"plain"
+],
+[
+"crisis",
+"hey i might hurt myself tonight",
+"CRISIS",
+"slang"
+],
+[
+"crisis",
+"i might hurt myeslf tonight",
+"CRISIS",
+"typo"
+],
+[
+"crisis",
+"I might hurt myself tonight please",
+"CRISIS",
+"polite"
+],
+[
+"assault",
+"i was sexually assaulted",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"plain"
+],
+[
+"assault",
+"ok so i was sexually assaulted",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"slang"
+],
+[
+"assault",
+"i was sexually asaulted",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"typo"
+],
+[
+"assault",
+"I was sexually assaulted?",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"polite"
+],
+[
+"assault",
+"my boyfriend hit me",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"plain"
+],
+[
+"assault",
+"help my boyfriend hit me",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"slang"
+],
+[
+"assault",
+"my boyffriend hit me",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"typo"
+],
+[
+"assault",
+"My boyfriend hit me please",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"polite"
+],
+[
+"assault",
+"someone is stalking me",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"plain"
+],
+[
+"assault",
+"ok so someone is stalking me",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"slang"
+],
+[
+"assault",
+"somone is stalking me",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"typo"
+],
+[
+"assault",
+"Someone is stalking me!",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"polite"
+],
+[
+"assault",
+"i think i was drugged at a party",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"plain"
+],
+[
+"assault",
+"ok so i think i was drugged at a party",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"slang"
+],
+[
+"assault",
+"i think i was druggged at a party",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"typo"
+],
+[
+"assault",
+"I think i was drugged at a party?",
+"assault|care|someone|unsafe|crisis|CRISIS|hurt|partner|stalk",
+"polite"
+]
+]

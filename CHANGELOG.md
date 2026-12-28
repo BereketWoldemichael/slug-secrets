@@ -1,5 +1,16 @@
 # Changelog
 
+## v15.0.0 (Dec 2026, private testing beta): less at once
+
+A tester said there was too much on screen. Nothing was removed. It just opens up when you ask.
+
+- **Home:** search, eight shortcuts, a four-box Live panel, three things to discover, See everything.
+- **Five sections:** Home, Explore, Money, My UCSC, Help. Explore and Money open as short hubs. Plan lives in My UCSC.
+- **Show more:** long lists start with 4 to 8 items (`MORE_RULES` in app.js). Cards show a title, a sentence or two and one button.
+- **Ask Slug:** `intent.js` works out what someone means from hints. One best answer, one main button, a few alternatives, the rest folded. It asks when a word is vague, and says when it isn't sure.
+- **Safety:** more ways of saying "I want to die" and misspellings of safety words now bring up crisis lines.
+- **Testing:** 1,990 evaluation questions in `tests/eval`. Run `node tests/eval/run.cjs <site folder> 0 tests/eval/unseen.json`.
+
 ## v14.1.2 (Dec 2026, private testing beta)
 
 - **Fixed:** home search suggestions showed up behind the shortcuts when animations were on. Found by a tester. Now checked in Chrome, Safari's engine and Firefox after every release.

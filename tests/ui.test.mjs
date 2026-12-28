@@ -12,13 +12,20 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   await new Promise(r => dom.window.addEventListener('load', r));
   await new Promise(r => setTimeout(r, 100));
   const w = dom.window, $ = s => w.document.querySelector(s), $$ = s => w.document.querySelectorAll(s);
+  try {
   const go = h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); };
-  assert.ok($$('.sc6').length === 8 && $$('.pmo .wrow').length >= 4 && $('#liveBox'), 'Today: one search, eight shortcuts, Live at UCSC, Put Me On');
+  assert.ok($$('.sc6').length === 8 && $$('.pmo .frow').length === 3 && $$('.lgrid .lb').length === 4 && $('#liveBox') && $('.allbtn[href="#all"]'), 'Home: one search, eight shortcuts, Live at UCSC, three things to discover, See everything');
+  assert.ok($$('#v-home section').length <= 3 && [...$$('#v-home a, #v-home button')].filter(x => !x.closest('details')).length <= 22, 'Home stays simple');
+  assert.equal($('.hero3 .h3-sub').textContent, 'You shouldn’t have to know the right people to know what’s available to you.'); assert.match($('.h3-hint').textContent, /Just tell me what you need/);
+  assert.deepEqual([...$$('#bottomnav a')].map(a => a.textContent.trim()), ['Home', 'Explore', 'Money', 'My UCSC', 'Help']);
+  for (const h of ['#explore', '#money']) { go(h); const v = $('.view:not([hidden])'); assert.ok(v.querySelectorAll('.frow').length >= 7 && v.querySelectorAll('a,button').length <= 16, h + ' is a short hub'); }
+  go('#search/i%20have%20%2410%20until%20friday'); assert.match($('.best h2').textContent, /money last/i); assert.equal($$('.best .btn.gold').length, 1, 'one main next step'); assert.ok(!$('.fold.more')?.open, 'extra results stay folded');
+  go('#search/food'); assert.match($('.best h2').textContent, /What kind of food/); go('#home');
   assert.match($('.hero3 h1').textContent, /^Everything UCSC has for you/); go('#search/burger'); assert.ok(/eat|dining|menu/i.test($('.best h2').textContent), 'burger finds food, not courses'); go('#home');
   assert.deepEqual([...$$('.sc6')].map(b => b.getAttribute('href')), ['#c/free', '#food', '#map', '#parking', '#money/jobs', '#explore/classes', '#friends', '#help'], 'the eight essential shortcuts');
   go('#buy'); $('#buyq').value = 'camra'; $('#buyForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
   assert.ok($$('#buyOut .card').length > 0, 'Before You Buy finds a camera from a typo');
-  assert.ok([4, 5].includes($$('.pmo .wrow').length), 'Put Me On has five picks, or four when no deadline is close');
+  go('#me'); assert.ok([4, 5].includes($$('.pmo2 .wrow').length), 'Put Me On has five picks, or four when no deadline is close');
   go('#wish'); assert.ok($$('.rule.advice').length >= 20 && $$('.rule.official').length > 0, 'Unwritten rules show official policy and advice');
   go('#money/perks'); assert.ok($$('.pcard').length >= 50, 'perks render'); $('.pcard [data-pact=claim]').click(); assert.match($('.wallet').textContent, /1\s*claimed/, 'claiming updates the wallet');
   go('#money/pay'); w.document.querySelector('[data-need=laptop]').click(); assert.ok($$('#payOut .pcard, #payOut .card').length > 0, 'Can UCSC pay for this? finds laptop help'); assert.ok($('#payOut .planb'), 'pay results end with who to ask');
@@ -50,5 +57,5 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   // Once our reviewed TAPS rules age out, the app must say it can't confirm instead of giving a time. The exact math is covered with fixed dates in parking.test.mjs.
   if (/can’t confirm/.test($('#mvOut').textContent)) assert.match($('#mvOut').textContent, /too old to trust|official/i); else { assert.match($('#mvOut').textContent, /Move your car by Thu, Jan 14 at 7am/); assert.match($('#mvOut').innerHTML, /calendar\.google\.com[^"]*20270114T063000/, 'reminder 30 minutes before'); assert.match($('#mvOut').innerHTML, /text\/calendar/); }
   assert.deepEqual(errors, []);
-  w.close();
+  } finally { w.close(); }
 });

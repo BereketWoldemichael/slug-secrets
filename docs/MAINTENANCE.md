@@ -153,3 +153,8 @@ Everything is in `explore.js`. Each place needs a source (`u`) and a checked dat
 `scripts/check-facts.mjs` runs on the first of each month and saves `data/fact-report.json`:
 - **missing** means the page no longer says it. Re-read the page and fix or remove the line.
 - **unreadable HTTP 403** means the page turns robots away (news.ucsc.edu and www.ucsc.edu do). Read those yourself once a summer.
+
+## Teaching Ask Slug a new phrase (v15)
+
+Exact patterns live in `features.js` (`A(...)`) and win first. Looser meaning lives in `intent.js`: add a hint and weight to a need. A need wins at 2 points or more. `not` rules words out. Mark anything personal with `s: 1`.
+Then run `npm test`. When you add real questions from testers, put them in a new file in `tests/eval` so the old sets stay comparable. `unseen.json` and `unseen2.json` were unseen only on their first run (92.1% and 89.0%).
