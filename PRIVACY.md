@@ -58,3 +58,8 @@ If you suggest a secret or report a problem, that goes to a public GitHub issue.
 - **Near me:** your location is used once, on your device, to sort the list. It is never saved or sent.
 - **What am I missing?:** answers aren't saved unless you tap “Remember my year, major and college”. The optional questions about money, disability, parenting or status are never saved.
 - **Help a friend:** what you open isn't saved, counted or added to recent pages.
+
+## Added in v14
+
+- **Adventure Passport stamps** (`ss_pass`) stay in your browser. They're included in the backup you copy yourself. Nobody can see them, and shared lists never include them.
+- **Walking directions** open Google Maps with the place's location only. We never send yours.

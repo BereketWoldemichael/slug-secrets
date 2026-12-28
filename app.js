@@ -254,7 +254,7 @@ function route() {
   if (view === 'food') { exState.tab = 'food'; }
   if (view === 'lost') { lostOpen = sub || null; }
   if (view === 'sos') { survOpen = sub || null; }
-  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' || view === 'map' || view === 'parking' ? view : MORE.pages.includes(view) || DAILY.pages[view] ? 'more' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) ? view : 'home';
+  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' || view === 'map' || view === 'parking' ? view : MORE.pages.includes(view) || DAILY.pages[view] || DISC.pages[view] ? 'more' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) ? view : 'home';
   [...NAV.map(n => n[0]), 'me', 'map', 'parking', 'more'].forEach(k => { $('v-' + k).hidden = k !== v; }); analyticsHit(['me', 'map', 'parking', 'more'].includes(v) ? 'other' : v);
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'home') renderHome();
@@ -264,7 +264,7 @@ function route() {
   if (v === 'me') { renderMe(); if (sub === 'look') setTimeout(() => $('look')?.scrollIntoView?.({ block: 'center' }), 60); }
   if (v === 'map' || v === 'parking') openMapView(v, [sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x));
   if (v === 'help') renderHelp(view === 'lost' ? 'lost' : view === 'sos' ? 'survival' : sub);
-  if (v === 'more') { if (DAILY.pages[view]) { DAILY.pages[view](sub ? decodeURIComponent(sub) : sub); $('v-more').onclick = e => { const k = e.target.closest('[data-copy]'); if (k) return copy(k.dataset.copy); const o = e.target.closest('[data-open]'); if (o) showResource(o.dataset.open); }; } else MORE.render(view, ...[sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x)); window.scrollTo?.(0, 0); }
+  if (v === 'more') { const pg = DAILY.pages[view] || DISC.pages[view]; if (pg) { pg(sub ? decodeURIComponent(sub) : sub); $('v-more').onclick = e => { const k = e.target.closest('[data-copy]'); if (k) return copy(k.dataset.copy); const o = e.target.closest('[data-open]'); if (o) showResource(o.dataset.open); }; } else MORE.render(view, ...[sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x)); window.scrollTo?.(0, 0); }
   chrome(v, h.slice(1) || 'home');
   if (!sub) window.scrollTo?.(0, 0);
 }
@@ -1317,7 +1317,7 @@ function renderMe() {
   el.querySelectorAll('[data-sky2]').forEach(b => b.onclick = () => { store.set('sky', b.dataset.sky2); el.querySelectorAll('[data-sky2]').forEach(x => x.setAttribute('aria-pressed', x === b)); toast('Banner updated'); });
   if ($('meInst')) $('meInst').onclick = openInstall;
   $('meEdit').onclick = () => openOnboard();
-  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
+  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky', 'pass']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
   $('meImport').onclick = () => { const body = openSheet(`<p>Paste a backup you copied from My UCSC. It replaces what’s on this device.</p><label class="sr" for="bkIn">Backup</label><textarea id="bkIn" class="field" rows="6"></textarea><div class="row"><button type="button" class="btn gold" id="bkGo">Restore</button></div>`, 'Restore a backup'); $('bkGo').onclick = () => { try { const j = JSON.parse($('bkIn').value); if (!j.slugSecretsBackup || typeof j.data !== 'object') throw 0; Object.entries(j.data).forEach(([k, v]) => { if (v !== null && /^[a-zA-Z]+$/.test(k)) store.set(k, v); }); toast('Restored. Reloading…'); setTimeout(() => location.reload(), 600); } catch (e) { toast('That doesn’t look like a Slug Secrets backup.'); } }; };
   $('meClear').onclick = () => { const body = openSheet(`<p><b>This erases everything Slug Secrets saved on this device:</b> goals, classes, saved items, claimed perks, checklists and preferences. It can’t be undone. Copy a backup first if you want to keep anything.</p><div class="row"><button type="button" class="btn danger" id="clrGo">Erase everything</button><button type="button" class="btn ghost" id="clrNo">Cancel</button></div>`, 'Clear everything?'); $('clrNo').onclick = closeOnboard; $('clrGo').onclick = () => { try { Object.keys(localStorage).filter(k => k.startsWith('ss_')).forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); }; };
   wireLinks(el);
@@ -1512,10 +1512,10 @@ function searchDocs() {
   (D.templates || []).forEach(t => A({ type: 'template', id: t.id, title: t.t, kw: t.cat + ' email message template', text: t.when }));
   ((D.jobs || {}).departments || []).forEach(d => A({ type: 'jobdept', id: d.id, title: d.name + ' jobs', kw: 'job jobs work hiring ' + (d.jobs || ''), text: d.how || '', job: true, url: d.url }));
   (D.lost || []).forEach(l => A({ type: 'lost', id: l.id, title: l.t, kw: 'feel lost help', text: l.hi || '' }));
-  docs.push(...MORE.docs(), ...DAILY.docs());
+  docs.push(...MORE.docs(), ...DAILY.docs(), ...DISC.docs());
   return (SEARCH_DOCS = docs);
 }
-const TYPELBL = { action: 'Answer', place: 'Map', dining: 'Dining', menu: 'On the menu', resource: 'Secret', situation: 'Help guide', perk: 'Perk', funding: 'Money', course: 'Class', club: 'Club', into: 'Get into', template: 'Message', jobdept: 'Jobs', lost: 'Guide', feature: 'Tool', first: 'First time', spot: 'Study spot', friends: 'Meet people', admin: 'Life Admin', date: 'Date', collection: 'List' };
+const TYPELBL = { action: 'Answer', place: 'Map', dining: 'Dining', menu: 'On the menu', resource: 'Secret', situation: 'Help guide', perk: 'Perk', funding: 'Money', course: 'Class', club: 'Club', into: 'Get into', template: 'Message', jobdept: 'Jobs', lost: 'Guide', feature: 'Tool', first: 'First time', spot: 'Study spot', friends: 'Meet people', admin: 'Life Admin', date: 'Date', collection: 'List', story: 'UCSC story' };
 function openDoc(d) {
   if (d.go) return go(d.go); if (d.act === 'open') return openOpen();
   if (d.type === 'resource') return showResource(d.id); if (d.type === 'perk') return showPerk(d.id);
@@ -1603,7 +1603,9 @@ function runSearch(q) { go('search/' + encodeURIComponent((q || '').trim())); }
 const MORE = window.SSMore({ D, G: GEO, F: FT, SG, L, W: window.SSWalk, ic, esc, slug, store, go, toast, openSheet, closeSheet: closeOnboard, byId, gcal, Dt, days, today, fmt, $, copy, finder: FINDER, slugOf: PARK ? PARK.slugOf : x => x, showResource, thisWeek, rowHTML, openBored,
   json: u => fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), hoursHTML: () => hoursList().map(hoursRow).join(''), openClub: n => { exState.cq = n; exState.ccat = 'All'; go('explore/clubs'); },
   libHours: k => { const st = placeOpen({ lib: k }); return st && st.label ? st.label : 'Check library.ucsc.edu/hours'; } });
-const DAILY = window.SSDaily({ D, G: GEO, L, W: window.SSWalk, C: window.SS_C, ic, esc, slug, store, go, toast, copy, byId, PK, FUND, Dt, days, today, fmt, $, openSheet, closeSheet: closeOnboard, rooms: MORE.rooms, byRoom: MORE.byRoom, slugOf: PARK ? PARK.slugOf : x => x, placeOpen, shareUrl, evTime, menuToday, dayIdea, quarterLine, ago: agoText,
+const DISC = window.SSDiscover({ D, G: GEO, E: window.SS_D, L, ic, esc, slug, store, copy, toast, $, byId, fmt, Dt, shareUrl, slugOf: PARK ? PARK.slugOf : x => x, live: k => liveFresh(k) && LIVE[k] && LIVE[k].now ? LIVE[k] : null,
+  uid: k => k.replace(/[^a-z0-9]/gi, ''), bucket: () => bucket, setBucket: (k, on) => { if (on) bucket[k] = 1; else delete bucket[k]; persist(); } });
+const DAILY = window.SSDaily({ disc: DISC, D, G: GEO, L, W: window.SSWalk, C: window.SS_C, ic, esc, slug, store, go, toast, copy, byId, PK, FUND, Dt, days, today, fmt, $, openSheet, closeSheet: closeOnboard, rooms: MORE.rooms, byRoom: MORE.byRoom, slugOf: PARK ? PARK.slugOf : x => x, placeOpen, shareUrl, evTime, menuToday, dayIdea, quarterLine, ago: agoText,
   json: u => fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), live: k => liveFresh(k) && LIVE[k] && (k !== 'weather' || LIVE[k].now) ? LIVE[k] : null, events: upcomingEvents, savedList: () => R.filter(r => saved[r.id]), marks: () => marks, profile: () => profile,
   onClose: f => { sheetClosed = f; }, save: ids => { ids.forEach(i => { saved[i] = 1; }); persist(); }, setProfile: p => { profile = { goals: [], flags: [], ...(profile || {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== null)) }; persist(); } });
 let exState = { tab: 'secrets', q: '', cat: 'All', who: 'all', type: 'all', goal: null, hideKnown: false, saved: false, ccat: 'All', cq: '' };
@@ -1929,7 +1931,7 @@ function openSheet(html, title) { sheetClosed = null; lastFocus = document.activ
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('onboard').hidden) closeOnboard(); });
 
 /* ---------- sharing & feedback ---------- */
-function shareUrl(path) { return CFG.siteUrl ? CFG.siteUrl.replace(/\/$/, '') + (/^(r|sos|friend|c)\/[\w-]+$/.test(path) ? '/s/' + path + '.html' : '/#' + path) : ''; } // guides get their own link preview (scripts/make-share.mjs)
+function shareUrl(path) { return CFG.siteUrl ? CFG.siteUrl.replace(/\/$/, '') + (/^(r|sos|friend|c|hidden|passport)\/[\w-]+$/.test(path) ? '/s/' + path + '.html' : '/#' + path) : ''; } // guides get their own link preview (scripts/make-share.mjs)
 function shareThing(title, path, text, fallbackUrl) {
   const url = shareUrl(path) || fallbackUrl || '';
   if (navigator.share && url) { navigator.share({ title, text, url }).catch(() => {}); return; }
@@ -2103,6 +2105,7 @@ function renderWrapped() {
 
 /* ---------- About, privacy, roadmap ---------- */
 const CHANGELOG = [
+  ['v14 (December 2026)', 'Hidden UCSC: over 40 places to find by mood, each with its source. UCSC through the years, who your college is named after, and which campus legends are true. The Adventure Passport, with stamps only you can see. My Day has a daily find. New guides for missing paychecks, burnout, breakups, job offers and what happens to your files after you graduate.'],
   ['v13 (December 2026)', 'Ask Slug: search now answers with your next steps, cost, who qualifies and who to call, and catches when you mention two problems at once. New: My Day, Near me, What am I missing?, and Help a friend. Fourteen new survival guides, like a towed car, a cheating accusation and losing aid. Before you spend now covers 50 kinds of purchases. A simpler Everything page, shared links with previews, and the app updates itself.'],
   ['v12 (December 2026)', 'A new look inspired by Santa Cruz: redwoods, fog and the bay on the home page, changing with the time of day. Warmer light mode, charcoal dark mode, and a quiet color for each topic. Help guides now open straight to the steps, details open over the page you’re on, and scholarships have their own tab.'],
   ['v11 (December 2026)', 'An Everything page, a search bar on every page that understands plain questions and typos, shortcuts you choose, and “Show me something I didn’t know.” New tools: Can I make it to class, study spot finder, Slug Points calculator, between-classes ideas, first-time guides, easier ways to make friends, Life Admin with exact dates, and 17 everyday-problem guides. Fixed: student IDs moved to Hahn 190, and Atrium replaced the GET app.'],

@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const root = new URL('../../', import.meta.url), P = f => new URL(f, root);
-const w = { SS: { survival: [] } }; for (const f of ['features.js', 'guides.js', 'care.js']) new Function('window', readFileSync(P(f), 'utf8'))(w);
+const w = { SS: { survival: [] } }; for (const f of ['features.js', 'guides.js', 'care.js', 'explore.js']) new Function('window', readFileSync(P(f), 'utf8'))(w);
 const norm = u => /[?&]p=\d+/.test(u) ? u.replace(/#.*$/, '') : u.replace(/[?#].*$/, '').replace(/\/+$/, ''); const used = new Map();
 const walk = (v, where) => { if (typeof v === 'string') { if (/^https:\/\//.test(v)) used.set(norm(v), new Set([...(used.get(norm(v)) || []), where])); } else if (v && typeof v === 'object') Object.values(v).forEach(x => walk(x, v.t || v.n || where)); };
 walk(w.SS_G, 'guides'); walk(w.SS.survival, 'guides');

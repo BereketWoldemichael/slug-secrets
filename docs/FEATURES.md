@@ -1,11 +1,14 @@
-# Feature audit (v13, December 27, 2026)
+# Feature audit (v14, December 27, 2026)
 
-88 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+91 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on mobile" means it loaded, had no script errors and nothing ran off the side of the screen. It was not tested on a physical phone.
 "Taps" counts from the home page. Two-tap features go through **See everything**, which lists all of them.
 
 | Feature | Where it lives | Taps | Found by search | Works on mobile | Verified information | Maintenance |
 |---|---|---|---|---|---|---|
+| Hidden UCSC | Hidden opportunities (`#hidden`) | 2 | Yes | Yes | Campus places and UCSC pages, each with a checked date | Monthly fact check; re-read once a summer |
+| UCSC through the years | Hidden opportunities (`#history`) | 2 | Yes | Yes | UCSC archives and news, each linked | Monthly fact check |
+| Adventure Passport | Hidden opportunities (`#passport`) | 2 | Yes | Yes | Built from the same places and bucket list | None |
 | My Day | Student tools and calculators (`#day`) | 2 | Yes | Yes | Works from what the student types, plus official calendars | Dates each summer |
 | Near me | Campus map and places (`#near`) | 1 | Yes | Yes | UCSC map data, OpenStreetMap paths | Weekly refresh |
 | What am I missing? | Hidden opportunities (`#missing`) | 1 | Yes | Yes | Built from verified resources | None |

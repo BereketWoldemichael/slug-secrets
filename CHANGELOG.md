@@ -1,5 +1,16 @@
 # Changelog
 
+## v14.0.0 (Dec 2026, private testing beta): explore the place you go to school
+
+- **Hidden UCSC** (`#hidden`): 42 places to find by mood, each with cost, hours, rules, a source and a checked date. Nearby pins are labelled as nearby. Closed places (Empire Cave) are told as stories, never as directions.
+- **UCSC through the years** (`#history`): timeline, who each college is named after, and campus legends with what holds up. Did You Know facts.
+- **Adventure Passport** (`#passport`): 13 collections with private stamps. Uses the old bucket list progress, so nothing was lost. Shared lists never include check marks.
+- **My Day:** a find for today, a fact, weekly advice from Slug, and what to wear.
+- **What am I missing?:** grad students, campus workers, athletes, founders, people without friends here yet, and people graduating soon.
+- **Nine new guides:** missing paycheck, first campus job, trouble at work, burnout, breakup, job offer, UCSC email after graduation, life after graduation, grad school.
+- **Fact checker:** `scripts/check-facts.mjs` opens the source behind each place and story every month and looks for the words that back it up.
+- **Fixed:** Arboretum admission ($13) and its winter closure.
+
 ## v13.0.0 (Dec 2026, private testing beta): someone has your back
 
 - **Ask Slug:** search answers with next steps, cost, who qualifies, hours and the official page, taken from the guides. Handles two needs in one message, slang and typos. 30 new plain-language answers.

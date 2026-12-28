@@ -44,5 +44,16 @@ module.exports = {
   ],
   'Having fun': [
     ['i want to make beats but have no equipment', /music/i, 0, /studio/i], ['date ideas', /date/i, 0, null], ['borrow a camera', /camera/i, null, null], ['good hike', /hike/i, 0, null], ['bored', /now/i, 0, null], ['surf lessons', /surf/i, null, null], ['3d printer', /3d|maker/i, null, null], ['free spotify', /free|perk/i, 0, null], ['start a business', /business/i, 0, null]
+  ],
+  'Exploring UCSC': [
+    ['I\'m bored and have no money', /now|money|free/i, 0, null], ['I want to make friends but I\'m shy', /own|people|friend/i, 0, /alone/i], ['Where can I go to clear my head?', /clear your head/i, 0, /labyrinth/i], ['Where can I watch the sunset?', /sunset/i, 0, /East Field/i],
+    ['My parents are visiting tomorrow', /family/i, 0, /Farm|Arboretum/i], ['I\'m about to graduate and haven\'t explored campus', /before you go/i, 0, /Quarry/i], ['I want to learn something outside my major', /outside your major/i, 0, /class/i], ['What can I do with my UCSC email?', /UCSC email/i, 0, /Adobe/i],
+    ['Can I borrow something instead of buying it?', /borrow/i, 0, /camera|library|borrow/i], ['Where can I find a microwave near Stevenson?', /heat|microwave/i, null, null], ['I have $20 to last me a week', /last|\$|money/i, 0, /food|pantry/i], ['Where can I take someone on a free date?', /date/i, 0, /koi/i],
+    ['I want to start a business', /business/i, 0, /fund|sell|customer/i], ['I want to become a music producer', /producer/i, 0, /studio/i], ['I feel like everyone is ahead of me', /behind/i, 0, /one thing/i], ['What opportunities am I overlooking?', /overlook/i, 0, /taps|year/i],
+    ['whos the labyrinth for', /hidden|labyrinth/i, null, null], ['why is our mascot a banana slug', /stor/i, 0, /Sea Lion/i], ['who is porter college named after', /stor/i, 1, /College Five/i], ['is empire cave open', /empire/i, null, null], ['where should i take grad photos', /hidden/i, 1, /Quarry/i], ['first rain', /stor|rain/i, 2, /First Rain/i]
+  ],
+  'Working on campus and leaving': [
+    ['my paycheck is missing', /paycheck/i, 0, /459-2488/], ['i havent been paid', /paycheck/i, 0, /payhelp/i], ['ucpath direct deposit', /paycheck/i, 1, /direct deposit/i], ['i got an internship offer how do i ask for more money', /offer/i, 0, /in writing/i], ['we broke up', /breakup/i, 0, /one person/i], ['im so burnt out', /burned out/i, 0, /Sleep/i],
+    ['what happens to my email after i graduate', /graduate/i, 0, /one year/i], ['should i go to grad school', /grad school/i, 0, /professor/i], ['i just graduated now what', /graduate/i, 1, /Handshake/i], ['problem with my boss at my campus job', /job|boss|work/i, null, null]
   ]
 };

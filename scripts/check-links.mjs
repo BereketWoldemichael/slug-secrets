@@ -15,8 +15,8 @@ D.classes.forEach(c => add(c.u, 'class: ' + c.t)); D.colleges.forEach(c => add(c
 if (D.jobs) [...(D.jobs.departments || []), ...(D.jobs.career || []), ...(D.jobs.internships || [])].forEach(x => add(x.url, 'jobs: ' + x.name));
 const seen = v => { if (typeof v === 'string') { if (/^https:\/\//.test(v) && !urls.has(v)) add(v, 'data.js'); } else if (v && typeof v === 'object') Object.values(v).forEach(seen); };
 seen(D);
-{ const w = { SS: { survival: [] } }; for (const f of ['features.js', 'guides.js', 'care.js']) new Function('window', readFileSync(f, 'utf8'))(w); seen(w.SS_G); seen(w.SS.survival); w.SS_F.answers.forEach(a => a.a.forEach(x => { if (/^https:/.test(x[1])) add(x[1], 'answer: ' + a.id); })); }
-for (const m of (readFileSync('app.js', 'utf8') + readFileSync('more.js', 'utf8')).matchAll(/'(https:\/\/[^'`$\s]+)'/g)) if (!urls.has(m[1]) && !/\.js$|[?&](query|text)=$/.test(m[1])) add(m[1], 'app.js');
+{ const w = { SS: { survival: [] } }; for (const f of ['features.js', 'guides.js', 'care.js', 'explore.js']) new Function('window', readFileSync(f, 'utf8'))(w); seen(w.SS_G); seen(w.SS_D); seen(w.SS.survival); w.SS_F.answers.forEach(a => a.a.forEach(x => { if (/^https:/.test(x[1])) add(x[1], 'answer: ' + a.id); })); }
+for (const m of (readFileSync('app.js', 'utf8') + readFileSync('more.js', 'utf8') + readFileSync('discover.js', 'utf8')).matchAll(/'(https:\/\/[^'`$\s]+)'/g)) if (!urls.has(m[1]) && !/\.js$|[?&](query|text)=$/.test(m[1])) add(m[1], 'app.js');
 const UA = 'SlugSecretsLinkCheck/1.0 (student-made; checks links weekly)';
 // Reads the page itself: some sites answer 200 with an error page inside.
 export function errorPage(html) {

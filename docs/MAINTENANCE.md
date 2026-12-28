@@ -145,3 +145,11 @@ Every Tuesday `geo.yml` pulls UCSC's public pages and `scripts/geo/watch-pages.m
 | Twice a year | Re-check guides the status page marks as old | 1 to 2 hours |
 
 Open `status.html` to see what needs you. If the first card is green, nothing does.
+
+## Hidden UCSC, history and the passport (v14)
+
+Everything is in `explore.js`. Each place needs a source (`u`) and a checked date (`ck`). Use `at` for an exact pin and `by` for a building that is only close by. Never guess coordinates, and never add directions to closed or fenced places.
+
+`scripts/check-facts.mjs` runs on the first of each month and saves `data/fact-report.json`:
+- **missing** means the page no longer says it. Re-read the page and fix or remove the line.
+- **unreadable HTTP 403** means the page turns robots away (news.ucsc.edu and www.ucsc.edu do). Read those yourself once a summer.

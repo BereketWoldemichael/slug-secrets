@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const rd = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const w = {}; for (const f of ['data.js', 'geo.js', 'features.js', 'guides.js', 'care.js', 'walk.js']) new Function('window', rd(f))(w);
+const w = {}; for (const f of ['data.js', 'geo.js', 'features.js', 'guides.js', 'care.js', 'explore.js', 'walk.js']) new Function('window', rd(f))(w);
 const { list, cats, answers } = w.SS_F, G = w.SS_G, D = w.SS, app = rd('app.js'), more = rd('more.js');
 const goes = list.map(f => f.go), has = r => goes.some(g => g === r || g.startsWith(r + '/') || g.startsWith(r + ','));
 test('every tool, tab and page in the app is registered', () => {
@@ -34,7 +34,7 @@ test('walking estimates are sane for every pair of campus classrooms we sample',
   for (let i = 0; i < C.length; i += 6) for (let j = 3; j < C.length; j += 11) { const r = W.route(net, C[i], C[j]); assert.ok(r, C[i].n + ' ' + C[j].n); const line = W.metres(C[i].y, C[i].x, C[j].y, C[j].x); assert.ok(r.mins < 45 && (line < 120 || r.m >= line * 0.95), `${C[i].n} ${C[j].n} ${r.mins}`); const f = W.route(net, C[i], C[j], { noStairs: true }); assert.ok(!f || f.stairs === 0); }
   assert.equal(W.verdict(8, 15).k, 'yes'); assert.equal(W.verdict(11, 15).k, 'tight'); assert.equal(W.verdict(14, 15).k, 'risky'); assert.equal(W.verdict(20, 15).k, 'no');
 });
-test('no outdated GET app instructions are left', () => { for (const f of ['data.js', 'guides.js', 'care.js', 'features.js']) assert.doesNotMatch(rd(f), /Use the GET|GET Mobile|open the GET/i); });
+test('no outdated GET app instructions are left', () => { for (const f of ['data.js', 'guides.js', 'care.js', 'explore.js', 'features.js']) assert.doesNotMatch(rd(f), /Use the GET|GET Mobile|open the GET/i); });
 test('the site stays unlisted', () => { assert.match(rd('index.html'), /noindex, nofollow/); });
 test('every file carries the same version, so updates never mix old and new code', () => {
   const html = rd('index.html'), v = /app-version" content="([^"]+)/.exec(html)[1]; assert.match(rd('sw.js'), new RegExp(`const V = '${v.replaceAll('.', '\\.')}'`)); assert.equal(JSON.parse(rd('package.json')).version, v);
@@ -47,4 +47,14 @@ test('every link in the v13 guides, friend pages and buy list goes somewhere rea
   const ok = u => { const [a, b] = u.split('/'); return a === 'sos' ? !b || sos.has(b) : a === 'r' ? ids.has(b) : true; };
   w.SS_C.friend.forEach(f => f.share.forEach(x => assert.ok(ok(x[1]), x[1]))); w.SS.buy.forEach(b => { (b.go || []).forEach(x => assert.ok(ok(x[1]), x[1])); (b.p || []).forEach(p => assert.ok(pk.has(p), p)); b.ids.forEach(i => assert.ok(ids.has(i), i)); });
   assert.equal(sos.size, w.SS.survival.length, 'duplicate survival id'); w.SS.survival.forEach(s => { assert.ok(s.now.length >= 2 && s.options.length && s.sources.length && s.backup, s.id); });
+});
+
+test('Hidden UCSC: every place has a source, a checked date, a real pin or an honest note, and no closed or unsafe directions', () => {
+  const E = w.SS_D, ids = new Set(E.places.map(p => p.id)), names = new Set([...w.SS_GEO.buildings.map(b => b[0]), ...w.SS_GEO.places.map(p => p.n)]), res = new Set(w.SS.resources.map(r => r.id)), bk = new Set(w.SS.bucket.map(b => b.t));
+  assert.ok(E.places.length >= 40); assert.equal(ids.size, E.places.length);
+  for (const p of E.places) { assert.match(p.u, /^https:/, p.id); assert.match(p.ck, /^20\d\d-\d\d-\d\d$/); if (p.at || p.by) assert.ok(names.has(p.at || p.by), p.id + ' pin'); if (p.r) assert.ok(res.has(p.r), p.id); p.tags.forEach(t => assert.ok(E.tags.some(x => x[0] === t) || ['rainy0', 'creative'].includes(t), t)); assert.doesNotMatch(p.n, /cave/i); }
+  E.tags.forEach(([t]) => assert.ok(E.places.filter(p => p.tags.includes(t)).length >= 4, 'thin mood ' + t));
+  [...E.timeline, ...E.facts].forEach(t => { if (t.p) assert.ok(ids.has(t.p), t.t); if (t.k !== 'tip') assert.match(t.u, /^https:/, t.t); }); E.lore.forEach(l => assert.ok(l.tag && l.u, l.t));
+  E.passport.forEach(c => c.items.forEach(i => { if (i.startsWith('p:')) assert.ok(ids.has(i.slice(2)), i); if (i.startsWith('b:')) assert.ok(bk.has(i.slice(2)), i); }));
+  assert.equal(E.colleges.length, 10);
 });
