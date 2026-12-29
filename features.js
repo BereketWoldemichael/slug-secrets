@@ -11,7 +11,6 @@
   ];
   const F = (id, n, d, i, c, go, k = '', s = 0) => ({ id, n, d, i, c: c.split(' '), go, k, s });
   const list = [
-    F('tour', 'Take a tour', 'See where everything is, in under a minute.', 'compass', 'tools', 'tour', 'onboarding tutorial walkthrough how to use show me around getting started guide instructions intro'),
     F('day', 'My Day', 'Your classes, when to leave, weather, food and what’s due. Only on this device.', 'calendar', 'tools classes', 'day', 'today schedule daily dashboard morning timetable next class'),
     F('near', 'Near me', 'The closest food, restroom, water, printer, study spot and bus stop.', 'pin', 'map tools food', 'near', 'closest nearest around here location close by'),
     F('missing', 'What am I missing?', 'Six quick taps to find the opportunities you’d overlook.', 'dice', 'hidden tools free', 'missing', 'quiz questionnaire recommend for me opportunities personalized'),
@@ -108,7 +107,8 @@
     F('phones', 'Emergency phones and AEDs', 'Blue-light phones and AEDs on the map.', 'phone', 'sos map', 'map/phone,aed', 'blue light phone aed emergency', 1),
     F('scam', 'I think I got scammed', 'What to do in the next hour.', 'flag', 'sos money', 'sos/got-scammed', 'scam fraud fake job', 1),
     F('look', 'Change the banner scenery', 'Follow the time of day or keep your favorite.', 'sun', 'tools', 'me/look', 'theme dark mode light mode banner background color sunset night look'),
-    F('about', 'About, privacy and what’s new', 'Why this exists and what stays on your device.', 'info', 'tools', 'about', 'about privacy who made this')
+    F('about', 'About, privacy and what’s new', 'Why this exists and what stays on your device.', 'info', 'tools', 'about', 'about privacy who made this'),
+    F('tour', 'Take a tour', 'See where everything is, in under a minute.', 'compass', 'tools', 'tour', 'onboarding tutorial walkthrough how to use show me around getting started guide instructions intro')
   ];
 
   /* Plain-language questions. First match wins, so urgent and specific ones come first.

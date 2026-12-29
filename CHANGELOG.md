@@ -1,5 +1,16 @@
 # Changelog
 
+## 21.0.0 (Dec 2026)
+
+Less to read, fewer boxes. No features added or removed.
+
+- **Short first, details second.** All 112 resources open with one plain line, a place, the cost and a button that says what it does. The full checked text is under "More details". Lives in `short.js`
+- Rules, class help, jobs, funding, perks and help options follow the same shape. No button says "Official page" anymore
+- **Fewer boxes.** Content sits on the page. A box now means "use this" (a tool) or "read this first" (safety, words to say)
+- Explore, Money, My UCSC, Everything, Collections and Unwritten rules each have their own layout
+- Fixed: the "Made by Slugs" page wrongly said its link had moved; My UCSC's slug overlapped its title
+- New tests: every line stays short, and every number in it must match the checked details
+
 ## 20.0.2 (Dec 2026)
 
 - Tour: the opening for Help is drawn right away and can't be covered, even if the browser pauses drawing. The bubble stays on screen if you scroll away

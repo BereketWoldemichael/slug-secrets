@@ -158,16 +158,15 @@ function typeTag(r) { const t = TYPES[r.$]; return t ? `<span class="tag ${t[1]}
 const RCAT = { Create: 'make', Study: 'classes', Software: 'tools', 'Get around': 'move', Fitness: 'health', Explore: 'hidden', Career: 'career', 'Food & money': 'food', 'Save on fees': 'free', Health: 'health', Housing: 'home', People: 'people', Community: 'people', Transfer: 'people', Money: 'money', Jobs: 'jobs', Academics: 'classes', Research: 'classes', Fun: 'people', Events: 'people' };
 const cut1 = d => { const m = /^(.{40,170}?[.!?])\s+(\S.*)$/s.exec(d); return m ? [m[1], m[2]] : [d, '']; };
 function card(r) {
-  const [d1, d2] = cut1(r.d);
   const n = quarterNow(); const hot = n && !n.before && r.k.includes(wkBucket(n.week));
   const sv = savings[r.id];
   return `<article class="card" id="c-${esc(r.id)}" data-id="${esc(r.id)}">
     <button type="button" class="star" data-act="star" aria-pressed="${!!saved[r.id]}" aria-label="Save ${esc(r.t)}">${ic('star')}</button>
-    <div class="tags">${typeTag(r)}<span class="tag" data-c="${RCAT[r.c] || 'tools'}">${esc(r.c)}</span>${hot ? '<span class="tag t-now">Good this week</span>' : ''}</div>
     <h3>${esc(r.t)}</h3>
-    <p>${esc(d1)}</p>${r.uv ? '<span class="tag t-stale">Some details couldn’t be confirmed. Check the official page.</span>' : staleTag(r.ck || '2026-12-01')}${impactStats?.byResource?.[r.id] >= IMPACT_MIN() ? `<p class="helpedn">${impactStats.byResource[r.id].toLocaleString('en-US')} Slugs said this helped</p>` : ''}
-    ${dateNote(r) ? `<p class="dnote${/passed|over/.test(dateNote(r)) ? ' gone' : ''}">${ic('calendar')} ${esc(dateNote(r))}</p>` : ''}<div class="golink"><a class="btn small gold go2" href="${esc(r.u)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a></div>
-    <details class="fold"${/^#r\//.test(location.hash) ? ' open' : ''}><summary>How to get it</summary>${d2 ? `<p>${esc(d2)}</p>` : ''}<p class="how">${esc(r.h)}</p><div>${r.nv ? '' : `<span class="checked">Checked ${esc(D.checked.split(' ')[0].slice(0, 3))} ${esc(D.checked.split(' ')[1])}</span>`}</div>
+    <p>${esc(short(r))}</p>
+    <div class="tags">${where(r) ? `<span class="tag at">${ic('pin')}${esc(where(r))}</span>` : ''}${typeTag(r)}${hot ? '<span class="tag t-now">Good this week</span>' : ''}</div>${r.uv ? '<span class="tag t-stale">Some details couldn’t be confirmed. Check the official page.</span>' : staleTag(r.ck || '2026-12-01')}${impactStats?.byResource?.[r.id] >= IMPACT_MIN() ? `<p class="helpedn">${impactStats.byResource[r.id].toLocaleString('en-US')} Slugs said this helped</p>` : ''}
+    ${dateNote(r) ? `<p class="dnote${/passed|over/.test(dateNote(r)) ? ' gone' : ''}">${ic('calendar')} ${esc(dateNote(r))}</p>` : ''}<div class="acts"><a class="btn small gold go2" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(actOf(r))} ${ic('ext')}</a>
+    <details class="fold"${/^#r\//.test(location.hash) ? ' open' : ''}><summary>More details</summary><p class="how">${esc(r.h)}</p><p>${esc(r.d)}</p><div>${r.nv ? '' : `<span class="checked">Checked ${esc(D.checked.split(' ')[0].slice(0, 3))} ${esc(D.checked.split(' ')[1])}</span>`}</div>
     <div class="cfoot">
       <button type="button" class="pill new" data-act="mark" data-v="new" aria-pressed="${marks[r.id] === 'new'}">New to me</button>
       <button type="button" class="pill knew" data-act="mark" data-v="knew" aria-pressed="${marks[r.id] === 'knew'}">Knew it</button>
@@ -176,7 +175,7 @@ function card(r) {
       <button type="button" class="pill" data-act="planb">Plan B</button>
       <button type="button" class="pill icon" data-act="share" aria-label="Share ${esc(r.t)}" title="Share">${ic('share')}</button>
       ${CFG.repoUrl ? `<button type="button" class="pill icon" data-act="report" aria-label="Report outdated info" title="Report outdated info">${ic('flag')}</button>` : ''}
-    </div></details>
+    </div></details></div>
   </article>`;
 }
 function onCardClick(e) {
@@ -563,8 +562,8 @@ const POPULAR = ['Textbook', 'Laptop', 'Photoshop', 'Spotify', 'Camera', 'Uber',
 function buyCard(r) {
   return `<article class="card buy" id="c-${esc(r.id)}" data-id="${esc(r.id)}">
     <button type="button" class="star" data-act="star" aria-pressed="${!!saved[r.id]}" aria-label="Save ${esc(r.t)}">${ic('star')}</button>
-    <div class="tags">${typeTag(r)}</div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><p class="how"><b>How to get it:</b> ${esc(r.h)}</p>
-    <div class="golink"><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a>${r.nv ? '<span class="checked">Not rechecked this cycle</span>' : `<span class="checked">Checked ${esc(D.checked)}</span>`}</div>
+    <div class="tags">${typeTag(r)}</div><h3>${esc(r.t)}</h3><p>${esc(short(r))}</p><p class="how"><b>How to get it:</b> ${esc(r.h)}</p>
+    <div class="golink"><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(SS1.go(r.u))} ${ic('ext')}</a>${r.nv ? '<span class="checked">Not rechecked this cycle</span>' : `<span class="checked">Checked ${esc(D.checked)}</span>`}</div>
     <div class="cfoot"><button type="button" class="pill icon" data-act="save$" aria-label="Log money you saved" title="Log money saved">${savings[r.id] ? '$' + savings[r.id] : '$'}</button><span class="cspacer"></span><button type="button" class="pill icon" data-act="share" aria-label="Share ${esc(r.t)}">${ic('share')}</button></div>
   </article>`;
 }
@@ -630,7 +629,7 @@ function wireLinks(root) {
     const p = e.target.closest('[data-people]'); if (p) { const k = p.dataset.people; if (k) people.sel = new Set([k]); if (!$('onboard').hidden) $('onboard').hidden = true; go('explore/people'); }
   };
 }
-const buddy = (msg, cls = '') => `<div class="buddy ${cls}">${slug('slug buddy-slug')}<p class="bubble">${esc(msg)}</p></div>`;
+const buddy = msg => msg ? `<p class="lead">${esc(msg)}</p>` : ''; // the slug shows up where it has something to say, not on every page
 const weekIndex = () => Math.floor(days(Dt('2026-01-05'), today()) / 7);
 
 /* ---------- Put Me On (weekly) ---------- */
@@ -709,8 +708,7 @@ function renderCollections() {
     b.querySelector('.colllist').onclick = e => { const w = e.target.closest('.wli [data-show]'); if (w) { e.stopPropagation(); showResource(w.dataset.show); } };
     return;
   }
-  b.innerHTML = `${buddy('These are the lists I’d send a friend. Open one, share it, or post the story card.')}
-  <div class="collgrid">${D.collections.map((c, i) => `<button type="button" class="coll c${i % 4}" data-coll="${esc(c.id)}"><b>${esc(c.t)}</b><span>${esc(c.blurb)}</span><small>${collItems(c).length} picks</small></button>`).join('')}</div>`;
+  b.innerHTML = `  <div class="collgrid">${D.collections.map((c, i) => `<button type="button" class="coll c${i % 4}" data-coll="${esc(c.id)}"><b>${esc(c.t)}</b><span>${esc(c.blurb)}</span><small>${collItems(c).length} picks</small></button>`).join('')}</div>`;
 }
 document.addEventListener('click', e => { const c = e.target.closest('[data-coll]'); if (c) { collOpen = c.dataset.coll; try { history.replaceState(null, '', '#c/' + collOpen); } catch (err) {} renderCollections(); } });
 
@@ -730,7 +728,7 @@ function renderAdvice() {
     const yr = lateYr || (['junior', 'senior', 'transfer', 'grad'].includes(profile?.year) ? 'late' : 'early');
     const g = D.late.find(x => x.id === lateArea);
     const steps = g.steps.filter(s => s.yrs === 'all' || s.yrs === yr);
-    a.innerHTML = `${buddy('It’s not too late. I promise. Pick where you feel behind and we’ll start from where you are.')}
+    a.innerHTML = `${buddy('Pick where you feel behind, and we’ll start from there.')}
     <div class="chips wrapchips" role="group" aria-label="Where do you feel behind?">${D.late.map(x => `<button type="button" class="chip" data-area="${x.id}" aria-pressed="${x.id === lateArea}">${esc(x.t)}</button>`).join('')}</div>
     <div class="chips" role="group" aria-label="Year" style="margin-top:8px">${[['early', 'First or second year'], ['late', 'Third year+ or transfer']].map(([k, t]) => `<button type="button" class="chip" data-yr="${k}" aria-pressed="${yr === k}">${t}</button>`).join('')}</div>
     <div class="lostdetail"><h3>${esc(g.t)}</h3><p class="hi">${esc(g.hi)}</p><ol class="steps">${steps.map((s, i) => `<li><span class="num">${i + 1}</span><span class="st">${esc(s.t)}<span class="stlink">${linkFor(s.to)}</span></span></li>`).join('')}</ol>
@@ -739,13 +737,13 @@ function renderAdvice() {
     a.querySelectorAll('[data-yr]').forEach(x => x.onclick = () => { lateYr = x.dataset.yr; renderAdvice(); });
   } else if (advTab === 'community') {
     const fwd = (() => {
-    const submit = CFG.passItForwardUrl ? `<a class="btn gold" href="${esc(CFG.passItForwardUrl)}" target="_blank" rel="noopener">Pass something forward</a>` : CFG.repoUrl && CFG.communitySubmissions ? `<a class="btn gold" href="${esc(issueUrl('pass-it-forward.yml', 'Advice: '))}" target="_blank" rel="noopener">Pass something forward</a><p class="mut" style="font-size:13px">Submissions are reviewed before anything is published. The form is public on GitHub, so don’t include anything private.</p>` : '<p class="mut">Submissions aren’t open yet during the beta. Everything will be reviewed before it’s published.</p>';
+    const submit = CFG.passItForwardUrl ? `<a class="btn gold" href="${esc(CFG.passItForwardUrl)}" target="_blank" rel="noopener">Pass something forward</a>` : CFG.repoUrl && CFG.communitySubmissions ? `<a class="btn gold" href="${esc(issueUrl('pass-it-forward.yml', 'Advice: '))}" target="_blank" rel="noopener">Pass something forward</a><p class="mut" style="font-size:13px">Submissions are reviewed before anything is published. The form is public on GitHub, so don’t include anything private.</p>` : '<p class="mut">Submissions aren’t open yet. Soon.</p>';
     return `${buddy('Been here a while? Leave the next Slug something you wish you’d known.')}
-    <div class="panel"><h3 style="font-size:18px">How it works</h3><ol class="plain"><li>Share a piece of advice, a lesson, or an opportunity you found too late.</li><li>Bereket reviews it to make sure it’s accurate and kind.</li><li>If it’s approved, it shows up here with your first name and year, or as anonymous if you prefer.</li></ol>${submit}</div>
+    <div class="panel"><details class="fold"><summary>How it works</summary><ol class="plain"><li>Share a piece of advice, a lesson, or an opportunity you found too late.</li><li>Bereket reviews it to make sure it’s accurate and kind.</li><li>If it’s approved, it shows up here with your first name and year, or as anonymous if you prefer.</li></ol></details>${submit}</div>
     <div class="sec">${D.advice.length ? `<div class="advlist">${D.advice.map(x => `<blockquote class="adv"><p>${esc(x.t)}</p><footer>${esc(x.by || 'Anonymous')}${x.year ? ', ' + esc(x.year) : ''}${x.topic ? ' · ' + esc(x.topic) : ''}</footer></blockquote>`).join('')}</div>` : `<div class="empty2">${slug('slug es-slug')}<p><b>No advice published yet.</b><br>When students share it and it’s reviewed, it’ll show up here. Be one of the first.</p></div>`}</div>`; })();
-    const submit = CFG.storiesFormUrl ? `<a class="btn gold" href="${esc(CFG.storiesFormUrl)}" target="_blank" rel="noopener">Share your story privately</a>` : '<p class="mut">Story submissions aren’t open yet during the beta. They’ll go through a private form, never a public page.</p>';
-    a.innerHTML = fwd + impactHTML() + `<h2 class="browseh">Real student stories</h2>${buddy('Real stories from real Slugs about getting through hard things. Only shared with the writer’s permission.')}
-    <div class="panel"><h3 style="font-size:18px">Our promise</h3><ul class="plain"><li>Every story here is real and submitted by the student who lived it.</li><li>Nothing is published without permission, and you choose whether your name is used.</li><li>We fix typos, but we never rewrite a story to sound better.</li></ul>${submit}</div>
+    const submit = CFG.storiesFormUrl ? `<a class="btn gold" href="${esc(CFG.storiesFormUrl)}" target="_blank" rel="noopener">Share your story privately</a>` : '<p class="mut">Not open yet. When it is, it’ll be a private form, never a public page.</p>';
+    a.innerHTML = fwd + impactHTML() + `<h2 class="browseh">Real student stories</h2>${buddy('How real Slugs got through hard things, shared with their permission.')}
+    <div class="panel"><details class="fold"><summary>My promise</summary><ul class="plain"><li>Every story here is real and submitted by the student who lived it.</li><li>Nothing is published without permission, and you choose whether your name is used.</li><li>We fix typos, but we never rewrite a story to sound better.</li></ul></details>${submit}</div>
     <div class="sec">${D.stories.filter(s => s.consent).length ? D.stories.filter(s => s.consent).map(s => `<article class="story"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p><footer>${esc(s.by || 'Anonymous')}${s.year ? ', ' + esc(s.year) : ''}</footer></article>`).join('') : `<div class="empty2">${slug('slug es-slug')}<p><b>No stories yet.</b><br>The first ones will come from students who choose to share. None of them will ever be made up.</p></div>`}</div>`;
     loadImpactStats().then(st => { if (st && advTab === 'community' && document.querySelector('#advBody .impact')) document.querySelector('#advBody .impact').outerHTML = impactHTML(); });
   }
@@ -779,7 +777,7 @@ function buildIfi() {
 }
 function renderIfi() {
   const b = $('pBody');
-  b.innerHTML = `<div class="panel" style="margin-top:14px">${buddy('Tell me what’s going on, and I’ll tell you what I’d do if I were you. Nothing you share here is saved.')}
+  b.innerHTML = `<div class="panel" style="margin-top:14px">${buddy('')}
     <fieldset class="form" style="border:0;padding:0;margin:8px 0 0"><legend style="font:700 16px var(--display);margin-bottom:8px">What sounds like you right now?</legend>
     <div class="chips wrapchips">${Object.entries(IFI).map(([k, v]) => `<button type="button" class="chip" data-ifi="${k}" aria-pressed="${ifi.tags.has(k)}">${esc(v.label)}</button>`).join('')}</div></fieldset>
     <label class="fld" style="margin-top:12px"><span>Or tell me in your own words (optional, stays on this page)</span><textarea id="ifiText" rows="3" placeholder="e.g. I’m a second year, I commute, I don’t have an internship and money is tight">${esc(ifi.text)}</textarea></label>
@@ -839,23 +837,25 @@ function walletHTML() {
   const est = claimed.reduce((a, p) => a + perkVal(p), 0);
   const rep = Object.values(perkSav).reduce((a, b) => a + (+b || 0), 0) + Object.values(savings).reduce((a, b) => a + (+b || 0), 0);
   return `<section class="wallet" aria-label="Your perks wallet">
-    <div class="wtiles"><div><b>${claimed.length}</b><span>claimed</span></div><div><b>${savedN}</b><span>saved for later</span></div><div><b>${Math.max(0, PK.length - claimed.length)}</b><span>left to discover</span></div></div>
+    <div class="wtiles"><div><b>${claimed.length}</b><span>claimed</span></div><div><b>${savedN}</b><span>saved for later</span></div><div><b>${Math.max(0, PK.length - claimed.length)}</b><span>left</span></div></div>
     <div class="wmoney"><div><small>Estimated value of what you’ve claimed</small><b>${est ? '~' + money$(est) + '/yr' : '–'}</b><span>From listed regular prices, not money in your pocket.</span></div>
     <div><small>Savings you reported</small><b>${money$(rep)}</b><span>Only what you logged yourself.</span></div></div>
     <p class="mut wnote">Everything here stays on this device. No account needed.</p></section>`;
 }
+const pname = p => p.name.replace(/ \((?:UCSC|campus)[^)]*(?:licen[sc]ed?|license|account)[^)]*\)/, ''); // who pays for it is already in the line below
 function perkCard(p) {
   const t = PTYPE[p.type] || ['Student offer', 't-free']; const cl = !!perkState[p.id];
   return `<article class="pcard${cl ? ' claimed' : ''}" id="pk-${esc(p.id)}" data-pk="${esc(p.id)}">
     <button type="button" class="star" data-pact="star" aria-pressed="${!!saved['p:' + p.id]}" aria-label="Save ${esc(p.name)}">${ic('star')}</button>
+    <h3>${esc(pname(p))}</h3><p>${esc(p.what.replace(/\bincl\. /, 'including '))}</p>
     <div class="tags"><span class="tag ${t[1]}">${t[0]}</span><span class="tag">${esc(p.cat)}</span>${cl ? `<span class="tag t-claimed">${ic('check')} Claimed</span>` : ''}</div>
-    <h3>${esc(p.name)}</h3><p>${esc(p.what)}</p>
-    <div class="price">${p.normal ? `<s aria-label="Regular price">${esc(p.normal)}</s> ` : ''}<b>${esc(p.student)}</b></div>
-    <details class="howto fold"><summary>Who gets it and how</summary><dl class="kv"><dt>Who</dt><dd>${esc(p.elig)}</dd><dt>Verify</dt><dd>${esc(p.verify)}</dd>${p.renew ? `<dt>Ends</dt><dd>${esc(p.renew)}</dd>` : ''}</dl><ol>${(p.steps || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol>${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}</details>
-    <div class="pfoot"><a class="btn small gold" href="${esc(p.url)}" target="_blank" rel="noopener">Claim it ${ic('ext')}</a>
-      <button type="button" class="pill" data-pact="claim" aria-pressed="${cl}">${cl ? 'Claimed' : 'I claimed it'}</button>
+    <div class="price"${!p.normal && /^free$/i.test(p.student) ? ' hidden' : ''}>${p.normal ? `<s aria-label="Regular price">${esc(p.normal)}</s> ` : ''}<b>${esc(p.student)}</b></div>
+    <div class="acts"><a class="btn small gold" href="${esc(p.url)}" target="_blank" rel="noopener">Claim it ${ic('ext')}</a>
+    <details class="howto fold"><summary>More details</summary><dl class="kv"><dt>Who</dt><dd>${esc(p.elig)}</dd><dt>Verify</dt><dd>${esc(p.verify)}</dd>${p.renew ? `<dt>Ends</dt><dd>${esc(p.renew)}</dd>` : ''}</dl><ol>${(p.steps || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol>${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
+      <div class="pfoot"><button type="button" class="pill" data-pact="claim" aria-pressed="${cl}">${cl ? 'Claimed' : 'I claimed it'}</button>
       <button type="button" class="pill" data-pact="planb">Plan B</button></div>
-    ${staleTag(p.checked)}<p class="checked">Checked ${esc(fmtChecked(p.checked))}${p.conf === 'partial' ? ' · some terms couldn’t be confirmed' : ''} · <a href="${esc(p.src || p.url)}" target="_blank" rel="noopener">source</a></p>
+      <p class="checked">Checked ${esc(fmtChecked(p.checked))}${p.conf === 'partial' ? ' · some terms couldn’t be confirmed' : ''} · <a href="${esc(p.src || p.url)}" target="_blank" rel="noopener">source</a></p></details></div>
+    ${staleTag(p.checked)}
   </article>`;
 }
 function perkPlanB(p) {
@@ -928,11 +928,11 @@ const KINDLBL = { grant: 'Grant', scholarship: 'Scholarship', loan: 'Loan (pay b
 let payQ = '', payNeeds = [];
 function openPay(q) { payQ = q || ''; payNeeds = needsFrom(payQ); go('money/pay'); }
 function fundCard(f) {
-  return `<article class="pcard fund" data-fund="${esc(f.id)}"><div class="tags"><span class="tag ${NOWKINDS.includes(f.kind) ? 't-free' : 't-comp'}">${esc(KINDLBL[f.kind] || f.kind)}</span>${f.needs.filter(n => payNeeds.includes(n)).map(n => `<span class="tag">${esc(needLabel[n])}</span>`).join('')}</div>
-    ${f.amount ? `<div class="amt">${esc(f.amount)}</div>` : ''}<h3>${esc(f.name)}</h3><p><b>Who:</b> ${esc(f.elig)}</p>
-    <ol class="fsteps">${(f.how || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-    <dl class="kv"><dt>When</dt><dd>${esc(f.when || 'See official page')}</dd></dl>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}
-    ${staleTag(f.checked)}<div class="golink"><a class="go" href="${esc(f.url)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a><span class="checked">Checked ${esc(fmtChecked(f.checked))}${f.conf === 'partial' ? ' · confirm details' : ''}</span></div></article>`;
+  const act = f.kind === 'loaner' ? 'Borrow it' : f.kind === 'aid' ? 'Get help' : f.kind === 'loan' ? 'See loan terms' : f.kind === 'free' ? 'Get it' : 'See how to apply';
+  return `<article class="pcard fund" data-fund="${esc(f.id)}">${f.amount ? `<div class="amt">${esc(f.amount)}</div>` : ''}<h3>${esc(f.name)}</h3><p>${esc(f.elig)}</p>
+    <div class="tags"><span class="tag ${NOWKINDS.includes(f.kind) ? 't-free' : 't-comp'}">${esc(KINDLBL[f.kind] || f.kind)}</span><span class="tag">${esc(f.when || 'Check the page for dates')}</span></div>
+    ${staleTag(f.checked)}<div class="acts"><a class="btn small gold" href="${esc(f.url)}" target="_blank" rel="noopener">${act} ${ic('ext')}</a>
+    <details class="fold"><summary>More details</summary><ol class="fsteps">${(f.how || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}<p class="checked">Checked ${esc(fmtChecked(f.checked))}${f.conf === 'partial' ? ' · confirm details' : ''}</p></details></div></article>`;
 }
 function payMatches(needs) {
   const ns = new Set(needs); const f = FUND.filter(x => x.needs.some(n => ns.has(n)));
@@ -989,7 +989,7 @@ function renderSay(a) {
     return;
   }
   const cats = [...new Set(T.map(t => t.cat))];
-  a.innerHTML = `${buddy('Not sure how to word it? Nobody is at first. Pick one, fill in the blanks, make it sound like you.')}
+  a.innerHTML = `${buddy('Not sure how to word it? Pick one, fill in the blanks, and make it sound like you.')}
   ${cats.map(c => `<div class="wishgroup"><h3>${esc(c)}</h3><div class="mini">${T.filter(t => t.cat === c).map(t => `<button type="button" data-tpl="${esc(t.id)}"><span><b>${esc(t.t)}</b><br><small>${esc(t.when.split('. ')[0])}.</small></span>${ic('chevron')}</button>`).join('')}</div></div>`).join('')}`;
   a.querySelectorAll('[data-tpl]').forEach(x => x.onclick = () => { tplOpen = x.dataset.tpl; renderSay(a); a.scrollIntoView?.({ block: 'start' }); });
 }
@@ -998,17 +998,17 @@ function renderSay(a) {
 let rulesArea = 'All', rulesKind = 'all';
 const POL_AREA = { Enrollment: 'Enrollment', Grades: 'Academics', 'Financial aid': 'Financial aid', Graduation: 'Academics', Housing: 'Housing', Other: 'Academics' };
 function allRules() {
-  const off = POLICIES.map(p => ({ kind: 'official', area: POL_AREA[p.area] || 'Academics', t: p.rule, src: p.src, checked: p.checked, conf: p.conf, note: p.note }));
+  const off = POLICIES.map(p => ({ id: p.id, kind: 'official', area: POL_AREA[p.area] || 'Academics', t: p.rule, src: p.src, checked: p.checked, conf: p.conf, note: p.note }));
   const adv = (D.rules || []).map(r => ({ kind: 'advice', area: r.area, t: r.t, to: r.to }));
   return [...off, ...adv];
 }
 function renderRules(a) {
   const L = allRules(); const areas = (D.ruleAreas || []).filter(x => L.some(r => r.area === x));
   const show = L.filter(r => (rulesArea === 'All' || r.area === rulesArea) && (rulesKind === 'all' || r.kind === rulesKind));
-  a.innerHTML = `${buddy('The stuff people usually learn the hard way. Official rules are marked and linked. Advice is just advice.')}
+  a.innerHTML = `${buddy('')}
   <div class="chips scrollchips" role="group" aria-label="Topic">${['All', ...areas].map(x => `<button type="button" class="chip" data-ra="${esc(x)}" aria-pressed="${rulesArea === x}">${esc(x)}</button>`).join('')}</div>
   <div class="chips" role="group" aria-label="Kind" style="margin-top:8px">${[['all', 'Both'], ['official', 'Official policy'], ['advice', 'Advice']].map(([k, t]) => `<button type="button" class="chip" data-rk="${k}" aria-pressed="${rulesKind === k}">${t}</button>`).join('')}</div>
-  ${(rulesArea === 'All' ? areas : [rulesArea]).map(ar => { const xs = show.filter(r => r.area === ar); return xs.length ? `<div class="rgroup"><h3>${esc(ar)}</h3><ul class="rules">${xs.map(r => `<li class="rule ${r.kind}"><span class="rk">${r.kind === 'official' ? 'Official policy' : 'Advice from a Slug'}</span><p>${esc(r.t)}</p>${r.kind === 'official' ? `<p class="rsrc"><a href="${esc(r.src)}" target="_blank" rel="noopener">Source ${ic('ext')}</a> · checked ${esc(fmtChecked(r.checked))}${r.conf === 'partial' ? ' · confirm with an advisor' : ''}</p>` : (r.to ? `<p class="rsrc">${linkTo(r.to)}</p>` : '')}</li>`).join('')}</ul></div>` : ''; }).join('')}
+  ${(rulesArea === 'All' ? areas : [rulesArea]).map(ar => { const xs = show.filter(r => r.area === ar); return xs.length ? `<div class="rgroup"><h3>${esc(ar)}</h3><ul class="rules">${xs.map(r => `<li class="rule ${r.kind}">${r.kind === 'official' ? `<p class="rt">${esc(SS1.RULE[r.id] || r.t)}</p><details class="fold"><summary>The full rule</summary><p>${esc(r.t)}</p><p class="rsrc"><a href="${esc(r.src)}" target="_blank" rel="noopener">UCSC’s own page ${ic('ext')}</a> · checked ${esc(fmtChecked(r.checked))}${r.conf === 'partial' ? ' · confirm with an advisor' : ''}</p></details>` : `<p class="rt"><span class="rk">Advice</span> ${esc(r.t)}</p>` + (r.to ? `<p class="rsrc">${linkTo(r.to)}</p>` : '')}</li>`).join('')}</ul></div>` : ''; }).join('')}
   <p class="mut small">Policies can change between catalog years. When a decision matters, confirm it with your college or major advisor.</p>`;
   a.querySelectorAll('[data-ra]').forEach(x => x.onclick = () => { rulesArea = x.dataset.ra; renderRules(a); });
   a.querySelectorAll('[data-rk]').forEach(x => x.onclick = () => { rulesKind = x.dataset.rk; renderRules(a); });
@@ -1067,12 +1067,12 @@ function renderGrad() {
   const items = G.map((g, i) => ({ ...g, key: 'g' + i })).filter(g => g.yr === yr);
   const done = items.filter(g => gradDone[g.key]).length;
   const lose = PK.filter(p => p.ends).slice(0, 8);
-  $('pBody').innerHTML = `${buddy('Some of the best stuff ends the day you graduate. Here’s what to do while it’s still yours.', 'small')}
+  $('pBody').innerHTML = `${buddy('')}
   <div class="chips scrollchips" role="group" aria-label="Year">${(D.gradYears || []).map(([k, t]) => `<button type="button" class="chip" data-gy="${k}" aria-pressed="${yr === k}">${esc(t)}</button>`).join('')}</div>
   <div class="panel gradlist"><div class="sechead" style="margin:0"><h2>${esc((D.gradYears || []).find(y => y[0] === yr)?.[1] || '')}</h2><span class="count">${done}/${items.length} done</span></div><div class="bar"><i style="width:${items.length ? done / items.length * 100 : 0}%"></i></div>
     <div class="blist">${items.map(g => `<label class="bi${gradDone[g.key] ? ' done' : ''}"><input type="checkbox" data-g="${g.key}"${gradDone[g.key] ? ' checked' : ''}><div><span>${esc(g.t)}</span><br>${linkTo(g.to, 'How')}</div></label>`).join('')}</div></div>
-  ${lose.length ? `<div class="sec"><div class="sechead"><h2>Use it before you lose it</h2><a href="#money/perks">All perks</a></div><p class="mut">These depend on being a student, so access ends or changes after you graduate. Check each card for the exact rule.</p>
-    <div class="mini">${lose.map(p => `<button type="button" data-perk="${esc(p.id)}"><span><b>${esc(p.name)}</b><br><small>${esc(p.renew || PTYPE[p.type][0])}</small></span>${perkState[p.id] ? ic('check') : ic('chevron')}</button>`).join('')}</div></div>` : ''}
+  ${lose.length ? `<div class="sec"><div class="sechead"><h2>Use it before you lose it</h2><a href="#money/perks">All perks</a></div><p class="mut">These end or change when you graduate.</p>
+    <div class="mini">${lose.map(p => `<button type="button" data-perk="${esc(p.id)}"><span><b>${esc(pname(p))}</b><br><small>${esc(p.renew || PTYPE[p.type][0])}</small></span>${perkState[p.id] ? ic('check') : ic('chevron')}</button>`).join('')}</div></div>` : ''}
   <div class="sec"><h2>Experiences</h2><p class="mut">The bucket list. Do these at least once.</p><div id="bucketBody"></div></div>`;
   $('pBody').querySelectorAll('[data-gy]').forEach(x => x.onclick = () => { gradYr = x.dataset.gy; renderGrad(); });
   $('pBody').querySelectorAll('input[data-g]').forEach(c => c.onchange = () => { if (c.checked) gradDone[c.dataset.g] = 1; else delete gradDone[c.dataset.g]; persist6(); c.closest('.bi').classList.toggle('done', c.checked); if (c.checked) c.closest('.bi').classList.add('pop'); const n = items.filter(g => gradDone[g.key]).length; $('pBody').querySelector('.gradlist .count').textContent = `${n}/${items.length} done`; $('pBody').querySelector('.gradlist .bar i').style.width = (n / items.length * 100) + '%'; });
@@ -1173,14 +1173,14 @@ function renderClassConnect() {
   const mine = Object.keys(myClasses);
   const res = ccQ ? searchCourses(ccQ) : [];
   const m = ccQ.match(CODE_RE); const exact = m && normCode(ccQ);
-  b.innerHTML = `${buddy('Find your class, your classmates and the help that already exists for it. No account needed.', 'small')}
+  b.innerHTML = `${buddy('Look up a class to find free tutoring, the book and your classmates.')}
   <form class="paybox" id="ccForm" role="search" autocomplete="off"><label class="sr" for="ccq">Search classes</label><input id="ccq" class="field" type="search" placeholder="CSE 20, calculus, psychology, a professor…" value="${esc(ccQ)}"><button class="btn gold" type="submit">Search</button></form>
-  ${offerings ? `<div class="row"><label for="ccTerm" class="lbl">Quarter</label><select id="ccTerm" class="field"><option value="all">Any quarter</option><option value="${esc(offerings.term)}"${ccTerm !== 'all' ? ' selected' : ''}>${esc(offerings.term)}</option></select></div>` : `<p class="mut small">Search works on course codes, names and departments. Search by professor and quarter turns on once the official schedule sync is set up.</p>`}
+  ${offerings ? `<div class="row"><label for="ccTerm" class="lbl">Quarter</label><select id="ccTerm" class="field"><option value="all">Any quarter</option><option value="${esc(offerings.term)}"${ccTerm !== 'all' ? ' selected' : ''}>${esc(offerings.term)}</option></select></div>` : `<p class="mut small">Try a code, a class name or a department. For professors and times, use MyUCSC Class Search.</p>`}
   ${ccQ ? `<div class="panel wlist clist">${res.map(courseRow).join('') || ''}${exact && !courseBy[exact] ? `<button type="button" class="crow" data-class="${esc(codeSlug(exact))}"><span class="ccode">${esc(exact)}</span><span class="hmain"><b>Open a page for ${esc(exact)}</b><small>Official links, tutoring, textbooks and approved groups</small></span>${ic('chevron')}</button>` : ''}${!res.length && !exact ? '<p class="mut">No match in our course list yet. Try a course code like “CSE 20”, which always opens a page.</p>' : ''}</div>` : ''}
   ${!ccQ && mine.length ? `<div class="sec"><div class="sechead"><h2>My classes</h2><a href="#me">My UCSC</a></div><div class="panel wlist clist">${mine.map(k => courseRow(courseBy[k] || { code: k, title: 'Class page', dept: k.split(' ')[0], ge: [] })).join('')}</div></div>` : ''}
-  ${!ccQ && (D.directories || []).length ? `<div class="sec"><h2>Where students already connect</h2><div class="panel wlist">${D.directories.filter(x => !/davis|support\.discord|github\.com/i.test(x.url + x.name)).map(x => `<a class="wrow" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="wk ${x.kind === 'official' ? 'k-free-and-yours' : 'k-try-this-week'}">${x.kind === 'official' ? 'Official' : 'Student-run'}</span><span class="hmain"><b>${esc(x.name)}</b><small>${esc(x.what)}</small></span>${ic('ext')}</a>`).join('')}</div></div>` : ''}
+  ${!ccQ && (D.directories || []).length ? `<div class="sec"><h2>Where students already connect</h2><div class="panel wlist">${D.directories.filter(x => !/davis|support\.discord|github\.com/i.test(x.url + x.name)).map(x => `<a class="wrow" href="${esc(x.url)}" target="_blank" rel="noopener"><span class="hmain"><b>${esc((SS1.DIR.find(d => x.name.startsWith(d[0])) || [0, x.name])[1] || x.name)}</b><small>${x.kind === 'official' ? '' : 'Student-run. '}${esc((SS1.DIR.find(d => x.name.startsWith(d[0])) || [0, 0, x.what])[2] || x.what)}</small></span>${ic('ext')}</a>`).join('')}</div></div>` : ''}
   ${!ccQ ? `<div class="sec"><h2>Browse by department</h2><div class="chips wrapchips">${[...new Set(COURSES.map(c => c.dept))].sort().map(d => `<button type="button" class="chip" data-dept="${esc(d)}" title="${esc(SUBJ[d]?.name || d)}">${esc(d)}</button>`).join('')}</div></div>
-  <div class="sec"><h2>Classes most students never hear about</h2><div class="grid">${D.classes.map(c => `<article class="card"><div class="tags"><span class="tag t-rule">${esc(c.code)}</span><span class="tag">${esc(c.cr)}</span></div><h3 style="padding-right:0">${esc(c.t)}</h3><p>${esc(c.d)}</p><dl class="kv"><dt>When</dt><dd>${esc(c.when)}</dd><dt>Who</dt><dd>${esc(c.who)}</dd></dl><a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a></article>`).join('')}</div></div>` : ''}`;
+  <div class="sec"><h2>Classes most students never hear about</h2><div class="grid">${D.classes.map(c => `<article class="card"><div class="tags"><span class="tag t-rule">${esc(c.code)}</span><span class="tag">${esc(c.cr)}</span></div><h3 style="padding-right:0">${esc(c.t)}</h3><p>${esc(c.d)}</p><dl class="kv"><dt>When</dt><dd>${esc(c.when)}</dd><dt>Who</dt><dd>${esc(c.who)}</dd></dl><a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(SS1.go(c.u))} ${ic('ext')}</a></article>`).join('')}</div></div>` : ''}`;
   $('ccForm').onsubmit = e => { e.preventDefault(); ccQ = $('ccq').value.trim(); const mm = ccQ.match(CODE_RE); if (mm && courseBy[normCode(ccQ)] && searchCourses(ccQ).length === 1) return go('class/' + codeSlug(ccQ)); renderClassConnect(); };
   $('ccTerm') && ($('ccTerm').onchange = () => { ccTerm = $('ccTerm').value; renderClassConnect(); });
   b.querySelectorAll('[data-dept]').forEach(x => x.onclick = () => { ccQ = x.dataset.dept; renderClassConnect(); });
@@ -1196,7 +1196,7 @@ function renderClassPage(slugCode) {
     writing: ['writing-center', 'lss-study-hall'], math: ['math-support', 'lss-study-hall'], baskin: ['baskin-student-resources', 'mesa-tutoring'], sci: ['pbsci-tutoring'], chem: ['chem-learning-center', 'pbsci-tutoring'] };
   const extra = /^(WRIT|LIT|COWL|STEV|CRWN|MERR|PRTR|KRSG|OAKS|CRSN|CLNI|JRLC|HIS|POLI|SOCY|ANTH|FMST|LALS|PHIL)$/.test(dept) ? SUPBY.writing : /^(MATH|AM|STAT)$/.test(dept) ? SUPBY.math : /^(CSE|ECE|BME|CMPM|TIM)$/.test(dept) ? SUPBY.baskin : /^(CHEM|PHYS)$/.test(dept) ? SUPBY.chem : /^(BIOL|BIOE|MCDB|EART|ASTR|OCEA|METX)$/.test(dept) ? SUPBY.sci : ['writing-center'];
   const supAll = D.academicSupport || []; const sup = [...extra, ...SUPBY.base].map(id => supAll.find(x => x.id === id)).filter(Boolean);
-  const supRow = s => { const u = s.url; return `<a class="wrow" href="${esc(u)}" target="_blank" rel="noopener"><span class="hmain"><b>${esc(s.name)}</b><small>${esc(s.what || s.how)}</small></span>${ic('ext')}</a>`; };
+  const supRow = s => { const u = s.url; return `<a class="wrow" href="${esc(u)}" target="_blank" rel="noopener"><span class="hmain"><b>${esc((SS1.HELP[s.id] || [s.name])[0])}</b><small>${esc((SS1.HELP[s.id] || [0, s.what || s.how])[1])}</small></span>${ic('ext')}</a>`; };
   const linkCard = l => `<li class="clink${l.official ? ' off' : ''}"><div><span class="tag ${l.official ? 't-fees' : 't-free'}">${l.official ? 'Official' : 'Student-run'}</span> <span class="tag">${esc(KIND[l.kind] || 'Group')}</span> <span class="mut small">${esc(l.term || '')}</span><h4>${esc(l.name || (KIND[l.kind] || 'Group') + ' for ' + code)}</h4>${l.note ? `<p class="mut small">${esc(l.note)}</p>` : ''}</div>
     <div class="row"><a class="btn small gold" href="${esc(l.url)}" target="_blank" rel="noopener nofollow">Join ${ic('ext')}</a><button type="button" class="pill" data-report="${esc(l.url)}">Report</button><button type="button" class="pill" data-hide="${esc(l.url)}">Hide</button></div></li>`;
   b.innerHTML = `<button type="button" class="linkbtn" id="ccBack">← All classes</button>
@@ -1263,7 +1263,7 @@ function intoClubs(it) { const kws = (it.org_keywords || []).map(k => k.toLowerC
 function renderInto() {
   const b = $('exBody'); const I = D.into || [];
   if (intoOpen && I.find(x => x.id === intoOpen)) return renderIntoPage(I.find(x => x.id === intoOpen));
-  b.innerHTML = `${buddy('Pick something you’re curious about. You don’t need experience, gear or money to start here.')}
+  b.innerHTML = `${buddy('Pick something you’re curious about. You don’t need experience, gear or money.')}
   <div class="intogrid">${I.map(it => { const p = intoProg[it.id] ? Object.keys(intoProg[it.id]).length : 0; return `<button type="button" class="into" data-into="${esc(it.id)}"><b>${esc(it.name)}</b><span>${esc(it.tag || '')}</span>${p ? `<small>${ic('check')} ${p} step${p === 1 ? '' : 's'} done</small>` : ''}</button>`; }).join('')}</div>`;
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-into]'); if (t) go('into/' + t.dataset.into); });
@@ -1312,11 +1312,12 @@ function renderMe() {
   const rep = Object.values(perkSav).reduce((a, b) => a + (+b || 0), 0) + Object.values(savings).reduce((a, b) => a + (+b || 0), 0);
   const gy = YRMAP[profile?.year] || 'first'; const gItems = (D.grad || []).map((g, i) => ({ ...g, key: 'g' + i })).filter(g => g.yr === gy); const gDone = gItems.filter(g => gradDone[g.key]).length;
   const intoGoal = id => { const it = (D.into || []).find(x => x.id === id); if (!it) return ''; const tot = (it.plan || []).flat().length; const d = intoProg[id] ? Object.keys(intoProg[id]).length : 0; return `<span class="mut small">${d}/${tot} of the 30-day plan</span>`; };
-  el.innerHTML = `<div class="pagehead mehead"><div>${slug('slug me-slug')}</div><div><h1>My UCSC</h1><p>${esc(quarterLine())}. Everything here lives only on this device. No account, nothing shared.</p></div></div>
+  el.innerHTML = `<div class="pagehead mehead"><div>${slug('slug me-slug')}</div><div><h1>My UCSC</h1><p>${esc(quarterLine())}. Only you can see this page.</p></div></div>
   <section class="panel sec forme" id="forMe">${WEL.has() ? `<div class="sechead"><h2>For you this week</h2><button type="button" class="linkbtn" id="meWel">Change</button></div><p class="mut small">${esc(WEL.summary())}</p><div class="flist one">${WEL.picks(4, weekIndex()).map(p => `<a class="frow" href="#${esc(p.u)}"><span class="hmain"><b>${esc(p.t)}</b><small>${esc(p.why)}</small></span>${ic('chevron')}</a>`).join('')}</div>` : `<div class="sechead"><h2>Make it yours</h2></div><p class="mut">Three quick taps and I’ll pick things for you. No account.</p><button type="button" class="btn gold" id="meWel">Get my picks</button>`}</section>
   ${mostUsed().length > 1 ? `<section class="sec hubs"><h2>You use these most</h2><div class="row usedrow">${mostUsed().map(f => `<a class="chip" href="#${esc(f.go)}">${esc(FSHORT[f.id] || f.n)}</a>`).join('')}</div></section>` : ''}
-  <section class="sec hubs"><h2>Plan</h2><div class="panel flist">${[['day', 'My Day', 'Classes, food and what’s due'], ['missing', 'What am I missing?', 'Six taps to find out'], ['quarter', 'Build my quarter', 'A simple ten-week plan'], ['ifi', 'If I were you', 'Tell me what’s up, get a plan'], ['journey', 'My College Journey', 'From before you arrive to after you leave'], ['grad', 'Before you graduate', 'Checklist and bucket list'], ['sheet', 'UCSC Cheat Sheet', 'Forms, bills, records and what words mean'], ['passport', 'Adventure Passport', 'Small adventures, just for you'], ['gpa', 'Calculators', 'GPA, finals, rent and budget'], ['tour', 'Take a tour', 'See where everything is, in under a minute']].map(hubRow).join('')}</div></section>
-  <h2 class="sec meh">Your stuff</h2>
+  <section class="sec hubs"><h2>Plan</h2><div class="panel flist">${[['day', 'My Day', 'Classes, food and what’s due'], ['missing', 'What am I missing?', 'Six taps to find out'], ['journey', 'My College Journey', 'What matters now, and what’s next'], ['sheet', 'UCSC Cheat Sheet', 'Forms, bills and what words mean']].map(hubRow).join('')}</div>
+  <div class="duo">${[['quarter', 'Build my quarter'], ['ifi', 'If I were you'], ['grad', 'Before you graduate'], ['passport', 'Adventure Passport'], ['gpa', 'Calculators'], ['tour', 'Take a tour']].map(([id, t]) => { const f = FT.byId[id]; return `<a href="#${esc(f.go)}">${ic(f.i)}<b>${esc(t)}</b></a>`; }).join('')}</div></section>
+  <h2 class="sr">Your stuff</h2>
   <div class="megrid">
     <section class="panel mecard"><div class="sechead"><h2>Saved</h2></div>
       ${savedR.length + savedP.length ? `<div class="wlist">${savedP.slice(0, 4).map(p => `<button type="button" class="wrow" data-perk="${esc(p.id)}"><span class="wk k-free-and-yours">Perk</span><span class="hmain"><b>${esc(p.name)}</b></span>${ic('chevron')}</button>`).join('')}${savedR.slice(0, 6).map(r => `<button type="button" class="wrow" data-show="${esc(r.id)}"><span class="hmain"><b>${esc(r.t)}</b><small>${esc(dateNote(r) || r.c)}</small></span>${ic('chevron')}</button>`).join('')}</div>${savedR.length > 6 ? `<button type="button" class="linkbtn" id="meAllSaved">See all ${savedR.length}</button>` : ''}` : '<p class="mut">Tap the star on anything to keep it here.</p>'}</section>
@@ -1331,11 +1332,11 @@ function renderMe() {
       <a class="linkbtn" href="#explore/into">Find something to get into →</a></section>
     <section class="panel mecard"><div class="sechead"><h2>My classes</h2><a href="#explore/classes">Find a class</a></div><a class="btn small gold" href="#day">Open My Day</a>
       ${mine.length ? `<div class="wlist">${mine.map(([k, v]) => { const c = courseBy[k]; const lv = linksFor(k).live.length; return `<button type="button" class="crow" data-class="${esc(codeSlug(k))}"><span class="ccode">${esc(k)}</span><span class="hmain"><b>${esc(c ? c.title : 'Class page')}</b><small>${v.term ? esc(v.term) + ' · ' : ''}${lv ? lv + ' approved group' + (lv === 1 ? '' : 's') : 'No group yet'}</small></span>${ic('chevron')}</button>`; }).join('')}</div>` : '<p class="mut">Save your classes to see tutoring, textbooks and approved class groups in one place.</p>'}</section>
-    <section class="panel mecard"><div class="sechead"><h2>Perks wallet</h2><a href="#money/perks">Open</a></div><div class="wtiles"><div><b>${claimed}</b><span>claimed</span></div><div><b>${PK.length - claimed}</b><span>to discover</span></div><div><b>${money$(rep)}</b><span>you reported saving</span></div></div></section>
+    <section class="panel mecard"><div class="sechead"><h2>Perks wallet</h2><a href="#money/perks">Open</a></div><div class="wtiles"><div><b>${claimed}</b><span>claimed</span></div><div><b>${PK.length - claimed}</b><span>left</span></div><div><b>${money$(rep)}</b><span>you reported saving</span></div></div></section>
     <section class="panel mecard"><div class="sechead"><h2>Before you graduate</h2><a href="#plan/grad">Open</a></div><p>${esc((D.gradYears || []).find(y => y[0] === gy)?.[1] || '')}: <b>${gDone}/${gItems.length}</b> done · Bucket list: <b>${D.bucket.filter(x => bucket[x.t]).length}/${D.bucket.length}</b></p>
       ${n && !n.before ? `<p class="mut small">It’s week ${n.week}. ${n.week <= 2 ? 'Good time to find tutoring and join one thing.' : n.week <= 6 ? 'Drop-with-W deadline is week 6. Check in on every class.' : n.week <= 9 ? 'Pass/No Pass switch closes in week 9.' : 'Finals are close. Book a study room early.'}</p>` : ''}</section>
   </div></details>
-  <details class="fold panel sec" id="mePicks"><summary>More picks for this week</summary><p class="mut">What I’d tell you if we grabbed coffee.</p><div class="wlist pmo2">${pmo.map(rowHTML).join('')}</div><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></details>
+  <details class="fold panel sec" id="mePicks"><summary>More picks for this week</summary><p class="mut">If you only do a few things this week.</p><div class="wlist pmo2">${pmo.map(rowHTML).join('')}</div><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></details>
   <details class="fold panel sec" id="meSet"${/^#me\/look/.test(location.hash) ? ' open' : ''}><summary>Settings and backup</summary><section class="sec"><h2>Home shortcuts</h2><p class="mut">Pick the eight you use most.</p><div class="row"><button type="button" class="btn ghost small" id="favEdit">Edit shortcuts</button><button type="button" class="btn ghost small" id="tourGo">Replay the welcome</button><button type="button" class="btn ghost small" data-tour>Take the tour</button></div></section><section class="sec" id="look"><h2>Home banner</h2><p class="mut">The scenery follows Santa Cruz time. Or pick your favorite and it stays.</p><div class="chips wrapx" id="skyPick" role="group" aria-label="Home banner scenery">${[['auto', 'Follow the time'], ['dawn', 'Foggy morning'], ['day', 'Daytime'], ['sunset', 'Sunset'], ['night', 'Night']].map(([k, t]) => `<button type="button" class="chip" data-sky2="${k}" aria-pressed="${store.get('sky', 'auto') === k}">${t}</button>`).join('')}</div></section>
   ${installed() ? '' : `<section class="sec"><h2>Put it on your phone</h2><p class="mut">Opens like an app and works offline.</p><button type="button" class="btn small" id="meInst">Show me how</button></section>`}
   <section class="sec"><h2>Your data</h2><p class="mut">Your goals, classes and progress are stored in this browser only. Clearing your browser data erases them.</p>
@@ -1391,8 +1392,8 @@ function survOptionHTML(o) {
   const place = o.where && !/^(online|phone|virtual)/i.test(o.where);
   return `<li class="sopt"><div class="sotop"><b>${esc(o.name)}</b>${o.cost ? `<span class="tag ${/^free/i.test(o.cost) ? 't-free' : 't-cost'}">${esc(o.cost)}</span>` : ''}</div>
     ${o.what ? `<p>${esc(o.what)}</p>` : ''}
-    <dl class="kv">${o.elig ? `<dt>Who</dt><dd>${esc(o.elig)}</dd>` : ''}${o.hours ? `<dt>Hours</dt><dd>${esc(o.hours)}</dd>` : '<dt>Hours</dt><dd>Not published. Check before you go.</dd>'}${o.after ? `<dt>After hours</dt><dd>${esc(o.after)}</dd>` : ''}${o.where ? `<dt>Where</dt><dd>${esc(o.where)}</dd>` : ''}</dl>
-    <div class="row">${callBtn(o.phone)}${place ? `<a class="btn ghost small" href="${esc(mapsHref(o.where))}" target="_blank" rel="noopener">Directions ${ic('ext')}</a>` : ''}${o.url ? `<a class="btn ghost small" href="${esc(o.url)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a>` : ''}</div></li>`;
+    <p class="ohrs">${ic('clock')}<span>${o.hours ? esc(o.hours) : 'Hours aren’t posted. Check before you go.'}${o.after ? ` <b>After hours:</b> ${esc(o.after)}` : ''}</span></p>${place ? `<p class="ohrs">${ic('pin')}<span>${esc(o.where)}</span></p>` : ''}${o.elig ? `<p class="ohrs who1">${ic('user')}<span>${esc(o.elig)}</span></p>` : ''}
+    <div class="row">${callBtn(o.phone)}${place ? `<a class="btn ghost small" href="${esc(mapsHref(o.where))}" target="_blank" rel="noopener">Get directions ${ic('ext')}</a>` : ''}${o.url ? `<a class="btn ghost small" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(SS1.go(o.url, o.name))} ${ic('ext')}</a>` : ''}</div></li>`;
 }
 function survDetailHTML(s) {
   return `<article class="survdetail" id="sv-${esc(s.id)}"><button type="button" class="linkbtn" data-survclose>← All situations</button>
@@ -1433,20 +1434,20 @@ function wireSurvival(root) {
 function renderJobs() {
   const J = D.jobs || {}; const b = $('mBody'); const hs = J.handshake || {};
   const dep = J.departments || [], car = J.career || [], intern = J.internships || [], rules = J.rules || [];
-  b.innerHTML = `${buddy('Need money coming in? Campus jobs work around your classes. Here’s exactly where to look. These are official links, never made-up openings.', 'small')}
-  <section class="jobhero panel"><h2>Every campus job is on Handshake</h2><p>Handshake is where UCSC posts on-campus jobs, including work-study. ${esc(hs.account || '')}</p>
+  b.innerHTML = `${buddy('')}
+  <section class="jobhero panel"><h2>Every campus job is on Handshake</h2><p>You already have an account. Sign in with your CruzID, then finish your profile.</p>
     <div class="row"><a class="btn gold" href="${esc(hs.jobSearch || hs.login || 'https://ucsc.joinhandshake.com/login')}" target="_blank" rel="noopener">Search jobs on Handshake ${ic('ext')}</a>${hs.filterUrls?.workStudy ? `<a class="btn ghost" href="${esc(hs.filterUrls.workStudy)}" target="_blank" rel="noopener">Work-study jobs only ${ic('ext')}</a>` : ''}</div>
-    ${hs.filters ? `<p class="small"><b>Find campus jobs:</b> ${esc(hs.filters)}</p>` : ''}
-    ${hs.alerts ? `<details class="howto"><summary>Get new jobs sent to you (2 minutes)</summary><p>${esc(hs.alerts)}</p><a class="linkbtn" href="${esc(hs.alertsSrc)}" target="_blank" rel="noopener">Handshake’s instructions ${ic('ext')}</a></details>` : ''}</section>
-  ${J.workstudy ? `<section class="csec"><h3>Work-study or not?</h3><p>${esc(J.workstudy.what)}</p>${J.workstudy.check ? `<p><b>How to check:</b> ${esc(J.workstudy.check)}</p>` : ''}${J.workstudy.difference ? `<p>${esc(J.workstudy.difference)}</p>` : ''}<a class="linkbtn" href="${esc(J.workstudy.url || J.workstudy.whatSrc)}" target="_blank" rel="noopener">Official work-study info ${ic('ext')}</a></section>` : ''}
-  ${dep.length ? `<section class="csec"><h3>Who hires students</h3><div class="panel wlist">${dep.map(d => `<a class="wrow" href="${esc(d.url)}" target="_blank" rel="noopener"><span class="hmain"><b>${esc(d.name)}</b><small>${esc(d.jobs || '')}${d.how ? ' · ' + esc(d.how) : ''}</small></span>${ic('ext')}</a>`).join('')}</div><p class="mut small">Openings change all the time, so each link goes to the department’s own jobs page or to Handshake.</p></section>` : ''}
+    ${hs.filters ? `<details class="howto fold"><summary>How to find campus jobs in it</summary><p>${esc(hs.account || '')}</p><p>${esc(hs.filters)}</p></details>` : ''}
+    ${hs.alerts ? `<details class="howto fold"><summary>Get new jobs sent to you</summary><p>${esc(hs.alerts)}</p><a class="linkbtn" href="${esc(hs.alertsSrc)}" target="_blank" rel="noopener">Handshake’s instructions ${ic('ext')}</a></details>` : ''}</section>
+  ${J.workstudy ? `<section class="csec"><h3>Do you have work-study?</h3><p>It’s aid you earn as a paycheck from a part-time job. Look for it in your aid on MyUCSC and accept it before you apply. No work-study? Apply to the regular campus jobs.</p><details class="fold"><summary>More about work-study</summary><p>${esc(J.workstudy.what)}</p>${J.workstudy.check ? `<p><b>How to check:</b> ${esc(J.workstudy.check)}</p>` : ''}${J.workstudy.difference ? `<p>${esc(J.workstudy.difference)}</p>` : ''}<a class="linkbtn" href="${esc(J.workstudy.url || J.workstudy.whatSrc)}" target="_blank" rel="noopener">Work-study on UCSC’s site ${ic('ext')}</a></details></section>` : ''}
+  ${dep.length ? `<section class="csec"><h3>Who hires students</h3><div class="panel wlist">${dep.map(d => `<a class="wrow" href="${esc(d.url)}" target="_blank" rel="noopener"><span class="hmain"><b>${esc(d.name)}</b><small>${esc(d.jobs || d.how || '')}</small></span>${ic('ext')}</a>`).join('')}</div><p class="mut small">Openings change all the time, so each link goes to the department’s own jobs page or to Handshake.</p></section>` : ''}
   <section class="csec"><h3>Get hired</h3><div class="panel wlist">${car.map(c => `<a class="wrow" href="${esc(c.url)}" target="_blank" rel="noopener"><span class="hmain"><b>${esc(c.name)}</b><small>${esc(c.what || '')}</small></span>${ic('ext')}</a>`).join('')}
     <button type="button" class="wrow" data-to="say/campusjob"><span class="hmain"><b>Message template: ask about a campus job</b><small>Copy, fill in, send</small></span>${ic('chevron')}</button>
     <button type="button" class="wrow" data-to="say/thankyou"><span class="hmain"><b>Message template: thank-you after an interview</b><small>Send within 24 hours</small></span>${ic('chevron')}</button></div></section>
   ${intern.length ? `<section class="csec"><h3>Internships and research</h3><div class="panel wlist">${intern.map(c => `<a class="wrow" href="${esc(c.url)}" target="_blank" rel="noopener"><span class="hmain"><b>${esc(c.name)}</b><small>${esc(c.what || '')}</small></span>${ic('ext')}</a>`).join('')}</div></section>` : ''}
-  ${rules.length ? `<section class="csec"><h3>Good to know</h3><ul class="plain">${rules.map(r => `<li>${esc(r.rule)}${r.src && /^https:/.test(r.src) ? ` <a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}</li>`).join('')}</ul></section>` : ''}
+  ${rules.length ? `<section class="csec"><details class="fold"><summary>Before your first shift: paperwork, hours and pay</summary><ul class="plain">${rules.map(r => `<li>${esc(r.rule)}${r.src && /^https:/.test(r.src) ? ` <a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}</li>`).join('')}</ul></details></section>` : ''}
   <div class="panel planb"><b>Need money this week?</b><p>Campus hiring takes time. While you apply:</p><div class="altrow">${['econlab', 'careertools', 'faadvance', 'slugsupport'].filter(i => byId[i]).map(i => `<button type="button" class="pill" data-show="${esc(i)}">${esc(byId[i].t)}</button>`).join('')}<button type="button" class="pill" data-to="money/pay">Can UCSC pay for this?</button></div></div>
-  <p class="mut small">Checked ${esc(fmtChecked(J.checked || '2026-12-26'))}. Openings, pay and hiring status live only on Handshake and department pages. Slug Secrets links there instead of copying listings, as Handshake’s terms require.</p>`;
+  <p class="mut small">Checked ${esc(fmtChecked(J.checked || '2026-12-26'))}. I link to openings instead of copying them, so what you see there is current.</p>`;
   wireLinks(b);
 }
 
@@ -1576,7 +1577,7 @@ function rowFor(r, i) {
 const askRef = ans => { for (const [, u] of ans.a.slice(0, 1)) { const [k, id] = String(u).split('/'); if (k === 'sos' && id) { const s = SURV.find(x => x.id === id); if (s) return { s }; } if (k === 'r' && byId[id]) return { r: byId[id] }; } return {}; };
 function askSteps(ans) { const { s, r } = askRef(ans); if (s) return `<ol class="asks">${s.now.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ol>`; return r ? `<p class="askhow"><b>How:</b> ${esc(r.h)}</p>` : ''; }
 function askFacts(ans) { const { s, r } = askRef(ans); const o = s && (s.options || [])[0]; const f = o ? [['Who can help', o.name], ['Cost', o.cost], ['Who qualifies', o.elig], ['Hours', o.hours], ['Where', o.where]] : r ? [['Cost', TYPES[r.$]?.[0]]] : []; const u = o ? o.url : r ? r.u : null; const l = f.filter(x => x[1]);
-  return l.length ? `<dl class="kv askf">${l.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="mut small">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">Official page</a>. ` : ''}Checked ${esc(fmtChecked((s && s.checked) || (r && r.ck) || '2026-12-26'))}. Confirm before you go.</p>` : ''; }
+  return l.length ? `<dl class="kv askf">${l.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="mut small">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(SS1.go(u))}</a>. ` : ''}Checked ${esc(fmtChecked((s && s.checked) || (r && r.ck) || '2026-12-26'))}. Confirm before you go.</p>` : ''; }
 let lastResults = [];
 function renderSearch(q0) {
   const sp = CODE_RE.test(q0) ? { q: q0 } : spell(q0), q = sp.q;
@@ -1620,12 +1621,12 @@ function renderFood() {
   const rowLoc = l => { const mealsToday = (l.hours || []).filter(h => h.days.includes(dow)); const on = mealsToday.find(h => openNow(h)); const menu = menuFor(l.id);
     return `<article class="dloc"><div class="sotop"><b>${esc(l.name)}</b>${!st.regular ? '<span class="tag t-stale">Special hours or closed</span>' : mealsToday.length ? `<span class="tag ${on ? 't-free' : 't-cost'}">${on ? 'Usually open now: ' + esc(on.meal) : 'Usually closed now'}</span>` : (l.hours || []).length ? '<span class="tag t-cost">Usually closed today</span>' : '<span class="tag t-cost">Check hours</span>'}</div>
       ${st.regular && mealsToday.length ? `<p class="small mut">Usual hours today: ${mealsToday.map(h => esc(h.meal) + ' ' + L.fmtTime(h.open) + '–' + L.fmtTime(h.close)).join(' · ')}</p>` : ''}
-      <div class="row"><button type="button" class="btn small${menu ? ' gold' : ' ghost'}" data-menu="${esc(l.id)}">${menu ? 'See today’s menu' : 'Menu status'}</button>${l.hours_url ? `<a class="btn ghost small" href="${esc(l.hours_url)}" target="_blank" rel="noopener">Hours ${ic('ext')}</a>` : ''}${dirLink(l)}</div></article>`; };
-  b.innerHTML = `<div class="foodhead">${buddy('Hungry? Here’s what’s usually open, today’s menus when they’re posted, and free food if you’re short on money.', 'small')}</div>
+      <div class="row"><button type="button" class="${menu ? 'btn small gold' : 'linkbtn'}" data-menu="${esc(l.id)}">${menu ? 'See today’s menu' : 'Menu'}</button>${l.hours_url ? `<a class="linkbtn" href="${esc(l.hours_url)}" target="_blank" rel="noopener">Hours ${ic('ext')}</a>` : ''}${dirLink(l)}</div></article>`; };
+  b.innerHTML = `<div class="foodhead">${buddy('What’s open, what’s on the menu, and where to eat free.')}</div>
   <form class="paybox" id="fdForm" role="search" autocomplete="off"><label class="sr" for="fdq">Search food</label><input id="fdq" class="field" type="search" placeholder="Pizza, burger, vegan, breakfast…"><button class="btn gold" type="submit">Find</button></form>
   ${mt && mt.locations.length ? '' : `<p class="note"><b>${esc(menuWhy())}</b> <a href="${esc(DINING.hoursUrl)}" target="_blank" rel="noopener">Check official dining hours</a>.</p>${foodAltHTML()}`}
   <section class="csec"><h3>Dining locations ${liveStamp('dining')}</h3><div class="dgrid">${L2.map(rowLoc).join('')}</div></section>
-  <section class="csec"><h3>Free food</h3><div class="panel wlist">${['hungry-midnight-dining-closed'].filter(id => (D.survival || []).some(s => s.id === id)).map(id => `<button type="button" class="wrow" data-to="sos/${id}"><span class="wk k-apply-soon">24/7</span><span class="hmain"><b>Hungry and dining is closed?</b><small>Cantú Center outdoor pantry and other options</small></span>${ic('chevron')}</button>`).join('')}${['pantries', 'swipes', 'rfm', 'calfresh', 'popup'].filter(i => byId[i]).map(i => `<button type="button" class="wrow" data-show="${i}"><span class="hmain"><b>${esc(byId[i].t)}</b><small>${esc(byId[i].d.slice(0, 90))}</small></span>${ic('chevron')}</button>`).join('')}</div>
+  <section class="csec"><h3>Free food</h3><div class="panel wlist">${['hungry-midnight-dining-closed'].filter(id => (D.survival || []).some(s => s.id === id)).map(id => `<button type="button" class="wrow" data-to="sos/${id}"><span class="wk k-apply-soon">24/7</span><span class="hmain"><b>Hungry and dining is closed?</b><small>Cantú Center outdoor pantry and other options</small></span>${ic('chevron')}</button>`).join('')}${['pantries', 'swipes', 'rfm', 'calfresh', 'popup'].filter(i => byId[i]).map(i => `<button type="button" class="wrow" data-show="${i}"><span class="hmain"><b>${esc(byId[i].t)}</b><small>${esc(short(byId[i]))}</small></span>${ic('chevron')}</button>`).join('')}</div>
     <button type="button" class="linkbtn" data-to="sos">All food help guides →</button></section>`;
   $('fdForm').onsubmit = e => { e.preventDefault(); const v = $('fdq').value.trim(); if (v) go('search/' + encodeURIComponent(v)); };
   b.querySelectorAll('.linkbtn[data-to="sos"]').forEach(x => x.onclick = () => { survCat = 'Food'; survOpen = null; go('sos'); });
@@ -1668,6 +1669,7 @@ const DAILY = window.SSDaily({ disc: DISC, D, G: GEO, L, W: window.SSWalk, C: wi
 const KIT = window.SSKit({ D, L, ic, esc, slug, store, go, toast, copy, $, btns: MORE.btns, FUND, profile: () => profile, upcoming: n => upcoming(n).map(e => ({ t: e.t, a: e.a, when: fmt(e.date) })),
   road: (y, stem) => [...ROAD[y], ...(stem ? ROAD_STEM[y] : [])].map(([t, id]) => [t, id.startsWith('#clubs') ? 'explore/clubs' : id === '#help' ? 'help' : id === '#classes' ? 'explore/classes' : id === '#bucket' ? 'plan/grad' : id === '#dates' ? 'money/dates' : byId[id] ? 'r/' + id : '']) });
 const WEL = window.SSWelcome({ D, FT, E: window.SS_D, G: window.SS_G, L, ic, esc, slug, store, go, $, byId, used: USED, landed: /^#?(home)?$/.test(location.hash), profile: () => profile, setProfile: p => { profile = p; persist(); }, cost: r => TYPES[r.$] ? TYPES[r.$][0] : r.c, knew: id => marks[id] === 'knew', count: n => STATS.welcome(n), close: closeOnboard, sheet: openSheet, onClose: f => { sheetClosed = f; }, offer: () => TOUR.offer(), home: () => { if (!$('v-home').hidden) renderHome(); else if (!$('v-me').hidden) renderMe(); } });
+const SS1 = window.SS_S, short = x => (SS1.of(x.id) || [SS1.first(x.d)[0]])[0], where = x => (SS1.of(x.id) || [])[1] || '', actOf = x => (SS1.of(x.id) || [])[2] || SS1.go(x.u);
 const TOUR = window.SSTour({ ic, esc, slug, store, go, toast, $, count: () => FT.list.length, personal: () => WEL.has(), sheet: openSheet, close: closeOnboard, done: () => { if (!$('v-home').hidden) $('trCard')?.remove(); } });
 /* one short tip the first time someone opens a bigger tool, then never again. The ones with a how-to live in tour.js */
 const HINTS = [[/^explore\/classes$/, 'classes', 'Type a class like CSE 30 to see tutoring, textbooks and study groups in one place.']];
@@ -1675,7 +1677,7 @@ const VIEWS = /^(home|tour|today|explore|money|me|help|map|parking|plan|tool|ifi
 function deadLink(h) { // a shared or saved address that points at nothing now
   const [v, s] = h.split('/'), id = s && decodeURIComponent(s), miss = l => !(l || []).some(x => (x.id || x.k || x[0]) === id); if (!VIEWS.test(v) && !MORE.pages.includes(v) && !KIT.pages[v] && !DAILY.pages[v] && !DISC.pages[v]) return true; if (v === 'rights') return !!id && miss(window.SS_K.rights); if (v === 'opps') return !!id && id !== 'mine' && !window.SS_K.kinds.some(k => k[0] === id); if (v === 'journey') return !!id && !window.SS_K.stages.some(k => k[0] === id); if (v === 'sheet') return !!id && id !== 'words'; if (v === 'r') return !byId[id]; if (!id) return false;
   if (v === 'sos') return miss(SURV); if (v === 'c') return miss(D.collections); if (v === 'first') return miss(SG.first); if (v === 'admin') return miss(SG.admin); if (v === 'hidden') return miss(window.SS_D.places) && miss(window.SS_D.tags); if (v === 'into') return miss(D.into);
-  if (v === 'money') return !/^(hub|perks|jobs|pay|finder|dates|buy)$/.test(id); if (v === 'explore') return !/^(hub|secrets|classes|clubs|collections|advice|buy|into|food|colleges|search|people|weekly|bucket)$/.test(id); if (v === 'map') return !/^(at|go|near|now|find|food|pantry|study|class|college|office|make|hidden|wc|bus|micro|water|print|door|phone|aed|lact|lab|park|parking)$/.test(id); return false;
+  if (v === 'money') return !/^(hub|perks|jobs|pay|finder|dates|buy)$/.test(id); if (v === 'explore') return !/^(hub|secrets|classes|clubs|collections|advice|buy|into|food|colleges|search|people|weekly|bucket|apps|more)$/.test(id); if (v === 'map') return !/^(at|go|near|now|find|food|pantry|study|class|college|office|make|hidden|wc|bus|micro|water|print|door|phone|aed|lact|lab|park|parking)$/.test(id); return false;
 }
 /* If nobody has reviewed the data for over a year, say so instead of looking current */
 const REVIEWED = Object.values(window.SS_K.checked ? [window.SS_K.checked, SG.checked, ...D.survival.map(s => s.checked)] : []).filter(Boolean).sort().pop();
@@ -1691,16 +1693,20 @@ const EXTABS = [['secrets', 'All secrets'], ['classes', 'Classes'], ['into', 'Ge
 const isMore = t => MORETABS.some(m => m[0] === t);
 /* ---------- hubs: a short list of clear choices instead of everything at once ---------- */
 const hubRow = ([id, t, d]) => { const f = FT.byId[id]; return `<a class="frow" href="#${esc(f.go)}"><span class="fi" data-c="${f.c[0]}">${ic(f.i)}</span><span class="hmain"><b>${esc(t || f.n)}</b><small>${esc(d || f.d)}</small></span>${ic('chevron')}</a>`; };
-const hub = (title, sub, groups, extra = '') => `<div class="pagehead"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${extra}${groups.map(([t, rows]) => `<section class="sec hubs"><h2>${esc(t)}</h2><div class="panel flist">${rows.map(hubRow).join('')}</div></section>`).join('')}<div class="row"><a class="btn ghost" href="#all">${ic('compass')} See everything</a></div>`;
+const tile = ([id, t, d]) => { const f = FT.byId[id]; return `<a class="tile" href="#${esc(f.go)}">${ART.draw(TILEART[id] || ART.of(f))}<b>${esc(t || f.n)}</b><small>${esc(d || f.d)}</small></a>`; };
+const TILEART = { hidden: 'sign', week: 'cal', bored: 'mug' };
+// Each group picks the shape that suits it: pictures for places to go, a warm block for the urgent thing, plain rows for the rest.
+const SHAPES = { tiles: r => `<div class="tiles">${r.map(tile).join('')}</div>`, band: r => `<div class="flist one">${r.map(hubRow).join('')}</div>`, rows: r => `<div class="panel flist">${r.map(hubRow).join('')}</div>` };
+const hub = (title, sub, groups, extra = '') => `<div class="pagehead"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${extra}${groups.map(([t, rows, k = 'rows']) => `<section class="sec hubs is-${k}"><h2>${esc(t)}</h2>${SHAPES[k](rows)}</section>`).join('')}<div class="row"><a class="btn ghost" href="#all">${ic('compass')} See everything</a></div>`;
 const upTo = (h, t) => `<p class="crumb"><a href="#${h}">${esc(t)}</a></p>`;
 function renderExplore() {
   const el = $('v-explore');
   if (exState.tab === 'hub') { el.innerHTML = hub('Explore', 'What are you in the mood for?', [
-    ['Go somewhere', [['hidden', 'Hidden UCSC', 'Sunsets, quiet spots, art and gardens'], ['week', 'This week', 'Events and free things to do'], ['bored', 'Between classes', 'Fill 20 minutes or two hours']]],
+    ['Go somewhere', [['hidden', 'Hidden UCSC', 'Sunsets, quiet spots, art and gardens'], ['week', 'This week', 'Events and free things to do'], ['bored', 'Between classes', 'Fill 20 minutes or two hours']], 'tiles'],
     ['Find your people', [['friends', 'Meet people', 'Easy to join alone'], ...(PKON ? [['pickup', 'Slug Pickup', 'Casual games you can join alone']] : []), ['clubs', 'Clubs', 'Every student organization'], ['colleges', 'Your college', 'Perks only your college has']]],
-    ['Learn or make something', [['classes', 'Classes', 'Look one up and get help'], ['into', 'Start something new', 'Music, film, coding, research'], ['secrets', 'All UCSC resources', 'The full list, with filters'], ['advice', 'Big sibling advice', 'What older Slugs wish they knew']]]]); el.querySelector('.row:last-child').insertAdjacentHTML('beforeend', `<button type="button" class="btn ghost" id="surBtn">${ic('dice')} Surprise me</button>`); $('surBtn').onclick = surprise; return; }
+    ['Learn or make something', [['classes', 'Classes', 'Look one up and get help'], ['into', 'Start something new', 'Music, film, coding, research'], ['secrets', 'All UCSC resources', 'The full list, with filters'], ['advice', 'Big sibling advice', 'What I wish someone had told me']]]]); el.querySelector('.row:last-child').insertAdjacentHTML('beforeend', `<button type="button" class="btn ghost" id="surBtn">${ic('dice')} Surprise me</button>`); $('surBtn').onclick = surprise; return; }
   const solo = exState.tab === 'search' || exState.tab === 'food', T = exState.tab, open = (T === 'into' && intoOpen) || (T === 'collections' && collOpen) || (T === 'classes' && classOpen);
-  const [ht, hd] = { food: ['Food at UCSC', ''], search: ['Ask Slug', ''], secrets: ['All UCSC resources', `${R.length} things students miss, each with its official page.`], classes: ['Class Connect', ''], into: ['Get into something new', ''], clubs: ['Clubs', `All ${D.clubs.length} student organizations and how to join.`], people: ['Find your people', 'Clubs and communities by interest, identity and vibe.'], buy: ['Before you spend money', 'It might be free, borrowable or cheaper for students.'], collections: ['Collections', 'Short lists for real situations.'], colleges: ['Your college', 'What each college offers.'], apps: ['Made by Slugs', 'Built by UCSC students, for UCSC students.'], more: ['More to explore', ''],
+  const [ht, hd] = { food: ['Food at UCSC', ''], search: ['Ask Slug', ''], secrets: ['All UCSC resources', `${R.length} things worth knowing about. Search, or just scroll.`], classes: ['Class Connect', ''], into: ['Get into something new', ''], clubs: ['Clubs', `All ${D.clubs.length} student organizations and how to join.`], people: ['Find your people', 'Clubs and communities by interest, identity and vibe.'], buy: ['Before you spend money', 'It might be free, borrowable or cheaper for students.'], collections: ['Collections', 'Short lists for real situations.'], colleges: ['Your college', 'What each college offers.'], apps: ['Made by Slugs', 'Built by UCSC students, for UCSC students.'], more: ['More to explore', ''],
     advice: { rules: ['Unwritten rules', 'What nobody puts in the orientation slides.'], wish: ['Things I wish I knew', 'Advice from older Slugs.'], say: ['What do I say?', ''], late: ['It’s not too late', 'What you can still do, wherever you are.'], forward: ['Pay it forward', 'Share something that helped you.'], stories: ['Student stories', ''], community: ['Community rules', ''] }[advTab] || ['Big sibling advice', ''] }[T] || ['Explore', ''];
   el.innerHTML = `${open || solo ? '' : upTo('explore', 'Explore')}<div class="pagehead${open ? ' sr' : ''}"><h1>${ht}</h1>${hd ? `<p>${esc(hd)}</p>` : ''}</div>
   <div class="seg hidden-seg" role="group" aria-label="Explore sections">${EXTABS.map(([k, t]) => `<button type="button" data-tab="${k}" aria-pressed="${exState.tab === k || (k === 'more' && isMore(exState.tab)) || (k === 'clubs' && exState.tab === 'people')}">${t}</button>`).join('')}</div>
@@ -1768,7 +1774,7 @@ function drawFeed() {
 }
 function renderClubs() {
   const b = $('exBody');
-  b.innerHTML = `<p class="mut" style="margin:6px 0 0">From UCSC’s official directory. Almost every club is open to all students. <b>How to join:</b> follow or DM their Instagram and go to a meeting. Most post meeting times in weeks 1–3. Emails and new clubs are in the <a href="https://getinvolved.ucsc.edu/student-organizations/join" target="_blank" rel="noopener">official directory</a>, which updates weekly.</p>
+  b.innerHTML = `<p class="mut" style="margin:6px 0 0">Follow their Instagram, then show up to a meeting. Most post times in weeks 1 to 3, and almost every club is open to everyone. New ones are in <a href="https://getinvolved.ucsc.edu/student-organizations/join" target="_blank" rel="noopener">UCSC’s directory</a>.</p>
   <div class="filters"><div class="row"><label class="sr" for="cq">Search clubs</label><input class="field" id="cq" type="search" placeholder="Search clubs: dance, pre-med, coding, Filipino…" value="${esc(exState.cq)}"><span class="count" id="ccnt"></span></div>
   <div class="chips" role="group" aria-label="Club category">${D.clubCats.map(c => `<button type="button" class="chip" data-cc="${esc(c)}" aria-pressed="${exState.ccat === c}">${esc(c)}</button>`).join('')}</div></div>
   <div class="grid" id="clubGrid"></div>`;
@@ -1778,17 +1784,17 @@ function renderClubs() {
   draw();
 }
 function renderClasses() {
-  $('exBody').innerHTML = `<p class="mut" style="margin:6px 0 14px">Courses most students never hear about. Schedules change every quarter, so confirm in the class search before you plan around one.</p>
-  <div class="grid">${D.classes.map(c => `<article class="card"><div class="tags"><span class="tag t-rule">${esc(c.code)}</span><span class="tag">${esc(c.cr)}</span></div><h3 style="padding-right:0">${esc(c.t)}</h3><p>${esc(c.d)}</p><dl class="kv"><dt>When</dt><dd>${esc(c.when)}</dd><dt>Who</dt><dd>${esc(c.who)}</dd></dl><a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a></article>`).join('')}</div>`;
+  $('exBody').innerHTML = `<p class="mut" style="margin:6px 0 14px">These don’t run every quarter, so check Class Search before you plan around one.</p>
+  <div class="grid">${D.classes.map(c => `<article class="card"><div class="tags"><span class="tag t-rule">${esc(c.code)}</span><span class="tag">${esc(c.cr)}</span></div><h3 style="padding-right:0">${esc(c.t)}</h3><p>${esc(c.d)}</p><dl class="kv"><dt>When</dt><dd>${esc(c.when)}</dd><dt>Who</dt><dd>${esc(c.who)}</dd></dl><a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(SS1.go(c.u))} ${ic('ext')}</a></article>`).join('')}</div>`;
 }
 function renderColleges() {
   const mine = profile?.college;
   const list = [...D.colleges].sort((a, b) => (b.n === mine) - (a.n === mine));
-  $('exBody').innerHTML = `<p class="mut" style="margin:6px 0 14px">Each college has its own money and spaces. Items marked <span class="who open">Any college</span> are open to every UCSC student, wherever you live.</p>
-  <div class="mini" style="gap:10px">${list.map(c => `<details class="college panel"${c.n === mine ? ' open' : ''}><summary><h3>${esc(c.n)}${c.n === mine ? ' <span class="tag t-now" style="font-size:12px;vertical-align:middle">Your college</span>' : ''}</h3>${ic('chevron')}</summary><ul>${c.items.map(i => `<li><span>${esc(i.t)}</span><span class="who${/Any|Open/.test(i.who) ? ' open' : ''}">${esc(i.who)}</span></li>`).join('')}<li><a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a></li></ul></details>`).join('')}</div>`;
+  $('exBody').innerHTML = `<p class="mut" style="margin:6px 0 14px">A lot of this is open to everyone, not just people who live there. Look for <span class="who open">Any college</span>.</p>
+  <div class="mini" style="gap:10px">${list.map(c => `<details class="college panel"${c.n === mine ? ' open' : ''}><summary><h3>${esc(c.n)}${c.n === mine ? ' <span class="tag t-now" style="font-size:12px;vertical-align:middle">Your college</span>' : ''}</h3>${ic('chevron')}</summary><ul>${c.items.map(i => `<li><span>${esc(i.t)}</span><span class="who${/Any|Open/.test(i.who) ? ' open' : ''}">${esc(i.who)}</span></li>`).join('')}<li><a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">See everything at ${esc(c.n)} ${ic('ext')}</a></li></ul></details>`).join('')}</div>`;
 }
 function renderApps() {
-  $('exBody').innerHTML = `<p class="mut" style="margin:6px 0 14px">Apps and tools built by UCSC students. They aren’t official UCSC products. Never enter your CruzID password into a student-made app.</p>
+  $('exBody').innerHTML = `<p class="mut" style="margin:6px 0 14px">These aren’t official. Never type your CruzID password into a student-made app.</p>
   <div class="grid">${D.apps.map(a => `<article class="card"><div class="tags"><span class="tag">${esc(a.k)}</span></div><h3 style="padding-right:0">${esc(a.t)}</h3><p style="font-size:14px">by ${esc(a.by)}</p><p>${esc(a.d)}</p><a class="go" href="${esc(a.u)}" target="_blank" rel="noopener">Get it ${ic('ext')}</a></article>`).join('')}</div>`;
 }
 
@@ -1801,14 +1807,14 @@ function gcal(t, d, details) { const ymd = x => x.getFullYear() + String(x.getMo
 function renderMoney() {
   const el = $('v-money');
   if (moneyTab === 'hub') { el.innerHTML = hub('Money', 'Spend less, get paid, and find help when it’s tight.', [
-    ['Tight right now?', [['c-broke', 'Get through this week', 'Free food first, then real help'], ['pay', 'Help paying for something', 'Rent, a laptop, a bill, a conference']]],
+    ['Tight right now?', [['c-broke', 'Get through this week', 'Free food first, then real help'], ['pay', 'Help paying for something', 'Rent, a laptop, a bill, a conference']], 'band'],
     ['Spend less', [['perks', 'Free with your UCSC email', 'Software, streaming, AI tools'], ['buy', 'Before you spend', 'It might be free or borrowable']]],
     ['Get money', [['jobs', 'Find a job', 'Campus jobs and how to land one'], ['r-cuip', 'Paid internships', 'No experience needed'], ['opps', 'Opportunity Finder', 'Research, travel money, leadership, study away'], ['finder', 'Scholarships and grants', 'Search and track them']]],
     ['Don’t miss', [['dates', 'Deadlines', 'The dates people miss, in order']]]]); return; }
   const money = R.filter(r => r.m);
   const tracked = Object.entries(apps).filter(([, v]) => v);
   const find = moneyTab === 'finder';
-  const [mh, mp] = { perks: ['Free with your UCSC email', 'Software, streaming, AI tools and student prices.'], jobs: ['Find a job', 'On-campus jobs, work-study, internships and research, plus how to get hired. Official links only.'], finder: ['Free money finder', 'Scholarships, grants and paid work. Track what you apply to. It stays on this device.'], dates: ['Deadlines', 'The dates people miss, in order.'] }[moneyTab] || ['Can UCSC pay for this?', 'Type what you need money for. I’ll show grants, aid and loaners that fit, and who to ask if none do.'];
+  const [mh, mp] = { perks: ['Free with your UCSC email', 'Software, streaming, AI tools and student prices.'], jobs: ['Find a job', 'Where campus jobs really get posted, and how to land one.'], finder: ['Free money finder', 'Scholarships, grants and paid work. Track what you apply to. It stays on this device.'], dates: ['Deadlines', 'The dates people miss, in order.'] }[moneyTab] || ['Can UCSC pay for this?', 'Type what you need money for. I’ll show grants, aid and loaners that fit, and who to ask if none do.'];
   el.innerHTML = `${upTo('money', 'Money')}<div class="pagehead"><h1>${mh}</h1><p>${mp}</p></div>
   <div class="seg hidden-seg" role="group" aria-label="Money sections">${[['perks', 'Your perks'], ['jobs', 'Find a job'], ['pay', 'Pay for it'], ['finder', 'Scholarships'], ['dates', 'Deadlines']].map(([k, t]) => `<button type="button" data-mt="${k}" aria-pressed="${moneyTab === k}">${t}</button>`).join('')}</div>
   <div id="mBody"></div>`;
@@ -1827,10 +1833,10 @@ function renderMoney() {
     const L = money.filter(r => (mState.kind === 'All' || (mState.kind === 'Tracking' ? apps[r.id] : kindOf(r) === mState.kind)) && (!mState.open || /^(all|everyone|current students|undergrads)/i.test(r.m.who)) && (!q || (txt(r) + ' ' + r.m.kind + ' ' + r.m.who).toLowerCase().includes(q))).sort((x, y) => ORDER.indexOf(kindOf(x)) - ORDER.indexOf(kindOf(y)));
     $('mgrid').innerHTML = L.map(r => `<article class="card money" data-id="${esc(r.id)}">
       <button type="button" class="star" data-act="star" aria-pressed="${!!saved[r.id]}" aria-label="Save ${esc(r.t)}">${ic('star')}</button>
-      <div class="tags">${typeTag(r)}<span class="tag">${esc(kindOf(r))}</span></div>
-      <div class="amt">${esc(r.m.amt)}</div><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p>
-      <a class="btn small gold go2" href="${esc(r.u)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a>
-      <details class="fold"><summary>Who, when and how</summary><dl class="kv"><dt>Who</dt><dd>${esc(r.m.who)}</dd><dt>When</dt><dd>${esc(r.m.when)}</dd></dl><p class="how">${esc(r.h)}</p></details>
+      <div class="amt">${esc(r.m.amt)}</div><h3>${esc(r.t)}</h3><p>${esc(short(r))}</p>
+      <div class="tags">${typeTag(r)}<span class="tag">${esc(/^see page$/i.test(r.m.when) ? 'Dates on their page' : r.m.when)}</span></div>
+      <div class="acts"><a class="btn small gold go2" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(actOf(r))} ${ic('ext')}</a>
+      <details class="fold"><summary>More details</summary><p>${esc(r.d)}</p><dl class="kv"><dt>Who</dt><dd>${esc(r.m.who)}</dd></dl><p class="how">${esc(r.h)}</p></details></div>
       <div class="cfoot"><label class="sr" for="ap-${esc(r.id)}">Application status</label><select class="status${apps[r.id] ? ' on' : ''}" id="ap-${esc(r.id)}" data-app="${esc(r.id)}">${STATUS.map(([k, t]) => `<option value="${k}"${(apps[r.id] || '') === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><span class="checked">Checked ${esc(D.checked)}</span></div>
     </article>`).join('') || '<p class="empty">Nothing matches. Try “All”.</p>';
     $('mcnt').textContent = L.length + ' opportunities';
@@ -1855,7 +1861,7 @@ function renderDates() {
   $('mBody').innerHTML = `${dateTable()}<p class="mut" style="margin:12px 0">Missing one of these usually means waiting a year. Dates marked <span class="approx">approx.</span> are worked out from the quarter calendar or last year, so confirm on the linked page.</p>
   <label class="chk"><input type="checkbox" id="sp"${showPast ? ' checked' : ''}> Show past dates</label> <button type="button" class="btn small ghost" id="dlIcs">${ic('calendar')} Add all to my calendar</button>
   <div class="dl" style="margin-top:10px">${L.map(e => { const d = days(t, e.date); const when = d < 0 ? 'Passed' : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : `In ${d} days`;
-    return `<article class="dli${d < 0 ? ' past' : ''}"><div class="dd"><small>${e.date.toLocaleDateString('en-US', { month: 'short' })}</small><b>${e.date.getDate()}</b></div><div><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p><div class="meta"><span class="${d >= 0 && d <= 14 ? 'soon' : ''}">${when}</span>${e.a ? '<span class="approx">approx.</span>' : ''}<a href="${esc(e.u)}" target="_blank" rel="noopener">Official page</a><a href="${esc(gcal(e.t, e.date, e.x + '\n' + e.u))}" target="_blank" rel="noopener">Add to Google Calendar</a>${e.id && byId[e.id] ? `<button type="button" class="linkbtn" data-open="${esc(e.id)}">Details</button>` : ''}</div></div></article>`; }).join('') || '<p class="empty">No upcoming dates.</p>'}</div>`;
+    return `<article class="dli${d < 0 ? ' past' : ''}"><div class="dd"><small>${e.date.toLocaleDateString('en-US', { month: 'short' })}</small><b>${e.date.getDate()}</b></div><div><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p><div class="meta"><span class="${d >= 0 && d <= 14 ? 'soon' : ''}">${when}</span>${e.a ? '<span class="approx">approx.</span>' : ''}<a href="${esc(e.u)}" target="_blank" rel="noopener">See the rules</a><a href="${esc(gcal(e.t, e.date, e.x + '\n' + e.u))}" target="_blank" rel="noopener">Add to Google Calendar</a>${e.id && byId[e.id] ? `<button type="button" class="linkbtn" data-open="${esc(e.id)}">Details</button>` : ''}</div></div></article>`; }).join('') || '<p class="empty">No upcoming dates.</p>'}</div>`;
   $('dlIcs').onclick = () => KIT.ics('slug-secrets-deadlines', L.filter(e => e.date >= t));
   $('sp').addEventListener('change', () => { showPast = $('sp').checked; renderDates(); });
   $('mBody').querySelectorAll('[data-open]').forEach(x => x.addEventListener('click', () => openResource(x.dataset.open)));
@@ -1865,7 +1871,7 @@ function renderDates() {
 let planTab = 'ifi';
 function renderPlan() {
   const el = $('v-plan');
-  const [pt, pd] = { ifi: ['If I were you', 'Tell me what’s going on. I’ll give you a short plan.'], quarter: ['Build my quarter', 'Ten weeks, based on what you want.'], grad: ['Before you graduate', 'A checklist, one year at a time.'], bucket: ['Before you graduate', 'A checklist, one year at a time.'], tools: ['Calculators', 'GPA, finals, rent, budget and countdowns.'], wrapped: ['My Wrapped', 'What you’ve done so far.'] }[planTab] || ['Plan', ''];
+  const [pt, pd] = { ifi: ['If I were you', 'Tell me what’s going on and I’ll tell you what I’d do. Nothing here is saved.'], quarter: ['Build my quarter', 'Ten weeks, based on what you want.'], grad: ['Before you graduate', 'A checklist, one year at a time.'], bucket: ['Before you graduate', 'A checklist, one year at a time.'], tools: ['Calculators', 'GPA, finals, rent, budget and countdowns.'], wrapped: ['My Wrapped', 'What you’ve done so far.'] }[planTab] || ['Plan', ''];
   el.innerHTML = `${upTo('me', 'My UCSC')}<div class="pagehead"><h1>${pt}</h1><p>${pd}</p></div>
   <div class="seg hidden-seg" role="group" aria-label="Plan sections"><button type="button" data-pt="ifi" aria-pressed="${planTab === 'ifi'}">If I were you</button><button type="button" data-pt="quarter" aria-pressed="${planTab === 'quarter'}">Build my quarter</button><button type="button" data-pt="grad" aria-pressed="${planTab === 'grad' || planTab === 'bucket'}">Before you graduate</button><button type="button" data-pt="tools" aria-pressed="${planTab === 'tools'}">Tools</button><button type="button" data-pt="wrapped" aria-pressed="${planTab === 'wrapped'}">My Wrapped</button></div>
   <div id="pBody"></div>`;
@@ -1906,7 +1912,7 @@ function renderQuarter() {
   const q = planQuarter(); const p = plans[q.n];
   const g0 = p?.opts.goals || oldGoals();
   $('pBody').innerHTML = `<div class="panel" style="margin-top:14px"><form class="form" id="qf">
-    <div><h2 style="font-size:20px">Build my ${esc(q.n)}</h2><p class="mut" style="margin:4px 0 0">We mix real deadlines, week-by-week academic cutoffs and opportunities that match your goals. Nothing is made up; every item links to its source.</p></div>
+    <div><h2 style="font-size:20px">Build my ${esc(q.n)}</h2><p class="mut" style="margin:4px 0 0">Pick a few goals and get a week-by-week plan with real dates.</p></div>
     <fieldset><legend>What do you want out of this quarter?</legend><div class="chips">${GOALS.map(g => `<button type="button" class="chip" data-qg="${g.k}" aria-pressed="${g0.includes(g.k)}">${esc(g.t)}</button>`).join('')}</div></fieldset>
     <div class="row"><fieldset><legend>Budget</legend><div class="chips">${[['tight', 'Tight'], ['ok', 'Some room']].map(([k, t]) => `<button type="button" class="chip" data-qb="${k}" aria-pressed="${(p?.opts.budget || profile?.budget || 'ok') === k}">${t}</button>`).join('')}</div></fieldset>
     <fieldset><legend>Free time</legend><div class="chips">${[['few', 'A little'], ['some', 'Some'], ['lots', 'Lots']].map(([k, t]) => `<button type="button" class="chip" data-qt="${k}" aria-pressed="${(p?.opts.time || profile?.time || 'some') === k}">${t}</button>`).join('')}</div></fieldset></div>
@@ -1926,7 +1932,7 @@ function drawPlan() {
   out.innerHTML = `<div class="sec"><div class="sechead"><h2>Your ${esc(p.q)} plan</h2><span class="mut" style="font-size:14px">${dn}/${all.length} done</span></div><div class="bar" style="margin:-4px 0 14px"><i style="width:${all.length ? dn / all.length * 100 : 0}%"></i></div>
   <div class="weeks">${p.weeks.map((w, wi) => { if (!w.items.length) return ''; const mon = addDays(st, wi * 7);
     return `<div class="week"${cur === w.w ? ' style="border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset"' : ''}><h3>${w.w === 11 ? 'Finals week' : 'Week ' + w.w}${cur === w.w ? ' · now' : ''}<small>${fmt(mon)}</small></h3>${w.items.map((it, ii) => { const k = wi + '-' + ii; const d = it.date ? Dt(it.date) : mon;
-      return `<label class="task${p.done[k] ? ' done' : ''}"><input type="checkbox" data-k="${k}"${p.done[k] ? ' checked' : ''}><span class="tt"><span>${esc(it.t)}</span><small>${esc(it.why || '')}</small>${it.id ? `<a href="#explore/secrets" data-open="${esc(it.id)}">How to do it</a> · ` : it.u ? `<a href="${esc(it.u)}" target="_blank" rel="noopener">Official page</a> · ` : ''}<a href="${esc(gcal(it.t, d, (it.id ? byId[it.id].u : it.u || '')))}" target="_blank" rel="noopener">Add to calendar</a></span></label>`; }).join('')}</div>`; }).join('')}</div>
+      return `<label class="task${p.done[k] ? ' done' : ''}"><input type="checkbox" data-k="${k}"${p.done[k] ? ' checked' : ''}><span class="tt"><span>${esc(it.t)}</span><small>${esc(it.why || '')}</small>${it.id ? `<a href="#explore/secrets" data-open="${esc(it.id)}">How to do it</a> · ` : it.u ? `<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(SS1.go(it.u))}</a> · ` : ''}<a href="${esc(gcal(it.t, d, (it.id ? byId[it.id].u : it.u || '')))}" target="_blank" rel="noopener">Add to calendar</a></span></label>`; }).join('')}</div>`; }).join('')}</div>
   <div class="row" style="margin-top:14px"><button type="button" class="btn ghost small" id="planCopy">${ic('copy')} Copy my plan</button></div></div>`;
   out.querySelectorAll('input[data-k]').forEach(c => c.addEventListener('change', () => { if (c.checked) p.done[c.dataset.k] = 1; else delete p.done[c.dataset.k]; persist(); drawPlan(); }));
   out.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openResource(a.dataset.open); }));
@@ -1956,7 +1962,7 @@ function renderBucket() {
 /* ---------- HELP ---------- */
 function renderHelp(open) {
   const guide = open === 'survival' && survOpen && SURV.some(s => s.id === survOpen) ? survOpen : null; $('v-help').classList.toggle('guide', !!guide);
-  $('v-help').innerHTML = `<div class="pagehead"><h1>Help</h1><p>Whatever’s going on, you’re not the first. Real people here want to help.</p></div>
+  $('v-help').innerHTML = `<div class="pagehead"><h1>Help</h1><p>Whatever it is, you’re not the first. Let’s fix it.</p></div>
   <div class="crisis sec" style="margin-top:18px"><h2>In danger or crisis right now?</h2>
     <div class="calls"><a class="call" href="tel:911"><b>${ic('phone')} 911</b><small>Immediate danger</small></a><a class="call" href="tel:+18314592628"><b>${ic('phone')} CAPS 24/7</b><small>831-459-2628 · after hours press 3</small></a><a class="call" href="tel:988"><b>${ic('phone')} 988</b><small>Call or text, 24/7</small></a><a class="call" href="sms:741741?&body=HOME"><b>Text HOME to 741741</b><small>Crisis Text Line</small></a></div></div>
   ${open === 'lost' ? `<div class="lost sec" id="lost"><div class="lost-head">${slug('slug lost-slug')}<div><h2>Feeling lost? Start here.</h2><p class="mut">Pick what sounds like you. You’ll get three small next steps, easy ways in, and a real person to talk to.</p></div></div>
@@ -2031,7 +2037,7 @@ function boredPool(o) {
 const shuffle = a => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
 function actRow(a, label) {
   const r = byId[a.id]; const cost = ['Free', 'Under $20', 'Costs more'][a.cost]; const dur = a.mins >= 300 ? 'Half day or more' : a.mins >= 120 ? Math.round(a.mins / 60) + ' hours' : a.mins + ' min';
-  return `<div class="act">${label ? `<span class="tag t-now">${esc(label)}</span>` : ''}<h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><div class="meta"><span class="tag">${ic('clock')} ${esc(dur)}</span><span class="tag">${esc(cost)}</span><span class="tag">${ic('pin')} ${a.where === 'campus' ? 'On campus' : 'Santa Cruz'}</span></div><div class="row" style="margin-top:8px"><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">Official page ${ic('ext')}</a><button type="button" class="linkbtn" data-open="${esc(r.id)}">Details</button></div></div>`;
+  return `<div class="act">${label ? `<span class="tag t-now">${esc(label)}</span>` : ''}<h3>${esc(r.t)}</h3><p>${esc(short(r))}</p><div class="meta"><span class="tag">${ic('clock')} ${esc(dur)}</span><span class="tag">${esc(cost)}</span><span class="tag">${ic('pin')} ${a.where === 'campus' ? 'On campus' : 'Santa Cruz'}</span></div><div class="row" style="margin-top:8px"><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(actOf(r))} ${ic('ext')}</a><button type="button" class="linkbtn" data-open="${esc(r.id)}">More details</button></div></div>`;
 }
 function openBored(mode) {
   if (mode) bored.mode = mode;
@@ -2075,7 +2081,7 @@ function renderPeople() {
     ints.forEach(i => { const re = i.kw ? new RegExp(i.kw, 'i') : null; D.clubs.forEach(c => { if (!seen.has(c.n) && (i.cats.includes(c.c) || (re && re.test(c.n + ' ' + c.d)))) { seen.add(c.n); clubs.push(c); } }); });
     const social = ['slugstart', 'gx', 'tix', 'trips', 'events', 'kzsc'];
     const ids = [...new Set([...ints.flatMap(i => i.ids), ...social])].filter(i => byId[i]);
-    b.innerHTML = `<p class="mut" style="margin:6px 0 12px">Pick what you’re into. We’ll match you with clubs, low-pressure ways in, and things to do together.</p>
+    b.innerHTML = `<p class="mut" style="margin:6px 0 12px">Pick what you’re into and I’ll find your clubs and easy ways in.</p>
     <div class="chips wrapchips" role="group" aria-label="Interests">${D.interests.map(i => `<button type="button" class="chip" data-int="${i.k}" aria-pressed="${people.sel.has(i.k)}">${esc(i.t)}</button>`).join('')}</div>
     <label class="chk" style="margin-top:8px"><input type="checkbox" id="shy"${people.shy ? ' checked' : ''}> I’m new and a little nervous about joining things</label>
     ${!ints.length ? '<p class="empty">Pick at least one interest to see your matches.</p>' : `
@@ -2198,6 +2204,7 @@ function renderWrapped() {
 
 /* ---------- About, privacy, roadmap ---------- */
 const CHANGELOG = [
+  ['v21 (December 2026)', 'You asked for less to read, so I cut it down. Every resource now starts with one plain line, where it is, and a button that says what it does. The full details are one tap away.'],
   ['v20 (December 2026)', 'I can show you around now. An optional tour points at the real buttons and takes under a minute, and the bigger tools have a short how-to the first time you open them. Skip any of it, or replay it from My UCSC.'],
   ['v19 (December 2026)', 'A cheat sheet for every form and office, a dictionary for words nobody explained, an opportunity finder with a tracker, a journey from move-in to graduation, and your rights in plain words. Tell me three problems at once and I’ll put them in order.'],
   ['v18 (December 2026)', 'Straight answers first. Ask in your own words and I’ll tell you the one thing to do, right for today’s date and time. Parking tonight means tonight, saved things say when a date has passed, and old links no longer dead-end.'],
@@ -2236,14 +2243,14 @@ function openAbout() {
     <div class="mission">${slug('slug m-slug')}<div><blockquote>“I built Slug Secrets because I believe every student deserves the opportunity to make the most of their college experience, regardless of where they come from or what they’re going through. As a first-generation college student, I know how much of college you end up figuring out on your own. I wanted to create something that makes that journey a little easier for the next person.”</blockquote><p class="sig">Bereket Woldemichael, founder</p></div></div>
     <p>When I got here, I didn’t know I could book a study room on spaces.ucsc.edu, get free tutoring through LSS, or borrow a camera to shoot a music video. Nobody tells you until someone does. So this is me telling you, and everyone after you.</p>
     <p><b>No gatekeeping. No judgment. Nobody should feel like everyone else knows something they don’t.</b></p>
-    <h3>How information is checked</h3><p>Every resource links to its official source and was checked in ${esc(D.checked)}. Dates marked “approx.” are estimates from past years. Nothing here is made up: no fake events, reviews or live data. If something’s wrong, it gets fixed.</p>
-    <h3>Your privacy</h3><p>No account${CFG.analytics?.approved && CFG.analytics?.provider ? ', no ads, and only anonymous counts of which tools get used (never searches, help pages or anything you type)' : ', no tracking, no analytics, no ads'}. Your profile, saved items and progress live only in this browser. Searches are never recorded, including anything about health, money or a crisis. Numbers typed into the tools aren’t saved at all.</p>
+    <h3>Can you trust it?</h3><p>Everything links to its source and was checked in ${esc(D.checked)}. Dates marked “approx.” are estimates. No fake events, reviews or live data.</p>
+    <h3>Your privacy</h3><p>No account${CFG.analytics?.approved && CFG.analytics?.provider ? ', no ads, and only anonymous counts of which tools get used (never searches, help pages or anything you type)' : ', no tracking, no analytics, no ads'}. What you save stays in this browser. Searches are never recorded, including anything about health, money or a crisis.</p>
     ${CFG.analytics?.approved && CFG.analytics?.provider ? `<p><label><input type="checkbox" id="anaOff"${store.get('noana', 0) ? ' checked' : ''}> Don’t count me</label></p>` : ''}
     ${impactHTML()}
     <h3>Help shape it</h3>${fb}
     <p class="small"><a href="status.html" target="_blank" rel="noopener">Site status (for maintainers)</a></p>
-    <h3>Roadmap</h3>${ROADMAP.map(([h, xs]) => `<p style="margin:6px 0 2px"><b>${esc(h)}</b></p><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
-    <h3>What’s new</h3>${CHANGELOG.map(([v, t]) => `<p><b>${esc(v)}</b><br>${esc(t)}</p>`).join('')}
+    <details class="fold"><summary>Roadmap</summary>${ROADMAP.map(([h, xs]) => `<p style="margin:6px 0 2px"><b>${esc(h)}</b></p><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>
+    <h3>What’s new</h3>${CHANGELOG.map(([v, t], i) => `${i === 1 ? '<details class="fold"><summary>Older updates</summary>' : ''}<p><b>${esc(v)}</b><br>${esc(t)}</p>`).join('')}</details>
     <p class="closing">Learn the secrets. Share the knowledge. Help the next Slug.</p>
     <p class="mut" style="font-size:13px">Independent and student-made. Not affiliated with or endorsed by UC Santa Cruz.</p></div>`, 'About Slug Secrets');
 }

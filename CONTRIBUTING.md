@@ -25,3 +25,13 @@ Use the buttons in the app (About → Help shape it), or open an issue with the 
 - No tracking, analytics or third-party scripts.
 - Plain language. Phone first. Accessible.
 - Be kind in issues and reviews.
+
+## How it should sound
+
+Like an older brother who already figured college out and is putting you on. Not a school website.
+
+- One or two sentences first: what it is, why it helps, how to get it. Details go under "More details"
+- Buttons say what happens: "Book a room", "Check if you qualify". Never "Learn more" or "Official page"
+- Keep every cost, deadline, limit and safety note. Shorter never means less true
+- Emergency help is always visible, never folded away
+- No box unless it's a tool, a warning or words to say out loud

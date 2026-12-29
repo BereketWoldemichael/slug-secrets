@@ -1,4 +1,4 @@
-# Feature audit (v20, December 28, 2026)
+# Feature audit (v21, December 29, 2026)
 
 98 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on mobile" means it loaded, had no script errors and nothing ran off the side of the screen. It was not tested on a physical phone.
