@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "total": 1061,
  "bad": [],
  "persistent": [],
@@ -125,14 +125,6 @@
    "status": 403
   },
   {
-   "url": "https://classrooms.ucsc.edu/ming-ong-windows-computer-lab/",
-   "status": 429
-  },
-  {
-   "url": "https://spaces.ucsc.edu/stevenson-wagstaff-fireside-lounge/",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/2026/01/five-student-projects-funded-by-2025-26-citris-tech-for-social-good-program/",
    "status": 403
   },
@@ -149,32 +141,12 @@
    "status": 403
   },
   {
-   "url": "https://caps.ucsc.edu/resources/lets-talk/index.html",
-   "status": 429
-  },
-  {
-   "url": "https://housing.ucsc.edu/living/maintenance-request/",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/?p=40805",
    "status": 403
   },
   {
-   "url": "https://transportation.ucsc.edu/car-ride-share/",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/?p=37574",
    "status": 403
-  },
-  {
-   "url": "https://its.ucsc.edu/about/jobs/",
-   "status": 429
-  },
-  {
-   "url": "https://transportation.ucsc.edu/buses-shuttles/campus-shuttles/",
-   "status": 429
   }
  ],
  "unreachable": [
