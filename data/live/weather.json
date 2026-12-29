@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-29T06:20:18.045Z",
+ "updated": "2026-12-29T07:29:45.973Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 49,
+  "temp": 48,
   "unit": "F",
   "short": "Chance Light Rain"
  },
  "today": {
   "name": "Tonight",
-  "text": "A chance of rain before 4am. Mostly cloudy. Low around 44, with temperatures rising to around 46 overnight. West southwest wind around 3 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible."
+  "text": "A chance of rain. Mostly cloudy. Low around 44, with temperatures rising to around 46 overnight. West southwest wind around 3 mph. Chance of precipitation is 40%. New rainfall amounts between a tenth and quarter of an inch possible."
  },
  "alerts": [
   {
