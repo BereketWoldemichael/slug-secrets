@@ -1,15 +1,14 @@
 {
  "checked": "2026-12-29",
- "ok": false,
- "fix": [
-  "The website shows 18.0.0, the code says 19.0.0. Run \"Test and deploy to GitHub Pages\".",
-  "Monthly upkeep check (one issue, only when something needs a human) hasn't worked for as long as I can see. Open Actions to see why. The site hides that data until it works again."
- ],
+ "ok": true,
+ "fix": [],
  "fine": [
+  "Website is up, version 19.0.0",
   "Live at UCSC (data sync)",
   "Weekly link check",
   "Campus data and official page watch (weekly)",
-  "Fact check (hidden places and history)"
+  "Fact check (hidden places and history)",
+  "Monthly upkeep check (one issue, only when something needs a human)"
  ],
  "woke": []
 }
