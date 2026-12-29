@@ -1,16 +1,20 @@
 {
- "updated": "2026-12-28T23:52:55.564Z",
+ "updated": "2026-12-29T04:12:18.810Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 52,
+  "temp": 50,
   "unit": "F",
-  "short": "Rain"
+  "short": "Chance Light Rain"
  },
  "today": {
-  "name": "This Afternoon",
-  "text": "Rain. Mostly cloudy. High near 57, with temperatures falling to around 51 in the afternoon. South southwest wind 7 to 10 mph, with gusts as high as 22 mph. Chance of precipitation is 80%. New rainfall amounts between a half and three quarters of an inch possible."
+  "name": "Tonight",
+  "text": "A chance of rain before 4am. Mostly cloudy. Low around 44, with temperatures rising to around 46 overnight. West southwest wind around 5 mph. Chance of precipitation is 50%. New rainfall amounts less than a tenth of an inch possible."
  },
  "alerts": [
+  {
+   "title": "High Wind Warning issued December 28 at 6:46PM PST until December 30 at 1:00AM PST by NWS San Francisco CA",
+   "until": "2026-12-30T01:00:00-08:00"
+  },
   {
    "title": "Flood Watch issued December 28 at 2:48PM PST until January 2 at 4:00AM PST by NWS San Francisco CA",
    "until": "2027-01-02T04:00:00-08:00"
@@ -26,10 +30,6 @@
   {
    "title": "Beach Hazards Statement issued December 28 at 1:22PM PST until December 29 at 4:00AM PST by NWS San Francisco CA",
    "until": "2026-12-29T04:00:00-08:00"
-  },
-  {
-   "title": "High Wind Warning issued December 28 at 10:57AM PST until December 30 at 1:00AM PST by NWS San Francisco CA",
-   "until": "2026-12-30T01:00:00-08:00"
   }
  ]
 }
