@@ -1,7 +1,7 @@
 // Runs every live feed. Each feed keeps its last good file if a run fails.
 // data/live/status.json records successes/failures; the workflow opens ONE issue only if a feed has failed for 2+ days.
 import { load, save } from './common.mjs';
-const FEEDS = { weather: () => import('./weather.mjs'), library: () => import('./library.mjs'), events: () => import('./events.mjs'), alerts: () => import('./alerts.mjs'), dining: () => import('./dining.mjs'), parking: () => import('./parking.mjs') };
+const FEEDS = { weather: () => import('./weather.mjs'), library: () => import('./library.mjs'), events: () => import('./events.mjs'), alerts: () => import('./alerts.mjs'), dining: () => import('./dining.mjs'), parking: () => import('./parking.mjs'), calendar: () => import('./calendar.mjs') };
 const only = process.argv.slice(2); const st = load('status') || { feeds: {} }; const now = new Date().toISOString();
 for (const [name, mod] of Object.entries(FEEDS)) {
   if (only.length && !only.includes(name)) continue;

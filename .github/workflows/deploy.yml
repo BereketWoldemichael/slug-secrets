@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   # Commits made by the data-sync bot don't trigger 'push', so redeploy when those workflows finish.
   workflow_run:
-    workflows: ['Live at UCSC (data sync)', 'Class schedule sync (off by default)', 'Weekly link check']
+    workflows: ['Live at UCSC (data sync)', 'Class schedule sync (off by default)', 'Weekly link check', 'Watchdog (looks after the other jobs)']
     types: [completed]
     branches: [main]
 permissions: { contents: read, pages: write, id-token: write }
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v5
         with: { ref: main }
       - uses: actions/setup-node@v5
-        with: { node-version: 20, cache: npm }
+        with: { node-version: 'lts/*', cache: npm }
       - run: npm ci
       - run: npm test
       - run: npm run validate
@@ -49,13 +49,18 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions: { contents: write }
     steps:
       - uses: actions/checkout@v5
         with: { ref: main }
       - uses: actions/setup-node@v5
-        with: { node-version: 20 }
+        with: { node-version: 'lts/*' }
       - run: npm i --no-save playwright-core@1
       - run: node scripts/live-check.mjs
+      - name: Remember this version as the one to roll back to
+        if: github.event_name == 'push'
+        run: git tag -f last-good && git push -f origin last-good
+        continue-on-error: true
   browsers:
     # Safari's engine and Firefox. Only after code changes, not after every data refresh.
     needs: live-check
@@ -66,6 +71,6 @@ jobs:
       - uses: actions/checkout@v5
         with: { ref: main }
       - uses: actions/setup-node@v5
-        with: { node-version: 20 }
+        with: { node-version: 'lts/*' }
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps webkit firefox
       - run: node scripts/browser-check.mjs

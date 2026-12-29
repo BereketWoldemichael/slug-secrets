@@ -1,0 +1,29 @@
+name: Watchdog (looks after the other jobs)
+# One issue, only when a person is needed. It updates and closes itself.
+on:
+  schedule: [{ cron: '11 17 * * 3' }]
+  workflow_dispatch:
+  push: { branches: [main], paths: ['scripts/watchdog.mjs', '.github/workflows/watchdog.yml'] }
+permissions: { contents: write, issues: write, actions: write }
+concurrency: { group: watchdog, cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-node@v5
+        with: { node-version: 'lts/*' }
+      - run: node scripts/watchdog.mjs
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Save the result
+        run: |
+          git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/health.json; git diff --cached --quiet || (git commit -m "Health check $(date +%F)" && git pull --rebase -q && git push)
+      - name: One issue, open only while something needs a person
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          n=$(gh issue list --state open --search "Slug Secrets needs a look in:title" --json number -q '.[0].number')
+          if [ -s health.md ]; then if [ -n "$n" ]; then gh issue edit "$n" --body-file health.md; else gh issue create --title "Slug Secrets needs a look" --body-file health.md; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment "Everything checks out again."; fi

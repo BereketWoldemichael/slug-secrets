@@ -17049,6 +17049,12 @@ window.SS={
    ]
   },
   {
+   "k": "Grad school applications and test prep",
+   "kw": ["grad", "graduate", "gre", "lsat", "mcat", "gmat", "kaplan", "application", "fee", "phd", "masters"],
+   "ids": ["writing", "careertools"],
+   "go": [["Ask about fee waivers first", "sos/grad-school-maybe"], ["UCSC’s guide to applying", "https://careers.ucsc.edu/grad-school/apply/"]]
+  },
+  {
    "k": "Legal help",
    "kw": [
     "lawyer",
@@ -18366,7 +18372,7 @@ window.SS={
    "id": "bike",
    "c": "Get around",
    "t": "Free bike helmets, tune-ups and rewards for riding",
-   "d": "Slug Bike Life, run by UCSC TAPS and Ecology Action, gives out free helmets and lights, holds quick tune-ups and group rides, and rewards you with gift cards for logging bike miles.",
+   "d": "Slug Bike Life, run by UCSC TAPS and Ecology Action, gives out free helmets and lights, holds quick tune-ups and group rides, and rewards you with gift cards for logging bike miles. BCycle e-bikes are leaving campus, so check TAPS before you count on one.",
    "h": "Check slugbikelife.org for upcoming events.",
    "u": "https://slugbikelife.org",
    "w": [

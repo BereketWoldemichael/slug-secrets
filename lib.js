@@ -168,7 +168,7 @@
     fun: ['weekend','bored','things to do','tonight','hang out'], pantry: ['pantries','food bank','groceries','free food'], events: ['event','things to do','tonight','this weekend','fun'], hours: ['open','opening','closing','closed','schedule']
   };
   const SYN_INV = {}; for (const [k, v] of Object.entries(SYN)) { SYN_INV[k] = k; v.forEach(x => { SYN_INV[x] = k; }); }
-  const STOPS = new Set(['cant','can\'t','can’t','dont','wont','cannot','anything','student','students','the','a','an','to','for','and','or','of','in','on','at','is','are','i','me','my','im','i\'m','want','need','get','find','where','can','do','does','how','what','some','any','with','near','today','now','ucsc','please','there','is','it','be','go','have','where\'s','whats','what\'s','who','you','your']);
+  const STOPS = new Set(['cant','can\'t','can’t','dont','wont','cannot','anything','student','students','campus','someone','something','the','a','an','to','for','and','or','of','in','on','at','is','are','i','me','my','im','i\'m','want','need','get','find','where','can','do','does','how','what','some','any','with','near','today','now','ucsc','please','there','is','it','be','go','have','where\'s','whats','what\'s','who','you','your']);
   const FOOD_SET = new Set(FOOD_WORDS);
   function detectIntent(q) {
     const s = ' ' + norm(q) + ' ';
@@ -261,5 +261,8 @@
     return { regular: false, kind: 'unknown', why: 'a break between quarters' };
   }
 
-  return { laNow, dowOf, addDay, ucHoliday, campusState, detectIntent, expandTokens, searchDocs, FOOD_WORDS, norm, tokens, editDistance, fuzzyScore, rankBuy, GRADE_POINTS, gpa, finalNeeded, rentSplit, budget, hoursStatus, fmtTime, parseICS, isFreeFood, ymd };
+  /* average needed from here to reach a GPA */
+  function gpaGoal(now, credits, want, left) { const [g, c, w, n] = [now, credits, want, left].map(Number); if ([now, credits, want, left].some(v => v === '' || v == null) || [g, c, w, n].some(v => !isFinite(v) || v < 0) || n <= 0 || g > 4 || w > 4) return null; const need = (w * (c + n) - g * c) / n, best = (g * c + 4 * n) / (c + n); const letter = Object.entries(GRADE_POINTS).filter(([k]) => !/F|D|\+$/.test(k) || k === 'B+' || k === 'C+').sort((a, b) => a[1] - b[1]).find(([, p]) => p >= need - 1e-9); return { need: Math.round(need * 100) / 100, best: Math.round(best * 100) / 100, letter: letter ? letter[0] : 'A' }; }
+  function paycheck(rate, hours, tax) { const [r, h, t] = [rate, hours, tax].map(Number); if (rate === '' || hours === '' || ![r, h, t].every(isFinite) || r <= 0 || h <= 0 || t < 0 || t > 60) return null; const wk = r * h * (1 - t / 100); return { two: Math.round(wk * 2), quarter: Math.round(wk * 10), hours: h }; }
+  return { gpaGoal, paycheck, laNow, dowOf, addDay, ucHoliday, campusState, detectIntent, expandTokens, searchDocs, FOOD_WORDS, norm, tokens, editDistance, fuzzyScore, rankBuy, GRADE_POINTS, gpa, finalNeeded, rentSplit, budget, hoursStatus, fmtTime, parseICS, isFreeFood, ymd };
 });

@@ -1,0 +1,23 @@
+name: Roll back to a working version
+# Actions → this workflow → Run workflow. Leave the box alone to go back to the last version that passed its check on the real site.
+# It makes a new commit, so nothing is lost and you can always go forward again. Live data and reports stay current.
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: 'Tag, branch or commit to go back to', default: 'last-good', required: true }
+permissions: { contents: write, actions: write }
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main, fetch-depth: 0 }
+      - env: { V: '${{ inputs.version }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git rev-parse --verify "$V^{commit}" >/dev/null || V="origin/$V"
+          git rev-parse --verify "$V^{commit}"
+          git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
+          comm -23 <(git ls-files | grep -vE '^(data|\.github)/' | sort) <(git ls-tree -r --name-only "$V" | sort) | xargs -r -d '\n' git rm -q --
+          git checkout "$V" -- . ':!data' ':!.github'
+          git diff --cached --quiet && echo "Already the same" || { git commit -qm "Roll back to $V"; git push; }
+          gh workflow run deploy.yml --ref main

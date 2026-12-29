@@ -5,7 +5,7 @@ const D = window.SS;
 const CFG = window.SS_CONFIG || {};
 const L = window.SSLib;
 const R = D.resources;
-D.deadlines.sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
+{ const now = L.laNow().date; if (now > '2027-01-02') for (const x of [D.resources, D.perks, D.funding, D.survival, D.policies, D.rules, D.hours, window.SS_G, window.SS_C, window.SS_F.answers, window.SS_K]) if (x) window.SSCal.walk(x, now); } // sentences with a date that has passed come out by themselves
 const FT = window.SS_F, SG = window.SS_G; // feature registry and v11 guides
 const byId = Object.fromEntries(R.map(r => [r.id, r]));
 const $ = id => document.getElementById(id);
@@ -119,7 +119,7 @@ function quarterNow() {
   }
   return null;
 }
-const planQuarter = () => { const n = quarterNow(); return n ? n.q : D.quarters[D.quarters.length - 1]; };
+const planQuarter = () => { const n = quarterNow(); return n ? n.q : { ...D.quarters[D.quarters.length - 1], n: 'next quarter' }; };
 const wkBucket = w => w <= 2 ? 1 : w <= 5 ? 3 : w <= 8 ? 6 : 9;
 
 /* ---------- toast ---------- */
@@ -240,7 +240,7 @@ const clubMatch = q => { const s = q.toLowerCase(); return D.clubs.filter(c => (
 const NAV = [['home', 'Home', 'home'], ['explore', 'Explore', 'compass'], ['money', 'Money', 'wallet'], ['me', 'My UCSC', 'user'], ['help', 'Help', 'buoy']];
 function navHTML() { return NAV.map(([k, t, i]) => `<a href="#${k}" data-nav="${k}" class="${k === 'help' ? 'help' : ''}">${ic(i)}<span>${t}</span></a>`).join(''); }
 $('topnav').innerHTML = navHTML(); $('bottomnav').innerHTML = navHTML();
-const LEGACY = { '#secrets': 'explore/secrets', '#clubs': 'explore/clubs', '#made': 'explore/apps', '#dates': 'money/dates', '#bucket': 'plan/grad', '#perks': 'money/perks', '#pay': 'money/pay', '#grad': 'plan/grad', '#plan/bucket': 'plan/grad', '#colleges': 'explore/colleges', '#classes': 'explore/classes' };
+const LEGACY = { '#secrets': 'explore/secrets', '#clubs': 'explore/clubs', '#made': 'explore/apps', '#dates': 'money/dates', '#bucket': 'plan/grad', '#perks': 'money/perks', '#pay': 'money/pay', '#grad': 'plan/grad', '#plan/bucket': 'plan/grad', '#plan/roadmap': 'journey', '#colleges': 'explore/colleges', '#classes': 'explore/classes' };
 let skipRoute = false, rDepth = 0; // rDepth: how many resource sheets are open over the current page
 function go(h) { if (location.hash !== '#' + h) location.hash = '#' + h; else route(); }
 function route() {
@@ -262,7 +262,7 @@ function route() {
   if (view === 'food') { exState.tab = 'food'; }
   if (view === 'lost') { lostOpen = sub || null; }
   if (view === 'sos') { survOpen = sub || null; }
-  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' || view === 'map' || view === 'parking' ? view : MORE.pages.includes(view) || view === 'pickup' || DAILY.pages[view] || DISC.pages[view] ? 'more' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) || view === 'plan' ? view : 'home';
+  const v = view === 'tool' || view === 'ifi' ? 'plan' : ['buy', 'c', 'wish', 'late', 'forward', 'stories', 'rules', 'say', 'community', 'class', 'into', 'search', 'food'].includes(view) ? 'explore' : view === 'me' || view === 'map' || view === 'parking' ? view : MORE.pages.includes(view) || view === 'pickup' || KIT.pages[view] || DAILY.pages[view] || DISC.pages[view] ? 'more' : view === 'lost' || view === 'sos' ? 'help' : NAV.some(n => n[0] === view) || view === 'plan' ? view : 'home';
   [...new Set([...NAV.map(n => n[0]), 'plan', 'map', 'parking', 'more'])].forEach(k => { $('v-' + k).hidden = k !== v; }); STATS.page(location.hash);
   document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === (v === 'plan' || /^(day|passport|missing)/.test(view) ? 'me' : v === 'more' || v === 'map' || v === 'parking' ? 'explore' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (v === 'home') renderHome();
@@ -273,7 +273,7 @@ function route() {
   if (v === 'me') { renderMe(); if (sub === 'look') setTimeout(() => $('look')?.scrollIntoView?.({ block: 'center' }), 60); }
   if (v === 'map' || v === 'parking') openMapView(v, [sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x));
   if (v === 'help') renderHelp(view === 'lost' ? 'lost' : view === 'sos' ? 'survival' : sub);
-  if (v === 'more') { const pg = view === 'pickup' ? pickup : DAILY.pages[view] || DISC.pages[view]; if (pg) { pg(sub ? decodeURIComponent(sub) : sub); $('v-more').onclick = e => { const k = e.target.closest('[data-copy]'); if (k) return copy(k.dataset.copy); const o = e.target.closest('[data-open]'); if (o) showResource(o.dataset.open); }; } else { MORE.render(view, ...[sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x)); if (PKON && view === 'friends') $('fro')?.insertAdjacentHTML('beforebegin', `<a class="pkin" href="#pickup">${ART.draw('ball')}<span><b>Slug Pickup</b><small>Basketball and other casual games. Come alone.</small></span>${ic('chevron')}</a>`); } window.scrollTo?.(0, 0); }
+  if (v === 'more') { $('v-more').onchange = null; const pg = view === 'pickup' ? pickup : KIT.pages[view] || DAILY.pages[view] || DISC.pages[view]; if (pg) { pg(sub ? decodeURIComponent(sub) : sub); $('v-more').onclick = e => { const k = e.target.closest('[data-copy]'); if (k) return copy(k.dataset.copy); const o = e.target.closest('[data-open]'); if (o) showResource(o.dataset.open); }; } else { MORE.render(view, ...[sub, sub2, sub3].map(x => x ? decodeURIComponent(x) : x)); if (PKON && view === 'friends') $('fro')?.insertAdjacentHTML('beforebegin', `<a class="pkin" href="#pickup">${ART.draw('ball')}<span><b>Slug Pickup</b><small>Basketball and other casual games. Come alone.</small></span>${ic('chevron')}</a>`); } window.scrollTo?.(0, 0); }
   chrome(v, h.slice(1) || 'home');
   if (!sub) window.scrollTo?.(0, 0);
 }
@@ -380,7 +380,7 @@ const SCENE = `<svg class="scene" viewBox="0 0 1200 200" preserveAspectRatio="xM
 /* ---------- search suggestions ---------- */
 function spell(q) { const v = searchDocs()._vocab || (L.searchDocs(searchDocs(), 'food', { limit: 1 }), searchDocs()._vocab); return FT.correct(q, L.editDistance, v); }
 const placeFor = t => { if (!FINDER) return null; const x = FINDER.find(t, 1, 4)[0]; return x && x.y ? x : null; };
-function findAnswer(q) { const g = window.SSIntent.guess(q), f0 = FT.answer(q), n0 = L.laNow(), b0 = !(PKON && f0 && f0.id === 'pickup') && window.SSBro.find(q, { date: n0.date, min: n0.min }), plain = b0 && (b0.id === 'b-roomie' && f0 && f0.id === 'friendhelp' || /^b-(classhelp|lostcampus)$/.test(b0.id) && f0 && f0.id === 'lostfeel'), bro = b0 && (plain || !(f0 && f0.s) && !(g && g.s && g.score >= 3)) ? b0 : null; /* a crisis answer always wins */ if (f0 && f0.id === 'call911') return f0; return FT.walkAnswer(q, placeFor) || bro || (g && /^i-(breakup|safety|intl|hikeclub|scamlist|keys)$/.test(g.id) ? g : null) || ((a, strong) => a && strong && /^(new|missing|gap|lostfeel|hiddenplaces|date|friends|job|nearme|foodnear|charger|missing)$/.test(a.id) ? g : a)(FT.answer(q), g && g.score >= 3) || g; } // exact answers first, then our best reading of what they mean
+function findAnswer(q) { const g = window.SSIntent.guess(q), f0 = FT.answer(q), n0 = L.laNow(), b0 = !(PKON && f0 && f0.id === 'pickup') && window.SSBro.find(q, { date: n0.date, min: n0.min }), plain = b0 && (b0.id === 'b-roomie' && f0 && f0.id === 'friendhelp' || /^b-(classhelp|lostcampus)$/.test(b0.id) && f0 && f0.id === 'lostfeel'), bro = b0 && (plain || !(f0 && f0.s) && !(g && g.s && g.score >= 3)) ? b0 : null; /* a crisis answer always wins */ if (f0 && f0.id === 'call911') return f0; const wd = !bro && KIT.word(q); if (wd) return { id: 'word', t: wd[0] + (wd[1] ? ': ' + wd[1] : ''), say: wd[2], a: [[wd[3] ? 'Show me more' : 'UCSC dictionary', wd[3] || 'sheet/words'], ...(wd[3] ? [['UCSC dictionary', 'sheet/words']] : [])], score: 3 }; return FT.walkAnswer(q, placeFor) || bro || (g && /^i-(breakup|safety|intl|hikeclub|scamlist|keys)$/.test(g.id) ? g : null) || ((a, strong) => a && strong && /^(new|missing|gap|lostfeel|hiddenplaces|date|friends|job|nearme|foodnear|charger|missing)$/.test(a.id) ? g : a)(FT.answer(q), g && g.score >= 3) || g; } // exact answers first, then our best reading of what they mean
 function suggestions(q) {
   q = spell(q.trim()).q; if (!q) return [...new Set([...WEL.tries(), ...TRY])].slice(0, 6).map(x => ({ kind: 'Try', t: x, act: () => runSearch(x) })); if (q.length < 2) return []; const out = [], seen = new Set(); const add = (kind, t, act) => { const k = t.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push({ kind, t, act }); } };
   if (CODE_RE.test(q)) add('Class', normCode(q), () => go('class/' + codeSlug(q)));
@@ -526,7 +526,7 @@ function putOn() {
   const n = L.laNow(), d = Math.floor(Date.parse(n.date) / 864e5), t = today(), open = store.get('opened', []), BR = window.SSBro, live = BR.inTerm(n.date), out = [];
   const due = D.deadlines.map(e => ({ ...e, n: days(t, Dt(e.d)) })).filter(e => e.n >= 0 && e.n <= 10 && (!e.id || !byId[e.id] || WEL.deadlineFits(byId[e.id]))).sort((x, y) => x.n - y.n)[0], inn = k => k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : 'In ' + k + ' days';
   if (live && (n.min >= 1290 || n.min < 240)) out.push(n.min >= 1290 ? ['r/saferide', 'Out late? Don’t walk back alone', 'Free rides across campus until midnight'] : ['sos/unsafe-walking-at-night', 'Still out? Here’s how to get back safe', 'Safe Ride is done for tonight, but you have options']);
-  else if (due) out.push([due.id && byId[due.id] ? 'r/' + due.id : 'money/dates', due.t, `${inn(due.n)}${due.a ? ', approx.' : ''}. ${cut1(due.x)[0]}`]);
+  else if (due) out.push([due.id && byId[due.id] ? 'r/' + due.id : 'money/dates', due.t, `${due.a ? 'About ' + inn(due.n).toLowerCase().replace(/^in /, '') + (due.n > 1 ? ' away' : '') : inn(due.n)}. ${cut1(due.x)[0]}`]);
   else if (!live) out.push(['open', 'Campus is on break hours', 'Check what’s open before you go up the hill']);
   else out.push(n.min >= 960 ? ['hoops', 'Need to get out of your room?', 'Free courts, sunsets and things happening this week'] : ['gap', 'Got a gap between classes?', 'Tell me how long and I’ll find something']);
   if (out[0][0] === 'hoops') out[0][0] = 'week';
@@ -1313,7 +1313,7 @@ function renderMe() {
   el.innerHTML = `<div class="pagehead mehead"><div>${slug('slug me-slug')}</div><div><h1>My UCSC</h1><p>${esc(quarterLine())}. Everything here lives only on this device. No account, nothing shared.</p></div></div>
   <section class="panel sec forme" id="forMe">${WEL.has() ? `<div class="sechead"><h2>For you this week</h2><button type="button" class="linkbtn" id="meWel">Change</button></div><p class="mut small">${esc(WEL.summary())}</p><div class="flist one">${WEL.picks(4, weekIndex()).map(p => `<a class="frow" href="#${esc(p.u)}"><span class="hmain"><b>${esc(p.t)}</b><small>${esc(p.why)}</small></span>${ic('chevron')}</a>`).join('')}</div>` : `<div class="sechead"><h2>Make it yours</h2></div><p class="mut">Three quick taps and I’ll pick things for you. No account.</p><button type="button" class="btn gold" id="meWel">Get my picks</button>`}</section>
   ${mostUsed().length > 1 ? `<section class="sec hubs"><h2>You use these most</h2><div class="row usedrow">${mostUsed().map(f => `<a class="chip" href="#${esc(f.go)}">${esc(FSHORT[f.id] || f.n)}</a>`).join('')}</div></section>` : ''}
-  <section class="sec hubs"><h2>Plan</h2><div class="panel flist">${[['day', 'My Day', 'Classes, food and what’s due'], ['missing', 'What am I missing?', 'Six taps to find out'], ['quarter', 'Build my quarter', 'A simple ten-week plan'], ['ifi', 'If I were you', 'Tell me what’s up, get a plan'], ['roadmap', 'Four-year roadmap', 'What to do each year'], ['grad', 'Before you graduate', 'Checklist and bucket list'], ['passport', 'Adventure Passport', 'Small adventures, just for you'], ['gpa', 'Calculators', 'GPA, finals, rent and budget']].map(hubRow).join('')}</div></section>
+  <section class="sec hubs"><h2>Plan</h2><div class="panel flist">${[['day', 'My Day', 'Classes, food and what’s due'], ['missing', 'What am I missing?', 'Six taps to find out'], ['quarter', 'Build my quarter', 'A simple ten-week plan'], ['ifi', 'If I were you', 'Tell me what’s up, get a plan'], ['journey', 'My College Journey', 'From before you arrive to after you leave'], ['grad', 'Before you graduate', 'Checklist and bucket list'], ['sheet', 'UCSC Cheat Sheet', 'Forms, bills, records and what words mean'], ['passport', 'Adventure Passport', 'Small adventures, just for you'], ['gpa', 'Calculators', 'GPA, finals, rent and budget']].map(hubRow).join('')}</div></section>
   <h2 class="sec meh">Your stuff</h2>
   <div class="megrid">
     <section class="panel mecard"><div class="sechead"><h2>Saved</h2></div>
@@ -1346,7 +1346,7 @@ function renderMe() {
   el.querySelectorAll('[data-sky2]').forEach(b => b.onclick = () => { store.set('sky', b.dataset.sky2); el.querySelectorAll('[data-sky2]').forEach(x => x.setAttribute('aria-pressed', x === b)); toast('Banner updated'); });
   if ($('meInst')) $('meInst').onclick = openInstall;
   $('meEdit').onclick = () => openOnboard();
-  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky', 'pass', 'ob', 'obx', 'uses', 'opened', 'hints']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
+  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky', 'pass', 'ob', 'obx', 'uses', 'opened', 'hints', 'opps', 'journey']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
   $('meImport').onclick = () => { const body = openSheet(`<p>Paste a backup you copied from My UCSC. It replaces what’s on this device.</p><label class="sr" for="bkIn">Backup</label><textarea id="bkIn" class="field" rows="6"></textarea><div class="row"><button type="button" class="btn gold" id="bkGo">Restore</button></div>`, 'Restore a backup'); $('bkGo').onclick = () => { try { const j = JSON.parse($('bkIn').value); if (!j.slugSecretsBackup || typeof j.data !== 'object') throw 0; Object.entries(j.data).forEach(([k, v]) => { if (v !== null && /^[a-zA-Z]+$/.test(k)) store.set(k, v); }); toast('Restored. Reloading…'); setTimeout(() => location.reload(), 600); } catch (e) { toast('That doesn’t look like a Slug Secrets backup.'); } }; };
   $('meClear').onclick = () => { const body = openSheet(`<p><b>This erases everything Slug Secrets saved on this device:</b> goals, classes, saved items, claimed perks, checklists and preferences. It can’t be undone. Copy a backup first if you want to keep anything.</p><div class="row"><button type="button" class="btn danger" id="clrGo">Erase everything</button><button type="button" class="btn ghost" id="clrNo">Cancel</button></div>`, 'Clear everything?'); $('clrNo').onclick = closeOnboard; $('clrGo').onclick = () => { try { Object.keys(localStorage).filter(k => k.startsWith('ss_')).forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); }; };
   wireLinks(el);
@@ -1399,6 +1399,7 @@ function survDetailHTML(s) {
     <h3>Do this now</h3><ol class="steps">${(s.now || []).map((x, i) => `<li><span class="num">${i + 1}</span><span class="st">${esc(x)}</span></li>`).join('')}</ol>
     ${(s.options || []).length ? `<h3>Your options</h3><ul class="sopts">${s.options.map(survOptionHTML).join('')}</ul>` : ''}
     ${s.backup ? `<div class="panel planb"><b>Plan B</b><p>${esc(s.backup)}</p></div>` : ''}
+    ${KIT.bring[s.id] ? `<p class="bring"><b>Good to have with you:</b> ${esc(KIT.bring[s.id].join(', '))}.</p>` : ''}
     ${s.say ? `<div class="panel say"><b>Not sure what to say?</b><p>“${esc(s.say)}”</p><button type="button" class="btn ghost small" data-copysay="${esc(s.say)}">${ic('copy')} Copy</button></div>` : ''}
     ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
     <p class="mut small">${staleTag(s.checked) || `Checked ${esc(fmtChecked(s.checked))}${s.conf === 'partial' ? ' · some details couldn’t be confirmed, so check the official page' : ''}`} · Sources: ${(s.sources || []).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${i + 1}</a>`).join(', ')}</p></article>`;
@@ -1457,8 +1458,8 @@ const LIVE = {};          // feed -> json (loaded from data/live/*.json, built b
 const LIVE_MAX_AGE_H = { weather: 4, library: 30, dining: 26, events: 30, alerts: 2, gym: 1 };
 function loadLive() {
   if (typeof fetch !== 'function') return Promise.resolve();
-  const feeds = ['weather', 'library', 'dining', 'alerts', 'gym'];
-  return Promise.all(feeds.map(f => fetch('data/live/' + f + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.updated) LIVE[f] = j; }).catch(() => {}))).then(() => { SEARCH_DOCS = null; });
+  const feeds = ['weather', 'library', 'dining', 'alerts', 'gym', 'calendar'];
+  return Promise.all(feeds.map(f => fetch('data/live/' + f + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.updated) LIVE[f] = j; }).catch(() => {}))).then(() => { SEARCH_DOCS = null; if (LIVE.calendar && LIVE.calendar.terms) window.SSCal.apply(LIVE.calendar.terms); });
 }
 const liveAgeH = j => j ? (Date.now() - Date.parse(j.updated)) / 36e5 : Infinity;
 const liveFresh = f => LIVE[f] && liveAgeH(LIVE[f]) <= (LIVE_MAX_AGE_H[f] || 24);
@@ -1542,7 +1543,7 @@ function searchDocs() {
   (D.templates || []).forEach(t => A({ type: 'template', id: t.id, title: t.t, kw: t.cat + ' email message template', text: t.when }));
   ((D.jobs || {}).departments || []).forEach(d => A({ type: 'jobdept', id: d.id, title: d.name + ' jobs', kw: 'job jobs work hiring ' + (d.jobs || ''), text: d.how || '', job: true, url: d.url }));
   (D.lost || []).forEach(l => A({ type: 'lost', id: l.id, title: l.t, kw: 'feel lost help', text: l.hi || '' }));
-  docs.push(...MORE.docs(), ...DAILY.docs(), ...DISC.docs());
+  docs.push(...MORE.docs(), ...DAILY.docs(), ...DISC.docs(), ...KIT.docs());
   return (SEARCH_DOCS = docs);
 }
 const TYPELBL = { action: 'Answer', place: 'Map', dining: 'Dining', menu: 'On the menu', resource: 'Secret', situation: 'Help guide', perk: 'Perk', funding: 'Money', course: 'Class', club: 'Club', into: 'Get into', template: 'Message', jobdept: 'Jobs', lost: 'Guide', feature: 'Tool', first: 'First time', spot: 'Study spot', friends: 'Meet people', admin: 'Life Admin', date: 'Date', collection: 'List', story: 'UCSC story' };
@@ -1556,6 +1557,14 @@ function openDoc(d) {
   if (d.type === 'club') { exState.cq = d.id; exState.ccat = 'All'; return go('explore/clubs'); }
   if ((d.type === 'jobdept' || d.type === 'spot') && d.url) return window.open(d.url, '_blank', 'noopener');
   if (d.type === 'dining') return openMenu(d.id); if (d.type === 'menu') return openMenu(d.loc);
+}
+/* Several problems in one message: answer each one, most urgent first. A crisis never lands here, it gets the whole screen. */
+const NEEDRANK = [/911|safe|sleep|evict|housing|rent|place|room/i, /food|groceries|hungry|money|broke|aid|emergency|pay|bill|afford|cal ?fresh/i, /sick|doctor|health|counsel|caps|night/i, /car|ride|bus|tow|ticket|park|get (home|to)/i, /class|tutor|fail|catch up|drop|grade|exam/i];
+const PROBLEM = /can'?t|can’t|\bno\b|\bnot\b|\bout of\b|broke|lost|fail|behind|sick|hungry|lonely|alone|evict|kick|stress|late\b|miss(ed|ing)|hurt|died|depress|anxi|homeless|owe|stuck|tow|stolen|scared|need|tight|overwhelm/;
+function manyNeeds(q) {
+  const parts = q.toLowerCase().split(/[.,;!?]+|\band\b|\bbut\b|\bplus\b|\balso\b/).map(x => x.replace(/\bim\b|\bi'm\b|\bi’m\b/g, 'i am').trim()).filter(x => x.split(' ').length > 1 || /^(broke|lonely|hungry|sick|homeless|failing|stressed|depressed|anxious)$/.test(x)); if (parts.filter(p => PROBLEM.test(p)).length < 2) return [];
+  const out = []; for (const p of parts) { const a = findAnswer(p); if (a && a.id === 'call911') return []; if (a && !out.some(o => o.id === a.id || o.t === a.t || o.a[0][1] === a.a[0][1])) out.push(a); }
+  const rank = a => { const i = NEEDRANK.findIndex(r => r.test(a.t)); return i < 0 ? 9 : i; }; return out.length < 2 ? [] : out.sort((a, b) => rank(a) - rank(b)).slice(0, 4);
 }
 function rowFor(r, i) {
   const d = r.doc; const sub = d.type === 'menu' ? `${diningLoc(d.loc).name} · ${d.meal}${(() => { const h = mealHours(d.loc, d.meal); return h ? ' · ' + L.fmtTime(h.open) + '–' + L.fmtTime(h.close) : ''; })()}` : d.type === 'course' ? (d.text || '').slice(0, 80) : (d.text || '').slice(0, 90);
@@ -1576,7 +1585,8 @@ function renderSearch(q0) {
   const other = intent.selfharm && /friend|roommate|someone|somebody|classmate|sister|brother|boyfriend|girlfriend|\b(he|she|they)\b/i.test(q) && /^(overdose|friendcrisis)$/.test((FT.answer(q) || {}).id || ''); if (other) intent.selfharm = false;
   if (intent.selfharm && !(results[0] && results[0].doc.id === 'crisis')) { const cr = searchDocs().find(d => d.id === 'crisis'); results = [{ doc: cr, score: 999 }, ...results.filter(r => r.doc !== cr)]; }
   const wantsClass = /\b(class|classes|course|courses|units|ge|elective|electives|major|prereq\w*|professor)\b/i.test(q); if (!wantsClass && !CODE_RE.test(q0) && results.some(r => r.doc.type !== 'course')) results = results.filter(r => r.doc.type !== 'course'); // someone asking for food doesn't want a class about food
-  const clar = !CODE_RE.test(q0) && !intent.selfharm && !intent.urgent ? window.SSIntent.ask(q) : null;
+  const needs = CODE_RE.test(q0) || intent.selfharm || intent.urgent ? [] : manyNeeds(q);
+  const clar = needs.length > 1 ? null : !CODE_RE.test(q0) && !intent.selfharm && !intent.urgent ? window.SSIntent.ask(q) : null;
   const ANSWER_FIRST = /^(call911|b-pticket|injury|fix|interview|laptop|walk|keys|pantryfirst)/;
   const ans0 = CODE_RE.test(q) || intent.selfharm ? null : findAnswer(q); // A short, exact ask ("adobe", "resume", "burger") goes straight to that thing. A general reading only wins when they described a situation.
   const r0 = results[0] && results[0].doc, qw = L.norm(q).split(' ').filter(x => x.length > 2 && !/^(the|and|for|get|how|where|can|need|want|find|does|have|with|some|any|are|there|campus|ucsc|student|free|borrow|good|near)$/.test(x));
@@ -1594,7 +1604,7 @@ function renderSearch(q0) {
   b.innerHTML = `<form class="paybox" id="gsForm" role="search" autocomplete="off"><label class="sr" for="gsq">Search Slug Secrets</label><input id="gsq" class="field" type="search" value="${esc(q0)}" placeholder="Ask Slug anything"><button class="btn gold" type="submit">Search</button></form>
   ${sp.changed ? `<p class="mut small">Showing results for <b>${esc(q)}</b>.</p>` : ''}
   ${intent.urgent ? `<div class="crisis mini"><b>If you might hurt yourself or someone else, or you’re in danger, reach out now.</b> <a class="btn small" href="tel:+18314592628">${ic('phone')} CAPS 24/7</a> <a class="btn small" href="tel:988">${ic('phone')} 988</a> <a class="btn small" href="tel:911">${ic('phone')} 911</a></div>` : ''}
-  ${clar ? `<div class="best ans clar"><div class="askh">${slug('slug ask-slug', '', 'look')}<span>Quick question</span><span class="wk sr">Answer</span></div><h2>${esc(clar.t)}</h2><div class="clarg">${clar.a.map(([t, u]) => `<a class="btn ghost" href="#${esc(u)}">${esc(t)}</a>`).join('')}</div></div>` : ans ? `<div class="best ans">${ans.id === 'call911' ? '<span class="wk sr">Answer</span>' : `<div class="askh">${slug('slug ask-slug', '', ans.s ? 'care' : '')}<span>Here’s what I’d do</span><span class="wk sr">Answer</span></div>`}<h2>${esc(ans.t)}</h2><p>${esc(ans.say)}</p>${MORE.btns(ans.a.slice(0, 1).map(([t, u]) => [t, u]))}${ans.a.length > 1 ? `<p class="lbl orl">Or try</p>${MORE.btns(ans.a.slice(1, 4).map(([t, u]) => [t, u])).replace(/btn (small )?gold/g, 'btn $1ghost')}` : ''}${(st => st ? `<details class="fold anss"${innerWidth >= 900 ? ' open' : ''}><summary>Steps, cost and hours</summary>${st}</details>` : '')(askSteps(ans) + askFacts(ans))}</div>${FT.also(q, ans).slice(0, 1).map(x => `<div class="best ans second"><p class="lbl">You also mentioned</p><h3>${esc(x.t)}</h3><p>${esc(x.say)}</p>${MORE.btns(x.a.slice(0, 2))}</div>`).join('')}` : top ? `<p class="lbl">${sure ? 'Best match' : 'I’m not sure I got that. This is the closest I have.'}</p>${docHref(top.doc) ? `<a class="best" href="${esc(docHref(top.doc))}">` : '<div class="best" data-sr="0">'}<span class="wk ${top.doc.food ? 'k-free-and-yours' : 'k-try-this-week'}">${esc(TYPELBL[top.doc.type])}</span><h2>${esc(top.doc.title)}</h2><p>${esc(top.doc.type === 'menu' ? diningLoc(top.doc.loc).name + ' · ' + top.doc.meal + ' · today' : top.doc.text || '')}</p>${docHref(top.doc) ? `<span class="fcta">Open ${ic('chevron')}</span></a>` : `<button type="button" class="fcta" data-sr="0">Open ${ic('chevron')}</button></div>`}` : `<div class="empty2 slim">${slug('slug es-slug', '', q ? 'look' : '')}<p><b>${q ? `I don’t have a page for “${esc(q)}” yet.` : 'What’s going on?'}</b> Try saying it another way, like “I need a job” or “free food”. Or pick one of these:</p></div><div class="panel flist two">${['everyday', 'first', 'sos', 'secrets', 'friends', 'admin'].map(i => MORE.frow(FT.byId[i])).join('')}</div><div class="panel"><p><b>Want a real person?</b> Slug Support can help with almost anything, and will tell you who to ask if they can’t.</p>${MORE.btns([['Slug Support', 'r/slugsupport'], ['See everything', 'all']])}</div>`}
+  ${needs.length > 1 ? `<div class="best ans many"><div class="askh">${slug('slug ask-slug', '', 'care')}<span>That’s a lot at once. Take it in this order.</span></div><ol class="needs">${needs.map(n => `<li><h2>${esc(n.t)}</h2><p>${esc(n.say)}</p>${MORE.btns(n.a.slice(0, 1))}</li>`).join('')}</ol><p class="mut">Too much to juggle? Slug Support can help with all of it in one conversation. <a href="#r/slugsupport">Contact Slug Support</a></p></div>` : clar ? `<div class="best ans clar"><div class="askh">${slug('slug ask-slug', '', 'look')}<span>Quick question</span><span class="wk sr">Answer</span></div><h2>${esc(clar.t)}</h2><div class="clarg">${clar.a.map(([t, u]) => `<a class="btn ghost" href="#${esc(u)}">${esc(t)}</a>`).join('')}</div></div>` : ans ? `<div class="best ans">${ans.id === 'call911' ? '<span class="wk sr">Answer</span>' : `<div class="askh">${slug('slug ask-slug', '', ans.s ? 'care' : '')}<span>Here’s what I’d do</span><span class="wk sr">Answer</span></div>`}<h2>${esc(ans.t)}</h2><p>${esc(ans.say)}</p>${MORE.btns(ans.a.slice(0, 1).map(([t, u]) => [t, u]))}${ans.a.length > 1 ? `<p class="lbl orl">Or try</p>${MORE.btns(ans.a.slice(1, 4).map(([t, u]) => [t, u])).replace(/btn (small )?gold/g, 'btn $1ghost')}` : ''}${(st => st ? `<details class="fold anss"${innerWidth >= 900 ? ' open' : ''}><summary>Steps, cost and hours</summary>${st}</details>` : '')(askSteps(ans) + askFacts(ans))}</div>${FT.also(q, ans).slice(0, 1).map(x => `<div class="best ans second"><p class="lbl">You also mentioned</p><h3>${esc(x.t)}</h3><p>${esc(x.say)}</p>${MORE.btns(x.a.slice(0, 2))}</div>`).join('')}` : top ? `<p class="lbl">${sure ? 'Best match' : 'I’m not sure I got that. This is the closest I have.'}</p>${docHref(top.doc) ? `<a class="best" href="${esc(docHref(top.doc))}">` : '<div class="best" data-sr="0">'}<span class="wk ${top.doc.food ? 'k-free-and-yours' : 'k-try-this-week'}">${esc(TYPELBL[top.doc.type])}</span><h2>${esc(top.doc.title)}</h2><p>${esc(top.doc.type === 'menu' ? diningLoc(top.doc.loc).name + ' · ' + top.doc.meal + ' · today' : top.doc.text || '')}</p>${docHref(top.doc) ? `<span class="fcta">Open ${ic('chevron')}</span></a>` : `<button type="button" class="fcta" data-sr="0">Open ${ic('chevron')}</button></div>`}` : `<div class="empty2 slim">${slug('slug es-slug', '', q ? 'look' : '')}<p><b>${q ? `I don’t have a page for “${esc(q)}” yet.` : 'What’s going on?'}</b> Try saying it another way, like “I need a job” or “free food”. Or pick one of these:</p></div><div class="panel flist two">${['everyday', 'first', 'sos', 'secrets', 'friends', 'admin'].map(i => MORE.frow(FT.byId[i])).join('')}</div><div class="panel"><p><b>Want a real person?</b> Slug Support can help with almost anything, and will tell you who to ask if they can’t.</p>${MORE.btns([['Slug Support', 'r/slugsupport'], ['See everything', 'all']])}</div>`}
   ${foodNoMenu && !clar ? `<div class="panel note2"><p><b>${menuToday() ? `“${esc(q)}” isn’t on today’s posted menus.` : esc(menuWhy())}</b></p><div class="row"><button type="button" class="btn small gold" data-to="food">Food at UCSC</button><a class="btn ghost small" href="${esc(DINING.hoursUrl)}" target="_blank" rel="noopener">Official hours ${ic('ext')}</a></div></div>${menuToday() ? '' : foodAltHTML()}` : ''}
   ${results.length > 1 ? `${ans || clar ? '' : `<p class="lbl">Other options</p><div class="panel wlist">${results.slice(1, 4).map((r, i) => rowFor(r, i + 1)).join('')}</div>`}${(rest => rest.length ? `<details class="fold more"><summary>Show ${rest.length} more result${rest.length === 1 ? '' : 's'}</summary><div class="panel wlist">${rest.map(([r, i]) => rowFor(r, i)).join('')}</div></details>` : '')(results.map((r, i) => [r, i]).slice(ans || clar ? 1 : 4, 16))}` : ''}`;
   if (!ans && !top && !clar && !intent.urgent) { if (renderSearch.miss !== q) { renderSearch.miss = q; STATS.searchMiss(); } if (FB) b.insertAdjacentHTML('beforeend', '<p class="mut">Think this should be here? <button type="button" class="linkbtn" data-fb="Something I couldn’t find">Tell Bereket</button></p>'); }
@@ -1646,24 +1656,30 @@ function runSearch(q) { go('search/' + encodeURIComponent((q || '').trim())); }
 
 /* ---------- EXPLORE ---------- */
 const MORE = window.SSMore({ D, G: GEO, F: FT, SG, L, W: window.SSWalk, ic, esc, slug, store, go, toast, openSheet, closeSheet: closeOnboard, byId, gcal, Dt, days, today, fmt, $, copy, finder: FINDER, slugOf: PARK ? PARK.slugOf : x => x, showResource, thisWeek, rowHTML, openBored,
-  json: u => fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), hoursHTML: () => hoursList().map(hoursRow).join(''), openClub: n => { exState.cq = n; exState.ccat = 'All'; go('explore/clubs'); },
+  json: u => typeof fetch !== 'function' ? Promise.reject(new Error(u)) : fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), hoursHTML: () => hoursList().map(hoursRow).join(''), openClub: n => { exState.cq = n; exState.ccat = 'All'; go('explore/clubs'); },
   libHours: k => { const st = placeOpen({ lib: k }); return st && st.label ? st.label : 'Check library.ucsc.edu/hours'; } });
 const DISC = window.SSDiscover({ D, G: GEO, E: window.SS_D, L, ic, esc, slug, store, copy, toast, $, byId, fmt, Dt, shareUrl, slugOf: PARK ? PARK.slugOf : x => x, live: k => liveFresh(k) && LIVE[k] && LIVE[k].now ? LIVE[k] : null,
   uid: k => k.replace(/[^a-z0-9]/gi, ''), bucket: () => bucket, setBucket: (k, on) => { if (on) bucket[k] = 1; else delete bucket[k]; persist(); } });
 const DAILY = window.SSDaily({ disc: DISC, D, G: GEO, L, W: window.SSWalk, C: window.SS_C, ic, esc, slug, store, go, toast, copy, byId, PK, FUND, Dt, days, today, fmt, $, openSheet, closeSheet: closeOnboard, rooms: MORE.rooms, byRoom: MORE.byRoom, slugOf: PARK ? PARK.slugOf : x => x, placeOpen, shareUrl, evTime, menuToday, dayIdea, quarterLine, ago: agoText,
-  json: u => fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), live: k => liveFresh(k) && LIVE[k] && (k !== 'weather' || LIVE[k].now) ? LIVE[k] : null, events: upcomingEvents, savedList: () => R.filter(r => saved[r.id]), marks: () => marks, profile: () => profile,
+  json: u => typeof fetch !== 'function' ? Promise.reject(new Error(u)) : fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), live: k => liveFresh(k) && LIVE[k] && (k !== 'weather' || LIVE[k].now) ? LIVE[k] : null, events: upcomingEvents, savedList: () => R.filter(r => saved[r.id]), marks: () => marks, profile: () => profile,
   onClose: f => { sheetClosed = f; }, save: ids => { ids.forEach(i => { saved[i] = 1; }); persist(); }, setProfile: p => { profile = { goals: [], flags: [], ...(profile || {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== null)) }; persist(); } });
+const KIT = window.SSKit({ D, L, ic, esc, slug, store, go, toast, copy, $, btns: MORE.btns, FUND, profile: () => profile, upcoming: n => upcoming(n).map(e => ({ t: e.t, a: e.a, when: fmt(e.date) })),
+  road: (y, stem) => [...ROAD[y], ...(stem ? ROAD_STEM[y] : [])].map(([t, id]) => [t, id.startsWith('#clubs') ? 'explore/clubs' : id === '#help' ? 'help' : id === '#classes' ? 'explore/classes' : id === '#bucket' ? 'plan/grad' : id === '#dates' ? 'money/dates' : byId[id] ? 'r/' + id : '']) });
 const WEL = window.SSWelcome({ D, FT, E: window.SS_D, G: window.SS_G, L, ic, esc, slug, store, go, $, byId, used: USED, landed: /^#?(home)?$/.test(location.hash), profile: () => profile, setProfile: p => { profile = p; persist(); }, cost: r => TYPES[r.$] ? TYPES[r.$][0] : r.c, knew: id => marks[id] === 'knew', count: n => STATS.welcome(n), close: closeOnboard, sheet: openSheet, onClose: f => { sheetClosed = f; }, home: () => { if (!$('v-home').hidden) renderHome(); else if (!$('v-me').hidden) renderMe(); } });
 /* one short tip the first time someone opens a bigger tool, then never again */
 const HINTS = [[/^map$/, 'map', 'Tap Food, Study or any other button to choose which pins show.'], [/^parking$/, 'parking', 'Pick your permit and time, and I’ll show where you can legally park. The posted sign always wins.'], [/^day$/, 'day', 'Add your classes once. Then this page shows your day, your walks and where to eat.'], [/^explore\/classes$/, 'classes', 'Type a class like CSE 30 to see tutoring, textbooks and study groups in one place.'], [/^passport$/, 'passport', 'Do something small, then check it off. It’s just for you.']];
 const VIEWS = /^(home|today|explore|money|me|help|map|parking|plan|tool|ifi|buy|c|wish|late|forward|stories|rules|say|community|class|into|search|food|lost|sos|r|about|pickup)$/;
 function deadLink(h) { // a shared or saved address that points at nothing now
-  const [v, s] = h.split('/'), id = s && decodeURIComponent(s), miss = l => !(l || []).some(x => (x.id || x.k || x[0]) === id); if (!VIEWS.test(v) && !MORE.pages.includes(v) && !DAILY.pages[v] && !DISC.pages[v]) return true; if (v === 'r') return !byId[id]; if (!id) return false;
+  const [v, s] = h.split('/'), id = s && decodeURIComponent(s), miss = l => !(l || []).some(x => (x.id || x.k || x[0]) === id); if (!VIEWS.test(v) && !MORE.pages.includes(v) && !KIT.pages[v] && !DAILY.pages[v] && !DISC.pages[v]) return true; if (v === 'rights') return !!id && miss(window.SS_K.rights); if (v === 'opps') return !!id && id !== 'mine' && !window.SS_K.kinds.some(k => k[0] === id); if (v === 'journey') return !!id && !window.SS_K.stages.some(k => k[0] === id); if (v === 'sheet') return !!id && id !== 'words'; if (v === 'r') return !byId[id]; if (!id) return false;
   if (v === 'sos') return miss(SURV); if (v === 'c') return miss(D.collections); if (v === 'first') return miss(SG.first); if (v === 'admin') return miss(SG.admin); if (v === 'hidden') return miss(window.SS_D.places) && miss(window.SS_D.tags); if (v === 'into') return miss(D.into);
   if (v === 'money') return !/^(hub|perks|jobs|pay|finder|dates|buy)$/.test(id); if (v === 'explore') return !/^(hub|secrets|classes|clubs|collections|advice|buy|into|food|colleges|search|people|weekly|bucket)$/.test(id); if (v === 'map') return !/^(at|go|near|now|find|food|pantry|study|class|college|office|make|hidden|wc|bus|micro|water|print|door|phone|aed|lact|lab|park|parking)$/.test(id); return false;
 }
+/* If nobody has reviewed the data for over a year, say so instead of looking current */
+const REVIEWED = Object.values(window.SS_K.checked ? [window.SS_K.checked, SG.checked, ...D.survival.map(s => s.checked)] : []).filter(Boolean).sort().pop();
+const unattended = () => (Date.parse(L.laNow().date) - Date.parse(REVIEWED)) / 864e5 > 400;
 function hint1(h) {
   const el = $('hint1'); if (!el) return; if (deadLink(h)) { el.innerHTML = `${slug('slug tour-mini', '', 'look')}<p><b>That link moved or isn’t here anymore.</b> Tell me what you were looking for and I’ll find it.</p><a class="btn small gold" href="#search/">Search</a>`; el.hidden = false; return; }
+  if (/^(home|open)?$/.test(h) && unattended()) { el.innerHTML = `${slug('slug tour-mini', '', 'look')}<p><b>Nobody has re-checked this guide in a while.</b> The last full check was ${new Date(REVIEWED + 'T12:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}. Prices, hours and phone numbers may have changed, so trust the official page each one links to.</p>`; el.hidden = false; return; }
   const x = HINTS.find(([re]) => re.test(h)), seen = store.get('hints', {}); if (!x || seen[x[1]]) { el.hidden = true; el.innerHTML = ''; return; }
   store.set('hints', { ...seen, [x[1]]: 1 }); el.innerHTML = `${slug('slug tour-mini')}<p>${esc(x[2])}</p><button type="button" class="btn small ghost">Got it</button>`; el.hidden = false; el.querySelector('button').onclick = () => { el.hidden = true; };
 }
@@ -1784,7 +1800,7 @@ function renderMoney() {
   if (moneyTab === 'hub') { el.innerHTML = hub('Money', 'Spend less, get paid, and find help when it’s tight.', [
     ['Tight right now?', [['c-broke', 'Get through this week', 'Free food first, then real help'], ['pay', 'Help paying for something', 'Rent, a laptop, a bill, a conference']]],
     ['Spend less', [['perks', 'Free with your UCSC email', 'Software, streaming, AI tools'], ['buy', 'Before you spend', 'It might be free or borrowable']]],
-    ['Get money', [['jobs', 'Find a job', 'Campus jobs and how to land one'], ['r-cuip', 'Paid internships', 'No experience needed'], ['finder', 'Scholarships and grants', 'Search and track them']]],
+    ['Get money', [['jobs', 'Find a job', 'Campus jobs and how to land one'], ['r-cuip', 'Paid internships', 'No experience needed'], ['opps', 'Opportunity Finder', 'Research, travel money, leadership, study away'], ['finder', 'Scholarships and grants', 'Search and track them']]],
     ['Don’t miss', [['dates', 'Deadlines', 'The dates people miss, in order']]]]); return; }
   const money = R.filter(r => r.m);
   const tracked = Object.entries(apps).filter(([, v]) => v);
@@ -1825,17 +1841,19 @@ function renderMoney() {
 let showPast = false;
 /* Which date applies to me: one row per thing you might want to do, one column per quarter */
 function dateTable() {
+  if (!window.SSBro.choices(L.laNow()).terms.length) return '';
   const { terms, day, now } = window.SSBro.choices(L.laNow()), R4 = [['Join a waitlist', 'wl', 'After this, ask the professor for a permission number'], ['Add or swap a class', 'nr', 'After this you need a petition'], ['Drop with nothing on your record', 'nr', 'After this it shows a W'], ['Drop with a W', 'w', 'A W doesn’t touch your GPA'], ['Switch to Pass/No Pass', 'p', 'Check that your major allows it']];
   const cell = d => { const n = Math.round((Date.parse(d) - Date.parse(now)) / 864e5); return `<td${n < 0 ? ' class="gone"' : n <= 14 ? ' class="soon"' : ''}><b>${esc(day(d).replace(/^(\w{3})\w*/, '$1'))}</b><small>${n < 0 ? 'Passed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n + ' days left'}</small></td>`; };
-  return `<section class="dtab"><h2>I want to…</h2><div class="dtw"><table><thead><tr><th scope="col"><span class="sr">What you want to do</span></th>${terms.map(t => `<th scope="col">${t.n[0].toUpperCase() + t.n.slice(1)}</th>`).join('')}</tr></thead><tbody>${R4.map(([t, k, x]) => `<tr><th scope="row">${esc(t)}<small>${esc(x)}</small></th>${terms.map(q => cell(q[k])).join('')}</tr>`).join('')}</tbody></table></div><p class="mut small">From UCSC’s <a href="https://registrar.ucsc.edu/calendars-resources/academic-calendar/" target="_blank" rel="noopener">academic calendar</a>. Dropping below full time can change your aid, so <a href="#admin/grades">read this first</a>.</p></section><h2 class="dth">Everything coming up</h2>`;
+  return `<section class="dtab"><h2>I want to…</h2><div class="dtw"><table><thead><tr><th scope="col"><span class="sr">What you want to do</span></th>${terms.map(t => `<th scope="col">${esc(t.name)}${t.est ? ' <span class="approx">approx.</span>' : ''}</th>`).join('')}</tr></thead><tbody>${R4.map(([t, k, x]) => `<tr><th scope="row">${esc(t)}<small>${esc(x)}</small></th>${terms.map(q => cell(q[k])).join('')}</tr>`).join('')}</tbody></table></div><p class="mut small">From UCSC’s <a href="https://registrar.ucsc.edu/calendars-resources/academic-calendar/" target="_blank" rel="noopener">academic calendar</a>. Dropping below full time can change your aid, so <a href="#admin/grades">read this first</a>.</p></section><h2 class="dth">Everything coming up</h2>`;
 }
 function renderDates() {
   const t = today();
-  const L = D.deadlines.map(e => ({ ...e, date: Dt(e.d) })).filter(e => showPast || e.date >= t).sort((a, b) => a.date - b.date);
+  const far = addDays(t, 250), L = D.deadlines.map(e => ({ ...e, date: Dt(e.d) })).filter(e => e.date <= far && (showPast ? e.date >= addDays(t, -250) : e.date >= t)).sort((a, b) => a.date - b.date);
   $('mBody').innerHTML = `${dateTable()}<p class="mut" style="margin:12px 0">Missing one of these usually means waiting a year. Dates marked <span class="approx">approx.</span> are worked out from the quarter calendar or last year, so confirm on the linked page.</p>
-  <label class="chk"><input type="checkbox" id="sp"${showPast ? ' checked' : ''}> Show past dates</label>
+  <label class="chk"><input type="checkbox" id="sp"${showPast ? ' checked' : ''}> Show past dates</label> <button type="button" class="btn small ghost" id="dlIcs">${ic('calendar')} Add all to my calendar</button>
   <div class="dl" style="margin-top:10px">${L.map(e => { const d = days(t, e.date); const when = d < 0 ? 'Passed' : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : `In ${d} days`;
     return `<article class="dli${d < 0 ? ' past' : ''}"><div class="dd"><small>${e.date.toLocaleDateString('en-US', { month: 'short' })}</small><b>${e.date.getDate()}</b></div><div><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p><div class="meta"><span class="${d >= 0 && d <= 14 ? 'soon' : ''}">${when}</span>${e.a ? '<span class="approx">approx.</span>' : ''}<a href="${esc(e.u)}" target="_blank" rel="noopener">Official page</a><a href="${esc(gcal(e.t, e.date, e.x + '\n' + e.u))}" target="_blank" rel="noopener">Add to Google Calendar</a>${e.id && byId[e.id] ? `<button type="button" class="linkbtn" data-open="${esc(e.id)}">Details</button>` : ''}</div></div></article>`; }).join('') || '<p class="empty">No upcoming dates.</p>'}</div>`;
+  $('dlIcs').onclick = () => KIT.ics('slug-secrets-deadlines', L.filter(e => e.date >= t));
   $('sp').addEventListener('change', () => { showPast = $('sp').checked; renderDates(); });
   $('mBody').querySelectorAll('[data-open]').forEach(x => x.addEventListener('click', () => openResource(x.dataset.open)));
 }
@@ -1844,12 +1862,12 @@ function renderDates() {
 let planTab = 'ifi';
 function renderPlan() {
   const el = $('v-plan');
-  const [pt, pd] = { ifi: ['If I were you', 'Tell me what’s going on. I’ll give you a short plan.'], quarter: ['Build my quarter', 'Ten weeks, based on what you want.'], roadmap: ['Four-year roadmap', 'So nothing sneaks up on you.'], grad: ['Before you graduate', 'A checklist, one year at a time.'], bucket: ['Before you graduate', 'A checklist, one year at a time.'], tools: ['Calculators', 'GPA, finals, rent, budget and countdowns.'], wrapped: ['My Wrapped', 'What you’ve done so far.'] }[planTab] || ['Plan', ''];
+  const [pt, pd] = { ifi: ['If I were you', 'Tell me what’s going on. I’ll give you a short plan.'], quarter: ['Build my quarter', 'Ten weeks, based on what you want.'], grad: ['Before you graduate', 'A checklist, one year at a time.'], bucket: ['Before you graduate', 'A checklist, one year at a time.'], tools: ['Calculators', 'GPA, finals, rent, budget and countdowns.'], wrapped: ['My Wrapped', 'What you’ve done so far.'] }[planTab] || ['Plan', ''];
   el.innerHTML = `${upTo('me', 'My UCSC')}<div class="pagehead"><h1>${pt}</h1><p>${pd}</p></div>
-  <div class="seg hidden-seg" role="group" aria-label="Plan sections"><button type="button" data-pt="ifi" aria-pressed="${planTab === 'ifi'}">If I were you</button><button type="button" data-pt="quarter" aria-pressed="${planTab === 'quarter'}">Build my quarter</button><button type="button" data-pt="roadmap" aria-pressed="${planTab === 'roadmap'}">Roadmap</button><button type="button" data-pt="grad" aria-pressed="${planTab === 'grad' || planTab === 'bucket'}">Before you graduate</button><button type="button" data-pt="tools" aria-pressed="${planTab === 'tools'}">Tools</button><button type="button" data-pt="wrapped" aria-pressed="${planTab === 'wrapped'}">My Wrapped</button></div>
+  <div class="seg hidden-seg" role="group" aria-label="Plan sections"><button type="button" data-pt="ifi" aria-pressed="${planTab === 'ifi'}">If I were you</button><button type="button" data-pt="quarter" aria-pressed="${planTab === 'quarter'}">Build my quarter</button><button type="button" data-pt="grad" aria-pressed="${planTab === 'grad' || planTab === 'bucket'}">Before you graduate</button><button type="button" data-pt="tools" aria-pressed="${planTab === 'tools'}">Tools</button><button type="button" data-pt="wrapped" aria-pressed="${planTab === 'wrapped'}">My Wrapped</button></div>
   <div id="pBody"></div>`;
   el.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (b) go('plan/' + b.dataset.pt); });
-  ({ ifi: renderIfi, quarter: renderQuarter, roadmap: renderRoadmap, bucket: renderGrad, grad: renderGrad, tools: renderTools, wrapped: renderWrapped }[planTab] || renderQuarter)();
+  ({ ifi: renderIfi, quarter: renderQuarter, bucket: renderGrad, grad: renderGrad, tools: renderTools, wrapped: renderWrapped }[planTab] || renderQuarter)();
 }
 function buildPlan(opts) {
   const q = planQuarter(); const st = Dt(q.start);
@@ -1918,23 +1936,6 @@ const ROAD = {
   4: [['Get your resume reviewed before applications', 'resume'], ['Grab free interview clothes', 'closet'], ['Remember career help stays free 2 years after you graduate', 'alum'], ['Finish your bucket list', '#bucket']]
 };
 const ROAD_STEM = { 1: [['Make something in the free makerspace', 'slugworks'], ['Join a tech club (Google Developer Group, ACM-W, NSBE, SASE, HPC)', '#clubs:STEM & tech']], 2: [['Apply for paid summer research through STEM Diversity (Feb)', 'stemdiv'], ['Build tech for social good with CITRIS funding', 'citris']], 3: [['Go to the STEM Career & Internship Fair (January)', '#dates']], 4: [] };
-function renderRoadmap() {
-  const yrMap = { incoming: 1, grad: 4, frosh: 1, soph: 2, junior: 3, senior: 4, transfer: 3 };
-  let yr = store.get('roadYear', yrMap[profile?.year] || 1); let stem = store.get('roadStem', ['cs', 'sci'].includes(profile?.major));
-  const draw = () => {
-    const steps = [...ROAD[yr], ...(stem ? ROAD_STEM[yr] : [])];
-    $('pBody').innerHTML = `<div class="filters"><div class="chips" role="group" aria-label="Year">${[1, 2, 3, 4].map(y => `<button type="button" class="chip" data-y="${y}" aria-pressed="${yr === y}">${['First year', 'Second year', 'Third year', 'Fourth year'][y - 1]}</button>`).join('')}</div>
-    <label class="chk"><input type="checkbox" id="rstem"${stem ? ' checked' : ''}> Add CS / STEM steps</label></div>
-    <ol class="road">${steps.map(([t, id]) => { let link = ''; if (id.startsWith('#clubs')) link = `<a href="#explore/clubs" data-club="${esc(id.split(':')[1] || '')}">Browse clubs</a>`; else if (id === '#help') link = '<a href="#help">Open Help</a>'; else if (id === '#classes') link = '<a href="#explore/classes">Hidden classes</a>'; else if (id === '#bucket') link = '<a href="#plan/bucket">Bucket list</a>'; else if (id === '#dates') link = '<a href="#money/dates">Deadlines</a>'; else if (byId[id]) link = `<a href="#explore/secrets" data-open="${esc(id)}">How to do it</a>`;
-      return `<li><h3>${esc(t)}</h3><p>${link}</p></li>`; }).join('')}</ol>
-    <p class="mut" style="font-size:14px">This is a starting path, not a rule. Talk to your college and major advisers about requirements for your degree.</p>`;
-    $('pBody').querySelectorAll('[data-y]').forEach(b => b.addEventListener('click', () => { yr = +b.dataset.y; store.set('roadYear', yr); draw(); }));
-    $('rstem').addEventListener('change', () => { stem = $('rstem').checked; store.set('roadStem', stem); draw(); });
-    $('pBody').querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openResource(a.dataset.open); }));
-    $('pBody').querySelectorAll('[data-club]').forEach(a => a.addEventListener('click', () => { exState.ccat = a.dataset.club || 'All'; exState.cq = ''; }));
-  };
-  draw();
-}
 const BADGES = [[5, 'Getting started'], [10, 'Insider'], [20, 'Campus expert'], [30, 'Slug legend']];
 function renderBucket() {
   const bt = () => $('bucketBody') || $('pBody');
@@ -1959,7 +1960,7 @@ function renderHelp(open) {
     <div class="lostgrid" role="group" aria-label="What sounds like you?">${D.lost.map(x => `<button type="button" class="lostbtn" data-lost="${esc(x.id)}" aria-pressed="${lostOpen === x.id}">${esc(x.t)}</button>`).join('')}</div>
     <div id="lostOut">${lostOpen ? lostHTML(lostOpen) : ''}</div></div>` : ''}
   ${survivalHTML()}
-  ${guide || open === 'lost' ? '' : `<section class="sec hubs"><h2>Other kinds of help</h2><div class="panel flist">${[['lost', 'I feel lost', 'Three small steps and a real person'], ['friend', 'I’m worried about a friend', 'What to do and what to say'], ['c-broke', 'Money is tight', 'Food first, then real help'], ['first', 'I’ve never done this before', 'What to expect and bring']].map(hubRow).join('')}</div></section>
+  ${guide || open === 'lost' ? '' : `<section class="sec hubs"><h2>Other kinds of help</h2><div class="panel flist">${[['lost', 'I feel lost', 'Three small steps and a real person'], ['friend', 'I’m worried about a friend', 'What to do and what to say'], ['c-broke', 'Money is tight', 'Food first, then real help'], ['rights', 'I need to know my rights', 'Grades, conduct, housing, work'], ['sheet', 'Where do I go for…', 'Direct links for forms, bills and records'], ['first', 'I’ve never done this before', 'What to expect and bring']].map(hubRow).join('')}</div></section>
   <details class="fold panel sec"${D.help.some(h => h.id === open) ? ' open' : ''}><summary>Quick phone guides</summary><div class="sits">${D.help.filter(h => h.id !== 'danger').map(h => `<details class="sit" id="h-${esc(h.id)}"${open === h.id ? ' open' : ''}><summary>${esc(h.t)}${ic('chevron')}</summary><div class="body">
     ${h.lines.map(l => `<div class="callrow"><span>${esc(l.t)}</span><a class="btn small" href="${esc(l.href)}">${ic('phone')}${esc(l.label)}</a></div>`).join('')}
     ${h.steps.length ? `<ol>${h.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
@@ -2093,12 +2094,12 @@ function renderPeople() {
 
 /* ---------- Student tools (nothing typed here is saved) ---------- */
 let toolTab = 'gpa';
-const TOOLS = [['gpa', 'GPA calculator'], ['final', 'Final grade'], ['rent', 'Rent splitter'], ['budget', 'Budget'], ['count', 'Countdowns']];
+const TOOLS = [['gpa', 'GPA calculator'], ['goal', 'Raise my GPA'], ['final', 'Final grade'], ['pay', 'Paycheck'], ['rent', 'Rent splitter'], ['budget', 'Budget'], ['count', 'Countdowns']];
 function renderTools() {
   const b = $('pBody');
   b.innerHTML = `<div class="seg" role="group" aria-label="Tools">${TOOLS.map(([k, t]) => `<button type="button" data-tt="${k}" aria-pressed="${toolTab === k}">${t}</button>`).join('')}</div><div class="panel" id="toolBox" style="margin-top:8px"></div><p class="mut" style="font-size:13px;margin-top:10px">Numbers you type in these tools stay on this page and aren’t saved anywhere. Results are estimates; your official records are in MyUCSC.</p>`;
   b.querySelector('.seg').addEventListener('click', e => { const t = e.target.closest('[data-tt]'); if (!t) return; toolTab = t.dataset.tt; try { history.replaceState(null, '', '#tool/' + toolTab); } catch (err) {} renderTools(); });
-  ({ gpa: toolGPA, final: toolFinal, rent: toolRent, budget: toolBudget, count: toolCount }[toolTab] || toolGPA)($('toolBox'));
+  ({ gpa: toolGPA, goal: toolGoal, pay: toolPay, final: toolFinal, rent: toolRent, budget: toolBudget, count: toolCount }[toolTab] || toolGPA)($('toolBox'));
 }
 const num = (id, label, val = '', attrs = '') => `<label class="fld"><span>${label}</span><input id="${id}" type="number" inputmode="decimal" value="${val}" ${attrs}></label>`;
 function toolGPA(box) {
@@ -2113,6 +2114,20 @@ function toolGPA(box) {
   box.addEventListener('input', calc); box.addEventListener('change', calc);
   box.addEventListener('click', e => { if (e.target.closest('#addRow')) { $('rows').insertAdjacentHTML('beforeend', row()); calc(); } const d = e.target.closest('[data-del]'); if (d) { d.closest('[data-row]').remove(); calc(); } const o = e.target.closest('[data-open]'); if (o) openResource(o.dataset.open); });
   calc();
+}
+function toolGoal(box) { // what you'd need to average from here to reach a GPA
+  box.innerHTML = `<h2 style="font-size:20px">Raise my GPA</h2><p class="mut" style="margin:4px 0 12px">See what you’d need to average from now on. Use numbers from MyUCSC.</p>
+  <div class="trow">${num('gg', 'GPA now', '', 'min="0" max="4" step="0.01"')}${num('gc', 'Graded credits so far', '', 'min="0" step="1"')}${num('gt', 'GPA you want', '', 'min="0" max="4" step="0.01"')}${num('gn', 'Credits left to earn', '45', 'min="1" step="1"')}</div><div class="result" id="ggOut" aria-live="polite"></div><div id="ggHelp"></div>`;
+  const calc = () => { const r = L.gpaGoal($('gg').value, $('gc').value, $('gt').value, $('gn').value), o = $('ggOut'); if (!r) { o.innerHTML = '<span>Fill in all four numbers.</span>'; $('ggHelp').innerHTML = ''; return; }
+    o.innerHTML = r.need <= 0 ? '<b>You’re already there</b><span>Keep doing what you’re doing.</span>' : r.need > 4 ? `<b>${r.best.toFixed(2)}</b><span>is the highest you could reach with that many credits, even with straight As. Pick a closer goal, or plan more credits.</span>` : `<b>${r.need.toFixed(2)}</b><span>is the average you’d need. That’s about a ${esc(r.letter)}.</span>`;
+    $('ggHelp').innerHTML = r.need > 3 ? '<p class="mut">Two things move a GPA fastest: tutoring before the first midterm, and retaking a C- or lower, since the new grade replaces the old one for your first 15 repeated credits.</p><div class="row wrapx"><a class="btn small ghost" href="#r/lss">Free tutoring</a><a class="btn small ghost" href="#r/repeat">How retakes work</a></div>' : ''; };
+  box.addEventListener('input', calc); calc();
+}
+function toolPay(box) {
+  box.innerHTML = `<h2 style="font-size:20px">Paycheck estimate</h2><p class="mut" style="margin:4px 0 12px">What a campus job adds up to, and how much time it takes from your week.</p>
+  <div class="trow">${num('pw', 'Pay per hour $', '', 'min="0" step="0.25"')}${num('ph', 'Hours a week', '10', 'min="0" step="1"')}${num('pt', 'Taken out for taxes %', '8', 'min="0" max="60" step="1"')}</div><div class="result" id="pOut" aria-live="polite"></div><p class="mut" style="font-size:13px">Taxes depend on your W-4, so 8% is only a starting guess. Many students get some of it back by filing. Have work-study? Stop when you’ve earned your award. <a href="#admin/work">How student pay works</a> · <a href="#r/tax">File taxes free</a></p>`;
+  const calc = () => { const r = L.paycheck($('pw').value, $('ph').value, $('pt').value); $('pOut').innerHTML = r ? `<ul class="split"><li><span>Every two weeks</span><b>$${r.two.toLocaleString()}</b></li><li><span>In a 10-week quarter</span><b>$${r.quarter.toLocaleString()}</b></li></ul><span>after taxes, about. ${r.hours > 20 ? 'That’s more than 20 hours a week. It gets hard to keep up with a full load, so talk to an adviser first.' : `With 15 credits, plan on about ${45 + r.hours} hours a week for school and work together.`}</span>` : '<span>Type your hourly pay. It’s on the Handshake posting.</span>'; };
+  box.addEventListener('input', calc); calc();
 }
 function toolFinal(box) {
   box.innerHTML = `<h2 style="font-size:20px">What do I need on the final?</h2><p class="mut" style="margin:4px 0 12px">Use the percentages from your syllabus.</p>
@@ -2180,6 +2195,7 @@ function renderWrapped() {
 
 /* ---------- About, privacy, roadmap ---------- */
 const CHANGELOG = [
+  ['v19 (December 2026)', 'A cheat sheet for every form and office, a dictionary for words nobody explained, an opportunity finder with a tracker, a journey from move-in to graduation, and your rights in plain words. Tell me three problems at once and I’ll put them in order.'],
   ['v18 (December 2026)', 'Straight answers first. Ask in your own words and I’ll tell you the one thing to do, right for today’s date and time. Parking tonight means tonight, saved things say when a date has passed, and old links no longer dead-end.'],
   ['v17 (December 2026)', 'Hand-drawn pictures for every section, lettering inspired by park trail signs, a wooden sign for what’s live, and fewer boxes.'],
   ['v16 (December 2026)', 'A 20-second welcome that asks what you want out of UCSC and picks things for you. It’s optional, needs no account and stays on your device. Change your answers anytime in My UCSC.'],

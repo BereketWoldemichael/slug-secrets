@@ -13,6 +13,12 @@ Use the buttons in the app (About → Help shape it), or open an issue with the 
 3. Run `npm install` once, then `npm test`.
 4. Open a pull request. Say what changed and link your source.
 
+## Good first changes
+
+- Add a cheat sheet row, a dictionary word or an opportunity: one line in `kit.js`.
+- Teach search a phrase: one line in `bro.js`.
+- Fix something on `status.html`.
+
 ## Ground rules
 
 - Verified information only, with an official link.

@@ -2,8 +2,8 @@
    Pages: network first, so an update shows up right away; the saved copy is only for offline.
    Files: cache first, and every one carries ?v=VERSION so old and new files never mix.
    Live data (data/*.json): network only, so nothing old is shown as live. */
-const V = '18.0.0', VERSION = 'ss-v' + V;
-const CODE = ['styles.css', 'app.js', 'lib.js', 'beta.js', 'parking.js', 'map.js', 'geo.js', 'data.js', 'features.js', 'intent.js', 'guides.js', 'care.js', 'explore.js', 'walk.js', 'walk.json', 'more.js', 'daily.js', 'discover.js', 'welcome.js', 'art.js', 'bro.js', 'scene.js', 'config.js'];
+const V = '19.0.0', VERSION = 'ss-v' + V;
+const CODE = ['styles.css', 'app.js', 'lib.js', 'beta.js', 'parking.js', 'map.js', 'geo.js', 'data.js', 'features.js', 'intent.js', 'guides.js', 'care.js', 'explore.js', 'walk.js', 'walk.json', 'more.js', 'daily.js', 'discover.js', 'welcome.js', 'art.js', 'cal.js', 'kit.js', 'bro.js', 'scene.js', 'config.js'];
 const STATIC = ['./', 'index.html', 'access.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'manifest.webmanifest', 'fonts/national-park.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg', ...CODE.map(f => f + '?v=' + V)];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(STATIC.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 // Versions before 12.0.1 can't refresh themselves (and v8 to v11.0.0 open their saved copy first), so reload those pages once.

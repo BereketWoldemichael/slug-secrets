@@ -1,22 +1,19 @@
-# Feature audit (v15, December 27, 2026)
+# Feature audit (v19, December 28, 2026)
 
-91 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+96 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on mobile" means it loaded, had no script errors and nothing ran off the side of the screen. It was not tested on a physical phone.
 "Taps" counts from the home page. Two-tap features go through **See everything**, which lists all of them.
 
 | Feature | Where it lives | Taps | Found by search | Works on mobile | Verified information | Maintenance |
 |---|---|---|---|---|---|---|
-| Hidden UCSC | Hidden opportunities (`#hidden`) | 2 | Yes | Yes | Campus places and UCSC pages, each with a checked date | Monthly fact check; re-read once a summer |
-| UCSC through the years | Hidden opportunities (`#history`) | 2 | Yes | Yes | UCSC archives and news, each linked | Monthly fact check |
-| Adventure Passport | Hidden opportunities (`#passport`) | 2 | Yes | Yes | Built from the same places and bucket list | None |
-| My Day | Student tools and calculators (`#day`) | 2 | Yes | Yes | Works from what the student types, plus official calendars | Dates each summer |
-| Near me | Campus map and places (`#near`) | 1 | Yes | Yes | UCSC map data, OpenStreetMap paths | Weekly refresh |
-| What am I missing? | Hidden opportunities (`#missing`) | 1 | Yes | Yes | Built from verified resources | None |
-| Help a friend | Friends and community (`#friend`) | 1 | Yes | Yes | Links to verified guides | Low. Weekly link check |
+| My Day | Student tools and calculators (`#day`) | 1 | Yes | Yes | Works from what the student types, plus official calendars | Dates each summer |
+| Near me | Campus map and places (`#near`) | 2 | Yes | Yes | UCSC map data, OpenStreetMap paths | Weekly refresh |
+| What am I missing? | Hidden opportunities (`#missing`) | 2 | Yes | Yes | Built from verified resources | None |
+| Help a friend | Friends and community (`#friend`) | 2 | Yes | Yes | Links to verified guides | Low. Weekly link check |
 | All secrets | Hidden opportunities (`#explore/secrets`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Everything free | Free stuff and student discounts (`#c/free`) | 1 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | What your @ucsc.edu unlocks | Free stuff and student discounts (`#money/perks`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Monthly look; broken links open an issue |
-| Before you spend money | Free stuff and student discounts (`#explore/buy`) | 1 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
+| Before you spend money | Free stuff and student discounts (`#explore/buy`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Collections | Free stuff and student discounts (`#explore/collections`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Student email benefits | Free stuff and student discounts (`#c/email`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Monthly look; broken links open an issue |
 | Your first 30 days | Free stuff and student discounts (`#c/freshman`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
@@ -66,25 +63,33 @@
 | Borrow a camera | Creativity and hobbies (`#r/dsc-cam`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Makerspaces and studios | Creativity and hobbies (`#map/make`) | 2 | Yes | Yes | UCSC map data, reviewed Dec 27, 2026 | Low. Weekly data pull; a person reviews changes |
 | Hidden spots | Hidden opportunities (`#map/hidden`) | 2 | Yes | Yes | UCSC map data, reviewed Dec 27, 2026 | Low. Weekly data pull; a person reviews changes |
+| Hidden UCSC | Hidden opportunities (`#hidden`) | 2 | Yes | Yes | Campus places and UCSC pages, each with a checked date | Monthly fact check; re-read once a summer |
+| UCSC through the years | Hidden opportunities (`#history`) | 2 | Yes | Yes | UCSC archives and news, each linked | Monthly fact check |
+| Adventure Passport | Hidden opportunities (`#passport`) | 2 | Yes | Yes | Built from the same places and bucket list | None |
 | What can I do between classes? | Student tools and calculators (`#gap`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
-| Bucket list | Hidden opportunities (`#plan/grad`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
-| Things to do this week | Friends and community (`#week`) | 2 | Yes | Yes | Live feeds with timestamps, plus published hours | Automatic. Hides itself if a feed is stale |
+| Before you graduate | Career and professional growth (`#plan/grad`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
+| Things to do this week | Friends and community (`#week`) | 1 | Yes | Yes | Live feeds with timestamps, plus published hours | Automatic. Hides itself if a feed is stale |
 | Date and weekend ideas | Friends and community (`#week/ideas`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
-| What’s open right now | Food and dining (`#open`) | 2 | Yes | Yes | Live feeds with timestamps, plus published hours | Automatic. Hides itself if a feed is stale |
+| What’s open right now | Food and dining (`#open`) | 1 | Yes | Yes | Live feeds with timestamps, plus published hours | Automatic. Hides itself if a feed is stale |
 | Copy-ready messages | Career and professional growth (`#say`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Resume help and interview clothes | Career and professional growth (`#r/resume`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Interview practice | Career and professional growth (`#r/careertools`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
-| Four-year roadmap | Career and professional growth (`#plan/roadmap`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
-| Before you graduate | Career and professional growth (`#plan/grad`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
+| My College Journey | Career and professional growth (`#journey`) | 2 | Yes | Yes | Official pages, checked Dec 28, 2026 | Yearly look. Dates come from the calendar by themselves |
+| UCSC Cheat Sheet | Academics and classes (`#sheet`) | 2 | Yes | Yes | Official pages, checked Dec 28, 2026 | Low. Weekly link check and page watch |
+| UCSC dictionary | Academics and classes (`#sheet/words`) | 2 | Yes | Yes | Official pages and plain explanations | Low. Changes when UCSC renames something |
+| Opportunity Finder | Money and financial help (`#opps`) | 2 | Yes | Yes | Official pages, checked Dec 28, 2026 | Yearly look at amounts and dates |
+| Know your rights | Academics and classes (`#rights`) | 2 | Yes | Yes | Official policies, linked; not legal advice | Yearly look, plus the weekly page watch |
 | If I were you | Student tools and calculators (`#ifi`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
 | Build my quarter | Student tools and calculators (`#plan/quarter`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
 | GPA calculator | Student tools and calculators (`#tool/gpa`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
+| Raise my GPA | Student tools and calculators (`#tool/goal`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
+| Paycheck estimate | Student tools and calculators (`#tool/pay`) | 2 | Yes | Yes | No facts to check. Tax rate is a labeled guess | None |
 | Final grade calculator | Student tools and calculators (`#tool/final`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
 | Rent splitter | Student tools and calculators (`#tool/rent`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
 | Budget calculator | Student tools and calculators (`#tool/budget`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
 | Countdowns | Student tools and calculators (`#tool/count`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
 | My Wrapped | Student tools and calculators (`#plan/wrapped`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
-| My UCSC | Student tools and calculators (`#me`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
+| My UCSC | Student tools and calculators (`#me`) | 1 | Yes | Yes | No facts to check (your own numbers or choices) | None |
 | Big sibling advice | Hidden opportunities (`#wish`) | 2 | Yes | Yes | Labeled as student advice, separate from official rules | Low. Weekly link check |
 | I found out too late | Hidden opportunities (`#late`) | 2 | Yes | Yes | Labeled as student advice, separate from official rules | Low. Weekly link check |
 | Student stories | Friends and community (`#stories`) | 2 | Yes | Yes | Labeled as student advice, separate from official rules | Only if you approve student submissions |
@@ -95,7 +100,7 @@
 | Somewhere to sleep tonight | Emergency help (`#sos/nowhere-to-sleep-tonight`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Only when the weekly page watch opens an issue |
 | Emergency phones and AEDs | Emergency help (`#map/phone,aed`) | 2 | Yes | Yes | UCSC map data, reviewed Dec 27, 2026 | Low. Weekly data pull; a person reviews changes |
 | I think I got scammed | Emergency help (`#sos/got-scammed`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Only when the weekly page watch opens an issue |
-| Change the banner scenery | Student tools and calculators (`#me/look`) | 1 | Yes | Yes | Works from the clock; no outside data | None |
+| Change the banner scenery | Student tools and calculators (`#me/look`) | 2 | Yes | Yes | Works from the clock; no outside data | None |
 | About, privacy and what’s new | Student tools and calculators (`#about`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 
 ## Adding a feature

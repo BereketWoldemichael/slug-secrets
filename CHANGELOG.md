@@ -1,5 +1,24 @@
 # Changelog
 
+## 19.0.0 (Dec 2026)
+
+**New for students**
+- **Cheat Sheet** (`#sheet`): direct links for the things you have to get done, and a UCSC dictionary in plain English
+- **Opportunity Finder** (`#opps`): money, research, travel, leadership, mentoring and study away in one filterable list, with a tracker for internships too
+- **My College Journey** (`#journey`): before you arrive to after you graduate, with transfer and grad paths. Replaces the four-year roadmap
+- **Know your rights** (`#rights`): 11 situations, each with who has to answer
+- Several problems in one message get one ordered plan
+- Raise my GPA, paycheck estimate, and deadlines you can add to any calendar
+- "Good to have with you" lists on 17 guides
+- Newly added: Part-Time Program (half tuition), Buddy Meals, LiveHealth Online, texting 911 on campus
+
+**Built to last**
+- `cal.js`: official quarter dates through spring 2031. Later deadlines are counted from UCSC's pattern and say "approx."
+- `scripts/live/calendar.mjs` fills in official dates when the Registrar posts them, and refuses anything that looks wrong
+- Sentences with a passed date remove themselves
+- A notice when nobody has re-checked the site in over a year
+- Watchdog, one-click rollback, `docs/HANDOFF.md`, `docs/SUSTAINABILITY.md`
+
 ## 18.0.0 (Dec 28, 2026)
 
 - **Emergencies come first.** Describing someone who can't breathe, passed out, a seizure, a fire or a weapon now shows "Call 911 now". Before, 16 of 24 phrases like this never mentioned 911.

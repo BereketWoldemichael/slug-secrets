@@ -4,30 +4,25 @@
 
 **Everything I wish someone told me when I got here. No gatekeeping. Just Slugs helping Slugs.**
 
+**Taking this over?** Start with [docs/HANDOFF.md](docs/HANDOFF.md). **Wondering if it can run by itself?** [docs/SUSTAINABILITY.md](docs/SUSTAINABILITY.md).
+
 Slug Secrets is a student-made guide to everything UC Santa Cruz offers that students miss: free equipment, money and deadlines, clubs, hidden classes, help when things go wrong, and a plan for your quarter. It was built by Bereket Woldemichael, a first-generation UCSC computer science student, as the guide he wishes someone had handed him on day one.
 
 It is independent and not affiliated with or endorsed by UC Santa Cruz.
 
 ## What it does
 
-Five sections, built for a phone between classes. Meet the mascot: a banana slug with a backpack and a magnifying glass, always looking for something useful.
-
+You type what's going on in your own words. It answers with the one thing to do first, right for today's date and time, and links to the official page. Emergencies always come first.
 
 | Section | What's in it |
 | --- | --- |
-| **Today** | One search for everything, six shortcuts, Live at UCSC, Put Me On, upcoming deadlines |
-| **Explore** | **Class Connect** (249 courses, class pages, moderated class groups), **I want to get into…** (20 roadmaps), 114 verified resources, each with a **Plan B** and **It helped**; 10 shareable **Collections**; **Big sibling** (Unwritten Rules, What Do I Say?, It's Not Too Late, From Other Slugs); Find Your People; all 196 clubs; More (Before You Buy, hidden classes, colleges, Made by Slugs) |
-| **Money** | **Find a job** (Handshake, work-study, who hires students), **Your perks** (verified perks plus the private Wallet), **Pay for it** (Can UCSC pay for this? plus every scholarship and grant with a tracker), Deadlines with Google Calendar links |
-| **Plan** | If I Were You, Build My Quarter, year-by-year roadmap, **Before You Graduate** (checklists by year, use-it-before-you-lose-it perks, the bucket list), tools (GPA, final grade, rent splitter, budget, countdowns), My Wrapped |
-| **Help** | Crisis lines one tap away, the **Student Survival Center** (59 situations), I Feel Lost (nine guided situations), and step-by-step guides for food, housing, money, classes, family emergencies, conflict, violence, health and getting home safely |
+| **Home** | One search, eight shortcuts, three picks for today, live campus info |
+| **Explore** | Hidden UCSC, events, clubs, 249 class pages, study spots, map, every resource |
+| **Money** | Opportunity Finder, jobs, scholarships, perks, "before you buy", deadlines |
+| **My UCSC** | My Day, College Journey, Cheat Sheet, calculators, saved items. All on your device |
+| **Help** | Crisis lines, 99 step-by-step guides, your rights, helping a friend |
 
-Every secret can be shared as a link (`#r/<id>`), and every tool has its own link (`#tool/gpa`).
-
-### Implemented vs. proposed
-
-Everything in the table above works today. These are **proposed** and not built yet: an official dining and library open-hours feed, a campus map, a study spot finder, and moderated submissions that publish automatically. See [ROADMAP.md](ROADMAP.md).
-
-The **free food radar and "happening this week"** are built, but only show when `data/events.json` exists. That file comes from the optional events workflow, which you turn on after reading [docs/MAINTENANCE.md](docs/MAINTENANCE.md#events-feed).
+Every page has its own link. The full list is in [docs/FEATURES.md](docs/FEATURES.md).
 
 ## Principles
 
@@ -42,7 +37,7 @@ No build step. Any static server works.
 ```bash
 npm install        # only needed for tests (installs jsdom)
 npm start          # serves on http://localhost:8080
-npm test           # 26 test files, including 117 real searches: data checks (incl. consent on stories), tools math, hours, events parser, Before You Buy matching, page smoke test
+npm test           # every test, about 2 minutes
 ```
 
 ## Deploy

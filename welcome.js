@@ -22,7 +22,7 @@ window.SSWelcome = X => {
     ['all', 'Everything', 'You said everything', ['missing', 'money/perks', 'hidden', 'friends', 'c/free', 'week'], null, []]
   ];
   const by = Object.fromEntries(WANTS.map(w => [w[0], w])), OLD = { music: 'create', food: 'free', housing: 'figure' };
-  const YEAR = { incoming: [['c/freshman', 'For your first month']], frosh: [['c/freshman', 'For your first year']], transfer: [['r/starrs', 'Made for transfer students']], junior: [['plan/roadmap', 'For your third year']], senior: [['plan/grad', 'Before you graduate']], grad: [['money/perks', 'Grad students get these too']], exploring: [['hidden', 'A good first look']] };
+  const YEAR = { incoming: [['c/freshman', 'For your first month']], frosh: [['c/freshman', 'For your first year']], transfer: [['r/starrs', 'Made for transfer students']], junior: [['journey', 'For your third year']], senior: [['plan/grad', 'Before you graduate']], grad: [['money/perks', 'Grad students get these too']], exploring: [['hidden', 'A good first look']] };
   const wants = () => { const g = (X.profile()?.goals || []).map(k => OLD[k] || k).filter(k => by[k]); return [...new Set(g)]; };
   const has = () => !!X.profile() && (wants().length > 0 || !!X.profile().year);
   const day = () => Math.floor(Date.parse(L.laNow().date) / 864e5);

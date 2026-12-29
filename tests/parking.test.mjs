@@ -26,7 +26,7 @@ test('a stay that runs into enforcement fails, and says when', () => {
 });
 test('holidays: weekday lots relax, every-day lots are unconfirmed, 24-hour lots don’t change, other campuses don’t change', () => {
   assert.equal(P.at(lot('112'), MLK, 720).code, 'holiday'); assert.equal(P.at(lot('126'), MLK, 720).s, 'unk'); assert.equal(P.at(lot('140'), MLK, 720).s, 'permit'); assert.notEqual(P.at(lot('205'), MLK, 720).s, 'free');
-  assert.equal(P.holiday('2028-01-17'), null, 'holiday rules are not guessed for unchecked years');
+  assert.equal(P.holiday('2032-01-19'), null, 'holiday rules are not guessed for unchecked years');
 });
 test('mobile pay: prices, limits and flat rate', () => {
   assert.deepEqual(c('111A', T(WED, 9), T(WED, 11), { who: 'ucsc' }).pay, { cost: 5.75, over: false }); assert.equal(c('111A', T(WED, 8), T(WED, 17), { who: 'visitor' }).pay.cost, 22.25, 'daily cap');

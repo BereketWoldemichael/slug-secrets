@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with: { node-version: 20 }
+        with: { node-version: 'lts/*' }
       - run: node scripts/fetch-classes.mjs
       - run: |
           git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"

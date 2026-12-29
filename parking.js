@@ -8,7 +8,7 @@
   'use strict';
   const DAY = 1440, FLAT = 990 /* 4:30pm */, N_AT = 930 /* 3:30pm */;
   // The UC holidays TAPS lists are only applied for years whose dates were checked on the Registrar's calendar. Other years: normal rules.
-  const HOLIDAYS_OK = ['2026-07-01', '2027-06-30'];
+  const HOLIDAYS_OK = ['2026-07-01', '2031-08-31'];
   const RATES = { ucsc: { h: 2.75, d: 11, f: 5.5 }, visitor: { h: 5.5, d: 22, f: 11 }, fee: 0.25 };
   const holiday = iso => iso >= HOLIDAYS_OK[0] && iso <= HOLIDAYS_OK[1] ? L.ucHoliday(iso) : null;
   const weekend = iso => [0, 6].includes(L.dowOf(iso));

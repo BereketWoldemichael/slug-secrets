@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with: { node-version: 20 }
+        with: { node-version: 'lts/*' }
       - run: node scripts/validate-data.mjs 2> stale.txt || true
       - name: Open an issue if anything is stale
         run: |

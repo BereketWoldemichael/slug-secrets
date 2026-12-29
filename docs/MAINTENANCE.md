@@ -1,5 +1,7 @@
 # Maintaining Slug Secrets
 
+**New here?** Read [HANDOFF.md](HANDOFF.md) first. It has the yearly checklist and what to do when something breaks. This page is the detail.
+
 ## How much work is this, really?
 
 | What | How often | Time | Who tells you |
@@ -8,7 +10,7 @@
 | Fix links broken two weeks in a row | When an issue opens | 5–20 min | A GitHub issue (only if needed) |
 | Re-check info older than 6 months (open the source, confirm, update `checked`) | About twice a year, in batches | 1–2 hours per batch | Monthly upkeep issue |
 | Re-check dining hall hours (they change by quarter) | Each quarter | 10 min | Stale label after 180 days |
-| Add next academic year's quarter dates and big deadlines (FAFSA, CUIP, research programs) | Once a year, in late spring | 15–30 min | Upkeep issue 120 days before the calendar runs out |
+| Check yearly deadlines (`YEARLY` in `cal.js`) | Once a year | 15 min | Yearly checklist |
 | Delete expired offers and ended class listings | When convenient (they're already hidden) | 5 min | Upkeep issue |
 | Moderate class Discords, advice and stories | Only if you turn these on | 15–30 min a week during the quarter | Your private form's sheet |
 
@@ -30,7 +32,7 @@ Trust is the product. Students stop using a guide the first time it sends them t
 
 ## Every quarter (before week 1)
 
-1. **Quarter dates:** update `quarters` in `data.js`. The Today banner, week tags, Build My Quarter and countdowns all use them.
+1. **Quarter dates:** nothing to do until 2031. They come from `cal.js`. The Today banner, week tags, Build My Quarter and countdowns all use them.
 2. **Deadlines:** add the new quarter's dates to `deadlines`. Use `a: 1` ("approx.") for anything worked out from a pattern rather than read from an official page.
 3. **Hours and closures:** check each entry in `hours` against its linked page. Add break closures to `closed` (for example Slug Support's winter closure, Safe Ride's pause between quarters).
 4. **Clubs:** the official directory changes weekly. Refresh `clubs` from getinvolved.ucsc.edu. Drop suspended or dismissed organizations.
@@ -117,7 +119,7 @@ To change the source, set the `EVENTS_ICS_URL` variable in the workflow environm
 
 - `data/live/parking.json` is refreshed three times a day. If TAPS changes a lot, its rule text or its mobile pay list, the app stops recommending what changed and one issue opens: "Parking rules changed: review needed".
 - **To review:** read the lot on the [TAPS map](https://transportation.ucsc.edu/parking/campus-parking-map/) and the [permits page](https://transportation.ucsc.edu/parking/parking-permits/). Pull the latest `data/geo/`, run `node tools/build-geo.mjs YYYY-MM-DD`, then `node --test`. The build stops if the map and the page disagree. Update prices in `parking.js` (`RATES`) and the "Rules and prices" tab in `map.js` if they changed.
-- **Every summer:** check the new holiday dates on the Registrar's calendar and update `HOLIDAYS_OK` in `parking.js`. Until then, holidays are treated as normal enforcement days.
+- **Every summer:** check the new holiday dates on the Registrar's calendar and update `HOLIDAYS_OK` in `parking.js`. Holidays are checked through August 2031.
 - If nothing has been compared for 45 days, parking advice pauses itself.
 - `geo.yml` refreshes UCSC's map layers monthly. They reach the site only after `build-geo.mjs` is run.
 - Map tiles come from OpenStreetMap's free servers, which are for light use. Before a real launch, set `tileUrl` and `tileCredit` in `config.js` to a provider with a plan.

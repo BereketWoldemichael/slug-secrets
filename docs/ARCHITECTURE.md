@@ -10,6 +10,11 @@ Students open this on a phone between classes on campus Wi-Fi. A static site wit
 | --- | --- | --- |
 | `data.js` | All content as one object, `window.SS` | nothing |
 | `lib.js` | Pure functions: GPA, final grade, rent split, budget, hours status, iCalendar parser, free-food detection. UMD: runs in the browser (`window.SSLib`) and in Node (`require`) | nothing |
+| `cal.js` | Quarter dates through 2031, deadlines, and removing sentences whose date has passed | `data.js` |
+| `bro.js` | First answers in a big-sibling voice, aware of date and time | `cal.js` |
+| `features.js`, `intent.js` | Feature list, exact answers (911 first), looser meaning | nothing |
+| `guides.js`, `care.js`, `explore.js`, `kit.js` | More content: everyday guides, survival guides, places, and the cheat sheet, opportunities, journey and rights | `data.js` |
+| `more.js`, `daily.js`, `discover.js`, `map.js`, `parking.js` | Screens. `map.js` loads only when opened | the above |
 | `config.js` | Public settings: `siteUrl`, `repoUrl` | nothing |
 | `app.js` | Views, routing, state, rendering | the three above |
 | `sw.js` | Offline cache: static files cache-first, `data/*.json` network-first | registered only when `siteUrl` matches the page |
@@ -37,9 +42,20 @@ Everything personal lives in `localStorage` under `ss_*` keys:
 | `ss_apps` | funding application status |
 | `ss_profile` | optional onboarding answers |
 | `ss_plans` | quarter plans and checkmarks |
+| `ss_opps`, `ss_journey` | opportunity tracker and journey checkmarks |
 | `ss_theme`, `ss_roadYear`, `ss_roadStem` | display settings |
 
 Every read and write is wrapped in try/catch, so the site still works where storage is blocked. Tool inputs (GPA, budget, rent) are never written anywhere.
+
+## How a search is answered
+
+1. `call911`: someone hurt right now. Nothing can come before it.
+2. Crisis and safety answers.
+3. Several problems at once: each answered, most urgent first.
+4. `bro.js`, then exact answers in `features.js`, then `intent.js`.
+5. Plain matching across everything. If the match is weak, the page says so.
+
+To measure it: `node tests/eval/run3.mjs`. A set is only a fair test the first time it runs, so write a new one instead of tuning to an old one.
 
 ## Personalization
 
