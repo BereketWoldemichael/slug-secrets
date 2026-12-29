@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-29T07:30:25.071Z",
+ "updated": "2026-12-29T14:55:06.162Z",
  "feeds": {
   "weather": {
    "ok": true,
-   "lastSuccess": "2026-12-29T07:29:45.239Z",
+   "lastSuccess": "2026-12-29T14:55:04.182Z",
    "error": null
   },
   "library": {
    "ok": true,
-   "lastSuccess": "2026-12-29T07:29:45.239Z",
+   "lastSuccess": "2026-12-29T14:55:04.182Z",
    "error": null
   },
   "events": {
@@ -18,7 +18,7 @@
   },
   "alerts": {
    "ok": true,
-   "lastSuccess": "2026-12-29T07:29:45.239Z",
+   "lastSuccess": "2026-12-29T14:55:04.182Z",
    "error": null
   },
   "dining": {
