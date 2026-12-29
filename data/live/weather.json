@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T21:24:58.214Z",
+ "updated": "2026-12-29T22:11:34.642Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
   "temp": 55,
@@ -8,7 +8,7 @@
  },
  "today": {
   "name": "This Afternoon",
-  "text": "Rain. Cloudy. High near 58, with temperatures falling to around 55 in the afternoon. South wind 18 to 24 mph, with gusts as high as 44 mph. Chance of precipitation is 90%. New rainfall amounts between three quarters and one inch possible."
+  "text": "Rain. Cloudy. High near 58, with temperatures falling to around 55 in the afternoon. South wind 21 to 24 mph, with gusts as high as 44 mph. Chance of precipitation is 90%. New rainfall amounts between three quarters and one inch possible."
  },
  "alerts": [
   {
