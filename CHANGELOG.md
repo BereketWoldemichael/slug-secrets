@@ -1,8 +1,8 @@
 # Changelog
 
-## 20.0.1 (Dec 2026)
+## 20.0.2 (Dec 2026)
 
-- Tour: the opening for Help is drawn right away and can't be covered, even if the browser pauses drawing
+- Tour: the opening for Help is drawn right away and can't be covered, even if the browser pauses drawing. The bubble stays on screen if you scroll away
 
 ## 20.0.0 (Dec 2026)
 

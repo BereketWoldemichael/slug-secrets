@@ -60,7 +60,7 @@ window.SSTour = X => {
   const fixed = t => !!t.closest('#bottomnav,#topnav');
   function bring() { // scroll so the thing and the bubble both fit
     const t = shown(on.steps[on.i][0]); if (!t || fixed(t)) return; const [a, b] = band(), r = t.getBoundingClientRect(), bh = el.querySelector('.tr-b').offsetHeight, room = b - a, need = Math.min(r.height, room - bh - 36) + bh + 30;
-    const want = a + Math.max(12, (room - need) / 2); if (Math.abs(r.top - want) > 6) try { window.scrollBy({ top: r.top - want, behavior: calm() ? 'auto' : 'smooth' }); } catch (e) { /* old browser: the page just stays where it is */ }
+    const want = a + Math.max(12, (room - need) / 2); if (Math.abs(r.top - want) > 6) try { window.scrollBy({ top: r.top - want, behavior: calm() || (last && Date.now() - last > 250) || !last && on.i ? 'auto' : 'smooth' }); } catch (e) { /* old browser: the page just stays where it is */ }
   }
   const rr = (x, y, w, h, q) => `M${x + q} ${y}H${x + w - q}A${q} ${q} 0 0 1 ${x + w} ${y + q}V${y + h - q}A${q} ${q} 0 0 1 ${x + w - q} ${y + h}H${x + q}A${q} ${q} 0 0 1 ${x} ${y + h - q}V${y + q}A${q} ${q} 0 0 1 ${x + q} ${y}Z`;
   const typing = () => { const a = document.activeElement; return a && !el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
@@ -77,7 +77,7 @@ window.SSTour = X => {
     if (!fx && !on.moved && age > 700) { on.moved = 1; if (q.top < a - 8 || q.top > b - 90) bring(); } // the page moved while loading
     let x = Math.max(4, q.left - pad), y = q.top - pad, w = Math.min(vw - 4, q.right + pad) - x, h = q.height + pad * 2;
     if (!fx) { const y2 = Math.min(b - 6, y + h); y = Math.max(a + 4, y); h = Math.max(24, Math.min(y2 - y, Math.max(40, b - a - bh - 34))); }
-    let by = y + h + 14, up = false; if (by + bh > (fx ? vh : b) - 4) { by = y - bh - 14; up = true; } if (by < 4) { by = b - bh - 8; up = null; }
+    let by = y + h + 14, up = false; if (by + bh > (fx ? vh : b) - 4) { by = y - bh - 14; up = true; } if (by < 4 || by + bh > vh - 4 || (!fx && (q.bottom < a || q.top > b))) { by = b - bh - 8; up = null; } // scrolled away: the bubble waits at the bottom, always in reach
     const cx = x + w / 2, bx = Math.max(10, Math.min(vw - bw - 10, cx - bw / 2)), to = [x, y, w, h, bx, by], c = on.cur, k = !c || calm() || Date.now() - last > 250 ? 1 : .24;
     const now = c ? c.map((v, i) => Math.abs(to[i] - v) < .6 ? to[i] : v + (to[i] - v) * k) : to, key = now.join() + vw + vh + up; if (on.key === key && c) return; on.key = key; on.cur = now;
     const [X1, Y1, W1, H1, BX, BY] = now, rad = Math.min(14, W1 / 2, H1 / 2), hp = shown('#bottomnav .help,#topnav .help'), hr = hp && hp.getBoundingClientRect(), over = !hr || !hr.width || !(hr.right <= X1 + 2 || hr.left >= X1 + W1 - 2 || hr.bottom < Y1 || hr.top > Y1 + H1);
