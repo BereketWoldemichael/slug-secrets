@@ -120,7 +120,7 @@
     const plus = n => dateOf(now.date, now.min + n);
     if (k === 'sat' || k === 'sun') { const d = next(k === 'sat' ? 6 : 0); const live = d === now.date && now.min > 540 && now.min < 1140; return [live ? T(d, now.min) : T(d, 540), T(d, 1200)]; }
     if (k === 'weekend') { const w = L.dowOf(now.date); if (w === 0 && now.min < 1140) return [T(now.date, Math.max(540, now.min)), T(now.date, 1200)]; const d = next(6); return [T(d, d === now.date ? Math.max(540, Math.min(now.min, 1140)) : 540), T(L.addDay(d, 1), 1200)]; }
-    if (k === 'evening') return now.min < 1230 ? [T(now.date, Math.max(1020, now.min)), T(now.date, 1320)] : [T(L.addDay(now.date, 1), 1020), T(L.addDay(now.date, 1), 1320)];
+    if (k === 'evening') return now.min < 300 ? [T(now.date, now.min), T(now.date, 390)] : now.min < 1230 ? [T(now.date, Math.max(1020, now.min)), T(now.date, 1320)] : [T(now.date, now.min), plus(120)]; // tonight always means tonight, even late or after midnight
     if (k === 'overnight') return [T(now.date, Math.max(1260, now.min)), T(L.addDay(now.date, 1), 390)];
     return [T(now.date, now.min), plus(60)];
   }
@@ -131,7 +131,8 @@
     const index = () => { if (I) return I; I = G.buildings.map(b => ({ n: b[0], al: b[1], y: b[2], x: b[3], t: 'Building' })).concat(G.places.filter(p => p.y && !hide.includes(p.c)).map(p => ({ n: p.n, al: p.k || '', y: p.y, x: p.x, t: (cats && cats[p.c] && cats[p.c][0]) || 'Place', p })), G.lots.map(l => ({ n: 'Lot ' + l.id + ': ' + l.n, al: 'parking lot ' + l.id, y: l.y, x: l.x, t: 'Parking', lot: l.id }))); I.forEach(e => { e._n = L.norm(e.n); e._a = e.al.split(',').map(L.norm).filter(Boolean); }); return I; };
     const pref = e => e.p && e.p.c === 'college' ? 6 : e.p && e.p.c === 'class' ? 3 : e.t === 'Building' ? 2 : e.lot ? -8 : 0;
     function score(e, s, w) { if (e._n === s) return 100; if (e._a.includes(s)) return 94; if (e._n.startsWith(s)) return 80; if ((' ' + e._n).includes(' ' + s)) return 70; if (e._a.some(a => (' ' + a).includes(' ' + s))) return 60; if (w.length > 1 && w.every(x => (' ' + e._n + ' ' + e._a.join(' ')).includes(' ' + x))) return 50; if (s.length > 4 && e._n.split(' ').some(x => x.length > 4 && L.editDistance(x, s, 1) <= 1)) return 30; return 0; }
-    function find(q, max, min) { const s = L.norm(q); if (!s) return []; const w = s.split(' '); return index().map(e => [score(e, s, w), e]).filter(x => x[0] >= (min || 1)).map(([v, e]) => [v + pref(e) - e.n.length / 200, e]).sort((a, b) => b[0] - a[0]).slice(0, max || 8).map(x => x[1]); }
+    const NICK = { baskin: 'baskin engineering', 'the library': 'mchenry library', 'science hill': 'science and engineering library', 'east field house': 'east field house', opers: 'east field house', 'the gym': 'east field house' };
+    function find(q, max, min) { const s0 = L.norm(q), s = NICK[s0] || s0; if (!s) return []; const w = s.split(' '); return index().map(e => [score(e, s, w), e]).filter(x => x[0] >= (min || 1)).map(([v, e]) => [v + pref(e) - e.n.length / 200, e]).sort((a, b) => b[0] - a[0]).slice(0, max || 8).map(x => x[1]); }
     return { index, find, bySlug: g => index().find(e => slugOf(e.n) === g) || find(g.replace(/-/g, ' '), 1)[0] || null };
   }
   /* Turns questions like "free parking near Stevenson" or "closest microwave" into one answer. Returns {title, text, go} or null. */
@@ -144,7 +145,7 @@
       const lot = s.match(/ lot (\d{3}[ab]?) /); if (has(/ move my car | need to move /)) return A('Do I need to move my car?', 'Enter where you parked and when you’re leaving', 'parking/move' + (lot ? '/' + lot[1].toUpperCase() : ''));
       if (lot) return A('Parking lot ' + lot[1].toUpperCase(), 'Hours, permits, prices and directions', 'parking/lot/' + lot[1].toUpperCase());
       const time = has(/ overnight | all night | sleep /) ? 'overnight' : has(/ saturday /) ? 'sat' : has(/ sunday /) ? 'sun' : has(/ weekends? /) ? 'weekend' : has(/ tonight | evening | after 5 | at night | night /) ? 'evening' : '';
-      const tt = { overnight: 'overnight', sat: 'on Saturday', sun: 'on Sunday', weekend: 'this weekend', evening: 'this evening' }[time] || '';
+      const tt = { overnight: 'overnight', sat: 'on Saturday', sun: 'on Sunday', weekend: 'this weekend', evening: 'tonight' }[time] || '';
       if (has(/ parents? | family | visitors? | visiting | guests? | mom | dad | friends? /)) return A(`Visitor parking ${near && !near.lot ? 'near ' + near.n : tt}`.trim(), 'Lots that are free or take mobile pay, with visitor prices', 'parking/visitor' + (near && !near.lot ? '/near-' + slugOf(near.n) : time ? '/' + time : ''));
       if (near && !near.lot) return A('Parking near ' + near.n, 'Closest lots, colored by what’s allowed' + (tt ? ' ' + tt : ' right now'), 'parking/near/' + slugOf(near.n) + (time ? '/' + time : ''));
       if (has(/ how much | costs? | prices? | rates? | rules /)) return A('Parking rules and prices', 'When it’s free, what it costs and who can get a permit', 'parking/rules');

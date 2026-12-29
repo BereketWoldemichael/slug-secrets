@@ -168,7 +168,7 @@
     fun: ['weekend','bored','things to do','tonight','hang out'], pantry: ['pantries','food bank','groceries','free food'], events: ['event','things to do','tonight','this weekend','fun'], hours: ['open','opening','closing','closed','schedule']
   };
   const SYN_INV = {}; for (const [k, v] of Object.entries(SYN)) { SYN_INV[k] = k; v.forEach(x => { SYN_INV[x] = k; }); }
-  const STOPS = new Set(['the','a','an','to','for','and','or','of','in','on','at','is','are','i','me','my','im','i\'m','want','need','get','find','where','can','do','does','how','what','some','any','with','near','today','now','ucsc','please','there','is','it','be','go','have','where\'s','whats','what\'s','who','you','your']);
+  const STOPS = new Set(['cant','can\'t','can’t','dont','wont','cannot','anything','student','students','the','a','an','to','for','and','or','of','in','on','at','is','are','i','me','my','im','i\'m','want','need','get','find','where','can','do','does','how','what','some','any','with','near','today','now','ucsc','please','there','is','it','be','go','have','where\'s','whats','what\'s','who','you','your']);
   const FOOD_SET = new Set(FOOD_WORDS);
   function detectIntent(q) {
     const s = ' ' + norm(q) + ' ';

@@ -11,7 +11,7 @@
     college: ['Colleges', '#003c6c', 'house'], office: ['Student offices', '#334155', 'brief'], health: ['Health', '#be123c', 'buoy'], phone: ['Emergency phones', '#dc2626', 'phone'], aed: ['AEDs', '#991b1b', 'plus'],
     make: ['Studios and makerspaces', '#a21caf', 'music'], hidden: ['Hidden spots', '#166534', 'tree'], door: ['Accessible entrances', '#1e40af', 'door'], lact: ['Lactation rooms', '#9d174d', 'user']
   };
-  const ORDER = Object.keys(CATS), GLYPH = { drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', bus: '<rect x="5" y="4" width="14" height="14" rx="3"/><path d="M5 12h14M8 21v-3M16 21v-3"/>', door: '<path d="M6 21V4h12v17M3 21h18"/><circle cx="14.5" cy="12.5" r=".8"/>', plus: '<path d="M12 5v14M5 12h14"/>', car: '<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>' };
+  const ORDER = ['food', 'pantry', 'bus', ...Object.keys(CATS).filter(c => !['food', 'pantry', 'bus'].includes(c))], GLYPH = { drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', bus: '<rect x="5" y="4" width="14" height="14" rx="3"/><path d="M5 12h14M8 21v-3M16 21v-3"/>', door: '<path d="M6 21V4h12v17M3 21h18"/><circle cx="14.5" cy="12.5" r=".8"/>', plus: '<path d="M12 5v14M5 12h14"/>', car: '<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>' };
   const icon = n => GLYPH[n] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${GLYPH[n]}</svg>` : ic(n);
   const CENTER = [36.9965, -122.0597], CAMPUS = { y: 36.9965, x: -122.0597 };
   const slugOf = P.slugOf;

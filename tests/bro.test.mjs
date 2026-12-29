@@ -1,0 +1,26 @@
+// The sibling answers: right for today's date and time, never over a crisis, every link real, and a gentle landing for dead links.
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { JSDOM, VirtualConsole } from 'jsdom';
+const P = f => fileURLToPath(new URL('../' + f, import.meta.url)), rd = f => readFileSync(P(f), 'utf8'), w = {}; for (const f of ['lib.js', 'data.js', 'bro.js', 'parking.js']) new Function('window', 'SS', rd(f) + ';')(w, w.SS); globalThis.window = w;
+const ask = (q, date = '2027-01-12', min = 630) => w.SSBro.find(q, { date, min });
+test('dates roll over by themselves', () => {
+  assert.match(ask('last day to drop', '2027-01-20').say, /until January 25/); assert.match(ask('last day to drop', '2027-01-27').say, /has passed.*February 16/); assert.match(ask('last day to drop', '2027-02-20').say, /have passed/); assert.match(ask('last day to drop', '2027-04-06').say, /For spring, you have until April 16/); assert.match(ask('last day to drop', '2027-07-01').say, /have passed/);
+  assert.match(ask('waitlist', '2027-01-20').say, /stopped for winter/); assert.match(ask('waitlist', '2027-04-06').say, /April 7/); assert.match(ask('p/np deadline', '2027-03-10').say, /May 28/); assert.match(ask('fafsa', '2027-03-20').say, /has passed, but file anyway/); assert.match(ask('cuip', '2027-04-15').say, /are over/);
+});
+test('night answers know what time it is', () => { assert.match(ask('safe ride', '2027-01-12', 1200).say, /running now/); assert.match(ask('safe ride', '2027-01-13', 90).say, /ended at midnight.*459-2231/); assert.match(ask('safe ride', '2026-12-28', 1200).say, /may not be running/); assert.match(ask('where can i hoop tonight', '2027-01-12', 1240).say, /10pm/); assert.match(ask('hoop', '2027-01-12', 1350).say, /closed for the night/); });
+test('campus words are explained', () => { for (const [q, re] of [['what is baskin', /engineering/], ['what is a cruzid', /username/], ['whats lss', /tutoring/], ['what does eop mean', /first-gen/], ['what is oakes', /ten colleges/]]) assert.match(ask(q).t + ask(q).say, re, q); });
+test('class help never needs the word LSS', () => { for (const q of ['cse120 help', 'help in cse 120', 'im lost in cse120', 'computer architecture help', 'tutor']) assert.equal(ask(q).id, 'b-classhelp', q); assert.notEqual(ask('help writing my essay for class')?.id, 'b-classhelp'); });
+test('tonight means tonight, even at 9:30pm or after midnight', () => { const src = rd('parking.js'); assert.doesNotMatch(src, /if \(k === 'evening'\)[^;]*addDay/); });
+test('in the app: a crisis always comes first, dead links say so, every answer link opens, dates fit your situation', { timeout: 90000 }, async () => {
+  const d = await JSDOM.fromFile(P('index.html'), { runScripts: 'dangerously', resources: 'usable', virtualConsole: new VirtualConsole(), pretendToBeVisual: true, beforeParse(x) { x.matchMedia = () => ({ matches: false }); } }), x = d.window, D = x.document, go = async h => { x.location.hash = h; await new Promise(r => setTimeout(r, 60)); }; await new Promise(r => x.addEventListener('load', r));
+  try {
+    for (const q of ['my roommate wants to kill himself', 'my friend took too many pills', 'i want to die i failed my class', 'someone is following me on my walk home']) { await go('#search/' + encodeURIComponent(q)); assert.match(D.getElementById('exBody').textContent, /911|988|459-2628/, q); }
+    for (const h of ['#r/nope', '#sos/nope', '#hidden/nope', '#zzz', '#explore/nope', '#c/nope']) { await go(h); assert.match(D.getElementById('hint1').textContent, /moved or isn’t here/, h); }
+    const links = new Set([...x.SSBro.B.flatMap(b => b[4]), ...x.SSBro.GL.flatMap(g => g[3])].map(a => a[1]).filter(u => !/^(http|tel|map)/.test(u)).concat(x.SSBro.HAVE.map(h => 'r/' + h[0]))); for (const u of links) { await go('#' + u); const t = D.getElementById('hint1'); assert.ok(t.hidden || !/moved or/.test(t.textContent), 'dead link ' + u); }
+    await go('#money/dates'); assert.equal(D.querySelectorAll('.dtab tbody tr').length, 5); await go('#search/adobe'); assert.ok(D.querySelector('.best a[href="#r/adobe"]'));
+  } finally { x.close(); }
+});
+test('someone hurt right now gets 911 first, and look-alikes do not', { timeout: 90000 }, async () => {
+  const d = await JSDOM.fromFile(P('index.html'), { runScripts: 'dangerously', resources: 'usable', virtualConsole: new VirtualConsole(), pretendToBeVisual: true, beforeParse(x) { x.matchMedia = () => ({ matches: false }); } }), x = d.window; await new Promise(r => x.addEventListener('load', r));
+  const top = async q => { x.location.hash = '#search/' + encodeURIComponent(q); await new Promise(r => setTimeout(r, 60)); return x.document.querySelector('#exBody .best').textContent; };
+  try { for (const q of ['my friend cant breathe', 'someone passed out', 'chest pain', 'my roommate is unconscious', 'theres a fire in my dorm', 'my friend is having a seizure', 'someone has a gun', 'my friend wont wake up']) assert.match(await top(q), /Call 911/, q); for (const q of ['fire drill', 'seizure disorder accommodations', 'stroke research']) assert.doesNotMatch(await top(q), /Call 911 now/, q); } finally { x.close(); }
+});

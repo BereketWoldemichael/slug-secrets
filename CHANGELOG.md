@@ -1,5 +1,15 @@
 # Changelog
 
+## 18.0.0 (Dec 28, 2026)
+
+- **Emergencies come first.** Describing someone who can't breathe, passed out, a seizure, a fire or a weapon now shows "Call 911 now". Before, 16 of 24 phrases like this never mentioned 911.
+- First answers for class help, dates, tonight's parking, basketball, sleep, tickets and about 60 other everyday questions, aware of today's date and time (`bro.js`)
+- "Let me put you on": three picks on Home
+- Winter and Spring drop, waitlist and P/NP dates side by side
+- Dead shared links say so and offer search. Saved items say when a date has passed
+- The top answer is a real link: keyboard, new tab and screen readers all work
+- A student audit you can rerun: `tests/audit/` (1,792 scenarios)
+
 ## v17.0.0 (Dec 2026, private testing beta): trail signs, not tiles
 
 Two testers liked everything but said some icons and boxes felt generic.
