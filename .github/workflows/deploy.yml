@@ -58,7 +58,6 @@ jobs:
       - run: npm i --no-save playwright-core@1
       - run: node scripts/live-check.mjs
       - name: Remember this version as the one to roll back to
-        if: github.event_name == 'push'
         run: git tag -f last-good && git push -f origin last-good
         continue-on-error: true
   browsers:

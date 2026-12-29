@@ -28,3 +28,8 @@ jobs:
         run: |
           n=$(gh issue list --label broken-links --state open --json number -q '.[0].number')
           if [ -n "$n" ]; then gh issue comment "$n" --body-file links-report.txt; else gh issue create --title "Links broken two weeks in a row" --label broken-links --body-file links-report.txt || gh issue create --title "Links broken two weeks in a row" --body-file links-report.txt; fi
+      - name: Close that issue once the links work again
+        if: steps.check.outcome == 'success'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for n in $(gh issue list --state open --search "Links broken two weeks in a row in:title" --json number -q '.[].number'); do gh issue close "$n" --comment "Every link works again."; done

@@ -1,5 +1,10 @@
 # Changelog
 
+## 19.0.1 (Dec 2026)
+
+- Disability Van: you register first with a medical note, and the link works again
+- The broken-links issue closes itself once links work
+
 ## 19.0.0 (Dec 2026)
 
 **New for students**
