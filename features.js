@@ -11,6 +11,7 @@
   ];
   const F = (id, n, d, i, c, go, k = '', s = 0) => ({ id, n, d, i, c: c.split(' '), go, k, s });
   const list = [
+    F('tour', 'Take a tour', 'See where everything is, in under a minute.', 'compass', 'tools', 'tour', 'onboarding tutorial walkthrough how to use show me around getting started guide instructions intro'),
     F('day', 'My Day', 'Your classes, when to leave, weather, food and what’s due. Only on this device.', 'calendar', 'tools classes', 'day', 'today schedule daily dashboard morning timetable next class'),
     F('near', 'Near me', 'The closest food, restroom, water, printer, study spot and bus stop.', 'pin', 'map tools food', 'near', 'closest nearest around here location close by'),
     F('missing', 'What am I missing?', 'Six quick taps to find the opportunities you’d overlook.', 'dice', 'hidden tools free', 'missing', 'quiz questionnaire recommend for me opportunities personalized'),

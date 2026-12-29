@@ -1,11 +1,13 @@
-# Feature audit (v19, December 28, 2026)
+# Feature audit (v20, December 28, 2026)
 
-96 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+98 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on mobile" means it loaded, had no script errors and nothing ran off the side of the screen. It was not tested on a physical phone.
 "Taps" counts from the home page. Two-tap features go through **See everything**, which lists all of them.
 
 | Feature | Where it lives | Taps | Found by search | Works on mobile | Verified information | Maintenance |
 |---|---|---|---|---|---|---|
+| Bucket list | Hidden opportunities (`#plan/grad`) | 2 | Yes | Yes | Student-made list, links to official pages | None |
+| Take a tour | Student tools and calculators (`#tour`) | 1 | Yes | Yes | Points at the real page | None, unless the home page changes. A test fails if a stop goes missing |
 | My Day | Student tools and calculators (`#day`) | 1 | Yes | Yes | Works from what the student types, plus official calendars | Dates each summer |
 | Near me | Campus map and places (`#near`) | 2 | Yes | Yes | UCSC map data, OpenStreetMap paths | Weekly refresh |
 | What am I missing? | Hidden opportunities (`#missing`) | 2 | Yes | Yes | Built from verified resources | None |

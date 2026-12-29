@@ -29,7 +29,9 @@ def one(b,U,c):
         w=g.query_selector('#wlS')
         if k=='welcome':
             want('welcome opened',w and w.is_visible());g.click('#wlN');g.get_by_role('button',name=c['year'],exact=True).click();g.click('#wlN');g.get_by_role('button',name=c['pick'],exact=True).click();g.click('#wlN');m=g.evaluate("()=>document.querySelector('#onboard').innerText.replace(/\\s+/g,' ')");n=g.evaluate("()=>document.querySelectorAll('.wl-p a').length");want('3 to 5 picks',3<=n<=5,n);want('picks fit what they asked for',has(c['why'],m),m);g.click('.wl-p a');g.wait_for_timeout(250);want('first pick opens something real',len(g.evaluate(MAIN))>150)
-        elif w and w.is_visible(): w.click();g.wait_for_timeout(60)
+        elif w and w.is_visible():
+            w.click();g.wait_for_timeout(60);g.clock.run_for(50);o=g.query_selector('#trNo')
+            if o and o.is_visible(): o.click();g.wait_for_timeout(40) # new students get one tour offer. This one wants to explore alone
         if k in('search','fresh','urgent','time','parktime','recover','bigtext') and c.get('q'):
             search(g,c['q'])
             if k=='recover':

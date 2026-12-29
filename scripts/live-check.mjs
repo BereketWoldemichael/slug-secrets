@@ -27,6 +27,9 @@ for (const [name, width, height, colorScheme] of [['phone', 390, 844, 'light'], 
   }
   await p.evaluate(() => { location.hash = 'search/' + encodeURIComponent('my friend cant breathe'); }); await wait(600); // the one answer that can never break
   if (!/Call 911/.test(await p.evaluate(() => document.querySelector('#exBody .best')?.innerText || '')) ) bad.push(name + ': 911 is not the first answer in an emergency');
+  await p.evaluate(() => { location.hash = 'tour'; }); await wait(1500); // the tour opens, never covers Help, and Help still works from inside it
+  const tr = await p.evaluate(() => { const h = [...document.querySelectorAll('[data-nav=help]')].find(x => x.getClientRects().length), r = h.getBoundingClientRect(); return [!!document.querySelector('.tr-b'), !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('[data-nav=help]')]; });
+  if (!tr[0]) bad.push(name + ': tour did not open'); if (!tr[1]) bad.push(name + ': tour covers Help'); await p.keyboard.press('Escape'); await wait(200); if (await p.locator('.tour').count()) bad.push(name + ': tour did not close');
   if (name === 'phone') { // coming back later, with no signal
     await p.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 15000))]).then(() => 1)); await wait(1500);
     offline = true; await c.setOffline(true); await p.goto(URL_).catch(() => {}); await wait(1000);

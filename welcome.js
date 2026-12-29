@@ -44,9 +44,9 @@ window.SSWelcome = X => {
   const placeTags = () => { const w = wants(), t = []; if (w.includes('create')) t.push('art', 'music'); if (w.includes('grades')) t.push('study', 'quiet'); if (w.includes('people')) t.push('friends'); if (w.includes('explore')) t.push('nature', 'sunset', 'history'); if (w.includes('active')) t.push('nature'); return t; };
 
   /* ---------- the four screens ---------- */
-  let step = 0, d = null;
+  let step = 0, d = null, after = true;
   const save = (state) => { store.set('ob', { s: state, at: L.laNow().date }); };
-  function start(from = 0) { const p = X.profile() || {}; d = { year: p.year || null, college: p.college ?? '', major: p.major || '', goals: new Set(wants()) }; step = from; draw(); }
+  function start(from = 0) { after = true; const p = X.profile() || {}; d = { year: p.year || null, college: p.college ?? '', major: p.major || '', goals: new Set(wants()) }; step = from; draw(); }
   function skip() { if (!store.get('ob', null)) save('skip'); X.count('welcome-skipped'); X.close(); X.home(); }
   function commit() { const goals = [...d.goals]; X.setProfile({ ...(X.profile() || {}), year: d.year, college: d.college || null, major: d.major || null, goals, flags: X.profile()?.flags || [] }); save('done'); X.count('welcome-finished'); }
   function draw(moved) {
@@ -61,14 +61,14 @@ window.SSWelcome = X => {
     let body = S[1]; if (step === 3) body = `<p>Start with one of these. I’ve got you.</p><div class="panel flist one wl-p">${picks(5).map(p => `<a class="frow" href="#${esc(p.u)}" data-pick><span class="hmain"><b>${esc(p.t)}</b><small>${esc(p.why)}</small></span>${ic('chevron')}</a>`).join('')}</div><p class="mut small">Your answers stay on this device. Change them anytime in My UCSC.</p>`;
     const box = X.sheet(`<div class="wl" data-step="${step}">${body}<div class="wl-f">${S[2]}</div>${dots}</div>`, S[0]);
     const h = $('obTitle'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
-    X.onClose(() => { if (!store.get('ob', null)) { save('skip'); X.count('welcome-skipped'); } X.home(); });
+    X.onClose(() => { if (!store.get('ob', null)) { save('skip'); X.count('welcome-skipped'); } X.home(); if (after) X.offer?.(); });
     box.querySelectorAll('[data-who]').forEach(b => b.onclick = () => { d.year = d.year === b.dataset.who ? null : b.dataset.who; box.querySelectorAll('[data-who]').forEach(x => x.setAttribute('aria-pressed', x.dataset.who === d.year)); });
     box.querySelectorAll('[data-want]').forEach(b => b.onclick = () => { const k = b.dataset.want; d.goals.has(k) ? d.goals.delete(k) : d.goals.add(k); b.setAttribute('aria-pressed', d.goals.has(k)); });
     if ($('wlC')) { $('wlC').onchange = e => { d.college = e.target.value; }; $('wlM').onchange = e => { d.major = e.target.value; }; }
     $('wlN').onclick = () => { if (step === 2) commit(); if (step === 3) { X.close(); return go('home'); } step++; draw(1); };
     if ($('wlB')) $('wlB').onclick = () => { step = step === 3 ? 1 : step - 1; draw(1); };
-    if ($('wlS')) $('wlS').onclick = skip; if ($('wlH')) $('wlH').onclick = () => { if (!store.get('ob', null)) save('skip'); X.close(); };
-    box.querySelectorAll('[data-pick]').forEach(a => a.onclick = e => { e.preventDefault(); const u = a.getAttribute('href').slice(1); X.close(); go(u); });
+    if ($('wlS')) $('wlS').onclick = skip; if ($('wlH')) $('wlH').onclick = () => { after = false; if (!store.get('ob', null)) save('skip'); X.close(); };
+    box.querySelectorAll('[data-pick]').forEach(a => a.onclick = e => { e.preventDefault(); after = false; const u = a.getAttribute('href').slice(1); X.close(); go(u); });
   }
   /* Opens by itself once, only for someone brand new, only on the home page, and never after they came for help or started typing. */
   let quiet = false;
@@ -79,5 +79,5 @@ window.SSWelcome = X => {
   const invite = () => !has() && !store.get('obx', 0) && (store.get('ob', null) || X.used || !X.landed) ? `<div class="tourcard" id="wlCard">${slug('slug tour-mini')}<p><b>Make it yours.</b> Three quick taps and I’ll pick things for you.</p><button type="button" class="btn small gold" id="wlGo">Start</button><button type="button" class="iconbtn sm" id="wlNo" aria-label="Hide this">${ic('x')}</button></div>` : '';
   const wire = () => { if ($('wlGo')) { $('wlGo').onclick = () => start(1); $('wlNo').onclick = () => { store.set('obx', 1); $('wlCard').remove(); }; } };
   const summary = () => { const p = X.profile(); if (!has()) return ''; return [(WHO.find(w => w[0] === p.year) || [])[1], p.college, ...wants().map(k => by[k][1])].filter(Boolean).join(', '); };
-  return { WHO, WANTS, start, maybe, hush, invite, wire, picks, favs, tries, has, wants, summary, deadlineFits, placeTags, day, info };
+  return { WHO, WANTS, isNew, start, maybe, hush, invite, wire, picks, favs, tries, has, wants, summary, deadlineFits, placeTags, day, info };
 };

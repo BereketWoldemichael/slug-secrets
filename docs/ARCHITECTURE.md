@@ -13,6 +13,7 @@ Students open this on a phone between classes on campus Wi-Fi. A static site wit
 | `cal.js` | Quarter dates through 2031, deadlines, and removing sentences whose date has passed | `data.js` |
 | `bro.js` | First answers in a big-sibling voice, aware of date and time | `cal.js` |
 | `features.js`, `intent.js` | Feature list, exact answers (911 first), looser meaning | nothing |
+| `tour.js` | The guided tour and the short how-tos. Steps are one line each: what to point at, a title, a sentence. Tests in `tests/tour.test.mjs`, and in Safari and Firefox after each deploy | `welcome.js`, `app.js` |
 | `guides.js`, `care.js`, `explore.js`, `kit.js` | More content: everyday guides, survival guides, places, and the cheat sheet, opportunities, journey and rights | `data.js` |
 | `more.js`, `daily.js`, `discover.js`, `map.js`, `parking.js` | Screens. `map.js` loads only when opened | the above |
 | `config.js` | Public settings: `siteUrl`, `repoUrl` | nothing |

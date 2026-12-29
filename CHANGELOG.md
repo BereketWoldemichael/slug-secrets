@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.0.0 (Dec 2026)
+
+- **Guided tour** (`#tour`): nine short stops on the real page. Offered once after the welcome, never forced, never repeated. Whatever is lit still works, and the Help tab stays lit and tappable the whole time
+- Reach it from the home page, My UCSC, the info button, See everything, or by searching "tutorial", "how to use" and similar, typos included
+- People who were already using the site get one small card, on one visit
+- **Short how-tos** the first time you open Parking, Campus map, Opportunity Finder, Adventure Passport, My Day, Calculators and My UCSC. Replaces the old one-line tips there
+
 ## 19.0.1 (Dec 2026)
 
 - Disability Van: you register first with a medical note, and the link works again

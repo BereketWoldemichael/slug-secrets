@@ -15,6 +15,14 @@ for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']
     const hid = await p.evaluate(() => { const l = document.getElementById('hq-sug'), o = [...(l?.children || [])]; if (!l || l.hidden || !o.length) return 'no suggestions'; let n = 0; for (const e of o) { const r = e.getBoundingClientRect(), y = r.top + r.height / 2; if (y > innerHeight - 90) continue; for (const f of [.05, .5, .95]) if (!l.contains(document.elementFromPoint(r.left + r.width * f, y))) n++; } return n; });
     if (hid) bad.push(`${name}: search suggestions covered (${hid})`); await p.evaluate(() => document.activeElement?.blur());
   }
+  { // the guided tour: the bubble stays on screen, the lit thing and the Help tab still take taps, and it doesn't come back
+    const pre = `${name}: tour`; await p.evaluate(() => { location.hash = 'tour'; }); await wait(1800);
+    for (let i = 0; i < 9; i++) {
+      const v = await p.evaluate(() => { const e = document.querySelector('.tr-b'), g = document.querySelector('.tr-ring'); if (!e) return 'closed'; const b = e.getBoundingClientRect(), r = g.getBoundingClientRect(), h = [...document.querySelectorAll('[data-nav=help]')].find(x => x.getClientRects().length).getBoundingClientRect(), at = (x, y) => document.elementFromPoint(x, y);
+        return [b.left < 0 || b.top < 0 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1 ? 'bubble off screen' : '', at(r.left + r.width / 2, r.top + Math.min(r.height / 2, 20))?.closest('.tour') ? 'lit part blocked' : '', at(h.left + h.width / 2, h.top + h.height / 2)?.closest('[data-nav=help]') ? '' : 'Help blocked'].filter(Boolean).join(', '); });
+      if (v) bad.push(`${pre} step ${i + 1}: ${v}`); if (v === 'closed') break; await p.locator('#trN').click(); await wait(1300); }
+    if (await p.locator('.tour').count()) bad.push(pre + ' did not finish'); await p.reload({ waitUntil: 'load' }); await wait(1500); if (await p.locator('.tour,#trCard,#trGo').count()) bad.push(pre + ' came back');
+  }
   await p.fill('#hq', 'im hungry and everything is closed'); await p.press('#hq', 'Enter'); await wait(500);
   if (!/pantry/i.test(await p.locator('.best').first().innerText().catch(() => ''))) bad.push(name + ': search answer missing');
   for (const r of ['home', 'all', 'day', 'near/water', 'missing', 'friend/money', 'explore/secrets', 'explore/buy', 'money/perks', 'plan', 'help', 'sos/car-towed', 'food', 'map', 'parking', 'me', 'r/laptop']) {
