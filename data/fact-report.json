@@ -1,7 +1,7 @@
 {
- "at": "2026-12-28T00:51:34.459Z",
+ "at": "2026-12-29T06:20:26.326Z",
  "total": 77,
- "ok": 56,
+ "ok": 55,
  "open": [
   {
    "id": "labyrinth date",
@@ -145,6 +145,13 @@
   {
    "id": "arboretum 1964",
    "u": "https://news.ucsc.edu/?p=37574",
+   "state": "unreadable",
+   "e": "HTTP 403",
+   "see": ""
+  },
+  {
+   "id": "tree nine",
+   "u": "https://localwiki.org/santacruz/UCSC_Campus_Folklore",
    "state": "unreadable",
    "e": "HTTP 403",
    "see": ""

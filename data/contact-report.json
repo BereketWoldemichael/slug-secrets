@@ -1,7 +1,7 @@
 {
- "at": "2026-12-28T00:52:19.099Z",
+ "at": "2026-12-29T06:21:04.157Z",
  "numbers": 76,
- "confirmed": 57,
+ "confirmed": 51,
  "open": [
   {
    "n": "8314592468",
@@ -79,12 +79,37 @@
    ]
   },
   {
-   "n": "8314711131",
+   "n": "8314594333",
    "l": [
     [
-     "Santa Cruz Police Department",
+     "Learning Support Services (LSS)",
      "unreadable 429",
-     "https://transportation.ucsc.edu/biking-walking/bike-safety-licensing"
+     "https://learningsupport.ucsc.edu/about/contact/"
+    ],
+    [
+     "Learning Support Services",
+     "not on page",
+     "https://learningsupport.ucsc.edu/"
+    ]
+   ]
+  },
+  {
+   "n": "8314592296",
+   "l": [
+    [
+     "Educational Opportunity Programs (EOP)",
+     "unreadable 429",
+     "https://belong.ucsc.edu/low-income-first-gen/eop/"
+    ]
+   ]
+  },
+  {
+   "n": "8314593630",
+   "l": [
+    [
+     "CAPS \"Living with Loss\" group",
+     "unreadable 429",
+     "https://caps.ucsc.edu/groups-and-workshops/groups.html"
     ]
    ]
   },
@@ -95,6 +120,26 @@
      "California LifeLine",
      "unreadable 429",
      "https://basicneeds.ucsc.edu/technology/"
+    ]
+   ]
+  },
+  {
+   "n": "8315028029",
+   "l": [
+    [
+     "CAPS Undergrad Support Group",
+     "unreadable 429",
+     "https://caps.ucsc.edu/groups-and-workshops/groups.html"
+    ]
+   ]
+  },
+  {
+   "n": "8315027192",
+   "l": [
+    [
+     "CAPS Undergrad Support Group",
+     "unreadable 429",
+     "https://caps.ucsc.edu/groups-and-workshops/groups.html"
     ]
    ]
   },
@@ -115,6 +160,26 @@
      "STARRS Commuter Lounge",
      "not on page",
      "https://studentsuccess.ucsc.edu/community/spaces/"
+    ]
+   ]
+  },
+  {
+   "n": "8314592858",
+   "l": [
+    [
+     "International Student Services & Programming (ISSP)",
+     "unreadable 429",
+     "https://issp.ucsc.edu/about/"
+    ],
+    [
+     "ISSP employment advising",
+     "unreadable 429",
+     "https://issp.ucsc.edu/students/current-f-1/employment/oncampus/"
+    ],
+    [
+     "Global Engagement / Global Learning (study abroad)",
+     "not on page",
+     "https://global.ucsc.edu/"
     ]
    ]
   },
@@ -149,22 +214,32 @@
    ]
   },
   {
+   "n": "8314593828",
+   "l": [
+    [
+     "Office of Emergency Management",
+     "unreadable 429",
+     "https://oem.ucsc.edu/?p=435"
+    ]
+   ]
+  },
+  {
+   "n": "8314592488",
+   "l": [
+    [
+     "UCSC Payroll help",
+     "unreadable 429",
+     "https://ucpath.ucsc.edu/help/"
+    ]
+   ]
+  },
+  {
    "n": "8314595840",
    "l": [
     [
      "Baskin Engineering Undergraduate Advising (Computer Game Design)",
      "unreadable 429",
      "https://undergrad.engineering.ucsc.edu/advising/contacts/"
-    ]
-   ]
-  },
-  {
-   "n": "8315020051",
-   "l": [
-    [
-     "AGPM Advising (Art & Design: Games + Playable Media)",
-     "unreadable 429",
-     "https://play.ucsc.edu/academics/advising-art-design-games-playable-media/"
     ]
    ]
   },
