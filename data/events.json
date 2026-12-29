@@ -1,18 +1,7 @@
 {
- "fetchedAt": "2026-12-28T23:52:58.218Z",
+ "fetchedAt": "2026-12-29T06:20:19.985Z",
  "source": "https://events.ucsc.edu/",
  "events": [
-  {
-   "uid": "10017808",
-   "title": "Plant Keying Workshop at the UCSC Arboretum & Botanic Garden",
-   "start": "2026-12-29T01:30:00Z",
-   "end": "2026-12-29T03:30:00Z",
-   "allDay": false,
-   "location": "Arboretum",
-   "url": "https://events.ucsc.edu/event/plant-keying-workshop-at-the-ucsc-arboretum-botanic-garden/2026-12-28/",
-   "categories": [],
-   "food": false
-  },
   {
    "uid": "10015796",
    "title": "Carlos Motta: When Time Stands Still",
@@ -437,6 +426,30 @@
    "categories": [
     "Lectures &amp; Presentations"
    ],
+   "food": false
+  },
+  {
+   "uid": "16217",
+   "title": "January Slugs and Steins with Professor Ricardo Sanfelice",
+   "start": "2027-01-12T02:30:00Z",
+   "end": "2027-01-12T04:00:00Z",
+   "allDay": false,
+   "location": null,
+   "url": "https://events.ucsc.edu/event/january-slugs-and-steins-with-professor-ricardo-sanfelice/",
+   "categories": [
+    "Lectures &amp; Presentations"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16057",
+   "title": "A Night of AAPI Literature",
+   "start": "2027-01-12T03:00:00Z",
+   "end": "2027-01-12T04:00:00Z",
+   "allDay": false,
+   "location": "Bookshop Santa Cruz",
+   "url": "https://events.ucsc.edu/event/a-night-of-aapi-literature/",
+   "categories": [],
    "food": false
   }
  ]
