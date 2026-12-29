@@ -1,20 +1,16 @@
 {
- "updated": "2026-12-29T07:30:20.940Z",
+ "updated": "2026-12-29T21:25:43.438Z",
  "source": "https://nutrition.sa.ucsc.edu/",
- "notice": {
-  "name": "Winter Break",
-  "from": "2026-12-11",
-  "to": "2027-01-03"
- },
+ "notice": null,
  "missing": [],
  "days": [
   {
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "locations": [],
    "failed": []
   },
   {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "locations": [],
    "failed": []
   }

@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T07:29:48.091Z",
+ "fetchedAt": "2026-12-29T21:25:00.537Z",
  "source": "https://events.ucsc.edu/",
  "events": [
   {
@@ -449,6 +449,41 @@
    "allDay": false,
    "location": "Bookshop Santa Cruz",
    "url": "https://events.ucsc.edu/event/a-night-of-aapi-literature/",
+   "categories": [],
+   "food": false
+  },
+  {
+   "uid": "10018271",
+   "title": "Provost Aims serves up Coffee, Tea, and more",
+   "start": "2027-01-12T17:00:00Z",
+   "end": "2027-01-12T19:00:00Z",
+   "allDay": false,
+   "location": "Merrill College Office",
+   "url": "https://events.ucsc.edu/event/provost-aims-serves-up-coffee-tea-and-more/2027-01-12/",
+   "categories": [],
+   "food": false
+  },
+  {
+   "uid": "10014906",
+   "title": "Volunteer at the UCSC Arboretum",
+   "start": "2027-01-12T18:00:00Z",
+   "end": "2027-01-12T19:00:00Z",
+   "allDay": false,
+   "location": "Arboretum",
+   "url": "https://events.ucsc.edu/event/volunteer-at-the-ucsc-arboretum/2027-01-12/",
+   "categories": [
+    "Volunteer"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10018279",
+   "title": "Cookies & Conversations with Provost Aims",
+   "start": "2027-01-12T20:00:00Z",
+   "end": "2027-01-12T21:00:00Z",
+   "allDay": false,
+   "location": null,
+   "url": "https://events.ucsc.edu/event/cookies-conversations-with-provost-aims-3/2027-01-12/",
    "categories": [],
    "food": false
   }
