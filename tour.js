@@ -45,7 +45,7 @@ window.SSTour = X => {
     document.body.appendChild(el); $('trS').onclick = () => end('skip'); $('trB').onclick = () => step(on.i - 1, -1); $('trN').onclick = () => step(on.i + 1, 1);
   }
   function begin(steps, i, mini, page) {
-    end(null, true); back = document.activeElement; on = { steps, i: 0, mini, page, cur: null }; build(); step(i, 1); $('trN').focus({ preventScroll: true }); requestAnimationFrame(frame);
+    end(null, true); back = document.activeElement; on = { steps, i: 0, mini, page, cur: null }; build(); step(i, 1); $('trN').focus({ preventScroll: true }); paint(); requestAnimationFrame(frame);
   }
   function step(i, dir) {
     if (!on) return; if (i >= on.steps.length) return end('done'); if (i < 0) return;
@@ -64,8 +64,11 @@ window.SSTour = X => {
   }
   const rr = (x, y, w, h, q) => `M${x + q} ${y}H${x + w - q}A${q} ${q} 0 0 1 ${x + w} ${y + q}V${y + h - q}A${q} ${q} 0 0 1 ${x + w - q} ${y + h}H${x + q}A${q} ${q} 0 0 1 ${x} ${y + h - q}V${y + q}A${q} ${q} 0 0 1 ${x + q} ${y}Z`;
   const typing = () => { const a = document.activeElement; return a && !el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); };
-  function frame() {
-    if (!on) return; requestAnimationFrame(frame);
+  let last = 0; // when the browser last drew a frame for us
+  function frame() { if (!on) return; requestAnimationFrame(frame); last = Date.now(); paint(); }
+  setInterval(() => { if (on && Date.now() - last > 250) paint(); }, 200); // a paused or very slow page still gets the opening for Help
+  function paint() {
+    if (!on || !el) return;
     const away = !$('onboard').hidden || typing(); if (el.hidden !== away) { el.hidden = away; on.cur = null; if (!away && !el.contains(document.activeElement)) $('trN').focus({ preventScroll: true }); } if (away) return;
     const t = shown(on.steps[on.i][0]), age = Date.now() - on.t0;
     if (!t || !t.getClientRects().length) { el.classList.add('tr-wait'); if (age > 4000) step(on.i + (on.dir < 0 && on.i ? -1 : 1), on.dir); return; } // still loading, or not on this screen
@@ -75,11 +78,11 @@ window.SSTour = X => {
     let x = Math.max(4, q.left - pad), y = q.top - pad, w = Math.min(vw - 4, q.right + pad) - x, h = q.height + pad * 2;
     if (!fx) { const y2 = Math.min(b - 6, y + h); y = Math.max(a + 4, y); h = Math.max(24, Math.min(y2 - y, Math.max(40, b - a - bh - 34))); }
     let by = y + h + 14, up = false; if (by + bh > (fx ? vh : b) - 4) { by = y - bh - 14; up = true; } if (by < 4) { by = b - bh - 8; up = null; }
-    const cx = x + w / 2, bx = Math.max(10, Math.min(vw - bw - 10, cx - bw / 2)), to = [x, y, w, h, bx, by], c = on.cur, k = !c || calm() ? 1 : .24;
+    const cx = x + w / 2, bx = Math.max(10, Math.min(vw - bw - 10, cx - bw / 2)), to = [x, y, w, h, bx, by], c = on.cur, k = !c || calm() || Date.now() - last > 250 ? 1 : .24;
     const now = c ? c.map((v, i) => Math.abs(to[i] - v) < .6 ? to[i] : v + (to[i] - v) * k) : to, key = now.join() + vw + vh + up; if (on.key === key && c) return; on.key = key; on.cur = now;
     const [X1, Y1, W1, H1, BX, BY] = now, rad = Math.min(14, W1 / 2, H1 / 2), hp = shown('#bottomnav .help,#topnav .help'), hr = hp && hp.getBoundingClientRect(), over = !hr || !hr.width || !(hr.right <= X1 + 2 || hr.left >= X1 + W1 - 2 || hr.bottom < Y1 || hr.top > Y1 + H1);
     const path = `path(evenodd,"M0 0H${vw + 20}V${vh + 200}H0Z${rr(X1, Y1, W1, H1, rad)}${over ? '' : rr(hr.left, hr.top, hr.width, hr.height, 10)}")`, dim = el.querySelector('.tr-dim'), ring = el.querySelector('.tr-ring');
-    dim.style.clipPath = path; ring.style.cssText = `transform:translate(${X1}px,${Y1}px);width:${W1}px;height:${H1}px;border-radius:${rad}px`;
+    dim.style.clipPath = path; dim.style.pointerEvents = dim.style.clipPath ? 'auto' : 'none'; /* no opening, no blocking */ ring.style.cssText = `transform:translate(${X1}px,${Y1}px);width:${W1}px;height:${H1}px;border-radius:${rad}px`;
     bub.style.transform = `translate(${BX}px,${BY}px)`; bub.dataset.up = up === null ? 'none' : up ? 'down' : 'up'; bub.style.setProperty('--ax', Math.max(22, Math.min(bw - 22, X1 + W1 / 2 - BX)) + 'px');
   }
   function end(how, quiet) {

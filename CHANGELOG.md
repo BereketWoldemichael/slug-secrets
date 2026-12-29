@@ -1,5 +1,9 @@
 # Changelog
 
+## 20.0.1 (Dec 2026)
+
+- Tour: the opening for Help is drawn right away and can't be covered, even if the browser pauses drawing
+
 ## 20.0.0 (Dec 2026)
 
 - **Guided tour** (`#tour`): nine short stops on the real page. Offered once after the welcome, never forced, never repeated. Whatever is lit still works, and the Help tab stays lit and tappable the whole time
