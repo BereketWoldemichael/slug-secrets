@@ -25,3 +25,4 @@ for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']
   if (errs.length) bad.push(name + ': ' + errs.slice(0, 3).join(' ; ')); await b.close();
 }
 console.log(bad.length ? `::error title=Safari and Firefox check::${bad.join(' | ').slice(0, 900)}` : '::notice title=Safari and Firefox check::iPhone, iPad, Mac Safari engine and Firefox all passed'); process.exit(bad.length ? 1 : 0);
+process.exit(0);

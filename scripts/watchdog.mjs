@@ -15,15 +15,18 @@ export function judge({ jobs, site, version, links, live, now = Date.now() }) {
   if (!site.ok) fix.push(`The website didn't load (${site.why}). Open Actions, run "Test and deploy to GitHub Pages". Still broken? Run "Roll back".`);
   else if (site.version !== version) fix.push(`The website shows ${site.version}, the code says ${version}. Run "Test and deploy to GitHub Pages".`); else fine.push(`Website is up, version ${version}`);
   if (site.ok && !site.crisis) fix.push('The live site is missing its 911 or CAPS numbers. Roll back now.');
-  for (const [f, days] of Object.entries(LIMIT)) { const j = jobs[f]; if (!j) continue; const age = j.lastSuccess ? (now - Date.parse(j.lastSuccess)) / DAY : Infinity; if (age > days) fix.push(`${j.name} hasn't worked for ${isFinite(age) ? Math.round(age) + ' days' : 'as long as I can see'}. Open Actions to see why. The site hides that data until it works again.`); else fine.push(j.name); }
+  for (const [f, days] of Object.entries(LIMIT)) { const j = jobs[f]; if (!j) continue; const from = j.lastSuccess || j.born, age = from ? (now - Date.parse(from)) / DAY : Infinity; // a new job gets its full time before anyone worries
+    if (age > days) fix.push(`${j.name} hasn't worked for ${isFinite(age) ? Math.round(age) + ' days' : 'as long as I can see'}. Open Actions to see why. The site hides that data until it works again.`); else fine.push(j.name); }
   if (links?.persistent?.length) fix.push(`${links.persistent.length} links have been broken for two weeks or more. See status.html for the list.`);
   for (const [n, f] of Object.entries(live?.feeds || {})) if (!f.ok && (!f.lastSuccess || now - Date.parse(f.lastSuccess) > 7 * DAY)) fix.push(`The ${n} feed has been down for over a week (${f.error}). Students see the official link instead.`);
   return { ok: !fix.length, fix, fine };
 }
 async function main() {
   const jobs = {}, woke = [], list = (await (await api('actions/workflows?per_page=50')).json()).workflows || [];
-  for (const w of list) { const f = w.path.split('/').pop(); if (w.state === 'disabled_inactivity') { const r = await api(`actions/workflows/${w.id}/enable`, 'PUT'); if (r.ok) woke.push(w.name); } if (LIMIT[f]) { const r = await (await api(`actions/workflows/${w.id}/runs?status=success&per_page=1`)).json(); jobs[f] = { name: w.name, lastSuccess: r.workflow_runs?.[0]?.updated_at || null }; } }
+  for (const w of list) { const f = w.path.split('/').pop(); if (w.state === 'disabled_inactivity') { const r = await api(`actions/workflows/${w.id}/enable`, 'PUT'); if (r.ok) woke.push(w.name); } if (LIMIT[f]) { const r = await (await api(`actions/workflows/${w.id}/runs?status=success&per_page=1`)).json(); jobs[f] = { name: w.name, born: w.created_at, lastSuccess: r.workflow_runs?.[0]?.updated_at || null }; } }
   const w = {}; new Function('window', readFileSync(P('config.js'), 'utf8'))(w); const url = w.SS_CONFIG.siteUrl.replace(/\/?$/, '/'); let site = { ok: false, why: 'no answer' };
+  // Don't judge the site while a new version is on its way out.
+  for (let i = 0; i < 20; i++) { const d = await (await api('actions/workflows/deploy.yml/runs?per_page=5')).json(); if (!(d.workflow_runs || []).some(r => r.status !== 'completed')) break; await new Promise(r => setTimeout(r, 30000)); }
   try { const r = await fetch(url + '?check=' + Date.now(), { signal: AbortSignal.timeout(30000) }), t = await r.text(), fx = await (await fetch(url + 'features.js?check=' + Date.now())).text(); site = { ok: r.ok, why: 'HTTP ' + r.status, version: (/app-version" content="([^"]+)/.exec(t) || [])[1], crisis: /tel:911/.test(fx) && /8314592628/.test(fx) }; } catch (e) { site.why = e.message; }
   const res = judge({ jobs, site, version: json('package.json').version, links: json('data/link-report.json'), live: json('data/live/status.json') });
   const old = json('data/health.json'), next = { checked: new Date().toISOString().slice(0, 10), ok: res.ok, fix: res.fix, fine: res.fine, woke };

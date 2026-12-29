@@ -20,11 +20,13 @@ for (const [name, width, height, colorScheme] of [['phone', 390, 844, 'light'], 
   const h = await p.evaluate(() => ({ robots: document.querySelector('meta[name=robots]')?.content || '', beta: [...document.querySelectorAll('header.top *')].some(e => /beta/i.test(getComputedStyle(e, '::after').content + getComputedStyle(e, '::before').content)) && /private testing beta/i.test(document.querySelector('.betanote')?.innerText || ''), sky: document.querySelector('[data-sky]')?.dataset.sky || '', live: [...document.querySelectorAll('.lgrid .lb')].map(e => e.innerText.replace(/\s+/g, ' ').slice(0, 60)), over: document.documentElement.scrollWidth > innerWidth + 1 }));
   if (!h.robots.includes('noindex')) bad.push(name + ': noindex missing'); if (!h.beta) bad.push(name + ': beta label missing'); if (!h.sky) bad.push(name + ': scenery missing'); if (h.over) bad.push(name + ': sideways scroll');
   if (name === 'phone') info.push('scenery ' + h.sky, ...h.live);
-  for (const r of ['all', 'explore/secrets', 'money/finder', 'plan', 'sos', 'parking', 'map', 'walk', 'me/look', 'day', 'near/water', 'missing', 'friend/money', 'explore/buy', 'search/' + encodeURIComponent('im hungry and everything is closed')]) {
+  for (const r of ['all', 'explore/secrets', 'money/finder', 'plan', 'sos', 'parking', 'map', 'walk', 'me/look', 'day', 'near/water', 'missing', 'friend/money', 'explore/buy', 'sheet', 'sheet/words', 'opps', 'journey', 'rights', 'search/' + encodeURIComponent('im hungry and everything is closed')]) {
     await p.evaluate(x => { location.hash = x; }, r); await wait(r === 'map' || r === 'parking' ? 2500 : 400);
     const v = await p.evaluate(() => { const v = [...document.querySelectorAll('.view:not([hidden])')]; return [v.length, v[0]?.innerText.trim().length || 0, document.documentElement.scrollWidth > innerWidth + 1]; });
     if (v[0] !== 1 || v[1] < 60 || v[2]) bad.push(`${name}: #${r} ${JSON.stringify(v)}`);
   }
+  await p.evaluate(() => { location.hash = 'search/' + encodeURIComponent('my friend cant breathe'); }); await wait(600); // the one answer that can never break
+  if (!/Call 911/.test(await p.evaluate(() => document.querySelector('#exBody .best')?.innerText || '')) ) bad.push(name + ': 911 is not the first answer in an emergency');
   if (name === 'phone') { // coming back later, with no signal
     await p.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 15000))]).then(() => 1)); await wait(1500);
     offline = true; await c.setOffline(true); await p.goto(URL_).catch(() => {}); await wait(1000);
@@ -37,3 +39,4 @@ for (const [name, width, height, colorScheme] of [['phone', 390, 844, 'light'], 
 await b.close();
 console.log(`::notice title=Live site ${want}::${info.join(' | ')}`);
 if (bad.length) { console.log(`::error title=Live site check::${bad.join(' | ')}`); process.exit(1); }
+process.exit(0); // don't wait on open connections
