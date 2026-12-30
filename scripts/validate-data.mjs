@@ -1,4 +1,5 @@
 // Checks data.js for mistakes before anything ships. Run: npm run validate
+import { readFileSync } from 'node:fs';
 import { loadData } from './load-data.mjs';
 export function validate(D) {
   const errs = []; const e = m => errs.push(m);
@@ -71,5 +72,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const expired = (D.perks || []).filter(p => p.expires && p.expires < t0); if (expired.length) console.warn(`${expired.length} time-limited perks have expired (hidden automatically). Delete them:\n` + expired.map(p => '- ' + p.name).join('\n'));
   const stale = staleItems(D, +(process.env.STALE_DAYS || 180));
   if (stale.length) console.warn(`${stale.length} perks/funding entries not checked in ${process.env.STALE_DAYS || 180}+ days:\n` + stale.join('\n'));
+  { const w = { SS: D }; for (const f of ['opps.js', 'kit.js']) new Function('window', readFileSync(new URL('../' + f, import.meta.url), 'utf8'))(w); // which opportunities need a fresh look at their page
+    const day = 864e5, now = Date.now(), due = Object.entries(w.SS_O.W).map(([id, x]) => { const end = x.due || x.until, age = (now - Date.parse(x.ck)) / day, s = w.SS_O.status(id, t0).s;
+      return end && end < t0 ? `${id}: ended ${end}. Look for the next round, and only add dates the page states` : x.exp && x.exp < t0 ? `${id}: should have opened around ${x.exp}. Confirm it` : x.mixed ? `${id}: official pages disagree` : w.SS_O.LIVE.includes(s) && age > 45 ? `${id}: labelled open, page not checked in ${Math.round(age)} days` : ''; }).filter(Boolean);
+    if (due.length) console.warn(`${due.length} opportunities not checked recently or have ended (students already see the safe label):\n` + due.map(x => '- ' + x).join('\n')); }
   console.log('data.js looks good');
 }

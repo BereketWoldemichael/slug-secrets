@@ -1,5 +1,19 @@
 # Changelog
 
+## 22.0.0 (Dec 2026)
+
+Student Success Update, part 1. See `docs/PROGRESS.md` for what's left.
+
+- **Opportunities know if they're open.** `opps.js` holds confirmed dates and works out a status every day: open now, closing soon, opening soon, open all year, closed, or dates not confirmed. Past deadlines close themselves, and nothing rolls forward a year on its own
+- 12 national programs added, each from an official page checked December 29, 2026
+- Free Money Finder and "Can UCSC pay for this?" use the same statuses. Things you can't apply for now sit in their own section
+- **Five for today** in My Day: useful, free, career, fun and one thing not to miss. Nothing repeats until its list runs out
+- **Weekly Put Me On** has six picks and only suggests things that are open
+- **Get career ready**: ten steps, plus six messages that change with your field
+- **Make the most of college**: 15 small goals, no points or streaks
+- The upkeep issue now runs weekly and lists every opportunity that needs a fresh look
+
+
 ## 21.0.0 (Dec 2026)
 
 Less to read, fewer boxes. No features added or removed.

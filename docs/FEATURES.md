@@ -1,6 +1,6 @@
-# Feature audit (v21, December 29, 2026)
+# Feature audit (v22, December 29, 2026)
 
-98 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+100 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on mobile" means it loaded, had no script errors and nothing ran off the side of the screen. It was not tested on a physical phone.
 "Taps" counts from the home page. Two-tap features go through **See everything**, which lists all of them.
 
@@ -8,7 +8,9 @@
 |---|---|---|---|---|---|---|
 | Bucket list | Hidden opportunities (`#plan/grad`) | 2 | Yes | Yes | Student-made list, links to official pages | None |
 | Take a tour | Student tools and calculators (`#tour`) | 1 | Yes | Yes | Points at the real page | None, unless the home page changes. A test fails if a stop goes missing |
-| My Day | Student tools and calculators (`#day`) | 1 | Yes | Yes | Works from what the student types, plus official calendars | Dates each summer |
+| Get career ready | Jobs and career (`#ready`) | 2 | Yes | Yes | Student-written messages, links to official pages | Low. Weekly link check |
+| Make the most of college | Friends and community (`#goals`) | 2 | Yes | Yes | Student-made list, links inside the app | None |
+| My Day, with Five for today | Student tools and calculators (`#day`) | 1 | Yes | Yes | Works from what the student types, plus official calendars and checked opportunities | Dates each summer |
 | Near me | Campus map and places (`#near`) | 2 | Yes | Yes | UCSC map data, OpenStreetMap paths | Weekly refresh |
 | What am I missing? | Hidden opportunities (`#missing`) | 2 | Yes | Yes | Built from verified resources | None |
 | Help a friend | Friends and community (`#friend`) | 2 | Yes | Yes | Links to verified guides | Low. Weekly link check |
@@ -25,7 +27,7 @@
 | Free food pantries | Food and dining (`#map/pantry`) | 2 | Yes | Yes | UCSC map data, reviewed Dec 27, 2026 | Low. Weekly data pull; a person reviews changes |
 | Free meal help tonight | Food and dining (`#sos/hungry-midnight-dining-closed`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Only when the weekly page watch opens an issue |
 | Microwaves and lounges | Food and dining (`#map/micro`) | 2 | Yes | Yes | UCSC map data, reviewed Dec 27, 2026 | Low. Weekly data pull; a person reviews changes |
-| Free Money Finder | Money and financial help (`#money/finder`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Monthly look; broken links open an issue |
+| Free Money Finder | Money and financial help (`#money/finder`) | 2 | Yes | Yes | Each item shows its status and the day its page was checked | Weekly upkeep issue lists what to re-check |
 | Can UCSC pay for this? | Money and financial help (`#money/pay`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Dates and deadlines | Money and financial help (`#money/dates`) | 1 | Yes | Yes | Official pages, checked Dec 2026 | Yearly. New dates and prices each summer; old dates hide themselves |
 | Find a campus job | Jobs and internships (`#money/jobs`) | 1 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
@@ -79,7 +81,7 @@
 | My College Journey | Career and professional growth (`#journey`) | 2 | Yes | Yes | Official pages, checked Dec 28, 2026 | Yearly look. Dates come from the calendar by themselves |
 | UCSC Cheat Sheet | Academics and classes (`#sheet`) | 2 | Yes | Yes | Official pages, checked Dec 28, 2026 | Low. Weekly link check and page watch |
 | UCSC dictionary | Academics and classes (`#sheet/words`) | 2 | Yes | Yes | Official pages and plain explanations | Low. Changes when UCSC renames something |
-| Opportunity Finder | Money and financial help (`#opps`) | 2 | Yes | Yes | Official pages, checked Dec 28, 2026 | Yearly look at amounts and dates |
+| Opportunity Finder | Money and financial help (`#opps`) | 2 | Yes | Yes | Each item shows its status and the day its page was checked. Full record in `OPPORTUNITIES.md` | Weekly upkeep issue lists what to re-check |
 | Know your rights | Academics and classes (`#rights`) | 2 | Yes | Yes | Official policies, linked; not legal advice | Yearly look, plus the weekly page watch |
 | If I were you | Student tools and calculators (`#ifi`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |
 | Build my quarter | Student tools and calculators (`#plan/quarter`) | 2 | Yes | Yes | No facts to check (your own numbers or choices) | None |

@@ -635,14 +635,16 @@ const weekIndex = () => Math.floor(days(Dt('2026-01-05'), today()) / 7);
 /* ---------- Put Me On (weekly) ---------- */
 function putMeOn() {
   const w = weekIndex(); const pick = (arr, k = 0) => arr.length ? arr[(w + k) % arr.length] : null; const out = [];
-  const opp = pick(R.filter(r => ['paid', 'competitive'].includes(r.$) && marks[r.id] !== 'knew'));
-  if (opp) out.push({ kind: 'Hidden opportunity', t: opp.t, sub: opp.m ? opp.m.amt : TYPES[opp.$][0], id: opp.id });
+  const live = KIT.live(), opp = pick(live.filter(e => e.s.s === 'roll' && !/emergency/i.test(e.o.t)));
+  if (opp) out.push({ kind: 'Hidden opportunity', t: opp.o.t, sub: opp.o.$ || '', to: 'opps/' + opp.o.k });
   const free = pick(R.filter(r => ['free', 'fees'].includes(r.$) && marks[r.id] !== 'knew' && r.c !== 'Health'), 3);
   if (free) out.push({ kind: 'Free and yours', t: free.t, sub: TYPES[free.$][0], id: free.id });
-  const cs = closingSoon()[0];
-  if (cs) out.push({ kind: 'Apply soon', t: cs.t, sub: `${fmt(cs.date)} · in ${days(today(), cs.date)} days${cs.a ? ' · approx.' : ''}`, id: cs.r.id });
+  const cs = live.filter(e => e.s.due && !e.o.few && e.o.y.includes({ frosh: 'f', soph: 's', junior: 'j', senior: 'n', transfer: 't', grad: 'g' }[(profile || {}).year] || ''))[0];
+  if (cs) out.push({ kind: 'Apply soon', t: cs.o.t, sub: `Due ${OP.nice(cs.s.due)}, ${OP.left(cs.s.left)}`, to: 'opps/' + cs.o.k });
   const b = pick(D.bucket.filter(x => !bucket[x.t] && x.id && byId[x.id]), 1);
   if (b) out.push({ kind: 'Try this week', t: b.t, sub: 'From the bucket list', id: b.id });
+  const spot = pick(window.SS_D.places.filter(p => p.cat !== 'closed'), 5);
+  if (spot) out.push({ kind: 'Place to find', t: spot.n, sub: '', to: 'hidden/' + spot.id });
   const adv = pick(D.wish, 2);
   if (adv) out.push({ kind: 'Big sibling advice', t: adv.t, sub: '', id: byId[adv.to] ? adv.to : null, to: !byId[adv.to] ? 'explore/advice' : null });
   return out;
@@ -927,10 +929,12 @@ const NOWKINDS = ['aid', 'free', 'loaner', 'loan'];
 const KINDLBL = { grant: 'Grant', scholarship: 'Scholarship', loan: 'Loan (pay back)', loaner: 'Borrow it', aid: 'Help now', stipend: 'Paid stipend', free: 'Free' };
 let payQ = '', payNeeds = [];
 function openPay(q) { payQ = q || ''; payNeeds = needsFrom(payQ); go('money/pay'); }
+const OP = window.SS_O, opSt = id => OP.status(id, L.laNow().date);
+const stLine = id => { const s = opSt(id); return `<span class="ost o-${s.s}">${esc(s.label)}${s.left !== undefined ? ' · due ' + (s.left <= 14 ? OP.left(s.left) : OP.nice(s.due)) : ''}</span>`; };
 function fundCard(f) {
   const act = f.kind === 'loaner' ? 'Borrow it' : f.kind === 'aid' ? 'Get help' : f.kind === 'loan' ? 'See loan terms' : f.kind === 'free' ? 'Get it' : 'See how to apply';
   return `<article class="pcard fund" data-fund="${esc(f.id)}">${f.amount ? `<div class="amt">${esc(f.amount)}</div>` : ''}<h3>${esc(f.name)}</h3><p>${esc(f.elig)}</p>
-    <div class="tags"><span class="tag ${NOWKINDS.includes(f.kind) ? 't-free' : 't-comp'}">${esc(KINDLBL[f.kind] || f.kind)}</span><span class="tag">${esc(f.when || 'Check the page for dates')}</span></div>
+    <div class="tags"><span class="tag ${NOWKINDS.includes(f.kind) ? 't-free' : 't-comp'}">${esc(KINDLBL[f.kind] || f.kind)}</span>${NOWKINDS.includes(f.kind) ? '' : stLine('f-' + f.id)}</div>
     ${staleTag(f.checked)}<div class="acts"><a class="btn small gold" href="${esc(f.url)}" target="_blank" rel="noopener">${act} ${ic('ext')}</a>
     <details class="fold"><summary>More details</summary><ol class="fsteps">${(f.how || []).map(s => `<li>${esc(s)}</li>`).join('')}</ol>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}<p class="checked">Checked ${esc(fmtChecked(f.checked))}${f.conf === 'partial' ? ' · confirm details' : ''}</p></details></div></article>`;
 }
@@ -938,7 +942,7 @@ function payMatches(needs) {
   const ns = new Set(needs); const f = FUND.filter(x => x.needs.some(n => ns.has(n)));
   const covered = new Set(f.map(x => x.res).filter(Boolean));
   const r = Object.entries(D.resNeeds || {}).filter(([id, n]) => byId[id] && !covered.has(id) && n.some(k => ns.has(k))).map(([id]) => byId[id]);
-  return { now: f.filter(x => NOWKINDS.includes(x.kind)), apply: f.filter(x => !NOWKINDS.includes(x.kind)), res: r };
+  return { now: f.filter(x => NOWKINDS.includes(x.kind)), apply: OP.sort(f.filter(x => !NOWKINDS.includes(x.kind)).map(x => ({ ...x, sid: 'f-' + x.id })), L.laNow().date).filter(x => x.s.s !== 'closed').map(x => x.o), res: r };
 }
 function contactLine(id, ask) {
   const c = contactBy[id]; if (!c) return '';
@@ -1315,7 +1319,7 @@ function renderMe() {
   el.innerHTML = `<div class="pagehead mehead"><div>${slug('slug me-slug')}</div><div><h1>My UCSC</h1><p>${esc(quarterLine())}. Only you can see this page.</p></div></div>
   <section class="panel sec forme" id="forMe">${WEL.has() ? `<div class="sechead"><h2>For you this week</h2><button type="button" class="linkbtn" id="meWel">Change</button></div><p class="mut small">${esc(WEL.summary())}</p><div class="flist one">${WEL.picks(4, weekIndex()).map(p => `<a class="frow" href="#${esc(p.u)}"><span class="hmain"><b>${esc(p.t)}</b><small>${esc(p.why)}</small></span>${ic('chevron')}</a>`).join('')}</div>` : `<div class="sechead"><h2>Make it yours</h2></div><p class="mut">Three quick taps and I’ll pick things for you. No account.</p><button type="button" class="btn gold" id="meWel">Get my picks</button>`}</section>
   ${mostUsed().length > 1 ? `<section class="sec hubs"><h2>You use these most</h2><div class="row usedrow">${mostUsed().map(f => `<a class="chip" href="#${esc(f.go)}">${esc(FSHORT[f.id] || f.n)}</a>`).join('')}</div></section>` : ''}
-  <section class="sec hubs"><h2>Plan</h2><div class="panel flist">${[['day', 'My Day', 'Classes, food and what’s due'], ['missing', 'What am I missing?', 'Six taps to find out'], ['journey', 'My College Journey', 'What matters now, and what’s next'], ['sheet', 'UCSC Cheat Sheet', 'Forms, bills and what words mean']].map(hubRow).join('')}</div>
+  <section class="sec hubs"><h2>Plan</h2><div class="panel flist">${[['day', 'My Day', 'Classes, food and what’s due'], ['missing', 'What am I missing?', 'Six taps to find out'], ['journey', 'My College Journey', 'What matters now, and what’s next'], ['ready', 'Get career ready', 'Ten steps, and what to say'], ['goals', 'Make the most of college', 'Small things worth doing once'], ['sheet', 'UCSC Cheat Sheet', 'Forms, bills and what words mean']].map(hubRow).join('')}</div>
   <div class="duo">${[['quarter', 'Build my quarter'], ['ifi', 'If I were you'], ['grad', 'Before you graduate'], ['passport', 'Adventure Passport'], ['gpa', 'Calculators'], ['tour', 'Take a tour']].map(([id, t]) => { const f = FT.byId[id]; return `<a href="#${esc(f.go)}">${ic(f.i)}<b>${esc(t)}</b></a>`; }).join('')}</div></section>
   <h2 class="sr">Your stuff</h2>
   <div class="megrid">
@@ -1336,7 +1340,7 @@ function renderMe() {
     <section class="panel mecard"><div class="sechead"><h2>Before you graduate</h2><a href="#plan/grad">Open</a></div><p>${esc((D.gradYears || []).find(y => y[0] === gy)?.[1] || '')}: <b>${gDone}/${gItems.length}</b> done · Bucket list: <b>${D.bucket.filter(x => bucket[x.t]).length}/${D.bucket.length}</b></p>
       ${n && !n.before ? `<p class="mut small">It’s week ${n.week}. ${n.week <= 2 ? 'Good time to find tutoring and join one thing.' : n.week <= 6 ? 'Drop-with-W deadline is week 6. Check in on every class.' : n.week <= 9 ? 'Pass/No Pass switch closes in week 9.' : 'Finals are close. Book a study room early.'}</p>` : ''}</section>
   </div></details>
-  <details class="fold panel sec" id="mePicks"><summary>More picks for this week</summary><p class="mut">If you only do a few things this week.</p><div class="wlist pmo2">${pmo.map(rowHTML).join('')}</div><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></details>
+  <details class="fold panel sec" id="mePicks"><summary>Weekly Put Me On</summary><p class="mut">A new set every week. Pick one, skip the rest.</p><div class="wlist pmo2">${pmo.map(rowHTML).join('')}</div><button type="button" class="linkbtn" id="pmoShare">${ic('share')} Share</button></details>
   <details class="fold panel sec" id="meSet"${/^#me\/look/.test(location.hash) ? ' open' : ''}><summary>Settings and backup</summary><section class="sec"><h2>Home shortcuts</h2><p class="mut">Pick the eight you use most.</p><div class="row"><button type="button" class="btn ghost small" id="favEdit">Edit shortcuts</button><button type="button" class="btn ghost small" id="tourGo">Replay the welcome</button><button type="button" class="btn ghost small" data-tour>Take the tour</button></div></section><section class="sec" id="look"><h2>Home banner</h2><p class="mut">The scenery follows Santa Cruz time. Or pick your favorite and it stays.</p><div class="chips wrapx" id="skyPick" role="group" aria-label="Home banner scenery">${[['auto', 'Follow the time'], ['dawn', 'Foggy morning'], ['day', 'Daytime'], ['sunset', 'Sunset'], ['night', 'Night']].map(([k, t]) => `<button type="button" class="chip" data-sky2="${k}" aria-pressed="${store.get('sky', 'auto') === k}">${t}</button>`).join('')}</div></section>
   ${installed() ? '' : `<section class="sec"><h2>Put it on your phone</h2><p class="mut">Opens like an app and works offline.</p><button type="button" class="btn small" id="meInst">Show me how</button></section>`}
   <section class="sec"><h2>Your data</h2><p class="mut">Your goals, classes and progress are stored in this browser only. Clearing your browser data erases them.</p>
@@ -1349,7 +1353,7 @@ function renderMe() {
   el.querySelectorAll('[data-sky2]').forEach(b => b.onclick = () => { store.set('sky', b.dataset.sky2); el.querySelectorAll('[data-sky2]').forEach(x => x.setAttribute('aria-pressed', x === b)); toast('Banner updated'); });
   if ($('meInst')) $('meInst').onclick = openInstall;
   $('meEdit').onclick = () => openOnboard();
-  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky', 'pass', 'ob', 'obx', 'uses', 'opened', 'hints', 'opps', 'journey']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
+  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky', 'pass', 'ob', 'obx', 'uses', 'opened', 'hints', 'opps', 'journey', 'ready', 'goals2']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
   $('meImport').onclick = () => { const body = openSheet(`<p>Paste a backup you copied from My UCSC. It replaces what’s on this device.</p><label class="sr" for="bkIn">Backup</label><textarea id="bkIn" class="field" rows="6"></textarea><div class="row"><button type="button" class="btn gold" id="bkGo">Restore</button></div>`, 'Restore a backup'); $('bkGo').onclick = () => { try { const j = JSON.parse($('bkIn').value); if (!j.slugSecretsBackup || typeof j.data !== 'object') throw 0; Object.entries(j.data).forEach(([k, v]) => { if (v !== null && /^[a-zA-Z]+$/.test(k)) store.set(k, v); }); toast('Restored. Reloading…'); setTimeout(() => location.reload(), 600); } catch (e) { toast('That doesn’t look like a Slug Secrets backup.'); } }; };
   $('meClear').onclick = () => { const body = openSheet(`<p><b>This erases everything Slug Secrets saved on this device:</b> goals, classes, saved items, claimed perks, checklists and preferences. It can’t be undone. Copy a backup first if you want to keep anything.</p><div class="row"><button type="button" class="btn danger" id="clrGo">Erase everything</button><button type="button" class="btn ghost" id="clrNo">Cancel</button></div>`, 'Clear everything?'); $('clrNo').onclick = closeOnboard; $('clrGo').onclick = () => { try { Object.keys(localStorage).filter(k => k.startsWith('ss_')).forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); }; };
   wireLinks(el);
@@ -1663,7 +1667,7 @@ const MORE = window.SSMore({ D, G: GEO, F: FT, SG, L, W: window.SSWalk, ic, esc,
   libHours: k => { const st = placeOpen({ lib: k }); return st && st.label ? st.label : 'Check library.ucsc.edu/hours'; } });
 const DISC = window.SSDiscover({ D, G: GEO, E: window.SS_D, L, ic, esc, slug, store, copy, toast, $, byId, fmt, Dt, shareUrl, slugOf: PARK ? PARK.slugOf : x => x, live: k => liveFresh(k) && LIVE[k] && LIVE[k].now ? LIVE[k] : null,
   uid: k => k.replace(/[^a-z0-9]/gi, ''), bucket: () => bucket, setBucket: (k, on) => { if (on) bucket[k] = 1; else delete bucket[k]; persist(); } });
-const DAILY = window.SSDaily({ disc: DISC, D, G: GEO, L, W: window.SSWalk, C: window.SS_C, ic, esc, slug, store, go, toast, copy, byId, PK, FUND, Dt, days, today, fmt, $, openSheet, closeSheet: closeOnboard, rooms: MORE.rooms, byRoom: MORE.byRoom, slugOf: PARK ? PARK.slugOf : x => x, placeOpen, shareUrl, evTime, menuToday, dayIdea, quarterLine, ago: agoText,
+const DAILY = window.SSDaily({ disc: DISC, D, G: GEO, L, W: window.SSWalk, C: window.SS_C, ic, esc, slug, store, go, toast, copy, byId, PK, FUND, Dt, days, today, fmt, $, openSheet, closeSheet: closeOnboard, rooms: MORE.rooms, byRoom: MORE.byRoom, slugOf: PARK ? PARK.slugOf : x => x, placeOpen, shareUrl, evTime, menuToday, opps: () => KIT.live(), quarterLine, ago: agoText,
   json: u => typeof fetch !== 'function' ? Promise.reject(new Error(u)) : fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), live: k => liveFresh(k) && LIVE[k] && (k !== 'weather' || LIVE[k].now) ? LIVE[k] : null, events: upcomingEvents, savedList: () => R.filter(r => saved[r.id]), marks: () => marks, profile: () => profile,
   onClose: f => { sheetClosed = f; }, save: ids => { ids.forEach(i => { saved[i] = 1; }); persist(); }, setProfile: p => { profile = { goals: [], flags: [], ...(profile || {}), ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== null)) }; persist(); } });
 const KIT = window.SSKit({ D, L, ic, esc, slug, store, go, toast, copy, $, btns: MORE.btns, FUND, profile: () => profile, upcoming: n => upcoming(n).map(e => ({ t: e.t, a: e.a, when: fmt(e.date) })),
@@ -1809,7 +1813,7 @@ function renderMoney() {
   if (moneyTab === 'hub') { el.innerHTML = hub('Money', 'Spend less, get paid, and find help when it’s tight.', [
     ['Tight right now?', [['c-broke', 'Get through this week', 'Free food first, then real help'], ['pay', 'Help paying for something', 'Rent, a laptop, a bill, a conference']], 'band'],
     ['Spend less', [['perks', 'Free with your UCSC email', 'Software, streaming, AI tools'], ['buy', 'Before you spend', 'It might be free or borrowable']]],
-    ['Get money', [['jobs', 'Find a job', 'Campus jobs and how to land one'], ['r-cuip', 'Paid internships', 'No experience needed'], ['opps', 'Opportunity Finder', 'Research, travel money, leadership, study away'], ['finder', 'Scholarships and grants', 'Search and track them']]],
+    ['Get money', [['jobs', 'Find a job', 'Campus jobs and how to land one'], ['r-cuip', 'Paid internships', 'No experience needed'], ['opps', 'Opportunity Finder', 'Research, travel money, leadership, study away'], ['ready', 'Get career ready', 'Resume, headshot, messages to send'], ['finder', 'Scholarships and grants', 'Search and track them']]],
     ['Don’t miss', [['dates', 'Deadlines', 'The dates people miss, in order']]]]); return; }
   const money = R.filter(r => r.m);
   const tracked = Object.entries(apps).filter(([, v]) => v);
@@ -1826,25 +1830,28 @@ function renderMoney() {
   b.innerHTML = (find ? '' : payHTML() + `<h2 class="browseh">All scholarships, grants and paid work</h2>`) + `${tracked.length ? `<div class="panel" style="margin-top:14px"><b>Your tracker:</b> ${STATUS.slice(1).map(([k, t]) => { const n = tracked.filter(([, v]) => v === k).length; return n ? `${n} ${t.toLowerCase()}` : ''; }).filter(Boolean).join(' · ')}</div>` : ''}
   <div class="filters"><div class="row"><label class="sr" for="mq">Search funding</label><input class="field" id="mq" type="search" placeholder="Search: abroad, research, poetry, emergency…" value="${esc(mState.q)}"><label class="chk"><input type="checkbox" id="mo"${mState.open ? ' checked' : ''}> Open to all students</label></div>
   <div class="chips" role="group" aria-label="Type">${KINDS.map(k => `<button type="button" class="chip" data-k="${esc(k)}" aria-pressed="${mState.kind === k}">${esc(k)}</button>`).join('')}<button type="button" class="chip" data-k="Tracking" aria-pressed="${mState.kind === 'Tracking'}">Tracking</button></div><span class="count" id="mcnt"></span></div>
-  <div class="grid" id="mgrid"></div>`;
+  <div id="mAll"><div class="grid" id="mgrid"></div><div id="mlater"></div></div><p><a class="linkbtn" href="#opps">See national programs and research too</a></p>`;
   const draw = () => {
     const q = mState.q.toLowerCase();
     const ORDER = ['Scholarships', 'Grants & prizes', 'Paid work', 'Research', 'Emergency'];
-    const L = money.filter(r => (mState.kind === 'All' || (mState.kind === 'Tracking' ? apps[r.id] : kindOf(r) === mState.kind)) && (!mState.open || /^(all|everyone|current students|undergrads)/i.test(r.m.who)) && (!q || (txt(r) + ' ' + r.m.kind + ' ' + r.m.who).toLowerCase().includes(q))).sort((x, y) => ORDER.indexOf(kindOf(x)) - ORDER.indexOf(kindOf(y)));
-    $('mgrid').innerHTML = L.map(r => `<article class="card money" data-id="${esc(r.id)}">
+    const L = money.filter(r => (mState.kind === 'All' || (mState.kind === 'Tracking' ? apps[r.id] : kindOf(r) === mState.kind)) && (!mState.open || /^(all|everyone|current students|undergrads)/i.test(r.m.who)) && (!q || (txt(r) + ' ' + r.m.kind + ' ' + r.m.who).toLowerCase().includes(q))).sort((x, y) => ORDER.indexOf(kindOf(x)) - ORDER.indexOf(kindOf(y))), on = r => OP.LIVE.includes(opSt('r-' + r.id).s) || apps[r.id];
+    const one = r => `<article class="card money" data-id="${esc(r.id)}">
       <button type="button" class="star" data-act="star" aria-pressed="${!!saved[r.id]}" aria-label="Save ${esc(r.t)}">${ic('star')}</button>
       <div class="amt">${esc(r.m.amt)}</div><h3>${esc(r.t)}</h3><p>${esc(short(r))}</p>
-      <div class="tags">${typeTag(r)}<span class="tag">${esc(/^see page$/i.test(r.m.when) ? 'Dates on their page' : r.m.when)}</span></div>
+      <div class="tags">${typeTag(r)}${stLine('r-' + r.id)}</div>${opSt('r-' + r.id).say ? `<p class="mut small">${esc(opSt('r-' + r.id).say)}</p>` : ''}
       <div class="acts"><a class="btn small gold go2" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(actOf(r))} ${ic('ext')}</a>
       <details class="fold"><summary>More details</summary><p>${esc(r.d)}</p><dl class="kv"><dt>Who</dt><dd>${esc(r.m.who)}</dd></dl><p class="how">${esc(r.h)}</p></details></div>
-      <div class="cfoot"><label class="sr" for="ap-${esc(r.id)}">Application status</label><select class="status${apps[r.id] ? ' on' : ''}" id="ap-${esc(r.id)}" data-app="${esc(r.id)}">${STATUS.map(([k, t]) => `<option value="${k}"${(apps[r.id] || '') === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><span class="checked">Checked ${esc(D.checked)}</span></div>
-    </article>`).join('') || '<p class="empty">Nothing matches. Try “All”.</p>';
-    $('mcnt').textContent = L.length + ' opportunities';
+      <div class="cfoot"><label class="sr" for="ap-${esc(r.id)}">Application status</label><select class="status${apps[r.id] ? ' on' : ''}" id="ap-${esc(r.id)}" data-app="${esc(r.id)}">${STATUS.map(([k, t]) => `<option value="${k}"${(apps[r.id] || '') === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select><span class="checked">${opSt('r-' + r.id).ck ? 'Page last checked ' + esc(OP.full(opSt('r-' + r.id).ck)) : 'Dates not confirmed yet'}</span></div>
+    </article>`;
+    const now = L.filter(on), later = L.filter(r => !on(r));
+    $('mgrid').innerHTML = now.map(one).join('') || (later.length ? '<p class="empty">Nothing here is confirmed open right now. Look below for what’s coming.</p>' : '<p class="empty">Nothing matches. Try “All”.</p>');
+    $('mlater').innerHTML = later.length ? `<details class="fold osec"${q || !now.length ? ' open' : ''}><summary>Not open yet, closed, or dates not confirmed (${later.length})</summary><div class="grid">${later.map(one).join('')}</div></details>` : '';
+    $('mcnt').textContent = now.length + ' you can use now';
   };
   $('mq').addEventListener('input', () => { mState.q = $('mq').value.trim(); draw(); });
   $('mo').addEventListener('change', () => { mState.open = $('mo').checked; draw(); });
   b.querySelector('.chips').addEventListener('click', e => { const c = e.target.closest('[data-k]'); if (!c) return; mState.kind = c.dataset.k; b.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === c)); draw(); });
-  $('mgrid').addEventListener('change', e => { const s = e.target.closest('[data-app]'); if (!s) return; if (s.value) apps[s.dataset.app] = s.value; else delete apps[s.dataset.app]; persist(); s.classList.toggle('on', !!s.value); toast(s.value ? 'Tracking updated' : 'Stopped tracking'); });
+  $('mAll').addEventListener('change', e => { const s = e.target.closest('[data-app]'); if (!s) return; if (s.value) apps[s.dataset.app] = s.value; else delete apps[s.dataset.app]; persist(); s.classList.toggle('on', !!s.value); toast(s.value ? 'Tracking updated' : 'Stopped tracking'); });
   draw(); if (!find) wirePay(b);
 }
 let showPast = false;
@@ -2204,6 +2211,7 @@ function renderWrapped() {
 
 /* ---------- About, privacy, roadmap ---------- */
 const CHANGELOG = [
+  ['v22 (December 2026)', 'Scholarships and programs now say if they’re open, and I hide the ones you can’t apply for. My Day has five picks for today. There’s also a career checklist with messages you can copy, and a list of small things worth doing before you graduate.'],
   ['v21 (December 2026)', 'You asked for less to read, so I cut it down. Every resource now starts with one plain line, where it is, and a button that says what it does. The full details are one tap away.'],
   ['v20 (December 2026)', 'I can show you around now. An optional tour points at the real buttons and takes under a minute, and the bigger tools have a short how-to the first time you open them. Skip any of it, or replay it from My UCSC.'],
   ['v19 (December 2026)', 'A cheat sheet for every form and office, a dictionary for words nobody explained, an opportunity finder with a tracker, a journey from move-in to graduation, and your rights in plain words. Tell me three problems at once and I’ll put them in order.'],

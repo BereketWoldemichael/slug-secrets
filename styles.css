@@ -1232,3 +1232,9 @@ details[open]>summary~*{animation:in21 .2s ease-out}@keyframes in21{from{opacity
 .lost{background:none;border:0;padding:0}.lostgrid .lostbtn{border-radius:999px}
 .ohrs b{font-size:inherit!important}#v-me .megrid,#v-me .duo+*{margin-top:34px}.duo{margin-bottom:8px}
 @media(max-width:899px){.intogrid .into:nth-child(2){border-top:0!important}}@media(min-width:900px){.intogrid .into:nth-child(-n+4){border-top:0!important}}
+
+/* v22: is it open? */
+.ost{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:var(--mut)}.ost::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}.o-open,.o-roll{color:light-dark(#1c6b3f,#7fd6a2)}.o-closing{color:light-dark(#a3340f,#ffb08a)}.o-soon{color:light-dark(#0b4f8a,#9cc9f5)}.o-unsure::before,.o-back::before,.o-closed::before{background:none;border:2px solid currentColor;box-sizing:border-box}
+.kopp summary .ost{display:flex;margin-bottom:2px}.kopp .checked{color:var(--mut);font-size:13px;margin:10px 0 4px}.osec{margin-top:22px}.osec>summary{font:700 19px/1.3 var(--display)}
+.five{margin:6px 0 26px}.five h2{font-size:22px;margin:0 0 4px}.wk5{flex:none;width:84px;font-size:13.5px;font-weight:700;color:light-dark(#8a5a00,#f7c531)}
+.five .wrow{padding-left:0;padding-right:0}@media(max-width:640px){.wk5{width:70px}}.kcheck small{display:block;color:var(--mut);font-size:14.5px;margin:2px 0}.kmsg{margin-top:24px}.kmsg blockquote{white-space:pre-line;margin:8px 0 10px;padding-left:14px;border-left:3px solid var(--line);max-width:68ch}

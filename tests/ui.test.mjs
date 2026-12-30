@@ -25,7 +25,7 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   assert.deepEqual([...$$('.sc6')].map(b => b.getAttribute('href')), ['#c/free', '#food', '#map', '#parking', '#money/jobs', '#explore/classes', '#friends', '#help'], 'the eight essential shortcuts');
   go('#buy'); $('#buyq').value = 'camra'; $('#buyForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
   assert.ok($$('#buyOut .card').length > 0, 'Before You Buy finds a camera from a typo');
-  go('#me'); assert.ok([4, 5].includes($$('.pmo2 .wrow').length), 'Put Me On has five picks, or four when no deadline is close');
+  go('#me'); assert.ok([5, 6].includes($$('.pmo2 .wrow').length), 'Weekly Put Me On has six picks, or five when nothing is due');
   go('#wish'); assert.ok($$('.rule.advice').length >= 20 && $$('.rule.official').length > 0, 'Unwritten rules show official policy and advice');
   go('#money/perks'); assert.ok($$('.pcard').length >= 50, 'perks render'); $('.pcard [data-pact=claim]').click(); assert.match($('.wallet').textContent, /1\s*claimed/, 'claiming updates the wallet');
   go('#money/pay'); w.document.querySelector('[data-need=laptop]').click(); assert.ok($$('#payOut .pcard, #payOut .card').length > 0, 'Can UCSC pay for this? finds laptop help'); assert.ok($('#payOut .planb'), 'pay results end with who to ask');
