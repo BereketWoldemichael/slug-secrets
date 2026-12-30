@@ -18,7 +18,7 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   assert.ok($$('#v-home section').length <= 3 && [...$$('#v-home a, #v-home button')].filter(x => !x.closest('details')).length <= 22, 'Home stays simple');
   assert.equal($('.hero3 .h3-sub').textContent, 'You shouldn’t have to know the right people to know what’s available to you.'); assert.match($('.h3-hint').textContent, /Just tell me what you need/);
   assert.deepEqual([...$$('#bottomnav a')].map(a => a.textContent.trim()), ['Home', 'Explore', 'Money', 'My UCSC', 'Help']);
-  for (const h of ['#explore', '#money']) { go(h); const v = $('.view:not([hidden])'); assert.ok(v.querySelectorAll('.frow').length >= 7 && v.querySelectorAll('a,button').length <= 16, h + ' is a short hub'); }
+  for (const h of ['#explore', '#money']) { go(h); const v = $('.view:not([hidden])'); assert.ok(v.querySelectorAll('.irow,.tile').length >= 7 && v.querySelectorAll('a,button').length <= 16, h + ' is a short hub'); }
   go('#search/i%20have%20%2410%20until%20friday'); assert.match($('.best h2').textContent, /money last/i); assert.equal($$('.best .btn.gold').length, 1, 'one main next step'); assert.ok(!$('.fold.more')?.open, 'extra results stay folded');
   go('#search/food'); assert.match($('.best h2').textContent, /What kind of food/); go('#home');
   assert.match($('.hero3 h1').textContent, /^Everything UCSC has for you/); go('#search/burger'); assert.ok(/eat|dining|menu/i.test($('.best h2').textContent), 'burger finds food, not courses'); go('#home');

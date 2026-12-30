@@ -1,6 +1,6 @@
 # Student Success Update: checklist and where to pick up
 
-Updated December 29, 2026 (v23.0.0). Start here in a new session. Mark a line done only when it's live and checked.
+Updated December 29, 2026 (live: v23.0.0, preview: v26.0.0). Start here in a new session. Mark a line done only when it's live and checked.
 
 | # | Part | Status | Notes |
 |---|---|---|---|
@@ -18,8 +18,81 @@ Updated December 29, 2026 (v23.0.0). Start here in a new session. Mark a line do
 | 10 | Placement | Done for what exists | Playbooks go under Jobs and My UCSC, passions under Explore |
 | 11 | Final usability, speed and accessibility pass | Done for v22 pages | Repeat after each part |
 
+## Redesign (v24): waiting for BK's approval, NOT live
+The live site is v23. v24 is a private preview. Code is in the working copy; don't run `ship.sh` until he says yes. Roll back to `before-v23` or v23's commit if needed.
+
+| Part | Status |
+|---|---|
+| My UCSC around Today, Coming up, My goals, Saved, My progress, Settings | Done in preview |
+| System fixes: one gold button per page, no icon-row lists, no all-caps labels, aligned edges | Done in preview |
+| Explore and Money hubs | Done in preview |
+| Page-by-page look at the rest (Food, Map, Parking, Class Connect, Survival Center, calculators) | They get the system fixes. Not individually redesigned |
+| Home | Unchanged on purpose |
+
+## v25 preview: Student Success & Career Intelligence (NOT live, same rule as v24)
+Everything below is in the working copy and the private preview only. `node scripts/coverage.mjs` rebuilds `docs/COVERAGE.md`, which says what each major still lacks.
+
+| Spec part | Status | Where |
+|---|---|---|
+| 2 Deeper playbooks, all 75 | **Part done.** Each has careers, job titles, places to look, hiring pattern, no-experience route, resume line, prep, notes for transfer, first-gen, low-income and international students. No major is complete | `playbooks.js`, `career.js` (`MAJ`), `gameplan.js` |
+| 3 CS benchmark | **Mostly done.** 40+ resources with cost and status, 5 named labs. Missing: professors, a CS person's check, opening each prep site | `#toolbox/cs` |
+| 4 How other Slugs got there | **First version.** 22 public stories, no names, linked. No outcome numbers, only links to UCSC's surveys | `#slugs` |
+| 5 Career Game Plan | **Done.** 31 careers x 8 starting points, saved on the device | `#gameplan` |
+| 6 Ask Slug careers | **Done, keep testing.** Runs after emergencies and care answers | `SSCareer.find`, `careerAnswer`, `fillCareer` |
+| 7 What nobody told me | **Done** | `#nobody` |
+| 8 Interests | **Done, first version.** Lanes for all 34 and a mix with 22 fields | `LANES`, `MIX` |
+| 9 Visuals | **Part done.** 22 original field drawings, road map, sample resume. Photos and club logos still blocked: no permission or files | `SS_GP.ART` |
+| 10 Mobile bar and spacing | **Done** | end of `styles.css` |
+| 11 Daily picks | **Done.** Hide a pick, 15-minute task, next plan step, "Just opened" only within 7 days of a posted opening date | `daily.js` |
+| 12 Page reader | **Not built.** Stopped by the session's safety check twice. Don't route around it. The owner can add it or change the permission | |
+
+Dates that expire by themselves are in `U` in `gameplan.js`. Update the text and the date together, and only from the program's own page.
+Next: open the 55 unchecked resources, then named labs for each field, starting with biology, psychology and economics.
+
+## v26 preview: Ultimate Student Success (NOT live, same rule)
+| Spec | Status | Notes |
+|---|---|---|
+| 2, 3 Equal depth per major | **Part done.** All 75 now have pay ranges (BLS, 2025), daily work, schooling needed, three project levels, combinations. 71 have named labs, centers or funding. The four math majors don't | `depth.js`, `docs/COVERAGE.md` |
+| 3 30 to 50 resources each | **Not met for most.** See the count per major in COVERAGE.md. 55 of 97 shared resources still unchecked | |
+| 4 CS benchmark | Mostly done, prep sites not opened one by one | |
+| 5 If I were starting over | Done as general guidance: four years, transfer, graduating, graduated, behind | `playbooks.js`, `LATE` |
+| 6 What can I do with my degree | Done. Remote and government jobs are not split out | |
+| 7 Game plan | Done. Nine starting points, "Make it fit me" check, next milestone, no scores | |
+| 8 Experience | Done, first version | |
+| 9 Networking | Done. A first message per career, plus the older templates | |
+| 10 Alumni | Not expanded this round. 22 stories | |
+| 11, 12 Interests | 16 worked combinations. Lanes from v25 | `MIX2` |
+| 13 Photos | **Blocked.** Commons isn't reachable from this session. `scripts/photos.mjs` is ready: it finds, filters by license, downloads and credits. A person must look before one shows | `docs/PHOTO-CREDITS.md` |
+| 14, 15 UI | Each new page checked. Older pages not redesigned one by one | |
+| 16 My Day | Already has weather, what to wear, food, events, dates. Picks can be hidden | |
+| 17 I have 15 minutes | Done. Six lengths, ten moods | `more.js` |
+| 18 Matching | Filters added. No data for application fees or remote, so no filter for those | `kit.js` |
+| 19 Tracker | Done. Eight stages, notes, reminders, checklist, calendar | `kit.js` |
+| 20 Search | 553 new questions. See `tests/eval/unseen5.txt` and `unseen6.txt` | |
+| 21 Verification | **Mostly open** | |
+| 22 Upkeep | `scripts/maintain.mjs` writes `docs/ATTENTION.md` | |
+| 23 Speed | First screen paints from plain HTML now | |
+
+## v27: finish the outstanding work (LIVE since December 29, 2026)
+| Asked for | Status | Notes |
+|---|---|---|
+| 30 to 50 resources per major | **Mostly done.** All 75 have 35+. 66 have 30+ looked up. Under 30 looked up: Music BM (23), EDJ, Music BA, Robotics, Science Ed, TIM, Theater (27), Film, NDT (28) | `programs.js`, `docs/COVERAGE.md` |
+| The 55 unchecked shared resources | 24 opened and fine. 31 left: they timed out, blocked the visit, or weren't tried | `G.R` in `gameplan.js`, last column empty |
+| Math majors | Done for outside programs (58 to 70 each). Still no named UCSC math labs | |
+| Alumni | 26 stories. 40-odd majors still have none | `SLUGS` |
+| Photos | **Waiting on the owner.** 65 candidates in `photos.json`, all ok:false. After he picks: allow commons.wikimedia.org and upload.wikimedia.org, save his list as approved.txt, run `node scripts/photos.mjs get approved.txt`, look at each, write alt text, set ok:true, run `credits` | |
+| Drawings | Done, 31. Never draw the Porter Squiggle, Take Five or another real artist's work | `pics.js` |
+| Page review | Food, Parking, Map, Clubs, Colleges, Classes, Playbooks, Hidden, Study spots, Help | |
+| Search | Set 7: 71 of 103 first run, 98 after. Set 8: 47 of 62 first run, 60 after | `tests/eval/unseen7.txt`, `unseen8.txt` |
+| Scholarship dates | Art and design ones added from a scholarship site, not each sponsor's page. The older list was not re-read | |
+| Clubs one by one | **Not done.** Most only have Instagram, which we can't read | |
+| Filters | No new ones. Fees and remote still aren't recorded | |
+| Load | Local copy only: 3,000 full visits at once, no failures | |
+| Upkeep | `maintain.mjs` now runs in `stale.yml` | |
+
 ## Order for next time
-1. Dates that change soon: SULI (Jan 6), Gilman (opens mid-January), CUIP (January), STEM Diversity (Jan 3), HSF (January).
+1. The nine majors under 30, then the 31 shared resources left.
+2. Dates that change soon: TV Academy (Jan 13), Breakthrough early (Jan 14), SULI (Jan 6), Gilman (opens mid-January), CUIP (January), STEM Diversity (Jan 3), HSF (January).
 2. Open the national links marked "Not opened yet" in `PLAYBOOKS.md`.
 3. Named labs per field, then resume samples.
 4. Photos, once someone takes them. Clubs, a category at a time.

@@ -1,0 +1,58 @@
+# written Dec 29, 2026, before any of these were run. expected (regex on the first answer's title, text and links) | questions split by ;
+gameplan/swe|how do i land a software job;what does a cs major need to get hired;i want to work at a tech company;how do i become a software engineer;swe internship tips;coding job for a beginner;can i get a google internship from ucsc;how to break into software engineering;software intern roles for sophomores;tech internships 2027
+gameplan/data|how do i become a data analyst;data science jobs for math majors;i want to do machine learning for work;how to get a data internship;ai engineer career path;is data analytics a good career
+gameplan/finance|how do i get a job on wall street;private equity from ucsc possible;finance internship sophomore;i want to be an investment banker;what do i need for a career in finance;hedge fund internship
+gameplan/biz|how do i get into consulting;consulting interviews how to prep;marketing internship for a psych major;how to become a product manager;i want to work in human resources;project manager career
+gameplan/acct|how do i become a cpa;accounting internship big 4;i want to be an accountant;auditor career path
+gameplan/therapy|how do i become a therapist;steps to being a school counselor;i want to be a marriage counselor;how do you become a social worker;lmft career;can i be a therapist with a sociology degree
+gameplan/clinical|how do i get into med school;how do i get patient care hours;how to become a physician assistant;i want to be a nurse;how do i shadow a doctor;pre med advice no connections;dental school requirements how to be a dentist;how to become an emt
+gameplan/law|how do i get into law school;what should i do for pre law;i want to be a public defender attorney;how to study for the lsat;paralegal jobs after graduation;how to become a judge
+gameplan/teach|how do i become a high school teacher;teaching credential how;i want to teach elementary school;how to be a math teacher;jobs working with kids
+gameplan/eco|how do i become a marine biologist;jobs working with wildlife;i want to be a park ranger;how do i get a field tech job;zoologist career;conservation internships
+gameplan/env|environmental science jobs;how do i get a climate job;sustainability internship;gis careers;how to become a geologist
+gameplan/gov|how do i work for the government;i want to run for office someday;policy internship;foreign service career;how do i work on a political campaign job;career in politics
+gameplan/film|how do i get into the film industry;i want to be a movie director;film internships;how to be an animator;how to work in hollywood;tv editor career
+gameplan/music|how do i become a music producer;music industry internship;how do i get signed;how to become an audio engineer;i want to work at a record label;songwriter career
+gameplan/sports|how do i get a job in sports;sports analytics internship;how do i work for the warriors;sports management career;i want to work in the nba front office;sports marketing job
+gameplan/art|how do i work in a museum;gallery internship;how to be a curator;how do i become a full time artist;fashion design career
+gameplan/write|how do i become a journalist;publishing internship;i want to be an author;how to be a copywriter;screenwriter how to start career
+gameplan/ux|how do i get into ux;product design internship;how to become a graphic designer;ui designer career
+gameplan/game|how do i get into game development;game design internship;i want to make video games for a living career;how to work at a game studio
+gameplan/hard|robotics internship;electrical engineering internship;how do i get an aerospace internship;hardware engineer career
+gameplan/(phys)|how do i work at nasa;become an astronomer career;national lab internship;i want to be a physicist
+gameplan/biores|biotech internship;how do i get a job at genentech;how do i become a lab tech;career in pharma
+gameplan/(pubh|social)|public health internship;nonprofit jobs after college career;epidemiologist career;community organizer job
+gameplan/lang|how do i become a translator;medical interpreter career;localization jobs
+gameplan/startup|how do i become an entrepreneur;i want to start my own company;be a founder in college;into/startup
+gameplan/any/(exp|asap|zero|grad|resume)|gameplan/[a-z]+/(exp|grad)|i'm a junior and i have no internships am i cooked;third year with zero experience;how can i get experience if every job wants experience;no one hires without experience;sophomore no internship am i behind;i have no experience at all how do i get an internship;graduating in june no internship;senior year and never had an internship;entry level jobs all need experience wtf
+gameplan/any/reject|i've applied to 80 jobs and got nothing;applied everywhere no response;every internship rejected me;i keep getting ghosted by recruiters after applying;sent 150 applications zero interviews;only getting rejections from internships
+gameplan/any/noffer|i always fail interviews;had 4 interviews no offer;i get interviews but never the job;i mess up every interview
+gameplan/any/test|i keep failing online assessments;stuck on leetcode;i bombed the codesignal;how do i pass coding interviews i keep failing
+gameplan/any/resume|r/resume|my resume is so empty;how do i make my resume better;nothing to put on my resume;can someone read my resume;cover letter help
+say/research|r/urdb|first/research|how do i join a research lab;i want to do research with a professor;how do i ask a professor for a research position;undergrad research opportunities;get into a psych lab;research experience for biology;find a lab that takes freshmen
+gameplan|major|internships not on handshake;where else can i find internships besides handshake;alternatives to handshake for jobs
+major|i have no idea what to do with my degree;what can you do with an anthropology degree;is a literature degree useless what jobs;jobs for sociology majors;what jobs can i get with a politics degree;careers for environmental studies majors;what do people do with a philosophy degree
+sos/change-major|c-switch|major|i want to change majors;can i switch to cs;how do i switch my major;i hate my major and want to change;am i too late to switch majors;changing majors junior year behind
+c/broke|map/pantry|calfresh|food|pantry|i have $20 until friday;im broke and hungry;i have no money for food;dining hall is closed and im broke;how do i eat with no money this week;i ran out of money for groceries;cant afford food;is there free food tonight;where can i get free groceries;whats the pantry
+laptop|r/.*lap|sos/.*lap|my laptop broke and i have an assignment due;computer died before my midterm;borrow a laptop;laptop wont turn on finals week;can i rent a laptop from the library;spilled water on my macbook
+friends|i don't have any friends;how do i make friends as a transfer;im lonely;i eat alone every day;nobody talks to me here;how do i meet people;i miss home;i have no one to hang out with
+scholarship|money|opps|i missed the scholarship deadline;scholarships closing soon;how do i find scholarships;any scholarships for first gen students;money for study abroad;emergency money for rent;grants for a project
+behind|late|ifi|i feel like everyone is ahead of me;im so behind in life;everyone has it figured out but me;comparing myself to everyone;all my friends have internships and i dont
+drop|sos/.*fail|tutor|lss|gpa|i'm failing a class;should i drop chem;can i drop with a w;how do i raise my gpa;what if i fail my midterm;i need tutoring for math;academic probation what do i do;subject to dismissal;can i take a class pass no pass
+parking|park|where can i park for free;parking permit cost;i got a parking ticket;can i park at my friends dorm;visitor parking;tow
+bus|metro|loop|ride|how do i get downtown without a car;is the bus free;last bus to campus;late night ride home;how do i get to san jose airport;how to get to the beach from campus;loop bus
+caps|letstalk|help|988|i feel depressed;i need to talk to someone;how do i see a counselor;im having panic attacks;i cant stop crying;im so stressed;therapy on campus free;im burnt out;i cant sleep;i feel useless
+Call 911|911|my friend wont wake up;my roommate took too many pills;someone is having a seizure;i cant breathe;my friend is unconscious after drinking;chest pain
+doctor|health|sos/.*|i think i have strep;where can i get birth control;i twisted my ankle;im on crutches how do i get to class;i need a flu shot;how do i see a doctor;i broke my leg how do i get to class;sti testing
+housing|rent|sos|i got an eviction notice;how do i find a roommate for next year;my landlord wont give my deposit back;where do i live over winter break;nowhere to sleep tonight;my roommate is loud;off campus housing help;how do i get out of my housing contract
+study|spots|librar|spaces|hidden|where can i study late;quiet place to study;book a study room;library open right now;outdoor place to study;where can i take a zoom call;24 hour study space
+hidden|sunset|view|best view on campus;where to watch the sunset;hidden places at ucsc;koi pond;pretty places on campus;cool spots nobody knows;waterfall near campus;where are the caves
+camera|dsc|slugworks|make|r/|borrow a camera;where can i 3d print;recording studio on campus;free adobe;how do i get photoshop free;sewing machine;podcast mic;vr headset;poster printing
+gym|gx|rec|intramural|fit|how do i join intramurals;pickup basketball on campus;is the gym free;yoga classes;when does the pool open;rock climbing;surf lessons cheap;play soccer
+club|how do i join a club;pre law club;clubs for black students;dance team;is there a coding club;start a club;filipino club;gaming club
+fafsa|aid|when is fafsa due;my financial aid is late;how do i get more financial aid;do i have to pay back pell grant;aid didnt come;lost my cal grant
+enroll|wait|class|i cant get into a class i need;how do waitlists work;when is my enrollment appointment;easy ge classes;how many units should i take;what is a permission code;add a class late
+job|handshake|money/jobs|how do i get a campus job;jobs near campus for students;i need a job this week;work study how;who is hiring;how do i email about a campus job
+eop|starrs|first|first gen support;transfer student help;im a student parent;undocumented student resources;former foster youth support;international student can i work;i work full time and go to school;disability accommodations
+sos|scam|stolen|police|safe|my bike got stolen;i think i got scammed;someone is following me;i was assaulted;i lost my id;my car got towed;locked out of my room;i lost my wallet
+grad|i want to go to grad school;how do i ask for a letter of recommendation;when do i apply to graduate;cap and gown;what happens to my email after i graduate

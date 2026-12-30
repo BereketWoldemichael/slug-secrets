@@ -9,9 +9,9 @@ window.SSTour = X => {
     ['#v-home .short6', 'Your shortcuts', 'Your everyday stuff, one tap away. You can swap these in My UCSC.'],
     ['#v-home .puton', 'Picked for you', () => X.personal() ? 'Good finds based on what you told me you want.' : 'Good finds to start with. Tell me your interests and these become yours.'],
     ['#v-home [aria-labelledby=liveh]', 'Live at UCSC', 'Weather, dining, library hours and events, all at a glance.'],
-    [nav('explore'), 'Explore', 'Hidden spots, clubs, campus stories and things to do.'],
+    [nav('explore'), 'Explore', 'Find places, people, clubs and something new to try.'],
     [nav('money'), 'Money', 'Scholarships, free stuff, student discounts and help with costs.'],
-    [nav('me'), 'My UCSC', 'What you save, your picks and your settings. It stays on this device.'],
+    [nav('me'), 'My UCSC', 'What needs you today, your goals and everything you saved. Only on this device.'],
     [nav('help'), 'Help', 'When something goes wrong, start here. In an emergency, call 911.'],
     ['#v-home .allbtn', 'See everything', () => `All ${count()} features in one organized list. Come back whenever you’re curious.`]
   ];
@@ -29,8 +29,8 @@ window.SSTour = X => {
       ['#dyE', 'Add your classes', 'Do this once. It stays on this device.'], ['.daygrid', 'Then just check in', 'Classes, deadlines, food and one good find, every day.']]],
     tools: ['tool/gpa', /^tool(\/|$)|^plan\/tools$/, 'Quick answers for grades, rent and paychecks. Nothing you type is saved.', [
       ['#pBody .seg', 'Pick a calculator', 'Grades, paychecks, rent, budget or countdowns.'], ['#toolBox', 'Type your numbers', 'The answer updates as you go. Nothing here is saved.']]],
-    me: ['me', /^me$/, 'This page is yours. Your picks, saved things and settings all live here.', [
-      ['#forMe', 'Your picks', 'Tell me what you want from UCSC. Change it whenever you like.'], ['#v-me .megrid .mecard', 'Your saved things', 'Tap the star on anything and it waits for you here.'], ['#meSet summary', 'Make it look like you', 'Change your home shortcuts, pick a banner or back up your stuff.']]]
+    me: ['me', /^me$/, 'This page is yours. It starts with what needs you today.', [
+      ['#meToday', 'Today', 'The one thing worth doing first. Classes and deadlines you add show up here.'], ['#me-saved summary', 'Your saved things', 'Tap the star on anything and it waits for you here.'], ['#me-settings summary', 'Make it look like you', 'Change your home shortcuts, pick a banner or back up your stuff.']]]
   };
   const st = () => store.get('tour', null), save = s => store.set('tour', { s, at: new Date().toISOString().slice(0, 10) });
   const HELPISH = /^#?(help|sos|friend|lost)/, root = h => (h || '').replace(/^#/, '').split('/')[0] || 'home';

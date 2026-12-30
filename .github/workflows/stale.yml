@@ -11,9 +11,11 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 'lts/*' }
       - run: node scripts/validate-data.mjs 2> stale.txt || true
+      - run: node scripts/maintain.mjs || true # what expired, what ends soon, what nobody has checked
       - name: Open an issue if anything is stale
         run: |
-          if grep -qE "not checked|runs out soon|have expired|have ended" stale.txt; then
+          if grep -qE "not checked|runs out soon|have expired|have ended" stale.txt || ! grep -A2 '^## Now' docs/ATTENTION.md | grep -q 'Nothing.'; then
+            { echo; cat docs/ATTENTION.md; } >> stale.txt
             n=$(gh issue list --label maintenance --state open --json number -q '.[0].number')
             if [ -n "$n" ]; then gh issue comment "$n" --body-file stale.txt; else gh issue create --title "Upkeep: a few things to re-check" --body-file stale.txt --label maintenance || true; fi
           fi

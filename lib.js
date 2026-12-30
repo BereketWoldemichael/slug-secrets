@@ -170,6 +170,8 @@
   const SYN_INV = {}; for (const [k, v] of Object.entries(SYN)) { SYN_INV[k] = k; v.forEach(x => { SYN_INV[x] = k; }); }
   const STOPS = new Set(['cant','can\'t','can’t','dont','wont','cannot','anything','student','students','campus','someone','something','the','a','an','to','for','and','or','of','in','on','at','is','are','i','me','my','im','i\'m','want','need','get','find','where','can','do','does','how','what','some','any','with','near','today','now','ucsc','please','there','is','it','be','go','have','where\'s','whats','what\'s','who','you','your']);
   const FOOD_SET = new Set(FOOD_WORDS);
+  // the quieter ways people say it. When in doubt, show the crisis numbers
+  const DARK = /\bend(ing)? (things|it all|it|everything|my life)\b.{0,20}\b(tonight|today|tomorrow|soon|now|for good|forever)\b|\bthink\w* (about|of) (ending|not (being here|living|waking up))|\bnot (be|being) (alive|here) anymore|\b(everyone|everybody|they|people|world|family|friends).{0,20}better off (without me|if i)|better off without me|\b(point|reason) (of|in|to) (living|being alive|live|stay alive|keep living|life)\b|\bno reason to (live|be here|go on)|\b(cut|burn(ed|ing)?|starv(e|ed|ing)) myself\b(?! (off|a\b|some|shaving|cooking|on\b|out|making|with))|\bwish i (was|were|wasn'?t|weren'?t|had|never|could)( never| not)? (dead|gone|alive|born|woke|been born|die)|\b(said|saying|say) (goodbye|my goodbyes) to (everyone|everybody|my (friends|family|parents))|\bwrote (a|my) (suicide |goodbye )?(note|letter)s?( to| for)? ?(my (family|parents)|everyone|goodbye)?$|\b(to|and) (hurt|kill|harm) myself|\b(won'?t|wont|not going to) be (here|around|alive) (much longer|tomorrow|next)|\b(want|wanna) (to )?(disappear|vanish) (forever|for good)|\b(don'?t|dont) want to (wake up|exist|be here)\b|\bcan'?t go on\b/i;
   function detectIntent(q) {
     const s = ' ' + norm(q) + ' ';
     const words = tokens(q);
@@ -177,7 +179,7 @@
     const course = COURSE_CUES.test(q);
     return {
       urgent: /\b(suicid|kill myself|want to die|end my life|self.?harm|overdos|assault|rape|danger|unsafe|abuse|911|crisis)\w*/i.test(q),
-      selfharm: /\b(suicid|kill(ing)? (myself|my self)|(want|wanna|wish|ready) (to |i was |i were )?(die|dead)|better off dead|end (my life|it all)|want to end it|(dont|don't|don’t) (want|wanna) (to )?(be (here|alive)|live|exist|wake up)( anymore)?|self.?harm|(hurt|hurting|cut|cutting|harm|harming) myself|overdos)\w*/i.test(q),
+      selfharm: /\b(suicid|kill(ing)? (myself|my self)|(want|wanna|wish|ready) (to |i was |i were )?(die|dead)|better off dead|end (my life|it all)|want to end it|(dont|don't|don’t) (want|wanna) (to )?(be (here|alive)|live|exist|wake up)( anymore)?|self.?harm|(hurt|hurting|cut|cutting|harm|harming) myself(?! (some|a break|off|shaving|cooking|short|on a|at (the )?(gym|work)))|overdos)\w*/i.test(q) || DARK.test(q) && !/\b(with|between) (my|him|her|them|the|this)\b|game|movie|show|essay|book|song|character/i.test(q),
       food: foodHit && !course, foodCourse: foodHit && course, course,
       job: /\b(job|jobs|work study|work-study|hiring|employment|part.?time|paid position|handshake|internship)s?\b/i.test(q),
       money: /\b(money|broke|afford|pay for|scholarship|grant|fafsa|financial aid|loan|rent|tuition|bill)s?\b/i.test(q),

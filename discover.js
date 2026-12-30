@@ -28,23 +28,25 @@ window.SSDiscover = X => {
     if (id && byP[id]) return one(byP[id]);
     if (id && E.tags.some(t => t[0] === id)) tag = id; else if (!id) { tag = null; lim = 12; }
     const list = E.places.filter(p => !tag || p.tags.includes(tag)), show = list.slice(0, lim), f = find();
-    const row = p => { const [i, c] = CAT[p.cat] || ['compass', 'hidden']; return `<a class="frow" href="#hidden/${p.id}"><span class="fi" data-c="${c}">${ic(i)}</span><span class="hmain"><b>${esc(p.n)}</b><small>${esc(first(p.d))}</small></span>${done('p:' + p.id) ? `<span class="tag t-now">Been</span>` : ic('chevron')}</a>`; };
+    const row = p => { const [i, c] = CAT[p.cat] || ['compass', 'hidden']; return `<a class="frow prow" href="#hidden/${p.id}">${thumb(p)}<span class="hmain"><b>${esc(p.n)}</b><small>${esc(first(p.d))}</small>${done('p:' + p.id) ? '<span class="been">Been here</span>' : ''}</span></a>`; };
     root().innerHTML = head('Hidden UCSC', 'Places most students walk past for four years. Pick a mood.') +
       `<div class="chips wrapx" role="group" aria-label="Pick a mood">${[['', 'Everything'], ...E.tags].map(([k, t]) => `<button type="button" class="chip" data-tg="${k}" aria-pressed="${(tag || '') === k}">${esc(t)}</button>`).join('')}</div>
-      ${tag ? '' : `<a class="panel findc" href="#hidden/${f.id}"><span class="kick">Today’s find</span><b>${esc(f.n)}</b><span>${esc(first(f.d))}</span></a>`}
-      <p class="mut small" role="status">${list.length} place${list.length === 1 ? '' : 's'}</p><div class="panel flist">${show.map(row).join('')}</div>
+      ${tag ? '' : `<a class="panel findc" href="#hidden/${f.id}">${shot(f)}<span class="kick">Today’s find</span><b>${esc(f.n)}</b><span>${esc(first(f.d))}</span></a>`}
+      <p class="mut small" role="status">${list.length} place${list.length === 1 ? '' : 's'}. The pictures are drawings until we have real photos.</p><div class="panel flist">${show.map(row).join('')}</div>
       ${list.length > lim ? `<div class="row"><button type="button" class="btn ghost" id="hdM">Show all ${list.length}</button></div>` : ''}
       <div class="row wrapx"><a class="btn small ghost" href="#map/hidden">On the map</a><a class="btn small ghost" href="#passport">Adventure Passport</a><a class="btn small ghost" href="#history">UCSC stories</a></div>
       <p class="mut small">Stay on trails, leave plants and animals alone, and skip anything locked or fenced.</p>`;
     root().querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => { tag = b.dataset.tg || null; lim = 12; hidden(tag || 0); root().querySelector(`[data-tg="${tag || ''}"]`)?.focus(); }));
     if ($('hdM')) $('hdM').addEventListener('click', () => { lim = 99; hidden(tag || 0); root().querySelectorAll('.flist .frow')[12]?.focus(); });
   }
+  const thumb = p => { const f = (p.ph || [])[0]; return f ? `<img class="pcth" src="${esc(f.src)}" alt="" loading="lazy" decoding="async" width="92" height="72">` : window.SSPic ? window.SSPic.thumb(p.id) : ''; };
+  const shot = p => (p.ph || []).length ? p.ph.map(f => `<figure class="hph"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" decoding="async" width="${f.w}" height="${f.h}"><figcaption>${esc(f.by)} · ${esc(f.lic)}</figcaption></figure>`).join('') : window.SSPic ? window.SSPic.big(p.id) : '';
   const first = d => { const m = d.match(/^.*?[.?!](?=\s|$)/); return m && m[0].length > 24 ? m[0] : d; };
   function one(p) {
     const a = pin(p), dt = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '', key = 'p:' + p.id, nb = near(p), st = E.timeline.filter(t => t.p === p.id).slice(0, 2);
     const dir = a ? `https://www.google.com/maps/dir/?api=1&destination=${a.y},${a.x}&travelmode=walking` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n + ' Santa Cruz')}`;
     root().innerHTML = `<p class="crumb"><a href="#hidden">Hidden UCSC</a></p>${head(p.n, p.d)}
-      ${(p.ph || []).map(f => `<figure class="hph"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" decoding="async" width="${f.w}" height="${f.h}"><figcaption>${esc(f.by)} · ${esc(f.lic)}</figcaption></figure>`).join('')}
+      ${shot(p)}
       <section class="panel"><dl class="facts">${dt('Cost', p.cost)}${dt('Hours', p.h)}${dt('Best time', p.best)}${dt('Getting in', p.acc)}${dt('Good to know', p.rule)}${dt('Backstory', p.hist)}</dl>
       <div class="row wrapx"><a class="btn gold" href="${esc(dir)}" target="_blank" rel="noopener">${a ? 'Walk there' : 'Find it'} ${ic('ext')}</a>${a && (p.at || p.by) ? `<a class="btn ghost" href="#map/at/${X.slugOf(p.at || p.by)}">On the map</a>` : ''}${p.r && byId[p.r] ? `<button type="button" class="btn ghost" data-open="${esc(p.r)}">How it works</button>` : ''}${p.to ? `<a class="btn ghost" href="#${esc(p.to)}">See all ten</a>` : ''}<button type="button" class="btn ghost" id="hdS" aria-pressed="${done(key)}">${done(key) ? 'I’ve been here' : 'Mark as visited'}</button></div>
       ${p.by ? `<p class="mut small">The pin is ${esc(p.by)}, which is close by. We don’t have an exact pin for this one.</p>` : !a ? '<p class="mut small">We don’t have a checked map pin for this one.</p>' : ''}${p.acc ? '' : '<p class="mut small">We haven’t confirmed step-free access here. The <a href="https://drc.ucsc.edu/" target="_blank" rel="noopener">DRC</a> can help you plan a route.</p>'}

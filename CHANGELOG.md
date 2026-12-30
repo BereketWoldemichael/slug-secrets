@@ -1,5 +1,41 @@
 # Changelog
 
+## 27.0.0
+
+- Every major has at least 35 different career resources. 66 of 75 have 30 or more that were looked up on December 29. The other nine have 23 to 28
+- 278 programs, job boards, groups and scholarships by field. 32 have a date, and each one retires itself when it passes
+- About 165 outside pages opened one by one. Dead, moved and for-sale links were removed or fixed
+- 31 original drawings on Hidden UCSC, food, clubs, colleges, study spots and resource pages. Each big one says it's a drawing
+- 65 openly licensed photos ready for the owner to pick from. None are on the site yet
+- Food, map, parking, clubs, colleges and playbooks: less stacking, clearer order, lists that line up
+- Search: crisis help for the quieter ways people say it, and kinder answers for eating, addiction, unsafe relationships, heavy days, family illness, lost friends and missed exams
+- A crisis search shows only support options under it
+- Four more alumni stories. Upkeep report runs weekly and opens one issue when something needs a person
+
+## 26.0.0 (preview, not live)
+
+- Every career: what the days are like, U.S. pay ranges with a source, schooling, three project sizes and a good question to ask
+- Named labs, centers and funding for 71 of 75 majors
+- Game plan: a ninth starting point, a quick check that picks your next three steps, and a message to copy
+- "I have 15 minutes": five minutes to an afternoon, ten moods
+- Tracker: eight stages, notes, follow-up reminders, checklist, calendar
+- Opportunity filters. Sixteen worked interest and major combinations
+- Search: grief, injuries, being hacked, feeling sick, high bills, and an honest "I haven't checked this one yet"
+- First screen appears about three times faster on slow phones
+
+## 25.0.0 (preview, not live)
+
+- **Career game plan**: 31 careers, eight starting points, steps for today, this week, this month and 90 days, a weekly routine, saved on the device
+- Playbooks for all 75 majors now show job titles, places to look, hiring patterns and what to do with no experience. `docs/COVERAGE.md` says what each still lacks
+- CS toolbox, How other Slugs got there, What nobody told me
+- Ask Slug understands career questions and answers with a first move, steps, open programs, outside links and a person. Emergencies and care still come first
+- Lanes and major mixes for all 34 interests
+- Phone bar is solid, and pages scroll clear of it. Daily picks can be hidden
+
+## 24.0.0 (preview, not live)
+
+- My UCSC rebuilt around what's next, plus calmer Explore and Money pages
+
 ## 23.0.0 (Dec 2026)
 
 Student Success Update, part 2.
