@@ -11,6 +11,7 @@ Status on December 29, 2026. Pages were read by Claude (the AI helping build thi
 
 ## Known conflicts and weak spots
 - **MBARI:** two pages say open until February 9, 2027. Its how-to-apply page says closed. The app tells students to check first.
+- **Society of Physics Students:** one page says 2027 applications are open until January 15. Another still shows 2026 as closed. The four newest entries were checked from search results of the official pages, not by opening each page.
 - **Gilman spring 2027 (February 25):** the date came from a UC Davis page, not Gilman's own site.
 - **NOAA Hollings amounts:** from a secondary source. The deadline is from NOAA.
 - **HSF:** no 2027 dates posted. Last round was January 5 to February 15, 2026.
@@ -127,3 +128,7 @@ Status on December 29, 2026. Pages were read by Claude (the AI helping build thi
 | r-cuip | A paid campus internship worth up to $5,500 | Opening soon | 2027-02-28 | 2026-12-29 | https://careers.ucsc.edu/intern/cuip |
 | r-stemdiv | One application for paid summer research | Opening soon | 2027-02-12 | 2026-12-29 | https://stemdiv.ucsc.edu/programs/summer-research-experience-sre/ |
 | r-gilman | Up to $5,000 to study abroad if you get a Pell Grant | Opening soon | 2027-02-25 | 2026-12-29 | https://www.gilmanscholarship.org/ |
+| n-aeasp | AEA Summer Program in economics | Open now | 2027-01-31 | 2026-12-29 | https://www.american.edu/cas/economics/aeasp |
+| n-sps | Society of Physics Students internships | Open now | 2027-01-15 | 2026-12-29 | https://www.aip.org/aip/sps-internship-program-takes-paige-nolan-to-the-cosmos |
+| n-fieldcamp | Lowell Field Camp Scholarship | Opening soon | 2027-03-05 | 2026-12-29 | https://geosociety.org/GSA/fieldexp/Field_Camp_Awards.aspx |
+| n-sacnas | SACNAS conference travel scholarship | Opening soon | 2027-03-26 | 2026-12-29 | https://www.sacnas.org/conference/travel-scholarships |
