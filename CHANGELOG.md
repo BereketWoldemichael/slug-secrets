@@ -1,5 +1,15 @@
 # Changelog
 
+## 23.0.0 (Dec 2026)
+
+Student Success Update, part 2.
+
+- **Career playbooks** for all 75 UCSC bachelor's programs, with four-year and transfer road maps. Loaded only when opened
+- **34 interests** (was 20), each with who to make things with, how to show it, first money and where it can go
+- Clubs have color marks and a plain note on what a first visit is like. The letters are ours, not club logos
+- Four more programs with checked dates
+- Hidden UCSC can show credited photos. None yet: see `docs/PHOTO-WISHLIST.md`
+
 ## 22.0.0 (Dec 2026)
 
 Student Success Update, part 1. See `docs/PROGRESS.md` for what's left.

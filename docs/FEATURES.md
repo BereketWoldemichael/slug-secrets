@@ -1,6 +1,6 @@
-# Feature audit (v22, December 29, 2026)
+# Feature audit (v23, December 29, 2026)
 
-100 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+101 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on mobile" means it loaded, had no script errors and nothing ran off the side of the screen. It was not tested on a physical phone.
 "Taps" counts from the home page. Two-tap features go through **See everything**, which lists all of them.
 
@@ -8,6 +8,7 @@
 |---|---|---|---|---|---|---|
 | Bucket list | Hidden opportunities (`#plan/grad`) | 2 | Yes | Yes | Student-made list, links to official pages | None |
 | Take a tour | Student tools and calculators (`#tour`) | 1 | Yes | Yes | Points at the real page | None, unless the home page changes. A test fails if a stop goes missing |
+| Career playbooks | Jobs and career (`#major`) | 2 | Yes | Yes | Major list from UCSC's catalog. Advice is general guidance. See `PLAYBOOKS.md` | Check the major list each summer |
 | Get career ready | Jobs and career (`#ready`) | 2 | Yes | Yes | Student-written messages, links to official pages | Low. Weekly link check |
 | Make the most of college | Friends and community (`#goals`) | 2 | Yes | Yes | Student-made list, links inside the app | None |
 | My Day, with Five for today | Student tools and calculators (`#day`) | 1 | Yes | Yes | Works from what the student types, plus official calendars and checked opportunities | Dates each summer |
@@ -61,7 +62,7 @@
 | My first time | Academics and classes (`#first`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Only when the weekly page watch opens an issue |
 | Everyday campus problems | Housing and everyday life (`#all/everyday`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Only when the weekly page watch opens an issue |
 | Renting off campus | Housing and everyday life (`#first/renting`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Only when the weekly page watch opens an issue |
-| Get into something new | Creativity and hobbies (`#explore/into`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
+| Turn what you love into something | Creativity and hobbies (`#explore/into`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Start making music | Creativity and hobbies (`#into/music`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Start a business | Creativity and hobbies (`#into/startup`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |
 | Borrow a camera | Creativity and hobbies (`#r/dsc-cam`) | 2 | Yes | Yes | Official pages, checked Dec 2026 | Low. Weekly link check |

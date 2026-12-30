@@ -167,7 +167,83 @@
     ['Keep in touch', 'A few months later, with no ask.', 'Hi [name], you told me to [their advice], and I did. It led to [what happened]. Just wanted you to know it helped. Hope things are good with you.']];
   // Small, real, and none of them are a race
   const goals = [['Go to one professor’s office hours', 'first/office-hours'], ['Join one club you’d go to alone', 'explore/clubs'], ['Watch a sunset from campus', 'hidden/sunset'], ['Make something in a makerspace', 'r/slugworks'], ['See one free show', 'r/tix'], ['Go on one trip with Adventure Rec', 'r/trips'], ['Take one class just because it sounds good', 'explore/classes'], ['Learn one skill you can show someone', 'explore/into'], ['Ask someone about their job', 'ready/messages'], ['Apply for one thing you think you won’t get', 'opps'], ['Eat with someone new', 'friends'], ['Find a study spot that’s yours', 'spots'], ['Show a new student something you had to figure out', 'explore/advice'], ['Take a walk in the Arboretum', 'r/arb'], ['Call someone from home', '']];
-  window.SS_K = { ready, fields, msgs, goals, sheet, words, kinds, opps, stages, paths, more, rights, bring, checked: '2026-12-28' };
+  // names only, so search finds a major without loading playbooks.js
+  const majors = `agroecology|Agroecology|B.A.
+ancient-studies|Ancient Studies|B.A.
+anthropology|Anthropology|B.A.
+applied-linguistics|Applied Linguistics and Multilingualism|B.A.
+applied-math|Applied Mathematics|B.S.
+applied-physics|Applied Physics|B.S.
+agpm|Art & Design: Games + Playable Media|B.A.
+art|Art|B.A.
+biochem|Biochemistry and Molecular Biology|B.S.
+biology-ba|Biology|B.A.
+biology-bs|Biology|B.S.
+bme|Biomolecular Engineering and Bioinformatics|B.S.
+biotech|Biotechnology|B.A.
+bme-econ|Business Management Economics|B.A.
+chem-ba|Chemistry|B.A.
+chem-bs|Chemistry|B.S.
+cogsci|Cognitive Science|B.S.
+community-studies|Community Studies|B.A.
+comp-eng|Computer Engineering|B.S.
+cs-ba|Computer Science|B.A.
+cs-bs|Computer Science|B.S.
+game-design|Computer Science: Computer Game Design|B.S.
+creative-tech|Creative Technologies|B.A.
+cres|Critical Race and Ethnic Studies|B.A.
+earth|Earth Sciences|B.S.
+earth-anth|Earth Sciences/Anthropology|B.A.
+ecoevo|Ecology and Evolution|B.S.
+economics|Economics|B.A.
+econ-math|Economics/Mathematics|B.A.
+edj|Education, Democracy, and Justice|B.A.
+ee|Electrical Engineering|B.S.
+env-sci|Environmental Sciences|B.S.
+envs|Environmental Studies|B.A.
+envs-bio|Environmental Studies/Biology|B.A.
+envs-earth|Environmental Studies/Earth Sciences|B.A.
+envs-econ|Environmental Studies/Economics|B.A.
+fmst|Feminist Studies|B.A.
+film|Film and Digital Media|B.A.
+gch-ba|Global and Community Health|B.A.
+gch-bs|Global and Community Health|B.S.
+global-econ|Global Economics|B.A.
+history|History|B.A.
+havc|History of Art and Visual Culture|B.A.
+jewish|Jewish Studies|B.A.
+language-studies|Language Studies|B.A.
+lals|Latin American and Latino Studies|B.A.
+lals-edj|Latin American and Latino Studies/Education, Democracy, and Justice|B.A.
+lals-pol|Latin American and Latino Studies/Politics|B.A.
+lals-soc|Latin American and Latino Studies/Sociology|B.A.
+legal|Legal Studies|B.A.
+linguistics|Linguistics|B.A.
+literature|Literature|B.A.
+marine|Marine Biology|B.S.
+math-ba|Mathematics|B.A.
+math-bs|Mathematics|B.S.
+math-ed|Mathematics Education|B.A.
+math-tc|Mathematics Theory and Computation|B.S.
+microbio|Microbiology|B.S.
+mcd|Molecular, Cell, and Developmental Biology|B.S.
+music-ba|Music|B.A.
+music-bm|Music|B.M.
+ndt|Network and Digital Technology|B.A.
+neuro|Neuroscience|B.S.
+philosophy|Philosophy|B.A.
+astro|Physics (Astrophysics)|B.S.
+physics|Physics|B.S.
+plant|Plant Sciences|B.S.
+politics|Politics|B.A.
+psychology|Psychology|B.A.
+robotics|Robotics Engineering|B.S.
+sci-ed|Science Education|B.S.
+sociology|Sociology|B.A.
+spanish|Spanish Studies|B.A.
+tim|Technology and Information Management|B.S.
+theater|Theater Arts|B.A.`.split('\n').map(l => l.split('|'));
+  window.SS_K = { majors, ready, fields, msgs, goals, sheet, words, kinds, opps, stages, paths, more, rights, bring, checked: '2026-12-28' };
 
   window.SSKit = X => {
     const { D, L, ic, esc, slug, toast, copy, $, btns, FUND, profile, road } = X, mem = {}, store = { get: (k, d) => X.store.get(k, null) || mem[k] || d, set: (k, v) => { mem[k] = v; X.store.set(k, v); } }, K = window.SS_K, // private browsing can block saving; this still works until the tab closes
@@ -253,7 +329,7 @@
       if (r) { el.innerHTML = `<p class="crumb"><a href="#rights">Your rights</a></p>` + head(r.t, r.say) + `<section class="panel"><h2>What I’d do</h2><ol class="asks">${r.do.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${btns(r.a)}</section>` + foot('This is a plain-language guide, not legal advice.'); return; }
       el.innerHTML = head('Know your rights', 'What you’re allowed to ask for, and who has to answer. In plain words.') + `<div class="panel flist">${K.rights.map(x => `<a class="frow" href="#rights/${x.id}"><span class="hmain"><b>${esc(x.t)}</b><small>${esc(x.say.split(/(?<=[.!?]) /)[0])}</small></span>${ic('chevron')}</a>`).join('')}</div><p><a class="linkbtn" href="#rules">Everyday rules about classes and credits</a></p>` + foot('This is a plain-language guide, not legal advice.');
     }
-    const docs = () => [...K.sheet.flatMap(([t, rows]) => rows.map((r, i) => ({ type: 'action', id: 'sh-' + t.slice(0, 4) + i, title: r[0], kw: r[4] + ' ' + t, text: r[1] || 'Straight to the official page', boost: -4, url: r[2], go: r[3] || 'sheet' }))), ...K.opps.map(o => ({ type: 'secret', id: 'op-' + o.id, title: o.t, kw: (K.kinds.find(k => k[0] === o.k) || [])[1], text: `${o.$}. ${o.who}`, boost: -4, go: 'opps/' + o.k })), ...K.rights.map(r => ({ type: 'situation', id: 'rt-' + r.id, title: r.t, kw: 'rights appeal complaint policy', text: r.say, boost: -4, go: 'rights/' + r.id })), ...K.words.map(w => ({ type: 'action', id: 'wd-' + w[0], title: `${w[0]}${w[1] ? ': ' + w[1] : ''}`, kw: 'what is meaning', text: w[2], boost: -5, go: w[3] || 'sheet/words' }))];
+    const docs = () => [...K.majors.map(m => ({ type: 'action', id: 'mj-' + m[0], title: `${m[1]} ${m[2]} career playbook`, kw: 'major career jobs degree what can i do with playbook', text: 'Where it can take you and what to do first', boost: -3, go: 'major/' + m[0] })), ...K.sheet.flatMap(([t, rows]) => rows.map((r, i) => ({ type: 'action', id: 'sh-' + t.slice(0, 4) + i, title: r[0], kw: r[4] + ' ' + t, text: r[1] || 'Straight to the official page', boost: -4, url: r[2], go: r[3] || 'sheet' }))), ...K.opps.map(o => ({ type: 'secret', id: 'op-' + o.id, title: o.t, kw: (K.kinds.find(k => k[0] === o.k) || [])[1], text: `${o.$}. ${o.who}`, boost: -4, go: 'opps/' + o.k })), ...K.rights.map(r => ({ type: 'situation', id: 'rt-' + r.id, title: r.t, kw: 'rights appeal complaint policy', text: r.say, boost: -4, go: 'rights/' + r.id })), ...K.words.map(w => ({ type: 'action', id: 'wd-' + w[0], title: `${w[0]}${w[1] ? ': ' + w[1] : ''}`, kw: 'what is meaning', text: w[2], boost: -5, go: w[3] || 'sheet/words' }))];
     const word = q => { const m = L.norm(q).match(/^(?:(?:wtf|what|wth|what the (?:hell|heck|fuck)) (?:is|are|does)|whats|what s|define|meaning of) (?:a |an |the )?(.+?)(?: mean| stand for)?$/); const t = m && m[1]; return t ? K.words.find(w => L.norm(w[0]).split(/ (?=\()| \/ | /)[0] === t || L.norm(w[0]) === t || (w[1] && L.norm(w[1]) === t)) : null; };
     return { live: (t = now()) => O.sort(all(), t).filter(e => O.LIVE.includes(e.s.s)), pages: { sheet: sheetPage, opps: oppPage, journey, rights: rightsPage, ready: readyPage, goals: goalsPage }, docs, ics, word, bring: K.bring };
   };
