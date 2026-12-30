@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-30T06:07:07.168Z",
+ "updated": "2026-12-30T06:56:52.599Z",
  "feeds": {
   "weather": {
    "ok": true,
-   "lastSuccess": "2026-12-30T06:07:05.099Z",
+   "lastSuccess": "2026-12-30T06:56:12.996Z",
    "error": null
   },
   "library": {
    "ok": true,
-   "lastSuccess": "2026-12-30T06:07:05.099Z",
+   "lastSuccess": "2026-12-30T06:56:12.996Z",
    "error": null
   },
   "events": {
    "ok": true,
-   "lastSuccess": "2026-12-29T21:24:57.576Z",
+   "lastSuccess": "2026-12-30T06:56:12.996Z",
    "error": null
   },
   "alerts": {
    "ok": true,
-   "lastSuccess": "2026-12-30T06:07:05.099Z",
+   "lastSuccess": "2026-12-30T06:56:12.996Z",
    "error": null
   },
   "dining": {
    "ok": true,
-   "lastSuccess": "2026-12-29T21:24:57.576Z",
+   "lastSuccess": "2026-12-30T06:56:12.996Z",
    "error": null
   },
   "parking": {
-   "ok": false,
-   "lastSuccess": "2026-12-29T07:29:45.239Z",
-   "error": "fetch failed",
+   "ok": true,
+   "lastSuccess": "2026-12-30T06:56:12.996Z",
+   "error": null,
    "lastFailure": "2026-12-29T21:24:57.576Z"
   },
   "calendar": {
-   "ok": false,
-   "lastSuccess": "2026-12-29T07:29:45.239Z",
-   "error": "fetch failed",
+   "ok": true,
+   "lastSuccess": "2026-12-30T06:56:12.996Z",
+   "error": null,
    "lastFailure": "2026-12-29T21:24:57.576Z"
   }
  }

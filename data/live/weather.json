@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:07:05.813Z",
+ "updated": "2026-12-30T06:56:13.494Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
   "temp": 57,
@@ -8,7 +8,7 @@
  },
  "today": {
   "name": "Tonight",
-  "text": "Showers and thunderstorms before 1am, then rain likely. Cloudy. Low around 51, with temperatures rising to around 54 overnight. South southwest wind 21 to 30 mph, with gusts as high as 53 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible."
+  "text": "Showers and thunderstorms before 1am, then a chance of rain between 1am and 4am, then a chance of showers and thunderstorms. Cloudy. Low around 51, with temperatures rising to around 54 overnight. Southwest wind 18 to 28 mph, with gusts as high as 52 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible."
  },
  "alerts": [
   {
