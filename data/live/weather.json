@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-30T06:56:13.494Z",
+ "updated": "2026-12-30T14:18:34.987Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 57,
+  "temp": 54,
   "unit": "F",
-  "short": "Showers And Thunderstorms"
+  "short": "Chance Showers And Thunderstorms"
  },
  "today": {
-  "name": "Tonight",
-  "text": "Showers and thunderstorms before 1am, then a chance of rain between 1am and 4am, then a chance of showers and thunderstorms. Cloudy. Low around 51, with temperatures rising to around 54 overnight. Southwest wind 18 to 28 mph, with gusts as high as 52 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible."
+  "name": "Today",
+  "text": "Showers and thunderstorms before 10am, then rain. Cloudy. High near 59, with temperatures falling to around 52 in the afternoon. Southwest wind 12 to 21 mph, with gusts as high as 40 mph. Chance of precipitation is 100%. New rainfall amounts between three quarters and one inch possible."
  },
  "alerts": [
   {
-   "title": "High Wind Warning issued December 29 at 6:35PM PST until December 30 at 1:00AM PST by NWS San Francisco CA",
-   "until": "2026-12-30T01:00:00-08:00"
+   "title": "Wind Advisory issued December 30 at 3:45AM PST until December 30 at 1:00PM PST by NWS San Francisco CA",
+   "until": "2026-12-30T13:00:00-08:00"
   },
   {
-   "title": "Coastal Flood Advisory issued December 29 at 5:51PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
+   "title": "High Surf Warning issued December 30 at 1:32AM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
    "until": "2027-01-01T10:00:00-08:00"
   },
   {
-   "title": "High Surf Warning issued December 29 at 5:51PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
+   "title": "Coastal Flood Advisory issued December 30 at 1:32AM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
    "until": "2027-01-01T10:00:00-08:00"
   },
   {
-   "title": "High Surf Advisory issued December 29 at 5:51PM PST until December 31 at 10:00AM PST by NWS San Francisco CA",
+   "title": "High Surf Advisory issued December 30 at 1:32AM PST until December 31 at 10:00AM PST by NWS San Francisco CA",
    "until": "2026-12-31T10:00:00-08:00"
   },
   {
