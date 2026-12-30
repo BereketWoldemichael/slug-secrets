@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-30",
- "total": 1316,
+ "total": 1439,
  "bad": [
   {
    "url": "https://www.siggraph.org",
@@ -8,9 +8,29 @@
    "where": "data.js"
   },
   {
+   "url": "https://mcd.ucsc.edu/faculty",
+   "status": "404",
+   "where": "lab: Zuo Lab, lab: Turner-Evans Lab, lab: Chen Lab, lab: Greider Lab, lab: Carpenter Lab, lab: Bhalla Lab, lab: Vaske Lab, lab: Miga Lab, lab: Paten Lab, lab: DuBois Lab, lab: Sharf Lab, lab: Yildiz Lab, lab: Saltikov Lab, lab: Auerbuch Stone Lab, lab: Camps Lab, lab: Partch Lab, lab: Rubin Lab, lab: MacMillan Lab, lab: Johnstone Lab"
+  },
+  {
+   "url": "https://www.eeb.ucsc.edu/faculty/",
+   "status": "404",
+   "where": "lab: Beltran Lab, lab: Kroeker Lab, lab: Carr Lab, lab: Smith Lab, lab: Palkovacs Lab, lab: Parker Lab, lab: Kay Lab, lab: Kilpatrick Lab, lab: Zavaleta Lab"
+  },
+  {
+   "url": "https://www.grammy.com/recording-academy/membership/grammyu",
+   "status": "404",
+   "where": "game plan: GRAMMY U"
+  },
+  {
    "url": "https://humanities.ucsc.edu/?p=3397",
    "status": "404",
-   "where": "data.js"
+   "where": "data.js, game plan: UCSC Humanities EXCEL"
+  },
+  {
+   "url": "https://www.lsac.org/lsat/register-lsat/lsat-cpa-fee-waivers",
+   "status": "404",
+   "where": "game plan: LSAT fee waiver"
   },
   {
    "url": "https://stemdiv.ucsc.edu/research-opportunities/uc-santa-cruz-sacnas-chapter",
@@ -23,8 +43,33 @@
    "where": "data.js"
   }
  ],
- "persistent": [],
+ "persistent": [
+  {
+   "url": "https://www.siggraph.org",
+   "status": "307",
+   "where": "data.js"
+  },
+  {
+   "url": "https://humanities.ucsc.edu/?p=3397",
+   "status": "404",
+   "where": "data.js, game plan: UCSC Humanities EXCEL"
+  },
+  {
+   "url": "https://stemdiv.ucsc.edu/research-opportunities/uc-santa-cruz-sacnas-chapter",
+   "status": "404",
+   "where": "data.js"
+  },
+  {
+   "url": "https://humanities.ucsc.edu/?p=4794",
+   "status": "404",
+   "where": "data.js"
+  }
+ ],
  "blocked": [
+  {
+   "url": "https://ucsc.mywconline.com/",
+   "status": 403
+  },
   {
    "url": "https://library.ucsc.edu/news/new-browse-feature-for-finding-streaming-videos",
    "status": 403
@@ -55,6 +100,10 @@
   },
   {
    "url": "https://www.figma.com/education/apply",
+   "status": 403
+  },
+  {
+   "url": "https://www.perplexity.ai/students",
    "status": 403
   },
   {
@@ -95,6 +144,10 @@
   },
   {
    "url": "https://localwiki.org/santacruz/UCSC_Classes",
+   "status": 403
+  },
+  {
+   "url": "https://www.training.nih.gov/research-training/pb/sip/",
    "status": 403
   },
   {
@@ -162,6 +215,18 @@
    "status": 403
   },
   {
+   "url": "https://www.techinterviewhandbook.org/grind75/",
+   "status": 403
+  },
+  {
+   "url": "https://www.nyfa.org/jobs/",
+   "status": 403
+  },
+  {
+   "url": "https://www.teamworkonline.com",
+   "status": 403
+  },
+  {
    "url": "https://www.ucsc.edu/campus-destinations/",
    "status": 403
   },
@@ -183,6 +248,10 @@
   },
   {
    "url": "https://localwiki.org/santacruz/UCSC_Campus_Folklore",
+   "status": 403
+  },
+  {
+   "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
    "status": 403
   },
   {
@@ -214,11 +283,39 @@
    "status": 403
   },
   {
+   "url": "https://belong.ucsc.edu/diverse-pathways/transfer/",
+   "status": 429
+  },
+  {
+   "url": "https://deanofstudents.ucsc.edu/slug-support/program/contact.html",
+   "status": 429
+  },
+  {
+   "url": "https://getinvolved.ucsc.edu/student-organizations/join/",
+   "status": 429
+  },
+  {
    "url": "https://news.ucsc.edu/2023/10/recent-increase-in-bike-thefts/",
    "status": 403
   },
   {
-   "url": "https://agroecology.ucsc.edu/about/contact/",
+   "url": "https://undergradresearch.ucsc.edu/discover-opportunities/undergraduate-research-programs/",
+   "status": 429
+  },
+  {
+   "url": "https://financialaid.ucsc.edu/appeals/appeals/filing-undegraduate-appeal.html",
+   "status": 429
+  },
+  {
+   "url": "https://agroecology.ucsc.edu/about/about-us/facilities/",
+   "status": 429
+  },
+  {
+   "url": "https://belong.ucsc.edu/resource-centers/",
+   "status": 429
+  },
+  {
+   "url": "https://advising.ucsc.edu/success/standing.html",
    "status": 429
   },
   {
@@ -226,28 +323,240 @@
    "status": 403
   },
   {
+   "url": "https://health.ucsc.edu/billing-insurance/cruzcare",
+   "status": 429
+  },
+  {
+   "url": "https://studentconduct.ucsc.edu/file-report/",
+   "status": 429
+  },
+  {
+   "url": "https://agroecology.ucsc.edu/about/contact/",
+   "status": 429
+  },
+  {
+   "url": "https://advising.ucsc.edu/meet-your-advisors/#schedule",
+   "status": 429
+  },
+  {
+   "url": "https://globallearning.ucsc.edu/programs/uccs/",
+   "status": 429
+  },
+  {
+   "url": "https://play.ucsc.edu/giving/",
+   "status": 429
+  },
+  {
    "url": "https://news.ucsc.edu/2026/12/new-campus-privacy-pods",
    "status": 403
   },
   {
-   "url": "https://basicneeds.ucsc.edu/health/",
+   "url": "https://belong.ucsc.edu/diverse-pathways/re-entry/",
    "status": 429
   },
   {
-   "url": "https://getinvolved.ucsc.edu/news/",
+   "url": "https://registrar.ucsc.edu/records-grades-graduation/apply-to-graduate/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/?p=90739",
+   "status": 403
+  },
+  {
+   "url": "https://financialaid.ucsc.edu/about-us/contact_information.html",
+   "status": 429
+  },
+  {
+   "url": "https://caps.ucsc.edu/groups-and-workshops/groups.html",
+   "status": 429
+  },
+  {
+   "url": "https://sbs.ucsc.edu/for-students/students-how-to-sign-up-for-direct-deposit/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-2025-jennie-lin-at-google/",
+   "status": 403
+  },
+  {
+   "url": "https://sbs.ucsc.edu/1098-t/understanding-your-1098-t/",
+   "status": 429
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/banana-joes/",
+   "status": 429
+  },
+  {
+   "url": "https://its.ucsc.edu/software/canva",
+   "status": 429
+  },
+  {
+   "url": "https://spaces.ucsc.edu/crown-fireside-lounge/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/2025/09/ricardo-esquivel/",
+   "status": 403
+  },
+  {
+   "url": "https://sbs.ucsc.edu/loans-repayment/exit-counseling/",
+   "status": 429
+  },
+  {
+   "url": "https://classrooms.ucsc.edu/ss1-135-computer-lab/",
+   "status": 429
+  },
+  {
+   "url": "https://its.ucsc.edu/computer-labs/",
+   "status": 429
+  },
+  {
+   "url": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/final-exam-calendar/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/academics/engineering/computer-science-engineering/",
+   "status": 403
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/global-village/",
+   "status": 429
+  },
+  {
+   "url": "https://transportation.ucsc.edu/buses-shuttles/campus-shuttles/",
+   "status": 429
+  },
+  {
+   "url": "https://careers.ucsc.edu/grad-school/law-school/",
+   "status": 429
+  },
+  {
+   "url": "https://registrar.ucsc.edu/records-grades-graduation/forms-and-petitions/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/2023/11/teresa-faasolo/",
+   "status": 403
+  },
+  {
+   "url": "https://belong.ucsc.edu/system-impacted/independent-students/",
+   "status": 429
+  },
+  {
+   "url": "https://spaces.ucsc.edu/namaste-lounge/",
+   "status": 429
+  },
+  {
+   "url": "https://registrar.ucsc.edu/requirements-planning/undergraduate-degree-requirements/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-allysa-kazhe-at-apple/",
+   "status": 403
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/ucen-cafe/",
+   "status": 429
+  },
+  {
+   "url": "https://its.ucsc.edu/services/teaching-and-learning/ed-discussion",
+   "status": 429
+  },
+  {
+   "url": "https://registrar.ucsc.edu/fees-residency-veterans/part-time-program/",
+   "status": 429
+  },
+  {
+   "url": "https://advising.ucsc.edu/incoming-students/first-year-students/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/2025/09/ryan-haraden/",
+   "status": 403
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/stevenson-coffee/",
+   "status": 429
+  },
+  {
+   "url": "https://spaces.ucsc.edu/silverman-conference-room/",
+   "status": 429
+  },
+  {
+   "url": "https://registrar.ucsc.edu/records-grades-graduation/enrollment-degree-verification/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-serena-ramirez-at-pivotal-and-northeastern-university/",
+   "status": 403
+  },
+  {
+   "url": "https://health.ucsc.edu/appointments/",
+   "status": 429
+  },
+  {
+   "url": "https://housing.ucsc.edu/dates-deadlines/move-in/",
+   "status": 429
+  },
+  {
+   "url": "https://spaces.ucsc.edu/cowell-conference-room-132/",
+   "status": 429
+  },
+  {
+   "url": "https://careers.ucsc.edu/events/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/tags/alumni-profile/page/3/",
+   "status": 403
+  },
+  {
+   "url": "https://advising.ucsc.edu/planning/your-major/changing.html",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/?p=57113",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-maddison-brodeur-at-girl-scouts-heart-of-central-california-and-maddisons-communitea/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/tags/lbr/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-brock-hrehor-at-the-capitol-forum/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/?p=90386",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/tags/lbr/page/2/",
+   "status": 403
+  },
+  {
+   "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-samantha-chang-at-sunblink/",
+   "status": 403
+  },
+  {
+   "url": "https://its.ucsc.edu/services/consulting-and-professional-services/it-service-delivery-and-support/residential-network-support-resnet/",
+   "status": 429
+  },
+  {
+   "url": "https://news.ucsc.edu/?p=54969",
+   "status": 403
+  },
+  {
+   "url": "https://careers.ucsc.edu/student/graduate-prof-school/law/opportunities_events.html",
    "status": 429
   },
   {
    "url": "https://news.ucsc.edu/2025/04/kenny-farrell-and-the-making-of-a-50-year-old-uc-santa-cruz-steel-icon/",
    "status": 403
-  },
-  {
-   "url": "https://classrooms.ucsc.edu/porter-d240-computer-lab/",
-   "status": 429
-  },
-  {
-   "url": "https://transportation.ucsc.edu/about-taps/contact-taps/",
-   "status": 429
   },
   {
    "url": "https://news.ucsc.edu/2015/08/kiebert-sculpture-dedication/",
@@ -262,35 +571,7 @@
    "status": 403
   },
   {
-   "url": "https://caps.ucsc.edu/about/contact",
-   "status": 429
-  },
-  {
-   "url": "https://dining.ucsc.edu/locations-hours/global-village/",
-   "status": 429
-  },
-  {
-   "url": "https://its.ucsc.edu/services/network-and-infrastructure/network-and-connectivity-management/reswifi-devices-wireless-service/",
-   "status": 429
-  },
-  {
-   "url": "https://careers.ucsc.edu/student/jobs-internships/student-employment/directdeposit-paychecks.html",
-   "status": 429
-  },
-  {
-   "url": "https://its.ucsc.edu/get-support/it-guides/how-to-purchase-a-laptop-or-computer/",
-   "status": 429
-  },
-  {
-   "url": "https://its.ucsc.edu/software/",
-   "status": 429
-  },
-  {
    "url": "https://its.ucsc.edu/services/communication-and-collaboration/campus-notifications-cruzalert-slugsafe",
-   "status": 429
-  },
-  {
-   "url": "https://its.ucsc.edu/google/google-services-alumni.html",
    "status": 429
   }
  ],
@@ -306,8 +587,18 @@
    "where": "data.js"
   },
   {
+   "url": "https://www.mla.org",
+   "status": "timeout",
+   "where": "data.js"
+  },
+  {
+   "url": "https://spatial.cisr.ucsc.edu/",
+   "status": "network error (EAI_AGAIN)",
+   "where": "lab: Center for Integrated Spatial Research"
+  },
+  {
    "url": "https://www.cruzmetro.com/map/",
-   "status": "network error (UND_ERR_SOCKET)",
+   "status": "network error (UND_ERR_CONNECT_TIMEOUT)",
    "where": "app.js"
   }
  ]
