@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-29T22:11:34.642Z",
+ "updated": "2026-12-30T06:07:05.813Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 55,
+  "temp": 57,
   "unit": "F",
-  "short": "Light Rain"
+  "short": "Showers And Thunderstorms"
  },
  "today": {
-  "name": "This Afternoon",
-  "text": "Rain. Cloudy. High near 58, with temperatures falling to around 55 in the afternoon. South wind 21 to 24 mph, with gusts as high as 44 mph. Chance of precipitation is 90%. New rainfall amounts between three quarters and one inch possible."
+  "name": "Tonight",
+  "text": "Showers and thunderstorms before 1am, then rain likely. Cloudy. Low around 51, with temperatures rising to around 54 overnight. South southwest wind 21 to 30 mph, with gusts as high as 53 mph. Chance of precipitation is 100%. New rainfall amounts between 1 and 2 inches possible."
  },
  "alerts": [
   {
-   "title": "High Wind Warning issued December 29 at 9:54AM PST until December 30 at 1:00AM PST by NWS San Francisco CA",
+   "title": "High Wind Warning issued December 29 at 6:35PM PST until December 30 at 1:00AM PST by NWS San Francisco CA",
    "until": "2026-12-30T01:00:00-08:00"
   },
   {
-   "title": "Coastal Flood Advisory issued December 29 at 4:12AM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
+   "title": "Coastal Flood Advisory issued December 29 at 5:51PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
    "until": "2027-01-01T10:00:00-08:00"
   },
   {
-   "title": "High Surf Advisory issued December 29 at 4:12AM PST until December 31 at 10:00AM PST by NWS San Francisco CA",
+   "title": "High Surf Warning issued December 29 at 5:51PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
+   "until": "2027-01-01T10:00:00-08:00"
+  },
+  {
+   "title": "High Surf Advisory issued December 29 at 5:51PM PST until December 31 at 10:00AM PST by NWS San Francisco CA",
    "until": "2026-12-31T10:00:00-08:00"
   },
   {
-   "title": "High Surf Warning issued December 29 at 4:12AM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
-   "until": "2027-01-01T10:00:00-08:00"
-  },
-  {
-   "title": "Flood Watch issued December 28 at 2:48PM PST until January 2 at 4:00AM PST by NWS San Francisco CA",
+   "title": "Flood Watch issued December 29 at 2:43PM PST until January 2 at 4:00AM PST by NWS San Francisco CA",
    "until": "2027-01-02T04:00:00-08:00"
   }
  ]
