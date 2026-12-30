@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-30T06:56:16.149Z",
+ "fetchedAt": "2026-12-30T23:32:56.149Z",
  "source": "https://events.ucsc.edu/",
  "events": [
   {
@@ -495,6 +495,69 @@
    "allDay": false,
    "location": "Namaste Lounge",
    "url": "https://events.ucsc.edu/event/intuitive-collage-workshop/",
+   "categories": [],
+   "food": false
+  },
+  {
+   "uid": "16208",
+   "title": "Discover Tecnológico de Monterrey Information Session",
+   "start": "2027-01-13T18:00:00Z",
+   "end": "2027-01-13T19:00:00Z",
+   "allDay": false,
+   "location": "Virtual",
+   "url": "https://events.ucsc.edu/event/discover-tecnologico-de-monterrey-information-session/",
+   "categories": [
+    "Meetings &amp; Conferences"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10015804",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2027-01-13T20:00:00Z",
+   "end": "2027-01-14T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2027-01-13/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016103",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2027-01-13T20:00:00Z",
+   "end": "2027-01-14T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2027-01-13/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16099",
+   "title": "Info Session: Global Seminar Italian Culture Through Food & Conversation on the Amalfi Coast",
+   "start": "2027-01-13T20:00:00Z",
+   "end": "2027-01-13T21:00:00Z",
+   "allDay": false,
+   "location": "Zoom",
+   "url": "https://events.ucsc.edu/event/info-session-global-seminar-italian-culture-through-food-conversation-on-the-amalfi-coast-2/",
+   "categories": [
+    "Meetings &amp; Conferences"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16128",
+   "title": "Global Cafe: International Treats (January)",
+   "start": "2027-01-13T22:00:00Z",
+   "end": "2027-01-14T00:00:00Z",
+   "allDay": false,
+   "location": "Classroom Unit",
+   "url": "https://events.ucsc.edu/event/global-cafe-international-treats-january/",
    "categories": [],
    "food": false
   }
