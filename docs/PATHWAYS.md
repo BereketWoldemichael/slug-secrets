@@ -38,3 +38,20 @@ Agroecology (B.A.), Ancient Studies (B.A.), Anthropology (B.A.), Applied Linguis
 
 ## Other options covered, as general guidance
 One graduate class as a senior, thesis or honors, minors and double majors through an adviser, UC Online, study abroad, UCDC and Sacramento, field study, research, regular master's later, and the GIS five-year path on the Fields of Study chart (named, not researched in detail).
+
+
+# Transfer and graduate school (v30)
+Read December 31, 2026. Recheck every August.
+
+| School | Checked from | What we hold |
+|---|---|---|
+| All nine undergraduate UCs except Santa Cruz | UC Quick Reference Guide, August 2026 | High-unit line, listed GPA floors, selective majors |
+| UC dates | UC transfer dates page | October 1 to November 30, January 31 update, decisions by May 1 |
+| Cal State | Cal State transfer pages, 2027-28 handbook | 60 semester units, 2.0, four basics, $70, October 1 to November 30 |
+| USC | USC admission and financial aid pages | February 15 and March 2, 2027, 64 units at USC |
+| Stanford | Stanford admission and financial aid pages | March 15, 2027, test scores and two letters |
+| Everywhere else | Not researched one by one | Three questions to ask and Common App |
+
+Not included: acceptance chances, class-by-class credit, housing promises by school, admit rates (we link UC's own page).
+
+Graduate school facts from official pages: federal loan limits from July 1, 2026 (Student Aid, Education Department), NSF fellowship amount and who can apply, AAMC fee help, UC fee waivers. Everything marked "usually" is a pattern.

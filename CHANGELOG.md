@@ -1,5 +1,17 @@
 # Changelog
 
+## 30.0.0 (December 31, 2026)
+- What do you want to become? Say it in your own words, pick up to five, any major. A plan from today to after UCSC, and where your dreams meet
+- Help me transfer: your units and GPA against 11 schools' own rules, what it costs, and what's different when you come from UCSC
+- Help me get into grad school: timeline, 11 kinds of school, funding, the new loan limits, a cost calculator, and what to do after a rough start
+- Nobody taught me this: 26 basics, plus your first year after graduation
+- Why am I not getting interviews, a network from zero, experience without experience, make money, build something, first-gen basics, I feel behind
+- Opportunity calendar with confirmed dates, filters and export
+- Maps: quieter background, dark mode, pins that group, names when you zoom in, only what's on screen, and a map for your goals
+- Home asks two questions. Jobs and internships are one shortcut, and Housing is new. Your own shortcuts stay
+- Safety: "I want to disappear" now shows crisis lines, and hunger comes before career advice
+- Fixed: buttons on some pages stopped working the second time you opened them
+
 ## 29.0.1 (December 31, 2026)
 - Desktop menu no longer squeezes. Footer says "Private testing beta" again
 

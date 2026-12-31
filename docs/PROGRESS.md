@@ -1,6 +1,26 @@
 # Checklist and where to pick up
 
-Updated December 31, 2026. Live: v29.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v29`. Start here.
+Updated December 31, 2026. Live: v30.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v30`. Start here.
+
+## v30: Success beyond UCSC
+Three pillars for every feature: I got you (today), let me put you on (what you're missing), let's make it happen (your future).
+
+| Part of the requests | Status | Where |
+|---|---|---|
+| Dreams, multiple goals, roadmap, If I were you 2.0 | Complete and verified here | `dream.js`, `#dream`. 35 dreams, 39 pairs that meet |
+| Transfer | Complete for UC, Cal State, USC, Stanford. Other schools get general steps | `nextschool.js`, `docs/PATHWAYS.md` |
+| Grad school | Complete, first version. Funding dates marked "usually" aren't confirmed for this year | `nextschool.js` |
+| Life skills, after graduation, stuck, network, proof, earn, build, first-gen, behind | Complete, first version | `life.js` |
+| Calendar | Complete. Only confirmed dates export | `#calendar` |
+| Playbooks, major by major | Not redone this round | 31 career resources and 19 programs still need a look. `docs/ATTENTION.md` |
+| 34 passion roadmaps | Partly. Dreams pull from them. The pages themselves weren't rewritten | `passions.js` |
+| 23 places without photos | Still none. Permission list ready | `docs/PHOTO-PERMISSIONS.md` |
+| Maps | Complete | `map.js`, `SSCluster` in `photo.js` |
+| New rental data | None found that's free and legal | `docs/HOUSING-REPORT.md` |
+| Older guides, page-by-page design | Partly | New pages and Home only |
+| Home headline | Waiting for BK to pick A, B or C | |
+
+Lessons: set a page's click handler before it renders, or the second visit loses it. Keep some test questions back until the end: they found two safety misses. Never add a dream link without checking it opens (`tests/v30.test.mjs` does).
 
 ## v29: Authentic Campus Experience
 | Part of the request | Status | Notes |
