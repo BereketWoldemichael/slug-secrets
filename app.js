@@ -28,52 +28,59 @@ let plans = store.get('plans', {});         // quarter name -> {items, done}
 const persist = () => { store.set('marks', marks); store.set('saved', saved); store.set('bucket', bucket); store.set('savings', savings); store.set('apps', apps); store.set('profile', profile); store.set('plans', plans); };
 
 /* ---------- icons (simple line icons) ---------- */
+// Lucide icons (ISC license, lucide.dev). See docs/THIRD-PARTY.md
 const P = {
-  gift: '<rect x="3.500" y="9" width="17" height="11.500" rx="2"/><path d="M12 9v11.500M2.500 9h19M12 9C9 9 6.500 7.800 7 5.500S11 4 12 9c1-5 4.500-5.800 5-3.500S15 9 12 9"/>',
-  camera: '<path d="M4 7.500h3.500L9 5h6l1.500 2.500H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.500"/>',
-  bus: '<rect x="4" y="4" width="16" height="13" rx="2.500"/><path d="M4 11.500h16M7.500 17v2.500M16.500 17v2.500M8 14.300h.01M16 14.300h.01"/>',
-  printer: '<path d="M7 8.500V4h10v4.500M7 17H5a2 2 0 0 1-2-2v-4.500a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2"/><path d="M7 13.500h10V20H7z"/>',
-  rain: '<path d="M7 15a4 4 0 0 1-.500-8A5.500 5.500 0 0 1 17 8.500a3.300 3.300 0 0 1 0 6.500M8 18l-1 3M12.500 17l-1 3M17 18l-1 3"/>',
-  cloud: '<path d="M7 18a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 10.500a3.800 3.800 0 0 1 0 7.500z"/>',
-  drop: '<path d="M12 3.500s6 6.600 6 10.700a6 6 0 0 1-12 0C6 10.100 12 3.500 12 3.500z"/>',
-  book: '<path d="M4 5.500A2 2 0 0 1 6 3.500h13.500v14H6a2 2 0 0 0-2 2zM4 19.500a2 2 0 0 0 2 1.500h13.500v-3.500"/>',
-
-  home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
-  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
-  wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.2"/>',
-  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-  buoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-  star: '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.7l6.2-.9z"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
-  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
-  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-  money: '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.5 0-2.7-.6-3.2-1.7M12 6v2M12 16v2"/>',
-  bowl: '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',
-  coin: '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
-  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
-  cap: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/>',
-  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
-  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
-  tree: '<path d="M12 3 6 11h3l-4 6h14l-4-6h3z"/><path d="M12 17v4"/>',
-  run: '<circle cx="14" cy="4.5" r="2"/><path d="m8 21 3-6 3 2 1 4M6 12l3-3 4 1 2 3 3 1M11 15l-1-4"/>',
-  food: '<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',
-  house: '<path d="M4 10 12 4l8 6v10H4z"/><path d="M10 20v-5h4v5"/>',
-  people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.6 3 2.4 3.5 5.2"/>',
-  check: '<path d="m5 12 5 5 9-10"/>',
-  x: '<path d="M6 6l12 12M18 6 6 18"/>',
-  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>',
-  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
-  chevron: '<path d="m9 6 6 6-6 6"/>',
-  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
-  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
-  dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/>',
-  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  car: '<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>',
-  pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'
+  gift: '<path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/>',
+  camera: '<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/>',
+  bus: '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
+  printer: '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
+  rain: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+  cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9"/>',
+  drop: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7"/>',
+  book: '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+  wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  calendar: '<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>',
+  buoy: '<circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/>',
+  search: '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+  star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  ext: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  money: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  bowl: '<path d="M11.248 3c.273.1.808.53.747 1.36-.05.83-.938 1.2-.989 2.02-.06.78.333 1.24.727 1.62"/><path d="M16.252 3c.268.1.794.53.745 1.36-.06.83-.923 1.2-.993 2.02-.05.78.338 1.24.725 1.62"/><path d="M19.5 12 22 6"/><path d="M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z"/><path d="M6.252 3c.268.1.794.53.745 1.36-.06.83-.923 1.2-.993 2.02-.05.78.338 1.24.735 1.62"/><path d="M7 21h10"/>',
+  coin: '<circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/>',
+  brief: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  cap: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+  pen: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+  music: '<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/>',
+  tree: '<path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z"/><path d="M12 22v-3"/>',
+  run: '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"/><path d="M16 17h4"/><path d="M4 13h4"/>',
+  food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/>',
+  house: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  people: '<path d="M14 22v-1a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v1"/><path d="M22 16v-1a3 3 0 0 0-3-3h-4"/><circle cx="16" cy="5" r="3"/><circle cx="8" cy="11" r="3"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  phone: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+  chevron: '<path d="m9 18 6-6-6-6"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+  flag: '<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  dice: '<rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/>',
+  calc: '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  car: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  map: '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
+  heart: '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>',
+  left: '<path d="m15 18-6-6 6-6"/>',
+  mug: '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+  bed: '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
+  bike: '<path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17"/><circle cx="16" cy="5" r="1" fill="currentColor"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/>',
+  image: '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>'
 };
 const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
 
@@ -162,7 +169,7 @@ function card(r) {
   const sv = savings[r.id];
   return `<article class="card" id="c-${esc(r.id)}" data-id="${esc(r.id)}">
     <button type="button" class="star" data-act="star" aria-pressed="${!!saved[r.id]}" aria-label="Save ${esc(r.t)}">${ic('star')}</button>
-    <h3>${esc(r.t)}</h3>
+    ${window.SSPhoto.has('r-' + r.id) ? window.SSPhoto.one('r-' + r.id) : ''}<h3>${esc(r.t)}</h3>
     <p>${esc(short(r))}</p>
     <div class="tags">${where(r) ? `<span class="tag at">${ic('pin')}${esc(where(r))}</span>` : ''}${typeTag(r)}${hot ? '<span class="tag t-now">Good this week</span>' : ''}</div>${r.uv ? '<span class="tag t-stale">Some details couldn’t be confirmed. Check the official page.</span>' : staleTag(r.ck || '2026-12-01')}${impactStats?.byResource?.[r.id] >= IMPACT_MIN() ? `<p class="helpedn">${impactStats.byResource[r.id].toLocaleString('en-US')} Slugs said this helped</p>` : ''}
     ${dateNote(r) ? `<p class="dnote${/passed|over/.test(dateNote(r)) ? ' gone' : ''}">${ic('calendar')} ${esc(dateNote(r))}</p>` : ''}<div class="acts"><a class="btn small gold go2" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(actOf(r))} ${ic('ext')}</a>
@@ -509,13 +516,13 @@ function foldLists() {
 }
 // a list that redraws itself (typing a filter) starts short again
 new (window.MutationObserver || class { observe() {} })(ms => ms.forEach(m => { const l = m.target; if (l.dataset?.more && m.addedNodes.length) { delete l.dataset.more; if (l.nextElementSibling?.classList.contains('moreb')) l.nextElementSibling.remove(); } })).observe($('main'), { childList: true, subtree: true });
-let foldT; if (typeof MutationObserver === 'function') new MutationObserver(() => { clearTimeout(foldT); foldT = setTimeout(() => { foldChips(); foldLists(); const v = document.querySelector('.view:not([hidden])'), ph = v && v.id !== 'v-home' && v.querySelector('.pagehead:not(.mehead)'); if (ph && !ph.querySelector('.phi')) dress(/^#search/.test(location.hash) ? { i: 'search', c: ['tools'] } : /^#all/.test(location.hash) ? { i: 'compass', c: ['hidden'] } : featureFor(location.hash.slice(1))); }, 30); }).observe($('main'), { childList: true, subtree: true });
+let foldT; if (typeof MutationObserver === 'function') new MutationObserver(() => { clearTimeout(foldT); foldT = setTimeout(() => { foldChips(); foldLists(); const v = document.querySelector('.view:not([hidden])'), ph = v && v.id !== 'v-home' && v.querySelector('.pagehead:not(.mehead)'); if (ph && !ph.dataset.dr && (ph.dataset.dr = 1)) dress(/^#search/.test(location.hash) ? { i: 'search', c: ['tools'] } : /^#all/.test(location.hash) ? { i: 'compass', c: ['hidden'] } : featureFor(location.hash.slice(1))); }, 30); }).observe($('main'), { childList: true, subtree: true });
 // Tabs: keep the chosen one in view. Page header: one icon in the topic's color.
 function dress(f, tries = 0) {
   const v = document.querySelector('.view:not([hidden])'); if (!v || v.id === 'v-home') return;
   v.querySelectorAll('.seg,.chips,.scrollchips,.evcats').forEach(s => { const on = s.querySelector('[aria-pressed=true],[aria-current]'); if (on && s.scrollWidth > s.clientWidth && on.offsetLeft - s.offsetLeft + on.offsetWidth > s.clientWidth - 30) s.scrollLeft = Math.max(0, on.offsetLeft - s.offsetLeft - 24); });
   let lv = 1; v.querySelectorAll('h1,h2,h3,h4').forEach(x => { const n = +x.tagName[1]; if (n > lv + 1) x.setAttribute('aria-level', lv + 1); lv = Math.min(n, lv + 1); });
-  const ph = v.querySelector('.pagehead:not(.mehead)'); if (!ph && tries < 12 && /^v-(map|parking)$/.test(v.id)) setTimeout(() => dress(f, tries + 1), 150); if (ph && f && !ph.querySelector('.phi')) ph.insertAdjacentHTML('afterbegin', `<span class="phi" data-c="${f.c[0]}" aria-hidden="true">${f.art || f.id ? ART.draw(f.art || ART.of(f)) : ART.draw('sign')}</span>`);
+  const ph = v.querySelector('.pagehead:not(.mehead)'); if (!ph && tries < 12 && /^v-(map|parking)$/.test(v.id)) setTimeout(() => dress(f, tries + 1), 150); 
 }
 function chrome(v, h) {
   if (lastHash !== null && lastHash !== h) navs++; lastHash = h; remember(h); WEL.hush(h); hint1(h);
@@ -563,6 +570,8 @@ function putOn() {
   if (out.length < 3) { const p = DISC.find(WEL.placeTags()); out.push(['hidden/' + p.id, p.n, 'Most people walk right past it']); }
   return out.slice(0, 3);
 }
+// one real place a day, with its photo
+const goSee = () => { const l = window.SS_D.places.filter(p => window.SSPhoto.has(p.id)), p = l[Math.floor(Date.parse(todayISO()) / 864e5) % l.length]; return p ? `<a class="gosee" href="#hidden/${p.id}">${window.SSPhoto.img(window.SSPhoto.list(p.id)[0], '(min-width:900px) 560px, 92vw')}<span><b>${esc(p.n)}</b><small>${esc(p.d.split('. ')[0].replace(/\.$/, ''))}.</small></span></a>` : ''; };
 function renderHome() {
   $('v-home').innerHTML = `
   <section class="hero3" aria-label="Welcome" data-sky="${skyNow()}">
@@ -575,7 +584,7 @@ function renderHome() {
   </section>
   ${TOUR.invite(WEL.isNew())}
   <nav class="short6" aria-label="Shortcuts">${getFavs().map(id => FT.byId[id]).map(f => `<a class="sc6${f.id === 'help' ? ' sos' : ''}" data-c="${f.c[0]}" href="#${esc(f.go)}">${ART.draw(ART.of(f))}<span>${esc(FSHORT[f.id] || f.n)}</span></a>`).join('')}</nav>
-  <section class="sec puton"><div class="sechead"><h2>${WEL.has() ? 'Picked for you today' : 'Let me put you on'}</h2>${WEL.has() ? '<a href="#me">Change</a>' : ''}</div><div class="panel flist one pmo">${putOn().map(([u, t, d]) => `<a class="frow" href="#${esc(u)}">${ART.draw(artFor(u))}<span class="hmain"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic('chevron')}</a>`).join('')}</div></section>
+  <section class="sec puton"><div class="sechead"><h2>${WEL.has() ? 'Picked for you today' : 'Let me put you on'}</h2>${WEL.has() ? '<a href="#me">Change</a>' : ''}</div>${goSee()}<div class="panel flist one pmo">${putOn().map(([u, t, d]) => `<a class="frow" href="#${esc(u)}"><span class="hmain"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic('chevron')}</a>`).join('')}</div></section>
   <section class="sec" aria-labelledby="liveh"><h2 id="liveh">Live at UCSC</h2><div id="liveBox">${liveHTML()}</div></section>
   ${WEL.invite()}
   <p class="mlinks"><a class="allbtn" href="#all">See everything in the app</a></p>`;
@@ -1403,7 +1412,7 @@ function renderMe() {
   el.querySelectorAll('[data-sky2]').forEach(b => b.onclick = () => { store.set('sky', b.dataset.sky2); el.querySelectorAll('[data-sky2]').forEach(x => x.setAttribute('aria-pressed', x === b)); toast('Banner updated'); });
   if ($('meInst')) $('meInst').onclick = openInstall;
   $('meEdit').onclick = () => openOnboard();
-  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky', 'pass', 'ob', 'obx', 'uses', 'opened', 'hints', 'opps', 'journey', 'ready', 'goals2', 'meopen', 'gplan', 'gph', 'pmaj', 'pfield', 'nope', 'gpfit', 'house', 'housecmp', 'housedone', 'ahdone', 'ahyr', 'ahlike', 'rqoff']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
+  $('meExport').onclick = () => { const keys = ['marks', 'saved', 'bucket', 'savings', 'apps', 'profile', 'plans', 'perks', 'perksav', 'impact', 'grad', 'classes', 'hiddenLinks', 'into', 'goals', 'favs', 'sched', 'sky', 'pass', 'ob', 'obx', 'uses', 'opened', 'hints', 'opps', 'journey', 'ready', 'goals2', 'meopen', 'gplan', 'gph', 'pmaj', 'pfield', 'nope', 'gpfit', 'house', 'housecmp', 'housedone', 'hprefs', 'hfav', 'hsave', 'ahdone', 'ahyr', 'ahlike', 'rqoff']; const out = {}; keys.forEach(k => out[k] = store.get(k, null)); copy(JSON.stringify({ slugSecretsBackup: 1, at: todayISO(), data: out }), 'Backup copied. Paste it somewhere safe, like a note to yourself.'); };
   $('meImport').onclick = () => { const body = openSheet(`<p>Paste a backup you copied from My UCSC. It replaces what’s on this device.</p><label class="sr" for="bkIn">Backup</label><textarea id="bkIn" class="field" rows="6"></textarea><div class="row"><button type="button" class="btn gold" id="bkGo">Restore</button></div>`, 'Restore a backup'); $('bkGo').onclick = () => { try { const j = JSON.parse($('bkIn').value); if (!j.slugSecretsBackup || typeof j.data !== 'object') throw 0; Object.entries(j.data).forEach(([k, v]) => { if (v !== null && /^[a-zA-Z]+$/.test(k)) store.set(k, v); }); toast('Restored. Reloading…'); setTimeout(() => location.reload(), 600); } catch (e) { toast('That doesn’t look like a Slug Secrets backup.'); } }; };
   $('meClear').onclick = () => { const body = openSheet(`<p><b>This erases everything Slug Secrets saved on this device:</b> goals, classes, saved items, claimed perks, checklists and preferences. It can’t be undone. Copy a backup first if you want to keep anything.</p><div class="row"><button type="button" class="btn danger" id="clrGo">Erase everything</button><button type="button" class="btn ghost" id="clrNo">Cancel</button></div>`, 'Clear everything?'); $('clrNo').onclick = closeOnboard; $('clrGo').onclick = () => { try { Object.keys(localStorage).filter(k => k.startsWith('ss_')).forEach(k => localStorage.removeItem(k)); } catch (e) {} location.reload(); }; };
   wireLinks(el);
@@ -1672,7 +1681,7 @@ function renderSearch(q0) {
   b.onclick = e => { const x = e.target.closest('[data-sr]'); if (x && lastResults[+x.dataset.sr]) openDoc({ ...lastResults[+x.dataset.sr].doc, doc: lastResults[+x.dataset.sr].doc }); };
 }
 
-const pic = k => window.SSPic ? window.SSPic.big(k) : '';
+const PICS = { clubs: 'clubs', dining: 'f-bananajoes', pantry: 'cantu' }, pic = k => PICS[k] ? window.SSPhoto.gallery(PICS[k]) : '';
 /* ---------- Food page ---------- */
 function renderFood() {
   const b = $('exBody'); const mt = menuToday(); const L2 = DINING.locations || []; const st = diningState(); const dow = L.laNow().dow;
@@ -1685,7 +1694,7 @@ function renderFood() {
   ${mt && mt.locations.length ? '' : `<p class="note"><b>${esc(menuWhy())}</b> <a href="${esc(DINING.hoursUrl)}" target="_blank" rel="noopener">Check official dining hours</a>.</p>${foodAltHTML()}`}
   ${pic('dining')}
   <section class="csec"><h3>Dining locations ${liveStamp('dining')}</h3>${st.regular ? `<div class="dgrid">${L2.map(rowLoc).join('')}</div>` : `<p class="mut">Special hours or closed for ${esc(st.why)}. Check before you walk over.</p><div class="panel wlist">${L2.map(plain).join('')}</div>`}</section>
-  <section class="csec"><h3>Free food</h3><div class="panel wlist">${['hungry-midnight-dining-closed'].filter(id => (D.survival || []).some(s => s.id === id)).map(id => `<button type="button" class="wrow" data-to="sos/${id}"><span class="wk k-apply-soon">24/7</span><span class="hmain"><b>Hungry and dining is closed?</b><small>Cantú Center outdoor pantry and other options</small></span>${ic('chevron')}</button>`).join('')}${['pantries', 'swipes', 'rfm', 'calfresh', 'popup'].filter(i => byId[i]).map(i => `<button type="button" class="wrow" data-show="${i}"><span class="hmain"><b>${esc(byId[i].t)}</b><small>${esc(short(byId[i]))}</small></span>${ic('chevron')}</button>`).join('')}</div>
+  <section class="csec"><h3>Free food</h3>${pic('pantry')}<div class="panel wlist">${['hungry-midnight-dining-closed'].filter(id => (D.survival || []).some(s => s.id === id)).map(id => `<button type="button" class="wrow" data-to="sos/${id}"><span class="wk k-apply-soon">24/7</span><span class="hmain"><b>Hungry and dining is closed?</b><small>Cantú Center outdoor pantry and other options</small></span>${ic('chevron')}</button>`).join('')}${['pantries', 'swipes', 'rfm', 'calfresh', 'popup'].filter(i => byId[i]).map(i => `<button type="button" class="wrow" data-show="${i}"><span class="hmain"><b>${esc(byId[i].t)}</b><small>${esc(short(byId[i]))}</small></span>${ic('chevron')}</button>`).join('')}</div>
     <button type="button" class="linkbtn" data-to="sos">All food help guides →</button></section>`;
   $('fdForm').onsubmit = e => { e.preventDefault(); const v = $('fdq').value.trim(); if (v) go('search/' + encodeURIComponent(v)); };
   b.querySelectorAll('.linkbtn[data-to="sos"]').forEach(x => x.onclick = () => { survCat = 'Food'; survOpen = null; go('sos'); });
@@ -1720,7 +1729,7 @@ function runSearch(q) { go('search/' + encodeURIComponent((q || '').trim())); }
 const MORE = window.SSMore({ D, G: GEO, F: FT, SG, L, W: window.SSWalk, ic, esc, slug, store, go, toast, openSheet, closeSheet: closeOnboard, byId, gcal, Dt, days, today, fmt, $, copy, finder: FINDER, slugOf: PARK ? PARK.slugOf : x => x, showResource, thisWeek, rowHTML, openBored,
   json: u => typeof fetch !== 'function' ? Promise.reject(new Error(u)) : fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), hoursHTML: () => hoursList().map(hoursRow).join(''), openClub: n => { exState.cq = n; exState.ccat = 'All'; go('explore/clubs'); },
   libHours: k => { const st = placeOpen({ lib: k }); return st && st.label ? st.label : 'Check library.ucsc.edu/hours'; } });
-const DISC = window.SSDiscover({ D, G: GEO, E: window.SS_D, L, ic, esc, slug, store, copy, toast, $, byId, fmt, Dt, shareUrl, slugOf: PARK ? PARK.slugOf : x => x, live: k => liveFresh(k) && LIVE[k] && LIVE[k].now ? LIVE[k] : null,
+const DISC = window.SSDiscover({ leaflet: (...a) => leafletUp(...a), tiles: (...a) => tilesOn(...a), D, G: GEO, E: window.SS_D, L, ic, esc, slug, store, copy, toast, $, byId, fmt, Dt, shareUrl, slugOf: PARK ? PARK.slugOf : x => x, live: k => liveFresh(k) && LIVE[k] && LIVE[k].now ? LIVE[k] : null,
   uid: k => k.replace(/[^a-z0-9]/gi, ''), bucket: () => bucket, setBucket: (k, on) => { if (on) bucket[k] = 1; else delete bucket[k]; persist(); } });
 const DAILY = window.SSDaily({ disc: DISC, D, G: GEO, L, W: window.SSWalk, C: window.SS_C, ic, esc, slug, store, go, toast, copy, byId, PK, FUND, Dt, days, today, fmt, $, openSheet, closeSheet: closeOnboard, rooms: MORE.rooms, byRoom: MORE.byRoom, slugOf: PARK ? PARK.slugOf : x => x, placeOpen, shareUrl, evTime, menuToday, opps: () => KIT.live(), quarterLine, ago: agoText,
   json: u => typeof fetch !== 'function' ? Promise.reject(new Error(u)) : fetch(u + VQ).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), live: k => liveFresh(k) && LIVE[k] && (k !== 'weather' || LIVE[k].now) ? LIVE[k] : null, events: upcomingEvents, savedList: () => R.filter(r => saved[r.id]), marks: () => marks, profile: () => profile,
@@ -1730,11 +1739,18 @@ const KIT = window.SSKit({ fieldOf: m => (window.SS_P && (window.SS_P.list.find(
 const planRows = () => { const s = store.get('gplan', {}), k = Object.keys(s).slice(0, 3); return k.length ? `<div class="mlane"><h3>My game plan${k.length > 1 ? 's' : ''}</h3>${k.map(x => { const [c, w] = x.split('.'), n = Object.keys(s[x].d || {}).length; return `<a class="mbar" href="#gameplan/${esc(c)}/${esc(w)}"><span>${esc(CNAME[c] || c)}</span><small>${n} done</small></a>${s[x].next ? `<p class="mut">Next: ${esc(s[x].next)}.</p>` : ''}`; }).join('')}</div>` : ''; };
 let GPAPP = null; const gpage = async (id, w) => { const h = location.hash; if (!GPAPP) { $('v-more').innerHTML = '<p class="mut">Loading…</p>'; try { await loadGP(); } catch (e) { $('v-more').innerHTML = '<div class="panel"><h1>This page didn’t load</h1><p>Check your connection and try again.</p><a class="btn small ghost" href="#ready">Get career ready</a></div>'; return; } GPAPP = window.SSGame({ root: () => $('v-more'), esc, ic, store, toast, mine: myCareers }); if (location.hash !== h) return; } GPAPP(id ? decodeURIComponent(id) : id, w); };
 KIT.pages.gameplan = gpage; KIT.pages.toolbox = () => gpage('box'); KIT.pages.slugs = () => gpage('slugs');
-let HOAPP = null; const hoPage = async t => { const h = location.hash; if (!window.SSHousing) { $('v-more').innerHTML = '<p class="mut">Loading…</p>'; try { await loadScript('housing.js'); } catch (e) { return pageFail('housing'); } if (location.hash !== h) return; } HOAPP = HOAPP || window.SSHousing({ root: () => $('v-more'), esc, ic, store, toast, now: todayISO }); HOAPP(t); };
+// one map library for the small maps. map.js has its own copy of this and shares window.L
+let lfP = null; const leafletUp = () => window.L?.map ? Promise.resolve(window.L) : (lfP = lfP || new Promise((ok, no) => { const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'vendor/leaflet/leaflet.css'; document.head.appendChild(c); const s = document.createElement('script'); s.src = 'vendor/leaflet/leaflet.js'; s.onload = () => ok(window.L); s.onerror = () => { lfP = null; no(new Error('map library')); }; document.head.appendChild(s); }));
+const tilesOn = (Lf, m) => { m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>'); Lf.tileLayer(CFG.tileUrl || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: CFG.tileCredit || '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(m); setTimeout(() => m.invalidateSize(), 60); };
+let HOAPP = null; const hoPage = async t => { const h = location.hash; if (!window.SSHousing) { $('v-more').innerHTML = '<p class="mut">Loading…</p>'; try { await Promise.all([loadScript('housing.js'), loadScript('housemap.js')]); } catch (e) { return pageFail('housing'); } if (location.hash !== h) return; } HOAPP = HOAPP || window.SSHousing({ root: () => $('v-more'), esc, ic, store, toast, now: todayISO, leaflet: leafletUp, tiles: tilesOn }); HOAPP(t); };
 const pageFail = () => { $('v-more').innerHTML = '<div class="panel"><h1>This page didn’t load</h1><p>Check your connection and try again.</p><button type="button" class="btn small" onclick="location.reload()">Try again</button></div>'; };
 let AHAPP = null; const ahPage = async (pg, id) => { const h = location.hash; if (!window.SSAhead || !window.SS_P) { $('v-more').innerHTML = '<p class="mut">Loading…</p>'; try { await Promise.all([loadScript('ahead.js'), loadScript('playbooks.js'), loadGP()]); } catch (e) { return pageFail(); } if (location.hash !== h) return; }
   AHAPP = AHAPP || window.SSAhead({ root: () => $('v-more'), esc, ic, store, now: todayISO, nice: OP.nice, profile: () => profile, myMajor: () => store.get('pmaj', ''), live: m => KIT.live().filter(e => { const x = OP.W[e.o.id] || {}; return e.s.due && !e.o.few && (!x.maj || /^any$/i.test(x.maj) || (m && FIT[m.f] && FIT[m.f].test(x.maj))); }).sort((a, b) => a.s.due.localeCompare(b.s.due)) }); AHAPP(pg, id); };
 KIT.pages.housing = hoPage; KIT.pages.masters = () => ahPage('masters'); KIT.pages.ahead = () => ahPage('ahead'); KIT.pages.path = () => ahPage('path'); KIT.pages.compare = id => ahPage('compare', id);
+KIT.pages.photos = () => { const PH = window.SSPhoto, n = {}; PH.all.forEach(p => { (n[p.by] = n[p.by] || []).push(p); }); $('v-more').innerHTML = `<div class="pagehead"><h1>The photos</h1><p>${PH.all.length} real photos from ${Object.keys(n).length} people who shared them. Thank you.</p></div>
+  <section class="osec"><h2>Have a better one?</h2><p>I’m still missing the labyrinth, the Video Game Lab, the recording studio, the yoga room and about twenty more. You’ll keep the rights and get the credit.</p>${CFG.photoForm ? `<p><a class="btn gold" href="${esc(CFG.photoForm)}" target="_blank" rel="noopener">Send a photo ${ic('ext')}</a></p>` : '<p class="mut">Sending photos isn’t open yet. It’s coming.</p>'}
+  <p class="mut small">Only send photos you took. Ask people before you photograph them, and skip anywhere closed or private.</p></section>
+  <section class="osec"><h2>Who took them</h2><ul class="plain">${Object.entries(n).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([b, l]) => `<li><b>${esc(b)}</b>: ${l.map(p => `${p.page ? `<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.f.replace(/-/g, ' '))}</a>` : esc(p.f.replace(/-/g, ' '))} (${esc(p.lic)})`).join(', ')}</li>`).join('')}</ul><p class="mut small">I resized them and removed location data. Yours and want it taken down? Use Report a mistake at the bottom of the page and it’s gone. Sculptures and murals belong to the artists who made them.</p></section>`; };
 KIT.pages.nobody = () => { $('v-more').innerHTML = `<div class="pagehead"><h1>What nobody told me</h1><p>How this really works. Open the one you need.</p></div><section class="osec"><h2>Starting with no connections?</h2><p>Do these in order. Each one makes the next easier.</p><ol class="asks"><li>Go to one professor’s office hours with one question. <a href="#first/office-hours">What to say</a></li><li>Get your resume read for free. <a href="#r/resume">Career Success</a></li><li>Join one club where people do what you want to do. <a href="#explore/clubs">Find it</a></li><li>Message one Slug who graduated. <a href="#ready/messages">Copy a message</a></li><li>Take a paid spot on campus. That’s your first reference. <a href="#r/cuip">Paid internships</a></li><li>Ask for a letter from someone who’s seen you work, a month before you need it. <a href="#say">How to ask</a></li><li>Go to one conference on someone else’s money. <a href="#money/pay">Who pays</a></li></ol></section><div class="nob">${window.SSCareer.NOBODY.map((n, i) => `<details class="msec"${i ? '' : ' open'}><summary><h2>${esc(n[0])}</h2></summary><div class="mbody"><p>${esc(n[1])}</p><p><b>Do this:</b> ${esc(n[2])}</p><a class="btn small ghost" href="${n[3]}">${esc(n[4])}</a></div></details>`).join('')}</div><p class="relline">Next: ${'<a href="#gameplan">make your game plan</a>'}, or see ${'<a href="#slugs">how other Slugs got there</a>'}.</p>`; };
 let PBAPP = null; KIT.pages.major = async id => { const h = location.hash; if (!PBAPP) { if (!window.SSPlaybook || !window.SS_PR || !window.SS_DP) { $('v-more').innerHTML = '<p class="mut">Loading…</p>'; try { await Promise.all([loadScript('playbooks.js'), loadScript('programs.js'), loadGP()]); } catch (e) { $('v-more').innerHTML = '<div class="panel"><h1>This page didn’t load</h1><p>Check your connection and try again.</p><a class="btn small ghost" href="#money/jobs">Find a job</a></div>'; return; } }
   PBAPP = window.SSPlaybook({ GP: window.SS_GP, DP: window.SS_DP, res: byId, root: () => $('v-more'), esc, ic, store, clubs: D.clubs, transfer: () => (profile || {}).year === 'transfer', live: m => KIT.live().filter(e => { const x = OP.W[e.o.id] || {}; return x.maj && !/^any$/i.test(x.maj) && !e.o.few && FIT[m.f].test(x.maj); }) }); if (location.hash !== h) return; }
@@ -1747,7 +1763,7 @@ const HINTS = [[/^explore\/classes$/, 'classes', 'Type a class like CSE 30 to se
 const VIEWS = /^(home|tour|today|explore|money|me|help|map|parking|plan|tool|ifi|buy|c|wish|late|forward|stories|rules|say|community|class|into|search|food|lost|sos|r|about|pickup)$/;
 function deadLink(h) { // a shared or saved address that points at nothing now
   const [v, s] = h.split('/'), id = s && decodeURIComponent(s), miss = l => !(l || []).some(x => (x.id || x.k || x[0]) === id); if (!VIEWS.test(v) && !MORE.pages.includes(v) && !KIT.pages[v] && !DAILY.pages[v] && !DISC.pages[v]) return true; if (v === 'rights') return !!id && miss(window.SS_K.rights); if (v === 'opps') return !!id && id !== 'mine' && !window.SS_K.kinds.some(k => k[0] === id); if (v === 'journey') return !!id && !window.SS_K.stages.some(k => k[0] === id); if (v === 'sheet') return !!id && id !== 'words'; if (v === 'r') return !byId[id]; if (!id) return false;
-  if (v === 'sos') return miss(SURV); if (v === 'c') return miss(D.collections); if (v === 'first') return miss(SG.first); if (v === 'admin') return miss(SG.admin); if (v === 'hidden') return miss(window.SS_D.places) && miss(window.SS_D.tags); if (v === 'into') return miss(D.into);
+  if (v === 'sos') return miss(SURV); if (v === 'c') return miss(D.collections); if (v === 'first') return miss(SG.first); if (v === 'admin') return miss(SG.admin); if (v === 'hidden') return !/^(map|saved|views|clear|last|music)$/.test(id) && miss(window.SS_D.places) && miss(window.SS_D.tags); if (v === 'into') return miss(D.into);
   if (v === 'money') return !/^(hub|perks|jobs|pay|finder|dates|buy)$/.test(id); if (v === 'explore') return !/^(hub|secrets|classes|clubs|collections|advice|buy|into|food|colleges|search|people|weekly|bucket|apps|more)$/.test(id); if (v === 'map') return !/^(at|go|near|now|find|food|pantry|study|class|college|office|make|hidden|wc|bus|micro|water|print|door|phone|aed|lact|lab|park|parking)$/.test(id); return false;
 }
 /* If nobody has reviewed the data for over a year, say so instead of looking current */
@@ -1764,7 +1780,7 @@ const EXTABS = [['secrets', 'All secrets'], ['classes', 'Classes'], ['into', 'Ge
 const isMore = t => MORETABS.some(m => m[0] === t);
 /* ---------- hubs: a short list of clear choices instead of everything at once ---------- */
 const hubRow = ([id, t, d]) => { const f = FT.byId[id]; return `<a class="frow" href="#${esc(f.go)}"><span class="fi" data-c="${f.c[0]}">${ic(f.i)}</span><span class="hmain"><b>${esc(t || f.n)}</b><small>${esc(d || f.d)}</small></span>${ic('chevron')}</a>`; };
-const tile = ([id, t, d]) => { const f = FT.byId[id]; return `<a class="tile" href="#${esc(f.go)}">${ART.draw(TILEART[id] || ART.of(f))}<b>${esc(t || f.n)}</b><small>${esc(d || f.d)}</small></a>`; };
+const TILEPH = { hidden: 'great-view', week: 'fallfest', bored: 'mchenry-2' }; const tile = ([id, t, d]) => { const f = FT.byId[id], p = window.SSPhoto.byF[TILEPH[id]]; return `<a class="tile phtile" href="#${esc(f.go)}">${p ? window.SSPhoto.img(p, '(min-width:760px) 340px, 33vw', { plain: 1 }) : ''}<b>${esc(t || f.n)}</b><small>${esc(d || f.d)}</small></a>`; };
 const TILEART = { hidden: 'sign', week: 'cal', bored: 'mug' };
 // Each group picks the shape that suits it: pictures for places to go, a warm block for the urgent thing, plain rows for the rest.
 const SHAPES = { tiles: r => `<div class="tiles">${r.map(tile).join('')}</div>`, band: r => `<div class="ilist">${r.map(irow).join('')}</div>`, rows: r => `<div class="ilist">${r.slice(0, 4).map(irow).join('')}</div>${r.length > 4 ? `<p class="ialso">Also: ${r.slice(4).map(([id, t]) => `<a href="#${esc(FT.byId[id].go)}">${esc(t)}</a>`).join(', ')}.</p>` : ''}` };
@@ -1866,7 +1882,7 @@ function renderColleges() {
   const mine = profile?.college;
   const list = [...D.colleges].sort((a, b) => (b.n === mine) - (a.n === mine));
   $('exBody').innerHTML = `${pic('homes')}<p class="mut" style="margin:6px 0 14px">A lot of this is open to everyone, not just people who live there. Look for <span class="who open">Any college</span>.</p>
-  <div class="mini" style="gap:10px">${list.map(c => `<details class="college panel"${c.n === mine ? ' open' : ''}><summary><h3>${esc(c.n)} <small class="cnt">${c.items.length} perk${c.items.length === 1 ? '' : 's'}</small>${c.n === mine ? ' <span class="tag t-now" style="font-size:12px;vertical-align:middle">Your college</span>' : ''}</h3>${ic('chevron')}</summary><ul>${c.items.map(i => `<li><span>${esc(i.t)}</span><span class="who${/Any|Open/.test(i.who) ? ' open' : ''}">${esc(i.who)}</span></li>`).join('')}<li><a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">See everything at ${esc(c.n)} ${ic('ext')}</a></li></ul></details>`).join('')}</div>`;
+  <div class="mini" style="gap:10px">${list.map(c => `<details class="college panel"${c.n === mine ? ' open' : ''}><summary><h3>${esc(c.n)} <small class="cnt">${c.items.length} perk${c.items.length === 1 ? '' : 's'}</small>${c.n === mine ? ' <span class="tag t-now" style="font-size:12px;vertical-align:middle">Your college</span>' : ''}</h3>${ic('chevron')}</summary>${window.SSPhoto.gallery('c-' + ((/nine/i.test(c.n) && 'nine') || (/lewis/i.test(c.n) && 'lewis') || (/carson/i.test(c.n) && 'carson') || c.n.toLowerCase().split(' ')[0]))}<ul>${c.items.map(i => `<li><span>${esc(i.t)}</span><span class="who${/Any|Open/.test(i.who) ? ' open' : ''}">${esc(i.who)}</span></li>`).join('')}<li><a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">See everything at ${esc(c.n)} ${ic('ext')}</a></li></ul></details>`).join('')}</div>`;
 }
 function renderApps() {
   $('exBody').innerHTML = `<p class="mut" style="margin:6px 0 14px">These aren’t official. Never type your CruzID password into a student-made app.</p>

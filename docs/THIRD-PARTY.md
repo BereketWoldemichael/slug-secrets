@@ -2,6 +2,9 @@
 
 - **walk.json** (walking paths): © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright. Prepared from the campus graph in https://github.com/JMBugarin/ucsc-campus-router-v2 (MIT License, Copyright (c) 2026 Joshua Bugarin). We rounded the coordinates and removed duplicate directions. This derived file is offered under the same ODbL terms.
 - **Elevation** in walk.json: USGS 3DEP, public domain.
+- **Lucide** icons v1.98 (in app.js and art.js): ISC License, Copyright (c) Lucide Icons and Contributors. Some icons come from Feather, MIT License, Copyright (c) Cole Bemis. https://lucide.dev/license
+- **Photographs** (photos/): each one keeps its own license. See PHOTO-CREDITS.md.
+- **Drive times and nearest stops** in housemap.js: OSRM and OpenStreetMap contributors, ODbL.
 - **Leaflet** (vendor/leaflet): BSD 2-Clause.
 
 ## MIT License (ucsc-campus-router-v2)

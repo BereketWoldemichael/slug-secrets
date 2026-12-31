@@ -18,6 +18,7 @@
     ['Aptos and Rio del Mar', 11.5, 'Long by bus', 'Quiet, near Nisene Marks and Seacliff', 'Mostly a car commute', 2],
     ['Felton, Ben Lomond, Boulder Creek', 13, 'Check the Metro schedule first', 'Redwoods and small towns, 10 to 16 miles out', 'Mountain roads. Ask about winter storms and power', 2],
     ['Watsonville and nearby', 17, 'Long by bus', 'Bigger town with its own shopping', '17 miles or more each way. Count gas and time', 2]];
+  const AKEY = ['westside', 'downtown', 'seabright', 'liveoak', 'soquel', 'capitola', 'scotts', 'aptos', 'slv', 'watsonville'];
   const $ = id => document.getElementById(id), money = n => '$' + Math.round(n).toLocaleString('en-US');
   const SCAM = ['They won’t show it to you, in person or on live video', 'They want money before you’ve seen it or signed anything', 'They want gift cards, a wire, crypto or a payment app to a stranger', 'The price is far below everything else nearby', 'They’re “out of the country” and will mail you keys', 'The same photos show up on another listing. Search the images', 'They rush you'];
   const LISTS = {
@@ -57,7 +58,7 @@ Names and date:`;
 
   window.SSHousing = X => { const { root, esc, ic, store, toast, now } = X, ext = u => /^https:/.test(u), a = (u, t, c = '') => `<a ${c ? `class="${c}" ` : ''}href="${esc(u)}"${ext(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
     const fold = (t, h, id = '') => `<details class="msec"${id ? ` id="${id}"` : ''}><summary><h2>${t}</h2></summary><div class="mbody">${h}</div></details>`;
-    const TABS = [['', 'Find'], ['areas', 'Areas'], ['cost', 'Costs'], ['ready', 'Checklists']], tabs = t => `<nav class="seg hoseg" aria-label="Housing">${TABS.map(([k, n]) => `<a href="#housing${k ? '/' + k : ''}"${k === t ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
+    const TABS = [['', 'Search'], ['map', 'Map'], ['areas', 'Areas'], ['cost', 'Costs'], ['ready', 'Checklists']], tabs = t => `<nav class="seg hoseg" aria-label="Housing">${TABS.map(([k, n]) => `<a href="#housing${k ? '/' + k : ''}"${k === t ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
     const head = (t, p) => `<div class="pagehead"><h1>${t}</h1><p>${p}</p></div>`;
     const get = () => ({ b: 0, n: 2, r: 'any', car: '', when: '', sum: '', ...store.get('house', {}) });
     const rows = l => `<ul class="gres">${l.map(([n, u, d]) => `<li>${a(u, `<b>${esc(n)}</b>`)}<p>${esc(d)}.</p></li>`).join('')}</ul>`;
@@ -90,7 +91,7 @@ Names and date:`;
       const g = f.n > 1, msg = `Hi, I’m a UC Santa Cruz student looking for a place${w ? ' starting ' + mon(w, 0) : ''}. ${g ? `There are ${f.n} of us` : 'It’s just me'}${f.b ? `, and ${g ? 'our' : 'my'} budget is ${money(f.b * Math.max(1, f.n))} a month${g ? ' in total' : ''}` : ''}. ${g ? 'We have' : 'I have'} proof of income or a co-signer ready. Is it still available, and when could ${g ? 'we' : 'I'} see it? Thank you, [name]`;
       h += fold('Message to a landlord', `<textarea id="hoM" aria-label="Message to a landlord" class="field" rows="6">${esc(msg)}</textarea><button type="button" class="btn small" data-hc="hoM">${ic('copy')} Copy</button>`);
       box.innerHTML = h; }
-    function areas() { root().innerHTML = head('Compare areas', 'Miles are UCSC’s. The best test is riding there once at the time you’d really go.') + tabs('areas') + `<div class="hoar">${AREAS.map(x => `<section><h2>${esc(x[0])}</h2><p class="hod"><b>${x[1]}</b> miles to campus</p><dl class="kv"><dt>Getting there</dt><dd>${esc(x[2])}.</dd><dt>Good</dt><dd>${esc(x[3])}.</dd><dt>Think about</dt><dd>${esc(x[4])}.</dd></dl></section>`).join('')}</div>
+    function areas() { root().innerHTML = head('Compare areas', 'Miles are UCSC’s. The best test is riding there once at the time you’d really go.') + tabs('areas') + `<div class="hoar">${AREAS.map((x, i) => `<section>${window.SSPhoto.gallery('area-' + AKEY[i], 3)}<h2>${esc(x[0])}</h2><p class="hod"><b>${x[1]}</b> miles to campus</p><dl class="kv"><dt>Getting there</dt><dd>${esc(x[2])}.</dd><dt>Good</dt><dd>${esc(x[3])}.</dd><dt>Think about</dt><dd>${esc(x[4])}.</dd></dl></section>`).join('')}</div>
       <p>Your student ID covers Metro buses in the county, not the Highway 17 Express. ${a('https://scmtd.com/', 'Metro routes and times')}.</p><p class="mut small">I don’t rank areas by safety. Visit at night, talk to people who live there, and decide for yourself. UCSC doesn’t publish rent by area, so I don’t guess it. Read ${checked}. ${a(CR + 'strategy/communities/', 'UCSC’s page on each area')}.</p>`; }
     const MF = [['rent', 'Your rent'], ['util', 'Utilities'], ['net', 'Internet'], ['food', 'Groceries'], ['go', 'Gas or rides'], ['park', 'Parking'], ['ins', 'Renters insurance']], OF = [['dep', 'Deposit'], ['fee', 'Application fees'], ['furn', 'Furniture and basics']];
     function cost() { const v = store.get('housecmp', {}), N = ['a', 'b', 'c'], cnt = v.n || 2, sum = (k, F) => F.reduce((t, [x]) => t + (+((v[k] || {})[x]) || 0), 0);
@@ -109,7 +110,7 @@ Names and date:`;
       fold('What a lease is really saying', `<dl class="kv pbroad"><dt>Joint lease</dt><dd>Everyone owes all of it. If a roommate stops paying, the landlord can come to you.</dd><dt>Individual lease</dt><dd>You owe only your part.</dd><dt>Month to month</dt><dd>More freedom. The rent or the deal can also change sooner.</dd><dt>Subletting</dt><dd>Someone rents from you while you’re gone. Get the landlord’s yes in writing.</dd><dt>Co-signer</dt><dd>They pay if you can’t. Make sure they know that.</dd></dl><p class="mlinks">${a(CR + 'strategy/housing-types/', 'UCSC’s guide to rental agreements')}</p>`) +
       fold('Your rights, and free help', `<p>Landlord won’t fix it, wants you out, or kept your deposit? You have rights, and free people on your side.</p><p class="mlinks">${a('#rights', 'Know your rights')}${a('https://selfhelp.courts.ca.gov/housing', 'California courts housing help')}${a(CR + 'living/', 'Tenant help from Community Rentals')}</p>`);
       root().onchange = e => { const k = e.target.dataset.hd; if (!k) return; const s = store.get('housedone', {}); if (e.target.checked) s[k] = 1; else delete s[k]; store.set('housedone', s); }; }
-    return t => { root().onchange = root().oninput = null; ({ areas, cost, ready }[t] || find)(); root().onclick = null; };
+    let hm = null; return t => { root().onchange = root().oninput = null; root().onclick = null; if (t === 'map' && window.SSHouseMap) return (hm = hm || window.SSHouseMap({ ...X, head, tabs, ph: window.SSPhoto }))(); ({ areas, cost, ready }[t] || find)(); };
   };
   document.addEventListener('click', e => { const b = e.target.closest('[data-hc]'); if (!b) return; const t = $(b.dataset.hc); navigator.clipboard ? navigator.clipboard.writeText(t.value).then(() => { b.textContent = 'Copied'; }, () => t.select()) : t.select(); });
 })();

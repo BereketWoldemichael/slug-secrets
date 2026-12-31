@@ -13,6 +13,7 @@
               { provider: 'goatcounter', code: 'yourcode' } or { provider: 'plausible', domain: 'your.site' }.
               Only top-level sections are counted. Never searches, help pages or anything typed. */
 window.SS_CONFIG = {
+  photoForm: '', // a form link opens student photo submissions. See docs/PHOTO-SUBMISSIONS.md
   siteUrl: 'https://bereketwoldemichael.github.io/slug-secrets/',
   repoUrl: 'https://github.com/BereketWoldemichael/slug-secrets',
   passItForwardUrl: '',
