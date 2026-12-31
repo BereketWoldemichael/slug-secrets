@@ -1,6 +1,6 @@
 # Checklist and where to pick up
 
-Updated December 31, 2026. Live: v27.0.0. Private preview: v29.0.0 on branch `v29-preview`, waiting for BK's yes. Start here.
+Updated December 31, 2026. Live: v29.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v29`. Start here.
 
 ## v29: Authentic Campus Experience
 | Part of the request | Status | Notes |

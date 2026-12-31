@@ -1,6 +1,6 @@
 # Changelog
 
-## 29.0.0 (private preview, December 31, 2026)
+## 29.0.0 (December 31, 2026)
 - 142 real photos with credit and license. Drawings that stood in for places are gone
 - Hidden UCSC starts with photos: swipe, full screen, save, share, gallery or map, 13 filters, nine new places
 - Housing map: 20 apartment communities, dated rent, split by your group, trip to campus, save and compare
@@ -9,7 +9,7 @@
 - Photo credits page. Student submissions are built and turned off
 - Fixed two wrong links: Seabright Beach and the campus reserve
 
-## 28.0.0 (private preview, December 31, 2026)
+## 28.0.0 (December 31, 2026, went live with v29)
 - Find somewhere to live: budget, real searches, ten areas, true cost side by side, checklists, messages
 - A master's in one more year: 19 paths by major and year, and what to do if you missed it
 - Before it's too late: next best move, what closes this year, timeline to graduation
