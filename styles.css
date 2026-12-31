@@ -1357,3 +1357,23 @@ figure.shot{margin:0;min-width:0}.shotb{display:block;width:100%;padding:0;borde
 [data-theme=dark] .leaflet-container{background:#262b28}
 .tileno{position:absolute;left:0;right:0;top:0;z-index:500;margin:0;padding:8px 12px 8px 56px;font-size:13px;background:var(--card,#fff);color:var(--ink,#222);border-bottom:1px solid var(--line,#ddd)}
 header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
+/* v30 */
+.dreamh{padding:22px 0 6px}.dreamh h2{font:700 clamp(25px,4.4vw,34px)/1.15 var(--display);margin:0 0 6px}.dreamh p{max-width:60ch;margin:0 0 14px}.dreamh .drt{font-size:19px;margin-bottom:4px}
+.drhf{display:flex;gap:10px;max-width:640px}.drhf .field{flex:1;min-width:0;min-height:50px;font-size:17px}@media(max-width:480px){.drhf{flex-direction:column}}
+.drf{display:grid;gap:10px;max-width:640px;margin:18px 0 8px;justify-items:start}.drf label{font-weight:600}.drf textarea{width:100%;font-size:17px;line-height:1.45;padding:12px 14px;resize:vertical}.drp{margin:22px 0 8px;font-weight:600}.drch{margin:8px 0 6px}
+.drs{font-size:19px;line-height:1.5;max-width:58ch}.drl{display:grid;gap:4px 34px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.drl h3{margin:14px 0 2px}.drl p{margin:0}.drh{max-width:62ch}
+.drn{margin:6px 0 0;padding-left:22px}.drn li{padding:7px 0}.drn b{display:block;font-weight:600}.drn small{display:block;color:var(--mut)}
+#v-more .kcheck small{color:var(--mut)}
+.tfl{list-style:none;margin:8px 0;padding:0}.tfl li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.tfl li b{font-size:14px;padding-top:2px}.t-ok b{color:light-dark(#1f6b45,#8fd3ae)}.t-no b{color:light-dark(#a02c1c,#ffb3a3)}.t-ask b{color:var(--mut)}
+.tl2{list-style:none;margin:12px 0;padding:0 0 0 18px;border-left:2px solid var(--line)}.tl2 li{padding:0 0 18px;position:relative}.tl2 li::before{content:"";position:absolute;left:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:#f7c531}.tl2 li.past::before{background:var(--line)}.tl2 small{display:block;color:var(--mut)}.tl2 p{margin:2px 0 0}
+.eg2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:12px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.eg2 p{margin:0}.eg2 small{display:block;color:var(--mut);font-weight:600}
+.nwl li{padding:6px 0}.bstep{margin:18px 0;padding:0;list-style:none;counter-reset:b}.bstep li{counter-increment:b;padding:18px 0 14px 52px;border-top:1px solid var(--line);position:relative}.bstep li::before{content:counter(b);position:absolute;left:0;top:14px;font:700 30px/1 var(--display);color:light-dark(#b58200,#f7c531)}.bstep h2{font-size:21px;margin:0 0 4px}.bstep p{margin:0}
+.calm{margin:22px 0 4px}.cald{list-style:none;margin:0 0 8px;padding:0}.cald li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.cald time{font:700 24px/1.1 var(--display)}.cald small{display:block;color:var(--mut)}
+.seg.hoseg{overflow-x:auto!important;max-width:100%}#v-more .drf textarea{min-height:84px;height:84px}.drmore{margin:4px 0 14px}
+.needh{font:700 clamp(21px,3.4vw,26px)/1.2 var(--display);margin:26px 0 10px}.drtm{max-width:240px;margin:10px 0 4px}
+/* maps: quieter streets so the pins stand out. Dark mode flips the same free tiles */
+.leaflet-tile-pane{filter:saturate(.42) brightness(1.06) contrast(.92)}[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.35) brightness(.82) contrast(.88)}
+.clus span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1f5a45;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;border:3px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.35)}.clus.hm span{width:92px;height:32px;border-radius:16px;font-size:13px;border-width:2px}.clus:focus-visible{outline:3px solid #f7c531;outline-offset:2px;border-radius:50%}
+.pname.leaflet-tooltip{display:none;background:none;border:0;box-shadow:none;padding:0 2px;margin:0;color:#1d2a3a;font:600 12.5px/1.2 Inter,system-ui,sans-serif;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}.pname.leaflet-tooltip::before{display:none}.named .pname.leaflet-tooltip{display:block}[data-theme=dark] .pname.leaflet-tooltip{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000}
+.mapme{position:absolute;right:10px;bottom:34px;z-index:1000;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer}.mapmine{margin:6px 0 0}
+.mapchips[hidden]{display:none!important}

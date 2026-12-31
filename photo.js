@@ -27,3 +27,14 @@ window.SSPhoto = (() => {
   document.addEventListener('error', e => { const t = e.target; if (!t || t.tagName !== 'IMG' || !/photos\//.test(t.currentSrc || t.src)) return; const f = t.closest('.shot,.pcard2,.pthumb,.tile,.hmcard'); if (f) f.classList.add('nophoto'); t.remove(); }, true);
   return { all, list, has, img, one, gallery, thumb, credit, street, place, byF, open };
 })();
+
+/* Shared by every map: pins that would overlap become one bubble with a count. Tap it to zoom in. Already as close as it goes? You get the list. */
+window.SSCluster = (L, map, o = {}) => {
+  const gap = o.gap || 34; let items = [], on = [];
+  const wipe = () => { on.forEach(m => m.remove()); on = []; };
+  const draw = () => { if (!map._loaded) return map.whenReady(draw); wipe(); const z = map.getZoom(), g = []; items.forEach(it => { const p = map.project([it.y, it.x], z), hit = !it.solo && z < 19 && g.find(c => !c.solo && Math.abs(c.p.x - p.x) < (o.gapX || gap) && Math.abs(c.p.y - p.y) < gap); hit ? hit.l.push(it) : g.push({ p, l: [it], solo: it.solo }); });
+    g.forEach(c => { if (c.l.length === 1) { const it = c.l[0]; it.m.addTo(map); on.push(it.m); return; } const y = c.l.reduce((s, i) => s + i.y, 0) / c.l.length, x = c.l.reduce((s, i) => s + i.x, 0) / c.l.length, t = o.label ? o.label(c.l) : c.l.length, say = `${c.l.length} places here: ${c.l.slice(0, 4).map(i => i.n).join(', ')}${c.l.length > 4 ? ' and more' : ''}. Zoom in`;
+      const m = L.marker([y, x], { title: say, alt: say, keyboard: true, zIndexOffset: 400, icon: L.divIcon({ className: 'clus' + (o.cls ? ' ' + o.cls : ''), html: `<span>${t}</span>`, iconSize: o.size || [40, 40], iconAnchor: (o.size || [40, 40]).map(v => v / 2) }) }).addTo(map); on.push(m);
+      m.on('click', () => { const b = L.latLngBounds(c.l.map(i => [i.y, i.x])), same = map.project(b.getNorthEast(), 19).distanceTo(map.project(b.getSouthWest(), 19)) < gap; if (same || z >= 18) return o.pick ? o.pick(c.l) : map.setView([y, x], 19); map.fitBounds(b, { padding: [60, 60], maxZoom: 19 }); if (map.getZoom() <= z) map.setView([y, x], z + 2); }); }); if (o.after) o.after(z); };
+  map.on('zoomend', draw); return { set(l) { items = l; draw(); }, off() { map.off('zoomend', draw); wipe(); } };
+};

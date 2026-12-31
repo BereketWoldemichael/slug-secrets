@@ -9,9 +9,9 @@
     food: ['Food', '#c2410c', 'bowl'], pantry: ['Free food', '#15803d', 'food'], study: ['Study', '#1d4ed8', 'cap'], class: ['Classrooms', '#4338ca', 'pen'], water: ['Water refill', '#0369a1', 'drop'],
     wc: ['All-gender restrooms', '#7c3aed', 'door'], bus: ['Bus and shuttle', '#0f766e', 'bus'], print: ['Printers', '#475569', 'copy'], micro: ['Microwaves', '#9a3412', 'clock'], rec: ['Gym and rec', '#b45309', 'run'],
     college: ['Colleges', '#003c6c', 'house'], office: ['Student offices', '#334155', 'brief'], health: ['Health', '#be123c', 'buoy'], phone: ['Emergency phones', '#dc2626', 'phone'], aed: ['AEDs', '#991b1b', 'plus'],
-    make: ['Studios and makerspaces', '#a21caf', 'music'], hidden: ['Hidden spots', '#166534', 'tree'], door: ['Accessible entrances', '#1e40af', 'door'], lact: ['Lactation rooms', '#9d174d', 'user']
+    make: ['Studios and makerspaces', '#a21caf', 'music'], hidden: ['Hidden spots', '#166534', 'tree'], door: ['Accessible entrances', '#1e40af', 'door'], lact: ['Lactation rooms', '#9d174d', 'user'], spot: ['Good to know', '#0b5d4a', 'pin']
   };
-  const ORDER = ['food', 'pantry', 'bus', ...Object.keys(CATS).filter(c => !['food', 'pantry', 'bus'].includes(c))], GLYPH = { drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', bus: '<rect x="5" y="4" width="14" height="14" rx="3"/><path d="M5 12h14M8 21v-3M16 21v-3"/>', door: '<path d="M6 21V4h12v17M3 21h18"/><circle cx="14.5" cy="12.5" r=".8"/>', plus: '<path d="M12 5v14M5 12h14"/>', car: '<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>' };
+  const ORDER = ['food', 'pantry', 'bus', ...Object.keys(CATS).filter(c => !['food', 'pantry', 'bus', 'spot'].includes(c))], GLYPH = { drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', bus: '<rect x="5" y="4" width="14" height="14" rx="3"/><path d="M5 12h14M8 21v-3M16 21v-3"/>', door: '<path d="M6 21V4h12v17M3 21h18"/><circle cx="14.5" cy="12.5" r=".8"/>', plus: '<path d="M12 5v14M5 12h14"/>', car: '<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/>' };
   const icon = n => GLYPH[n] ? `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${GLYPH[n]}</svg>` : ic(n);
   const CENTER = [36.9965, -122.0597], CAMPUS = { y: 36.9965, x: -122.0597 };
   const slugOf = P.slugOf;
@@ -19,8 +19,31 @@
   const distTxt = m => m < 5000 ? `about ${walkMin(m)} min walk` : `${(m / 1609.34).toFixed(1)} miles away`;
   const gdir = (p, mode) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(p.y ? `${p.y},${p.x}` : p.q) + '&travelmode=' + (mode || 'walking');
   const adir = (p, f) => 'https://maps.apple.com/?daddr=' + encodeURIComponent(p.y ? `${p.y},${p.x}` : p.q) + '&dirflg=' + (f || 'w');
-  const S = { cats: ['food', 'study', 'college'], q: '', open: false, routes: false, me: null, from: null, focus: null };
+  const S = { cats: ['food', 'study', 'college'], q: '', open: false, routes: false, me: null, from: null, focus: null, dr: null, view: false };
   let here = null, feed;
+  /* "Where can I make it happen": real pins from UCSC's data, picked by name for each dream. b = buildings, p = places, w = why go */
+  const DR = {
+    artist: ['make music', /Audio Production|practice rooms|KZSC|Digital Scholarship/, [['Music Center', 'Recitals, practice rooms and musicians'], ['Theater Arts M Media Theater', 'Shows and big-screen events'], ['Kresge College Town Hall', 'Concerts and dances happen here']], ['Quarry Amphitheater', 'hidden/quarry']],
+    filmmaker: ['make films', /Digital Scholarship|Audio Production/, [['Digital Arts Research Center', 'Film and digital media classes, labs and shows'], ['Theater Arts M Media Theater', 'Screenings'], ['Theater Arts A Main Stage', 'Actors, crews and free shows']]],
+    artistv: ['make art', /laser|Digital Scholarship/, [['Elena Baskin Building G', 'Art studios. Look around the whole Baskin arts area'], ['Digital Arts Research Center', 'Exhibits and new media'], ['Hahn Art Facility', 'Art studios']]],
+    actor: ['get on stage', /practice rooms/, [['Theater Arts A Main Stage', 'Auditions are open to any major'], ['Theater Arts H 2nd Stage', 'Smaller shows'], ['Theater Barn', 'Student-run shows'], ['Theater Arts F Ticket Office', 'Free student tickets']]],
+    swe: ['become an engineer', /laser|Career Center|Digital Scholarship/, [['Jack Baskin Engineering Building', 'Labs, advising and professors'], ['Engineering Building 2', 'CSE offices and office hours'], ['Jack Baskin Engineering Auditorium', 'Talks and company events']]],
+    aiml: 'swe', gamedev: ['make games', /Video Game Lab|laser|Digital Scholarship/, [['Engineering Building 2', 'Game design faculty and labs'], ['Digital Arts Research Center', 'Art and games shows']]],
+    engineer: ['build things', /laser|Career Center/, [['Jack Baskin Engineering Building', 'Labs and advising'], ['Physical Sciences Building', 'Physics and chemistry labs'], ['Engineering Building 2', 'Robotics and faculty offices']]],
+    startup: ['start something', /laser|Digital Scholarship|Career Center/, [['Engineering Building 2', 'Technical people to build with']]],
+    bball: ['train and play', /Basketball|Field|Fitness|Tennis|Disc Golf/, []], healthy: 'bball', hoops: 'bball',
+    doctor: ['get into health care', /Career Center|Health Center|Science & Engineering Library/, [['Thimann Laboratories', 'Biology and chemistry labs'], ['Sinsheimer Laboratories', 'Research labs that take undergrads'], ['Biomedical Sciences', 'Biomedical research']]],
+    scientist: ['do research', /Science & Engineering Library/, [['Sinsheimer Laboratories', 'Molecular biology labs'], ['Physical Sciences Building', 'Chemistry and physics'], ['Earth & Marine Sciences', 'Oceans, climate and geology'], ['Biomedical Sciences', 'Biomedical research'], ['Thimann Laboratories', 'Teaching labs']]],
+    writer: ['write and publish', /McHenry Library|KZSC|Special Collections/, [['Humanities Building 1', 'Literature faculty and readings']]],
+    free: ['save and earn money', /pantry|Redwood Free|free food|Produce|Financial Aid|Career Center/, []],
+    world: ['help people', /Women|Resource Center|CARE|Global/, [['Social Sciences 2', 'Community research and field study offices']]],
+    lawyer: ['get into law', /McHenry Library|Career Center/, [['Social Sciences 1', 'Politics and legal studies talks']]],
+    gpa: ['get better grades', /Learning Support|Library|Disability Resource|MAS|Testing/, []], friends: ['find my people', /Resource Center|Center \(|Lounge|Video Game|Queer|Coffee/, []],
+    job: ['find work', /Career Center|ID Card/, []], intern: 'job', finance: 'job', leader: 'world', therapist: ['work with people', /CAPS|Career Center|CARE/, [['Social Sciences 2', 'Psychology faculty and labs']]]
+  };
+  const drOf = id => typeof DR[id] === 'string' ? DR[DR[id]] : DR[id];
+  function dreamPlaces(ids) { const out = []; ids.forEach(id => { const d = drOf(id); if (!d) return; const add = p => { if (p && p.y && !out.some(o => o.n === p.n)) out.push(p); }; G.places.filter(p => !['wc', 'aed', 'phone', 'door', 'water', 'print', 'lact', 'micro', 'college', 'bus'].includes(p.c) && d[1].test(p.n)).forEach(add); d[2].forEach(([n, w]) => { const b = G.buildings.find(x => x[0] === n); if (b) add({ c: 'spot', n: b[0], d: w, y: b[2], x: b[3], s: 'maps' }); }); }); return out; }
+  window.SS_MAPDR = { DR, dreamPlaces, has: id => !!drOf(id) };
 
   /* ---------- Leaflet, loaded on demand ---------- */
   let leafletP = null;
@@ -57,6 +80,7 @@
     const src = G.src[p.s] || G.src.maps, o = origin(), st = A.placeOpen(p); const c = p.c ? CATS[p.c] : null;
     const lots = p.y ? `<button type="button" class="btn ghost small" data-pk="${p.y},${p.x},${esc(p.n)}">${icon('car')} Parking near here</button>` : '';
     const body = A.openSheet(`<p class="mut">${c ? esc(c[0]) : esc(p.t || 'Building')}${o && p.y ? ' · ' + distTxt(P.dist(o, p)) + (o === here ? ' from you' : ' from ' + esc(o.n)) + ' (rough estimate)' : ''}</p>
+      ${(k => k ? A.photo(k) : '')(p.r && A.hasPhoto('r-' + p.r) ? 'r-' + p.r : p.c === 'college' ? 'c-' + ((/nine/i.test(p.n) && 'nine') || (/lewis/i.test(p.n) && 'lewis') || (/carson/i.test(p.n) && 'carson') || p.n.toLowerCase().split(' ')[0]) : /mchenry library$/i.test(p.n) ? 's-mchenry' : /^science & eng/i.test(p.n) ? 's-scieng' : '')}
       ${st ? `<p><span class="tag ${st.open ? 't-free' : 't-cost'}">${esc(st.label)}</span></p>` : ''}${p.closed ? '<p><span class="tag t-stale">Temporarily closed</span></p>' : ''}
       ${p.d ? `<p>${esc(p.d)}</p>` : ''}${p.al ? `<p class="small mut">Also called: ${esc(p.al)}</p>` : ''}
       <div class="row"><a class="btn small gold" href="${esc(gdir(p))}" target="_blank" rel="noopener">Walk there (Google) ${ic('ext')}</a><a class="btn ghost small" href="${esc(adir(p))}" target="_blank" rel="noopener">Apple Maps ${ic('ext')}</a></div>
@@ -66,26 +90,28 @@
   }
 
   /* ---------- map page ---------- */
-  let map = null, layer = null, access = null, accessLayer = null, drawn = [];
+  let clus = null, map = null, layer = null, access = null, accessLayer = null, drawn = [];
   function shown() {
-    let list = G.places.filter(p => S.cats.includes(p.c)); let hidden = 0;
+    let list = S.dr ? dreamPlaces(S.dr) : G.places.filter(p => S.cats.includes(p.c)); let hidden = 0; if (S.view && map) { const b = map.getBounds(); list = list.filter(p => p.y && b.contains([p.y, p.x])); }
     if (S.open) { const n = list.length; list = list.filter(p => { const o = A.placeOpen(p); return o && o.open; }); hidden = n - list.length; }
     return { list: sortNear(list), hidden };
   }
   function renderMap(el, sub, sub2, sub3) {
-    if (sub === 'at' && sub2) { const e = F.bySlug(sub2); S.focus = e || null; if (e && !e.lot) S.from = here ? null : { y: e.y, x: e.x, n: e.n }; }
+    S.dr = null; S.view = false; const mine = A.store.get('dreams', []).filter(i => drOf(i)); if (sub === 'for') { S.dr = sub2 && sub2 !== 'me' ? [sub2] : mine; S.focus = null; if (!here) S.from = null; if (!S.dr.length || !S.dr.some(i => drOf(i))) S.dr = null; }
+    if (sub === 'for') { /* set above */ } else if (sub === 'at' && sub2) { const e = F.bySlug(sub2); S.focus = e || null; if (e && !e.lot) S.from = here ? null : { y: e.y, x: e.x, n: e.n }; }
     else if (sub) { const c = sub.split(',').filter(x => CATS[x]); if (c.length) { S.cats = c; S.focus = null; if (!here) S.from = null; } if (sub2 === 'near' && sub3) { const e = F.bySlug(sub3); if (e) { S.from = { y: e.y, x: e.x, n: e.n }; S.focus = e; } } }
-    el.innerHTML = `<div class="pagehead maphead"><h1>Campus map</h1><p class="mut">Find a building, water, food or a restroom. Tap a pin for walking directions.</p></div>
+    el.innerHTML = `<div class="pagehead maphead"><h1>Campus map</h1><p class="mut">${S.dr ? `Places on campus to ${S.dr.map(i => esc(drOf(i)[0])).filter((x, i, l) => l.indexOf(x) === i).join(' and ')}.` : 'Find a building, water, food or a restroom. Tap a pin for walking directions.'}</p></div>
     <form class="paybox small mapsearch" id="mpForm" role="search" autocomplete="off"><label class="sr" for="mpq">Search the campus map</label><input class="field" id="mpq" type="search" placeholder="Building or room, like E2" autocomplete="off" aria-controls="mpHits"><button class="btn gold" type="submit">Find</button></form>
     <div id="mpHits" class="mphits" aria-live="polite"></div>
-    <div class="chips mapchips" role="group" aria-label="Show on the map">${ORDER.map(c => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${S.cats.includes(c)}"><i style="background:${CATS[c][1]}"></i>${esc(CATS[c][0])}</button>`).join('')}</div>
-    <div class="mapwrap" id="mpWrap"><div class="mapbox" id="mpBox" role="application" aria-label="Interactive campus map. The same places are in the list below."></div><button type="button" class="btn small ghost mapfull" id="mpFull" aria-pressed="false">Full screen</button></div>
-    <div class="row maptools"><button type="button" class="btn small gold" id="mpMe">${ic('pin')} What’s closest to me</button><button type="button" class="btn ghost small" id="mpOpen" aria-pressed="${S.open}">Open now</button><button type="button" class="btn ghost small" id="mpAcc" aria-pressed="${S.routes}">Accessible routes</button><a class="btn ghost small" href="#parking">${icon('car')} Parking</a></div>
+    ${S.dr ? '<p class="mlinks"><a href="#map">Back to the full map</a><a href="#dream">My plan</a></p>' : `<p class="mlinks mapmine">${mine.length ? '<a href="#map/for/me">Show me where I can make it happen</a>' : '<a href="#dream">Make this map mine</a>'}</p>`}
+    <div${S.dr ? ' hidden' : ''} class="chips mapchips" role="group" aria-label="Show on the map">${ORDER.map(c => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${S.cats.includes(c)}"><i style="background:${CATS[c][1]}"></i>${esc(CATS[c][0])}</button>`).join('')}</div>
+    <div class="mapwrap" id="mpWrap"><div class="mapbox" id="mpBox" role="application" aria-label="Interactive campus map. The same places are in the list below."></div><button type="button" class="btn small ghost mapfull" id="mpFull" aria-pressed="false">Full screen</button><button type="button" class="mapme" id="mpMe2" aria-label="Show where I am">${ic('pin')}</button></div>
+    <div class="row maptools"><button type="button" class="btn small gold" id="mpMe">${ic('pin')} What’s closest to me</button><button type="button" class="btn ghost small" id="mpOpen" aria-pressed="${S.open}">Open now</button><button type="button" class="btn ghost small" id="mpView" aria-pressed="false">Only what’s on screen</button><button type="button" class="btn ghost small" id="mpAcc" aria-pressed="${S.routes}">Accessible routes</button><a class="btn ghost small" href="#parking">${icon('car')} Parking</a></div>
     <p class="small mut" id="mpNote"></p>
     <section class="sec"><div class="sechead"><h2 id="mpListH">List</h2></div><div class="panel wlist" id="mpList"></div></section>
     <details class="panel mapabout"><summary>What this map does and doesn’t know</summary><p>Every pin comes from UCSC’s own public map data or an official list, pulled ${esc(A.fmtDate(G.built))}. Nothing was placed by guess.</p><ul><li><b>Microwaves:</b> UCSC publishes only two student lounges with one, and one is closed for now. Know another? <button type="button" class="linkbtn" id="mpTip">Tell us</button>.</li><li><b>Restrooms:</b> these are UCSC’s listed all-gender restrooms. There’s no public list of every restroom, but most academic buildings have them.</li><li><b>Printers:</b> the libraries and STARRS. ITS computer labs print too, but their list needs a UCSC login.</li><li><b>Walk times</b> are rough and don’t count hills.</li><li><b>Your location</b> stays in this browser. The background map comes from OpenStreetMap, which sees which map area you load, like any website you visit.</li></ul></details>`;
     const draw = () => {
-      const { list, hidden } = shown(); const o = origin(); const names = S.cats.map(c => CATS[c][0]);
+      const { list, hidden } = shown(); const o = origin(); const names = S.dr ? ['Go here'] : S.cats.map(c => CATS[c][0]);
       $('mpListH').textContent = names.length > 3 ? list.length + ' places' : names.join(', ') || 'List';
       const max = o ? 40 : 60;
       $('mpList').innerHTML = (S.focus ? rowOf({ ...S.focus, d: S.focus.al ? 'Also called: ' + S.focus.al : '' }, 'f') : '') + (list.length ? list.slice(0, max).map((p, i) => rowOf(p, i)).join('') : S.focus ? '' : `<p class="mut">${S.open ? 'Nothing here is confirmed open right now. Turn off “Open now” to see everything.' : 'Pick something above to see it on the map.'}</p>`) + (list.length > max ? `<p class="mut small">Showing ${max} of ${list.length}. ${o ? '' : 'Tap “What’s closest to me” to sort by distance.'}</p>` : '');
@@ -96,14 +122,14 @@
     const openRow = i => { const p = i === 'f' ? S.focus : drawn[+i]; if (!p) return; if (p.lot) return A.go('parking/lot/' + p.lot); if (map && p.y) map.setView([p.y, p.x], Math.max(map.getZoom(), 17)); placeSheet(p.p || p); };
     const paint = async () => {
       const L = window.L; if (!map || !L) return; if (layer) layer.remove(); layer = L.layerGroup().addTo(map);
-      const dense = drawn.length > 70;
-      drawn.forEach((p, i) => { if (!p.y) return; const m = dense ? L.circleMarker([p.y, p.x], { radius: 7, color: '#fff', weight: 2, fillColor: CATS[p.c][1], fillOpacity: .95 }) : L.marker([p.y, p.x], { icon: pinIcon(L, p.c), title: p.n, alt: p.n + ', ' + CATS[p.c][0], keyboard: true }); m.on('click', () => openRow(i)); m.bindTooltip(p.n, { direction: 'top', offset: [0, -12] }); layer.addLayer(m); });
+      if (!clus || clus.map !== map) { const c = window.SSCluster(L, map, { gap: 34, pick: l => { const i = drawn.indexOf(l[0].p); $('mpList').querySelector(`[data-pl="${i}"]`)?.focus(); }, after: z => { const box = map.getContainer(); box.classList.toggle('named', z >= 17); } }); clus = { map, set: c.set }; }
+      clus.set(drawn.map((p, i) => { if (!p.y) return null; const m = L.marker([p.y, p.x], { icon: pinIcon(L, p.c), title: p.n, alt: p.n + ', ' + CATS[p.c][0], keyboard: true }); m.on('click', () => openRow(i)); m.bindTooltip(p.n, { permanent: true, direction: 'bottom', offset: [0, 12], className: 'pname' }); return { m, y: p.y, x: p.x, n: p.n, p }; }).filter(Boolean));
       if (S.focus) { const f = L.marker([S.focus.y, S.focus.x], { icon: L.divIcon({ className: 'mpin focus', html: `<span>${ic('pin')}</span>`, iconSize: [44, 44], iconAnchor: [22, 40] }), title: S.focus.n, alt: S.focus.n, zIndexOffset: 1000 }); f.on('click', () => openRow('f')); f.bindTooltip(S.focus.n, { permanent: true, direction: 'top', offset: [0, -38] }); layer.addLayer(f); }
       showMe(L, map);
       if (accessLayer) { accessLayer.remove(); accessLayer = null; }
       if (S.routes) { try { access = access || await (await fetch('access.json')).json(); accessLayer = L.polyline(access.routes, { color: '#1d4ed8', weight: 4, opacity: .75, interactive: false }).addTo(map); } catch (e) { A.toast('Accessible routes didn’t load. Use UCSC’s Accessibility Map.'); } }
     };
-    const frame = () => { if (!map) return; const o = here || S.from, near = drawn.filter(p => p.y).slice(0, o ? 6 : 200).map(p => [p.y, p.x]); if (S.focus) return map.setView([S.focus.y, S.focus.x], 17); if (o) near.push([o.y, o.x]); if (near.length > 1) map.fitBounds(near, { padding: [36, 36], maxZoom: 17 }); };
+    const frame = () => { if (!map) return; if (!sub && !S.focus && !here && !S.from) return map.fitBounds([[36.9775, -122.0665], [37.0025, -122.0505]], { padding: [8, 8] }); const o = here || S.from, near = drawn.filter(p => p.y).slice(0, o ? 6 : 200).map(p => [p.y, p.x]); if (S.focus) return map.setView([S.focus.y, S.focus.x], 17); if (o) near.push([o.y, o.x]); if (near.length > 1) map.fitBounds(near, { padding: [36, 36], maxZoom: 17 }); };
     const hits = q => { const r = find(q, 7); $('mpHits').innerHTML = q.trim().length < 2 ? '' : r.length ? `<div class="panel wlist">${r.map((e, i) => `<button type="button" class="wrow" data-hit="${i}"><span class="hmain"><b>${esc(e.n)}</b><small>${esc(e.t)}${e.al && !e.p ? ' · ' + esc(e.al.slice(0, 70)) : e.p && e.p.d ? ' · ' + esc(e.p.d) : ''}</small></span>${ic('chevron')}</button>`).join('')}</div>` : `<p class="mut small">No building matches “${esc(q)}”. <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q + ' UC Santa Cruz')}" target="_blank" rel="noopener">Try Google Maps</a>, or <a href="https://maps.ucsc.edu/" target="_blank" rel="noopener">UCSC’s map</a>.</p>`; return r; };
     let last = [];
     const pick = e => { if (!e) return; if (e.lot) return A.go('parking/lot/' + e.lot); $('mpq').value = ''; $('mpHits').innerHTML = ''; S.focus = e; if (!here) S.from = { y: e.y, x: e.x, n: e.n }; draw(); frame(); placeSheet(e.p || e); };
@@ -111,6 +137,7 @@
     $('mpForm').onsubmit = e => { e.preventDefault(); last = hits($('mpq').value); if (last.length) pick(last[0]); };
     $('mpHits').onclick = e => { const b = e.target.closest('[data-hit]'); if (b) pick(last[+b.dataset.hit]); };
     el.querySelector('.mapchips').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; const c = b.dataset.cat; S.cats = S.cats.includes(c) ? S.cats.filter(x => x !== c) : [...S.cats, c]; b.setAttribute('aria-pressed', S.cats.includes(c)); draw(); };
+    $('mpMe2').onclick = () => $('mpMe').click(); $('mpView').onclick = e => { S.view = !S.view; e.currentTarget.setAttribute('aria-pressed', S.view); draw(); };
     $('mpOpen').onclick = e => { S.open = !S.open; e.currentTarget.setAttribute('aria-pressed', S.open); draw(); };
     $('mpAcc').onclick = e => { S.routes = !S.routes; e.currentTarget.setAttribute('aria-pressed', S.routes); if (S.routes && !S.cats.includes('door')) { S.cats = [...S.cats, 'door']; el.querySelector('[data-cat=door]').setAttribute('aria-pressed', 'true'); } draw(); if (S.routes) A.toast('Blue lines are routes UCSC marks as accessible'); };
     $('mpMe').onclick = () => locate(ok => { if (!ok || !$('mpList')) return; S.from = null; S.focus = null; if (P.dist(here, CAMPUS) > 6000) A.toast('You look off campus. Distances are from where you are.'); draw(); frame(); });
@@ -118,7 +145,7 @@
     $('mpTip').onclick = () => { if (CFG.repoUrl) window.open(CFG.repoUrl + '/issues/new?template=report-outdated.yml', '_blank', 'noopener'); };
     fullscreen($('mpWrap'), $('mpFull'), () => map);
     drawn = []; map = null; layer = null; accessLayer = null; draw();
-    makeMap($('mpBox')).then(m => { map = m; paint(); frame(); }).catch(() => { if ($('mpBox')) $('mpBox').innerHTML = '<p class="mapfail">The interactive map couldn’t load. The list below has the same places, with directions.</p>'; });
+    makeMap($('mpBox')).then(m => { map = m; frame(); paint(); m.on('moveend', () => { if (S.view && $('mpList')) { const { list } = shown(); if (list.length !== drawn.length || list.some((p, i) => p.n !== (drawn[i] || {}).n)) { drawn = list; draw(); } } }); }).catch(() => { if ($('mpBox')) $('mpBox').innerHTML = '<p class="mapfail">The interactive map couldn’t load. The list below has the same places, with directions.</p>'; });
     const cur = el.querySelector('.mapchips [aria-pressed=true]'); if (cur && sub && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
   function fullscreen(wrap, btn, getMap) {

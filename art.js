@@ -20,7 +20,7 @@ window.SSArt = (() => {
     ball: '<path d="M11 7a16 16 20 0 1 10.98 4.362"/><path d="M12 12a13 13 0 0 1-8.66 5"/><path d="M16.83 13.634a16 16 0 0 1-9.267 7.328"/><path d="M20.66 17A13 13 0 0 0 12 12a13 13 0 0 1 0-10"/><path d="M8.17 15.366a16 16 0 0 1-1.713-11.69"/><circle cx="12" cy="12" r="10"/>'
   };
   const CAT = { free: 'gift', food: 'meal', map: 'map', move: 'bus', jobs: 'case', career: 'case', classes: 'books', people: 'people', sos: 'ring', health: 'mug', money: 'jar', hidden: 'sign', make: 'camera', home: 'cabin', tools: 'pack' };
-  const ID = { map: 'map', parking: 'car', day: 'cal', quarter: 'cal', dates: 'cal', deadlines: 'cal', week: 'cal', perks: 'gift', help: 'ring', pickup: 'ball', free: 'gift', food: 'meal', jobs: 'case', classes: 'books', friends: 'people' };
+  const ID = { map: 'map', parking: 'car', day: 'cal', quarter: 'cal', dates: 'cal', deadlines: 'cal', week: 'cal', perks: 'gift', help: 'ring', pickup: 'ball', free: 'gift', food: 'meal', jobs: 'case', classes: 'books', friends: 'people', housing: 'cabin' };
   const draw = (k, cls = 'art') => `<svg class="${cls} lu" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${A[k] || A.sign}</svg>`;
   const of = f => (f && (ID[f.id] || CAT[(f.c || [])[0]])) || 'sign';
   return { draw, of, names: Object.keys(A), CAT, ID };

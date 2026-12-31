@@ -1,0 +1,14 @@
+# BK's own examples from the v30 spec, run before any search change
+transfer|i want to transfer to ucla;can i transfer from ucsc to berkeley
+gradschool|masters|how do i get into a masters program;can i afford graduate school
+masters|im a junior is it too late for a 4+1
+dream|major|gameplan|path|compare|i want to switch careers;i want an internship outside software engineering
+dream|into/music|gameplan/music|i want to make music professionally
+r/urdb|research|how do i get paid to do research
+proof|gameplan|missing|r/cuip|opps|i need experience before graduating
+housing|i want to move off campus
+dream|path|lost|i dont know what im doing with my life
+life/after|gameplan/any|gameplan|im graduating without a job
+startup|build|dream|i want to start a company
+finder|sos|finaid|aid|money|i cant afford another year of school
+gradschool|dream|gameplan|i have a 3.5 gpa what are my options

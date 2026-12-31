@@ -54,7 +54,8 @@ window.SSDiscover = X => {
   async function pins(list) {
     const box = $('hmap'); let L; try { L = await X.leaflet(); } catch (e) { box.innerHTML = '<p class="mut">The map didn’t load. The gallery still works.</p>'; return; } if (!box.isConnected) return;
     hmap = L.map(box, { scrollWheelZoom: false }); X.tiles(L, hmap); const b = [], sel = p => { $('hmc').innerHTML = PH.has(p.id) ? pcard(p) : `<a class="nomap" href="#hidden/${p.id}"><b>${esc(p.n)}</b><span>${esc(first(p.d))}</span></a>`; hearts(); };
-    list.forEach(p => { const a = pin(p); if (!a) return; b.push([a.y, a.x]); const f = PH.list(p.id)[0]; L.marker([a.y, a.x], { title: p.n, alt: p.n, keyboard: true, icon: L.divIcon({ className: 'phpin' + (f ? '' : ' txt'), html: f ? `<img src="photos/${f.f}-s.webp" alt="" width="44" height="44">` : ic('pin'), iconSize: [46, 46], iconAnchor: [23, 23] }) }).addTo(hmap).on('click', () => sel(p)); });
+    const pn = [];
+    list.forEach(p => { const a = pin(p); if (!a) return; b.push([a.y, a.x]); const f = PH.list(p.id)[0]; const mk = L.marker([a.y, a.x], { title: p.n, alt: p.n, keyboard: true, icon: L.divIcon({ className: 'phpin' + (f ? '' : ' txt'), html: f ? `<img src="photos/${f.f}-s.webp" alt="" width="44" height="44">` : ic('pin'), iconSize: [46, 46], iconAnchor: [23, 23] }) }).on('click', () => sel(p)); pn.push({ m: mk, y: a.y, x: a.x, n: p.n }); }); window.SSCluster(L, hmap, { gap: 40 }).set(pn);
     b.length ? hmap.fitBounds(b.filter(p => tag === 'saved' || p[0] > 36.975) .length ? b.filter(p => tag === 'saved' || p[0] > 36.975) : b, { padding: [24, 24], maxZoom: 16 }) : hmap.setView([36.9916, -122.0583], 14);
     const miss = list.filter(p => !pin(p)); if (miss.length) $('hmc').insertAdjacentHTML('afterend', `<p class="mut small">Not on this map, because I don’t have a checked pin: ${miss.map(p => `<a href="#hidden/${p.id}">${esc(p.n)}</a>`).join(', ')}.</p>`);
   }
