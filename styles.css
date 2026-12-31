@@ -1355,3 +1355,4 @@ figure.shot{margin:0;min-width:0}.shotb{display:block;width:100%;padding:0;borde
 .shot figcaption b{display:block;color:var(--ink);font-weight:500;font-size:14.5px}
 .pcard2{max-width:none!important}
 [data-theme=dark] .leaflet-container{background:#262b28}
+.tileno{position:absolute;left:0;right:0;top:0;z-index:500;margin:0;padding:8px 12px 8px 56px;font-size:13px;background:var(--card,#fff);color:var(--ink,#222);border-bottom:1px solid var(--line,#ddd)}

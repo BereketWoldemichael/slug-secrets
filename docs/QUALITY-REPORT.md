@@ -1,3 +1,24 @@
+# Slug Secrets v29: quality report
+
+December 31, 2026. Private copy only. Made-up scenarios, not real students.
+
+| Check | v28 | v29 |
+|---|---|---|
+| Automated tests | 137 of 137 | 142 of 142 |
+| Accessibility (axe), pages at 4 sizes and themes | 0 issues on 72 views | 0 issues on 104 views |
+| Every feature on a phone | 111 of 111 | 113 of 113 |
+| Student scenarios | 1,780 of 1,792 | 1,780 of 1,792 |
+| Emergencies in those | 66 of 66 | 66 of 66 |
+| Main text on a simulated fast phone | 1.69s | 1.70s to 1.82s |
+| Same, very slow phone | 4.79s | 4.80s to 5.14s |
+| Update from v27 and from v28, saves kept, offline | Passed | Passed, no mixed versions |
+
+Photo weight when a phone opens the page: Home 28 KB, Explore 57 KB, Hidden UCSC 205 KB, one place about 140 KB, housing areas 377 KB. The rest load as you scroll.
+
+Not done: a real screen reader user, real phones, real students. The housing map was tested without map tiles, because this session can't reach them.
+
+---
+
 # Slug Secrets v28: quality report
 
 December 31, 2026. Private copy only. Made-up scenarios, not real students.
@@ -71,7 +92,7 @@ A returning visitor on v23 got v27 without clearing anything and kept what they 
 - 9 majors have fewer than 30 resources that were looked up. 50 resources are still unchecked and say so.
 - "Looked up" means a search result or the page itself. Eligibility rules weren't all confirmed.
 - No major has been read by someone in that field.
-- No photos on the site yet. 65 are waiting for a yes.
+- 23 hidden places still have no photo.
 - Clubs aren't checked one by one. Most only post on Instagram.
 - The older scholarship list wasn't re-read against each sponsor's page this round.
 - Application fees and remote work aren't recorded, so there are no filters for them.

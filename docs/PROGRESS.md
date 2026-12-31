@@ -1,6 +1,21 @@
 # Checklist and where to pick up
 
-Updated December 31, 2026. Live: v27.0.0. Private preview: v28.0.0, waiting for BK's yes. Start here.
+Updated December 31, 2026. Live: v27.0.0. Private preview: v29.0.0 on branch `v29-preview`, waiting for BK's yes. Start here.
+
+## v29: Authentic Campus Experience
+| Part of the request | Status | Notes |
+|---|---|---|
+| 1 Real photos | Partially complete | 142 in place. 23 hidden places have none, listed in `docs/PHOTO-CREDITS.md` |
+| 2 Hidden UCSC | Complete and verified | `discover.js`, `photo.js` |
+| 3 Photos everywhere | Partially complete | Not on Jobs, Classes, most resources, or individual clubs (no permission) |
+| 4 Housing map | Complete, no live availability | `housemap.js`, `docs/HOUSING-REPORT.md` |
+| 5 Housing for students | Complete and verified | Search, map, areas, costs, checklists |
+| 6 Less generic look | Implemented | Students need to say if it worked |
+| 7 Writing | Partially complete | New pages rewritten. Older guides only scanned for stock phrases |
+| 8 Student photos | Built, turned off | `docs/PHOTO-SUBMISSIONS.md`, `scripts/photos.py` |
+| 9 Speed and reliability | Verified here | `docs/QUALITY-REPORT.md` |
+
+Lessons: read the page title after opening a link, not only that it loads (Seacliff was linked as Seabright). Check a photo's caption, not its search result. Overpass refuses requests from Chrome here.
 
 ## v28: The Complete Student Experience
 Statuses: Complete and verified / Implemented but unverified / Partially complete / Blocked / Not started. "Verified" means tested here, not by students.
