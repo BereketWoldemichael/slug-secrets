@@ -1,9 +1,27 @@
 /* Slug Secrets: programs, job boards, competitions and money by field. Loaded with the playbooks.
    for ~ name ~ link ~ what and who ~ cost ~ what I found ~ last good day ~ checked
-   "for" lists playbook fields; @id means one major. Checked 1 = looked up, or its page opened, December 29, 2026. Blank = a known place, not looked up this year.
+   "for" lists playbook fields; @id means one major. Checked 1 = looked up, or its page opened, December 29 to 31, 2026. Blank = a known place, not looked up this year.
    Dates never roll forward. After the last good day the page says the dates have passed. */
 (() => {
   const L = `music film~Simplify’s music internship guide~https://simplify.jobs/blog/music-industry-internships~Labels, streaming and live events in one list~Free~It counted 99 open U.S. music internships on December 8, and lists Sony Music as due January 15~2027-01-15~1
+music~ASCAP Foundation~https://www.ascapfoundation.org/~Scholarships and programs for young songwriters and composers~Free~Active. Look under programs for this year’s dates~~1
+music~BMI Foundation~https://bmifoundation.org/~Awards, scholarships and grants for people who write, perform or study music~Free~Active. Each award has its own dates~~1
+music~National Association of Teachers of Singing~https://www.nats.org/~Workshops, auditions and a teaching path for singers~Membership fee~Active~~1
+music @theater~League of American Orchestras~https://americanorchestras.org/~Jobs behind the music, and how auditions really work~Free to read~Active~~1
+music stage~YAP Tracker~https://www.yaptracker.com/~Opera auditions, young artist programs and singing competitions~Paid account~Says it posts about 3,000 a year~~1
+music edu~Chorus America~https://chorusamerica.org/~Jobs, training and people who lead choirs~Membership for some parts~Active~~1
+film @ndt~BAVC Media~https://bavc.org/~San Francisco classes and fellowships for people making video and media~Some free, some paid~Named its 2026 MediaMaker Fellows in December~~1
+film~SFFILM~https://sffilm.org/~The San Francisco film festival, plus support for filmmakers~Free to look~The 70th festival is listed for April 2027~~1
+stage~Theatre Bay Area jobs and auditions~https://www.theatrebayarea.org/~Acting, tech and theater office jobs around the Bay~Free to look~Active~~1
+hard~IEEE Robotics and Automation Society, students~https://www.ieee-ras.org/students/~Student chapters, competitions and conference help for robotics~Membership fee~Active~~1
+hard @sci-ed~Mentor a FIRST robotics team~https://www.firstinspires.org/~Coach a school robotics team. It’s real leadership and teaching experience~Free~Active~~1
+@robotics @ee~A3 Robotics~https://www.automate.org/robotics~The robotics industry group: companies, training and a yearly show~Free to read~The next big show is listed for May 2027~~1
+@tim @cs-bs @cogsci econ~APM List~https://apmlist.com/~Product manager programs for new grads, in one place~Free to look~Active~~1
+soft pol~Code for America~https://codeforamerica.org/~Tech jobs that fix government services people depend on~Free~Active~~1
+soft soc~NTEN~https://www.nten.org/~A community for people who use tech at nonprofits~Free to join in, some paid~Active~~1
+edu~California Teachers Association~https://www.cta.org/~The statewide teachers’ group, with help for people becoming teachers~Free to read~Active~~1
+edu~Edutopia~https://www.edutopia.org/~Free ideas from working teachers. Read one before you volunteer in a classroom~Free~Active~~1
+@sci-ed @math-ed @cs-bs~Computer Science Teachers Association~https://csteachers.org/~Community and chapters for people who teach coding~Membership fee~Active~~1
 music~GRAMMY U~https://www.grammy.com/membership/grammy-u/join/~Events, and a six-month mentor from the industry~Membership fee~Active~~1
 music~Latin GRAMMY Cultural Foundation~https://www.latingrammyculturalfoundation.org~Scholarships and grants for Latin music students~Free~Offers scholarships each year. Dates not confirmed~~1
 music~NAMM Foundation Careers in Music~https://www.nammfoundation.org/node/1097~Scholarships and travel money to a huge music trade show in Anaheim~Free~Says it’s taking applications. Check the date~~1
@@ -285,5 +303,5 @@ game~itch.io jams~https://itch.io/jams~A game jam almost every weekend~Free~Acti
   const now = () => { try { return window.SSLib.laNow().date; } catch (e) { return new Date().toISOString().slice(0, 10); } }, past = (p, d) => !!p.due && (d || now()) > p.due;
   const stat = (p, d) => past(p, d) ? 'The dates I had have passed. Check their page for the next round' : p.s;
   const forMajor = (id, f) => all.filter(p => p.f.includes('@' + id) || p.f.includes(f)).sort((a, b) => (b.due && !past(b) ? 1 : 0) - (a.due && !past(a) ? 1 : 0) || (a.due || '9').localeCompare(b.due || '9') || b.ck - a.ck);
-  window.SS_PR = { all, stat, past, forMajor, checked: 'December 29, 2026' };
+  window.SS_PR = { all, stat, past, forMajor, checked: 'December 31, 2026' };
 })();

@@ -1,6 +1,29 @@
-# Student Success Update: checklist and where to pick up
+# Checklist and where to pick up
 
-Updated December 29, 2026 (live: v23.0.0, preview: v26.0.0). Start here in a new session. Mark a line done only when it's live and checked.
+Updated December 31, 2026. Live: v27.0.0. Private preview: v28.0.0, waiting for BK's yes. Start here.
+
+## v28: The Complete Student Experience
+Statuses: Complete and verified / Implemented but unverified / Partially complete / Blocked / Not started. "Verified" means tested here, not by students.
+
+| Part of the request | Status | Notes |
+|---|---|---|
+| 1 Career playbooks, 30 to 50 resources | Partially complete | 74 of 75 majors have 30 or more looked up. Music B.M. has 29. No major has been read by someone in the field. `docs/COVERAGE.md` |
+| 2 Career mentor | Complete and verified | "Make it fit me" in `gameplan.js`: next best move, going well, missing, three priorities, 7, 30 and 90 days, hours, money, place, what's in the way |
+| 3 If I were starting over | Implemented but unverified | Before you start, each year, transfer, recent grad, behind, common mistake for each of 22 fields. General guidance |
+| 4 4+1 finder and hidden academic options | Complete and verified | 19 paths, `#masters`, `docs/PATHWAYS.md`. Departments haven't reviewed it |
+| 5 Housing Center | Implemented but unverified | `#housing`, `docs/HOUSING-REPORT.md`. Built and tested. Outside listing sites need a click-through by hand |
+| 6 Visual quality | Partially complete | Quieter Home, Explore, Money, footer, new pages. `docs/DESIGN.md`. Students need to say if it worked |
+| 7 Real photos | Blocked | The session can't reach Wikimedia, and BK has to pick from `photos.json`. No club has given logo permission |
+| 8 Student feedback | Complete and verified | Recent searches on the device only, KRSG 2 and 208 college classes, shortcuts save themselves with Undo, solid bottom bar |
+| 8 Every UCSC class | Partially complete | 11 of 87 subjects were added by hand on top of the 249 from before. Other codes get an honest fallback page |
+| 9 Ten signature ideas | Complete and verified | Inside existing pages: `#missing`, `#ahead` (next best move, timeline, before it's too late), `#path`, `#compare`, `#nobody`, passions |
+| 10 Ask Slug | Complete and verified | Numbers in `docs/QUALITY-REPORT.md` |
+| 11 Safe updates | Complete and verified | v27 to v28 update, saved data and offline tested here |
+| 12 Launch | Not started | Only when BK says so |
+
+Next: BK's photo picks, a full class list once catalog.ucsc.edu is allowed, one person from each field to read their playbook, five students through `docs/USABILITY-TEST.md`.
+
+Everything below is history.
 
 | # | Part | Status | Notes |
 |---|---|---|---|

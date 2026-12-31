@@ -37,7 +37,7 @@ lang~Careful words, glossaries, checking tone~Interpreter or translator:2:b:-;Te
 startup~Talking to customers, fixing, selling, doing the boring parts~Management analyst:4:b:++;Farmer or farm manager:3:h:x~Sell one thing to one stranger~Ten customers and a simple page of costs~Three months of steady sales with someone helping you~What did your first ten customers tell you?`.split('\n').forEach(l => { const [id, day, jobs, a, b, c, ask] = l.split('~'); D[id] = { day, jobs: jobs.split(';').map(j => { const [n, p, e, g] = j.split(':'); return { n, pay: PAYS[p], ed: ED[e], e, g: GR[g] }; }), p: [a, b, c], ask }; });
 
   // majors ~ name ~ who leads it ~ what it studies ~ link
-  const PSY = 'https://psychology.ucsc.edu/?p=132', MCD = 'https://mcd.ucsc.edu/faculty', EEB = 'https://www.eeb.ucsc.edu/faculty/', SOC = 'https://socialsciences.ucsc.edu/?p=913', LABS = `psychology cogsci~Memory Laboratory~Benjamin Storm~Forgetting and memory~${PSY}
+  const PSY = 'https://psychology.ucsc.edu/?p=132', MCD = 'https://mcd.ucsc.edu/people/faculty/', EEB = 'https://eeb.ucsc.edu/people/', SOC = 'https://socialsciences.ucsc.edu/?p=913', LABS = `psychology cogsci~Memory Laboratory~Benjamin Storm~Forgetting and memory~${PSY}
 psychology cogsci neuro~Samaha Lab~Jason Samaha~How the brain makes consciousness~https://samahalab.ucsc.edu/home
 psychology cogsci neuro~Cognitive Neuroscience Laboratory~Megan Boudewyn~Language and focus in the brain~${PSY}
 psychology cogsci~High-Level Perception Lab~Nicolas Davidenko~How we see and remember faces~https://davidenko.sites.ucsc.edu/

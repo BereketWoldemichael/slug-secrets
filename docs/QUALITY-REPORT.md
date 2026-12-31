@@ -1,3 +1,34 @@
+# Slug Secrets v28: quality report
+
+December 31, 2026. Private copy only. Made-up scenarios, not real students.
+
+## Search
+| Test | Result |
+|---|---|
+| New questions: housing, 4+1, careers, planning (74). First run | 53 right, 72% |
+| Second new set with look-alikes (44). First run, after fixing the set above | 24 right, 55% |
+| Both after fixes | 74 of 74, and 44 of 44 |
+| The older student scenarios | 1,780 of 1,792, same as v27 |
+| Emergencies in those scenarios | 66 of 66 |
+
+First-run numbers are the honest ones: expect a brand new way of asking about these topics to miss often. The scoring looks for words and links, so a pass can still be a so-so answer. In the 74, four KRSG searches were right but my expected link was written wrong, so I counted them and corrected the line.
+**A miss that mattered:** "my parents kicked me out" offered counseling. It now goes to a safe place to sleep, food and Slug Support.
+
+## Everything else
+| Check | Result |
+|---|---|
+| Automated tests | 137 of 137 |
+| Accessibility (axe), 18 pages at 4 sizes and themes, all sections open | 0 issues, nothing off the side |
+| Every feature on a phone | 111 of 111 open, no errors |
+| v27 visitor gets v28 without clearing anything, keeps saves | Passed, no mixed versions |
+| Offline: housing, 4+1, timeline | Open |
+| Main text on a simulated phone, v27 against v28 with the same test | 1.68s and 1.69s fast, 4.75s and 4.79s very slow. No real change. This test is harsher than the v27 report's, so don't compare across reports |
+| 1,000 full first visits at once on this machine | No failures. Says nothing about GitHub's real limits |
+
+Not done: a real screen reader user, real phones, real students, department or tenant-lawyer review.
+
+---
+
 # Slug Secrets v27: quality report
 
 December 29, 2026. Everything here was run on a private copy. None of it is real students or real campus traffic.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 28.0.0 (private preview, December 31, 2026)
+- Find somewhere to live: budget, real searches, ten areas, true cost side by side, checklists, messages
+- A master's in one more year: 19 paths by major and year, and what to do if you missed it
+- Before it's too late: next best move, what closes this year, timeline to graduation
+- Find your path, and compare careers side by side
+- Career plan: seven days, what's in the way, where you can work, LinkedIn and references
+- 208 college and community classes, including KRSG 2
+- Recent searches on your device, with private topics never kept
+- Shortcuts save themselves, with Undo
+- Quieter Home, Explore, Money and footer. 18 new checked career resources. Dead links fixed
+- "My parents kicked me out" now goes to a place to sleep first
+
 ## 27.0.0
 
 - Every major has at least 35 different career resources. 66 of 75 have 30 or more that were looked up on December 29. The other nine have 23 to 28

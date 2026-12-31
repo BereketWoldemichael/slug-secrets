@@ -1,0 +1,13 @@
+# a second fresh set after unseen9 was used for fixes, with look-alikes that must not get the new answers
+housing|studio near downtown for me and my girlfriend;whats the best site for finding a rental;i want out of the dorms next year;looking for a place starting in june;where are people renting;help i need a spot for fall quarter;off campus housing with a dog;renting without a cosigner
+roomm?ate|housing|how do you find people to live with;i need two more roommates for our house
+masters|can i stay an extra year and get a masters;bs/ms program;does linguistics have a 4+1;is it too late for me to do 4+1 im a senior;five year masters physics;what gpa do i need for 4+1
+ahead|missing|opps|gameplan|what do seniors need to do;what should a sophomore be doing right now;things you can only do in college;whats something i should do before its too late
+path|compare|missing|career|gameplan|idk what i want to do after college;jobs for people who like being outside;should i be a teacher or a therapist;compare biotech and medicine
+nobody|messages|gameplan|i have no network;nobody in my family works in business how do i start;how do i meet people in my industry
+scam|he wants me to venmo the deposit first;landlord is out of the country and wants a wire
+sos/roommate|oscce|bug|broke|my roommate wont stop playing loud music;my roommate steals my food;something is broken in my apartment
+988|caps|help/|r/caps|i dont know what to do with my life anymore i want it to end;i have no reason to live;i feel lost and hopeless
+sleep|211|459-4446|i dont have anywhere to go tonight;im homeless;my parents kicked me out
+r/|dorm|housing\.ucsc|sos/|when do dorms open;switch my dorm room;cheapest dorm;is the housing deadline soon
+study|spots|map|find a room to study in;book a group study room
