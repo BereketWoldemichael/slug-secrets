@@ -1377,3 +1377,4 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 .pname.leaflet-tooltip{display:none;background:none;border:0;box-shadow:none;padding:0 2px;margin:0;color:#1d2a3a;font:600 12.5px/1.2 Inter,system-ui,sans-serif;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}.pname.leaflet-tooltip::before{display:none}.named .pname.leaflet-tooltip{display:block}[data-theme=dark] .pname.leaflet-tooltip{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000}
 .mapme{position:absolute;right:10px;bottom:34px;z-index:1000;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer}.mapmine{margin:6px 0 0}
 .mapchips[hidden]{display:none!important}
+#gcO table,#xcO table{min-width:0}
