@@ -49,6 +49,7 @@ await pass(queue);
 if (unreachable.size) { await wait(60000); for (const h in hostFails) hostFails[h] = 0; await pass(queue.filter(([u]) => unreachable.has(u))); }
 const persistent = bad.filter(b => prevBad.has(b.url));
 mkdirSync('data', { recursive: true });
+if (ONLY) for (const b of [...bad, ...blocked, ...[...unreachable].map(([url, status]) => ({ url, status }))]) console.log(b.status, b.url);
 if (!ONLY) writeFileSync('data/link-report.json', JSON.stringify({ checked: new Date().toISOString().slice(0, 10), total: urls.size, bad, persistent, blocked, unreachable: [...unreachable].map(([url, status]) => ({ url, status, where: urls.get(url).join(', ') })) }, null, 1));
 console.log(`Checked ${urls.size} links. ${bad.length} failed this run, ${persistent.length} failed twice in a row.`);
 if (persistent.length) { console.log(persistent.map(b => `${b.status}  ${b.url}\n      used by: ${b.where}`).join('\n')); process.exitCode = 1; }
