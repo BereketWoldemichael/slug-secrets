@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-31T06:58:13.178Z",
+ "fetchedAt": "2026-12-31T20:58:59.971Z",
  "source": "https://events.ucsc.edu/",
  "events": [
   {
@@ -556,6 +556,46 @@
    "allDay": false,
    "location": "Elena Baskin Visual Arts Center",
    "url": "https://events.ucsc.edu/event/drop-in-figure-drawing-3/2027-01-13/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16268",
+   "title": "BME 280B Seminar: Dr. Alexendar Reinaldo Pérez The Clinical Relevance of the Noncoding Genome",
+   "start": "2027-01-14T19:40:00Z",
+   "end": "2027-01-14T21:15:00Z",
+   "allDay": false,
+   "location": "Physical Sciences Building",
+   "url": "https://events.ucsc.edu/event/bme-280b-seminar-011427/",
+   "categories": [
+    "Lectures &amp; Presentations",
+    "Seminars"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10015805",
+   "title": "Carlos Motta: When Time Stands Still",
+   "start": "2027-01-14T20:00:00Z",
+   "end": "2027-01-15T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2027-01-14/",
+   "categories": [
+    "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10016104",
+   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
+   "start": "2027-01-14T20:00:00Z",
+   "end": "2027-01-15T01:00:00Z",
+   "allDay": false,
+   "location": "Institute of the Arts and Sciences",
+   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2027-01-14/",
    "categories": [
     "Exhibits"
    ],
