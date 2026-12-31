@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-31T06:58:11.090Z",
+ "updated": "2026-12-31T12:12:51.734Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 52,
+  "temp": 49,
   "unit": "F",
-  "short": "Slight Chance Light Rain"
+  "short": "Rain"
  },
  "today": {
-  "name": "Tonight",
-  "text": "Rain. Cloudy. Low around 46, with temperatures rising to around 48 overnight. South southwest wind around 13 mph, with gusts as high as 29 mph. Chance of precipitation is 100%. New rainfall amounts between a half and three quarters of an inch possible."
+  "name": "Overnight",
+  "text": "Rain. Cloudy. Low around 46, with temperatures rising to around 48 overnight. South southwest wind around 12 mph, with gusts as high as 26 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
  },
  "alerts": [
   {
-   "title": "High Surf Warning issued December 30 at 2:55PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
+   "title": "Flood Watch issued December 31 at 3:52AM PST until January 2 at 4:00AM PST by NWS San Francisco CA",
+   "until": "2027-01-02T04:00:00-08:00"
+  },
+  {
+   "title": "High Surf Warning issued December 30 at 11:52PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
    "until": "2027-01-01T10:00:00-08:00"
   },
   {
-   "title": "Coastal Flood Advisory issued December 30 at 2:55PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
-   "until": "2027-01-01T10:00:00-08:00"
-  },
-  {
-   "title": "High Surf Advisory issued December 30 at 2:55PM PST until December 31 at 10:00AM PST by NWS San Francisco CA",
+   "title": "High Surf Advisory issued December 30 at 11:52PM PST until December 31 at 10:00AM PST by NWS San Francisco CA",
    "until": "2026-12-31T10:00:00-08:00"
   },
   {
-   "title": "Flood Watch issued December 30 at 1:16PM PST until January 2 at 4:00AM PST by NWS San Francisco CA",
-   "until": "2027-01-02T04:00:00-08:00"
+   "title": "Coastal Flood Advisory issued December 30 at 11:52PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
+   "until": "2027-01-01T10:00:00-08:00"
   }
  ]
 }
