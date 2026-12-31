@@ -1,33 +1,7 @@
 {
- "fetchedAt": "2026-12-30T23:32:56.149Z",
+ "fetchedAt": "2026-12-31T06:58:13.178Z",
  "source": "https://events.ucsc.edu/",
  "events": [
-  {
-   "uid": "10015796",
-   "title": "Carlos Motta: When Time Stands Still",
-   "start": "2026-12-30T20:00:00Z",
-   "end": "2026-12-31T01:00:00Z",
-   "allDay": false,
-   "location": "Institute of the Arts and Sciences",
-   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2026-12-30/",
-   "categories": [
-    "Exhibits"
-   ],
-   "food": false
-  },
-  {
-   "uid": "10016095",
-   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
-   "start": "2026-12-30T20:00:00Z",
-   "end": "2026-12-31T01:00:00Z",
-   "allDay": false,
-   "location": "Institute of the Arts and Sciences",
-   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2026-12-30/",
-   "categories": [
-    "Exhibits"
-   ],
-   "food": false
-  },
   {
    "uid": "10015797",
    "title": "Carlos Motta: When Time Stands Still",
@@ -559,6 +533,32 @@
    "location": "Classroom Unit",
    "url": "https://events.ucsc.edu/event/global-cafe-international-treats-january/",
    "categories": [],
+   "food": false
+  },
+  {
+   "uid": "16215",
+   "title": "Discover Tecnológico de Monterrey Information Session",
+   "start": "2027-01-14T01:00:00Z",
+   "end": "2027-01-14T02:00:00Z",
+   "allDay": false,
+   "location": "Virtual",
+   "url": "https://events.ucsc.edu/event/discover-tecnologico-de-monterrey-information-session-2/",
+   "categories": [
+    "Meetings &amp; Conferences"
+   ],
+   "food": false
+  },
+  {
+   "uid": "10017962",
+   "title": "Drop-in Figure Drawing",
+   "start": "2027-01-14T03:00:00Z",
+   "end": "2027-01-14T03:00:00Z",
+   "allDay": false,
+   "location": "Elena Baskin Visual Arts Center",
+   "url": "https://events.ucsc.edu/event/drop-in-figure-drawing-3/2027-01-13/",
+   "categories": [
+    "Exhibits"
+   ],
    "food": false
   }
  ]
