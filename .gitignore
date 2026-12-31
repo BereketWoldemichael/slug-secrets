@@ -6,3 +6,4 @@ launch/
 data/research/pages.json
 /s/
 health.md
+__pycache__/

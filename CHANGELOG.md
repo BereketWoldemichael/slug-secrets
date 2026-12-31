@@ -1,5 +1,26 @@
 # Changelog
 
+## 29.0.0 (December 31, 2026)
+- 142 real photos with credit and license. Drawings that stood in for places are gone
+- Hidden UCSC starts with photos: swipe, full screen, save, share, gallery or map, 13 filters, nine new places
+- Housing map: 20 apartment communities, dated rent, split by your group, trip to campus, save and compare
+- Photos on Explore, Home, clubs, colleges, study spots, resources, food and housing areas
+- One icon set (Lucide). Cartoon icons and tinted boxes removed. Slug stays in the header, banner and answers
+- Photo credits page. Student submissions are built and turned off
+- Fixed two wrong links: Seabright Beach and the campus reserve
+
+## 28.0.0 (December 31, 2026, went live with v29)
+- Find somewhere to live: budget, real searches, ten areas, true cost side by side, checklists, messages
+- A master's in one more year: 19 paths by major and year, and what to do if you missed it
+- Before it's too late: next best move, what closes this year, timeline to graduation
+- Find your path, and compare careers side by side
+- Career plan: seven days, what's in the way, where you can work, LinkedIn and references
+- 208 college and community classes, including KRSG 2
+- Recent searches on your device, with private topics never kept
+- Shortcuts save themselves, with Undo
+- Quieter Home, Explore, Money and footer. 18 new checked career resources. Dead links fixed
+- "My parents kicked me out" now goes to a place to sleep first
+
 ## 27.0.0
 
 - Every major has at least 35 different career resources. 66 of 75 have 30 or more that were looked up on December 29. The other nine have 23 to 28

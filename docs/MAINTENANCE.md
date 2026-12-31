@@ -160,3 +160,7 @@ Everything is in `explore.js`. Each place needs a source (`u`) and a checked dat
 
 Exact patterns live in `features.js` (`A(...)`) and win first. Looser meaning lives in `intent.js`: add a hint and weight to a need. A need wins at 2 points or more. `not` rules words out. Mark anything personal with `s: 1`.
 Then run `npm test`. When you add real questions from testers, put them in a new file in `tests/eval` so the old sets stay comparable. `unseen.json` and `unseen2.json` were unseen only on their first run (92.1% and 89.0%).
+
+## Photos and rents (v29)
+- Add a photo: `python3 scripts/photos.py add <folder> --by "Name"`, write alt text in `photos.json`, then `build` and `check`.
+- Rents in `housemap.js` vanish 45 days after `on`. Read each community's page again and update `rent` and `on`. About 20 minutes.

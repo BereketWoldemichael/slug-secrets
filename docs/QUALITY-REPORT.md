@@ -1,3 +1,55 @@
+# Slug Secrets v29: quality report
+
+December 31, 2026. Private copy only. Made-up scenarios, not real students.
+
+| Check | v28 | v29 |
+|---|---|---|
+| Automated tests | 137 of 137 | 142 of 142 |
+| Accessibility (axe), pages at 4 sizes and themes | 0 issues on 72 views | 0 issues on 104 views |
+| Every feature on a phone | 111 of 111 | 113 of 113 |
+| Student scenarios | 1,780 of 1,792 | 1,780 of 1,792 |
+| Emergencies in those | 66 of 66 | 66 of 66 |
+| Main text on a simulated fast phone | 1.69s | 1.70s to 1.82s |
+| Same, very slow phone | 4.79s | 4.80s to 5.14s |
+| Update from v27 and from v28, saves kept, offline | Passed | Passed, no mixed versions |
+
+Photo weight when a phone opens the page: Home 28 KB, Explore 57 KB, Hidden UCSC 205 KB, one place about 140 KB, housing areas 377 KB. The rest load as you scroll.
+
+Not done: a real screen reader user, real phones, real students. The housing map was tested without map tiles, because this session can't reach them.
+
+---
+
+# Slug Secrets v28: quality report
+
+December 31, 2026. Private copy only. Made-up scenarios, not real students.
+
+## Search
+| Test | Result |
+|---|---|
+| New questions: housing, 4+1, careers, planning (74). First run | 53 right, 72% |
+| Second new set with look-alikes (44). First run, after fixing the set above | 24 right, 55% |
+| Both after fixes | 74 of 74, and 44 of 44 |
+| The older student scenarios | 1,780 of 1,792, same as v27 |
+| Emergencies in those scenarios | 66 of 66 |
+
+First-run numbers are the honest ones: expect a brand new way of asking about these topics to miss often. The scoring looks for words and links, so a pass can still be a so-so answer. In the 74, four KRSG searches were right but my expected link was written wrong, so I counted them and corrected the line.
+**A miss that mattered:** "my parents kicked me out" offered counseling. It now goes to a safe place to sleep, food and Slug Support.
+
+## Everything else
+| Check | Result |
+|---|---|
+| Automated tests | 137 of 137 |
+| Accessibility (axe), 18 pages at 4 sizes and themes, all sections open | 0 issues, nothing off the side |
+| Every feature on a phone | 111 of 111 open, no errors |
+| v27 visitor gets v28 without clearing anything, keeps saves | Passed, no mixed versions |
+| Offline: housing, 4+1, timeline | Open |
+| Main text on a simulated phone, v27 against v28 with the same test | 1.68s and 1.69s fast, 4.75s and 4.79s very slow. No real change. This test is harsher than the v27 report's, so don't compare across reports |
+| 1,000 full first visits at once on this machine | No failures. Says nothing about GitHub's real limits |
+
+Not done: a real screen reader user, real phones, real students, department or tenant-lawyer review.
+
+---
+
 # Slug Secrets v27: quality report
 
 December 29, 2026. Everything here was run on a private copy. None of it is real students or real campus traffic.
@@ -40,7 +92,7 @@ A returning visitor on v23 got v27 without clearing anything and kept what they 
 - 9 majors have fewer than 30 resources that were looked up. 50 resources are still unchecked and say so.
 - "Looked up" means a search result or the page itself. Eligibility rules weren't all confirmed.
 - No major has been read by someone in that field.
-- No photos on the site yet. 65 are waiting for a yes.
+- 23 hidden places still have no photo.
 - Clubs aren't checked one by one. Most only post on Instagram.
 - The older scholarship list wasn't re-read against each sponsor's page this round.
 - Application fees and remote work aren't recorded, so there are no filters for them.
