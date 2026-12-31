@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-30T23:32:53.049Z",
+ "updated": "2026-12-31T02:35:11.015Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 54,
+  "temp": 52,
   "unit": "F",
   "short": "Chance Light Rain"
  },
  "today": {
-  "name": "This Afternoon",
-  "text": "A chance of rain. Cloudy. High near 59, with temperatures falling to around 53 in the afternoon. West southwest wind around 12 mph, with gusts as high as 24 mph. Chance of precipitation is 40%. New rainfall amounts between a quarter and half of an inch possible."
+  "name": "Tonight",
+  "text": "Rain. Cloudy, with a low around 46. Southwest wind 9 to 14 mph, with gusts as high as 30 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an inch possible."
  },
  "alerts": [
   {
@@ -26,10 +26,6 @@
   {
    "title": "Flood Watch issued December 30 at 1:16PM PST until January 2 at 4:00AM PST by NWS San Francisco CA",
    "until": "2027-01-02T04:00:00-08:00"
-  },
-  {
-   "title": "Wind Advisory issued December 30 at 10:56AM PST until December 30 at 4:00PM PST by NWS San Francisco CA",
-   "until": "2026-12-30T16:00:00-08:00"
   }
  ]
 }
