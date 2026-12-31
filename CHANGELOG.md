@@ -1,5 +1,8 @@
 # Changelog
 
+## 29.0.1 (December 31, 2026)
+- Desktop menu no longer squeezes. Footer says "Private testing beta" again
+
 ## 29.0.0 (December 31, 2026)
 - 142 real photos with credit and license. Drawings that stood in for places are gone
 - Hidden UCSC starts with photos: swipe, full screen, save, share, gallery or map, 13 filters, nine new places
