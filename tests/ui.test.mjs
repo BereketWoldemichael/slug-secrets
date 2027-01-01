@@ -16,13 +16,14 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   try {
   const go = h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); };
   assert.ok($$('.sc6').length === 8 && $$('.pmo .frow').length === 3 && $$('.lgrid .lb').length === 4 && $('#liveBox') && $('.allbtn[href="#all"]'), 'Home: one search, eight shortcuts, Live at UCSC, three things to discover, See everything');
-  assert.ok($$('#v-home section').length <= 5 && [...$$('#v-home a, #v-home button')].filter(x => !x.closest('details')).length <= 31, 'Home stays simple');
+  // since V36 Home is photo-led: each section does one job, and there's a ceiling so it can't grow back into a directory
+  assert.ok($$('#v-home section').length <= 9 && [...$$('#v-home a, #v-home button')].filter(x => !x.closest('details')).length <= 46, 'Home stays simple');
   assert.equal($('.hero3 .h3-sub').textContent, 'You shouldn’t have to know the right people to make your dreams a reality.'); assert.equal($('.h3-hint'), null, 'one line under the title, not two');
   assert.deepEqual([...$$('#bottomnav a')].map(a => a.textContent.trim()), ['Home', 'Explore', 'Money', 'My UCSC', 'Help']);
-  for (const h of ['#explore', '#money']) { go(h); const v = $('.view:not([hidden])'); assert.ok(v.querySelectorAll('.irow,.tile').length >= 7 && v.querySelectorAll('a,button').length <= 16, h + ' is a short hub'); }
+  for (const h of ['#explore', '#money']) { go(h); const v = $('.view:not([hidden])'); assert.ok(v.querySelectorAll('.irow,.tile,.ps,.ps-l li').length >= 7 && v.querySelectorAll('a,button').length <= 26, h + ' is a short hub'); }
   await mean(w); go('#search/i%20have%20%2410%20until%20friday'); assert.match($('.best h2').textContent, /money last/i); assert.equal($$('.best .btn.gold').length, 1, 'one main next step'); assert.ok(!$('.fold.more')?.open, 'extra results stay folded');
   go('#search/food'); assert.match($('.best h2').textContent, /What kind of food/); go('#home');
-  assert.match($('.hero3 h1').textContent, /^Everything UCSC has for you/); go('#search/burger'); assert.ok(/eat|dining|menu/i.test($('.best h2').textContent), 'burger finds food, not courses'); go('#home');
+  assert.match($('.hero3 h1').textContent, /^Become whoever you want to be/); go('#search/burger'); assert.ok(/eat|dining|menu/i.test($('.best h2').textContent), 'burger finds food, not courses'); go('#home');
   assert.deepEqual([...$$('.sc6')].map(b => b.getAttribute('href')), ['#money/jobs', '#food', '#map', '#c/free', '#explore/classes', '#parking', '#housing', '#help'], 'the eight essential shortcuts');
   go('#buy'); $('#buyq').value = 'camra'; $('#buyForm').dispatchEvent(new w.Event('submit', { cancelable: true }));
   assert.ok($$('#buyOut .card').length > 0, 'Before You Buy finds a camera from a typo');

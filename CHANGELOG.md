@@ -1,5 +1,16 @@
 # Changelog
 
+## 36.0.0 (January 1, 2027)
+
+- **Home** is photo-led: three things worth finding every day, six ambitions with photos, real events, a wooden campus sign for shortcuts, and "I need someone to talk to."
+- **My UCSC** is four places, one at a time: Today, My goals, Saved, My calendar. Settings behind the gear. Old links and everything saved still work.
+- **Collections** rebuilt as an editorial page. 16 collections, each with its own real cover photo. Six new ones.
+- **Explore** rebuilt around photos.
+- **Dreams**: a big photo, where you're starting, a project written for each of the 93 ambitions (why, what done looks like, skills in order), real places, straight answers for eight fields, beyond UCSC, and what to do when it doesn't work.
+- **I wish I knew this earlier** (#early), **Where you belong** (#belong), **I need someone to talk to** (#talk), and **Before you enroll next quarter** in the transfer planner.
+- Resources now point to what usually comes next.
+- Updates are checked on every browser before they go live, prove which commit is online, and go back by themselves (docs/CI-REPORT.md).
+
 ## 31.0.2 (December 31, 2026)
 - After you type a dream, the question or plan no longer hides behind the header.
 

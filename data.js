@@ -11067,7 +11067,13 @@ window.SS={
     "tix",
     "projfund"
    ]
-  }
+  },
+  {"id": "clear", "t": "Places to clear your head", "blurb": "No plan, no people, no phone if you can stand it.", "ids": ["arb", "bridges", "pogonip", "younger", "fireside", "spaces", "yogaheal"]},
+  {"id": "junior", "t": "Know these before junior year", "blurb": "Most students hear about these when it’s almost too late.", "ids": ["urdb", "cuip", "stemdiv", "citris", "ucdc", "abroad", "crossuc", "econlab", "thi", "teach"]},
+  {"id": "fees", "t": "Get your money’s worth from student fees", "blurb": "You already paid for these. Use them.", "ids": ["metro", "gym", "gx", "caps", "saferide", "adobe", "movies", "laptop", "closet", "tix", "loop", "legal"]},
+  {"id": "reinvent", "t": "Become someone new in college", "blurb": "Nobody here knows who you were in high school.", "ids": ["kzsc", "rainbow", "surf", "pottery", "slugworks", "pe", "boating", "photo", "closet", "teach"]},
+  {"id": "community", "t": "Find your community", "blurb": "People who get it without you explaining.", "ids": ["eop", "starrs", "slugstart", "rainbow", "gx", "kzsc", "events", "projfund"]},
+  {"id": "research", "t": "Get into research", "blurb": "You don’t need to be a genius. You need to ask.", "ids": ["urdb", "research", "stemdiv", "econlab", "thi", "blum", "foley", "stranding", "niebanck", "artspay"]}
  ],
  "perks": [
   {

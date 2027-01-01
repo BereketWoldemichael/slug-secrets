@@ -7,7 +7,7 @@ await new Promise(r => d.window.addEventListener('load', r)); await new Promise(
 const D = d.window.document, h = D.getElementById('v-home'), pick = s => h.querySelector(s), hero = pick('.hero3'); hero.dataset.sky = 'day';
 hero.querySelector('.h3-in').insertAdjacentHTML('beforeend', '<noscript><p class="h3-sub">Slug Secrets needs JavaScript. If you need help right now: call 911 in an emergency, CAPS any time at 831-459-2628, or 988.</p></noscript>');
 hero.querySelectorAll('svg.scene3,svg[class*=scene]').forEach(x => x.remove()); // the drawing comes with the scripts
-const go = pick('.short6'), out = hero.outerHTML + pick('.homeq').outerHTML + go.previousElementSibling.outerHTML + go.outerHTML, nav = D.getElementById('bottomnav').innerHTML;
+const go = pick('.trail'), out = hero.outerHTML + pick('.homeq').outerHTML + go.outerHTML, nav = D.getElementById('bottomnav').innerHTML;
 const one = s => s.replace(/\s*\n\s*/g, ' '), src = readFileSync(F, 'utf8');
 const next = src.replace(/<!--shell-->[\s\S]*?<!--\/shell-->/, () => '<!--shell-->' + one(out) + '<!--/shell-->').replace(/<!--bnav-->[\s\S]*?<!--\/bnav-->/, () => '<!--bnav-->' + one(nav) + '<!--/bnav-->');
 if (process.argv.includes('--check')) { if (next !== src) { console.error('index.html is out of date. Run node scripts/make-shell.mjs'); process.exit(1); } } else writeFileSync(F, next);
