@@ -1,3 +1,39 @@
+# Slug Secrets v31: quality report
+
+December 31, 2026. Made-up questions and scenarios, not real students.
+
+| Check | v30 | v31 |
+|---|---|---|
+| Accessibility (axe), pages at 4 sizes and themes | 0 issues on 192 views | 0 issues on 276 views |
+| Every feature on a phone | 126 of 126 | 127 of 127 |
+| Student scenarios, first full run | 1,770 of 1,792 | 1,778 of 1,792. One real bug (a dream opened from search could be empty) was fixed after. The full set wasn't repeated |
+| Emergencies in those | 66 of 66 | 66 of 66 |
+| Main text on a simulated phone, fast and very slow | 1.7s, 4.9s | 1.7s, 5.0s |
+| First visit download | 640 KB | 670 KB |
+| Update from v29 and v30, saves kept, offline | Passed | Passed |
+| Tours | One | Nine, every stop checked on phone and desktop |
+
+## Understanding dreams and questions: 1,410 in all
+| Set | First run | Now |
+|---|---|---|
+| The live v30 on the 909 that name a dream | 257 right, 172 sent to an unrelated dream, 480 no plan | |
+| 649 dreams used for tuning | 564 (87%) | 643 (99%) |
+| 324 dreams held back, never looked at | 282 (87%) | 299 (92%) |
+| 117 long, messy sentences | 70 (60%) | 94 (80%), used for tuning after the first run |
+| 79 more messy sentences, never tuned on | 66 (84%) | not touched |
+| 201 main searches | 156 (78%) | 193 (96%). The other 8 open the right page, but the checker can't read it or its wording was too narrow |
+| 41 crisis, emergency and ordinary look-alike phrases | 16 of the first 20 | 41 |
+
+Same person wrote the questions and the site, so real students will do worse. When it misses, it usually asks or says it isn't sure.
+
+**Safety misses found and fixed:** "no one would miss me", "i want to be dead", "i want to become nothing" and "my dream is to not wake up" got ordinary answers. All reach a crisis line now.
+
+**Links:** 393 checked by machine. 7 were dead and one redirects in a loop for robots (City Year, left in). 4 were removed, one of them a program that ended in 2025. 3 point to working pages now. 26 of 31 career resources and 12 of 19 programs opened on the right page. The rest block robots.
+
+Not done: real students, real phones, a screen reader user, an adviser reading Get ahead, working professionals reading the dream plans, and map colors on real map tiles.
+
+---
+
 # Slug Secrets v30: quality report
 
 December 31, 2026. Made-up scenarios, not real students.
