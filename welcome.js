@@ -17,9 +17,9 @@ window.SSWelcome = X => {
     ['involved', 'Get involved', 'You want to get involved', ['explore/clubs', 'first/club-alone', 'week', 'r/kzsc', 'r/svc'], 'clubs', ['What clubs are there?', 'How do I join a club alone?']],
     ['active', 'Stay active', 'You want to stay active', ['r/gym', 'r/gx', 'r/trips', 'r/surf', 'first/gym', 'r/crowd'], null, ['How busy is the gym?', 'Yoga classes']],
     ['create', 'Explore creative interests', 'You like making things', ['r/aps', 'r/dsc-cam', 'r/slugworks', 'explore/into', 'into/music', 'r/pottery'], 'into', ['I want to make music', 'Where can I borrow a camera?']],
-    ['hidden', 'Discover hidden opportunities', 'You asked for hidden opportunities', ['missing', 'r/econlab', 'r/movies', 'hidden/deadcentral', 'money/pay', 'r/urdb'], 'missing', ['What am I missing out on at UCSC?', 'What do I get with my UCSC email?']],
-    ['figure', 'Figure out college life', 'You’re figuring out college', ['c/freshman', 'first', 'wish', 'first/office-hours', 'explore/advice', 'missing'], 'first', ['I don’t know where to start', 'How do office hours work?']],
-    ['all', 'Everything', 'You said everything', ['missing', 'money/perks', 'hidden', 'friends', 'c/free', 'week'], null, []]
+    ['hidden', 'Discover hidden opportunities', 'You asked for hidden opportunities', ['foryou', 'r/econlab', 'r/movies', 'hidden/deadcentral', 'money/pay', 'r/urdb'], 'foryou', ['What am I missing out on at UCSC?', 'What do I get with my UCSC email?']],
+    ['figure', 'Figure out college life', 'You’re figuring out college', ['c/freshman', 'first', 'wish', 'first/office-hours', 'explore/advice', 'foryou'], 'first', ['I don’t know where to start', 'How do office hours work?']],
+    ['all', 'Everything', 'You said everything', ['foryou', 'money/perks', 'hidden', 'friends', 'c/free', 'week'], null, []]
   ];
   const by = Object.fromEntries(WANTS.map(w => [w[0], w])), OLD = { music: 'create', food: 'free', housing: 'figure' };
   const YEAR = { incoming: [['c/freshman', 'For your first month']], frosh: [['c/freshman', 'For your first year']], transfer: [['r/starrs', 'Made for transfer students']], junior: [['journey', 'For your third year']], senior: [['plan/grad', 'Before you graduate']], grad: [['money/perks', 'Grad students get these too']], exploring: [['hidden', 'A good first look']] };

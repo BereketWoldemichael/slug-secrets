@@ -40,10 +40,10 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   if (w.SS.survival.length) { assert.ok($$('#survOut [data-surv]').length >= 50, 'Survival Center lists 50+ situations'); $('#survOut [data-surv]').click(); await new Promise(r => setTimeout(r, 60)); /* guides open through the address bar */ assert.ok($('.survdetail h3'), 'a situation opens with steps'); }
   go('#me'); assert.match($('#v-me').textContent, /CSE 20/, 'My UCSC shows saved classes'); assert.match($('#v-me').textContent, /music/i, 'My UCSC shows goals');
   go('#c/broke'); assert.ok($$('.colllist li').length > 5, 'collection deep link');
-  go('#ifi'); $('#ifiText').value = 'money is tight and I have no internship'; $('#ifiText').dispatchEvent(new w.Event('input')); $('#ifiGo').click();
-  assert.ok($$('.tier li').length >= 6, 'If I Were You builds a plan');
-  $('#ifiText').value = 'i want to die'; $('#ifiText').dispatchEvent(new w.Event('input')); $('#ifiGo').click();
-  assert.match($('#ifiOut').textContent, /CAPS 24\/7/, 'crisis words surface crisis lines');
+  go('#ifi'); await new Promise(r => setTimeout(r, 900)); assert.equal(w.location.hash, '#ifme', 'old link still works'); const say = t => { $('#ifT').value = t; $('#ifF').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); }; say('junior, money is tight and I have no internship');
+  assert.match($('#ifO').textContent, /Cover this month[\s\S]*internship|first real experience/i, 'If you were me builds a plan');
+  say('i want to die');
+  assert.match($('#ifO').textContent, /CAPS 24\/7/, 'crisis words surface crisis lines');
   go('#stories'); assert.ok($('#advBody .empty2') && $('#advBody .impact'), 'no fake stories or community numbers');
   go('#lost/money'); assert.ok($('#lostDetail') && $$('#lostDetail .steps li').length === 3, 'I Feel Lost shows three steps');
   for (const [h, sel] of [['#explore/secrets', '#feed .card'], ['#explore/clubs', '#clubGrid .card'], ['#money/pay', '#mgrid .card'], ['#plan/bucket', '.bi'], ['#plan/tools', '#gpaOut'], ['#help', '.sit']]) { go(h); assert.ok($$(sel).length > 0, h); }

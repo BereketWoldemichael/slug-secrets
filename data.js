@@ -2817,7 +2817,7 @@ window.SS={
     },
     {
      "name": "Slug Support (Dean of Students)",
-     "what": "Non-clinical case managers help with basic needs, emergency awards, housing and connecting to campus resources.",
+     "what": "People whose whole job is helping you get food, housing, emergency money and to the right office.",
      "cost": null,
      "elig": "Currently enrolled UCSC undergrad and grad students",
      "where": "Hahn Student Services, Suite 245",
@@ -2985,7 +2985,7 @@ window.SS={
     },
     {
      "name": "Slug Support (Dean of Students)",
-     "what": "Non-clinical case managers help with basic needs, emergency awards, housing and connecting to campus resources.",
+     "what": "People whose whole job is helping you get food, housing, emergency money and to the right office.",
      "cost": null,
      "elig": "Currently enrolled UCSC undergrad and grad students",
      "where": "Hahn Student Services, Suite 245",
@@ -3186,7 +3186,7 @@ window.SS={
    "options": [
     {
      "name": "Slug Support (Dean of Students)",
-     "what": "Non-clinical case managers help with basic needs, emergency awards, housing and connecting to campus resources.",
+     "what": "People whose whole job is helping you get food, housing, emergency money and to the right office.",
      "cost": null,
      "elig": "Currently enrolled UCSC undergrad and grad students",
      "where": "Hahn Student Services, Suite 245",
@@ -3277,7 +3277,7 @@ window.SS={
     },
     {
      "name": "Slug Support (Dean of Students)",
-     "what": "Non-clinical case managers help with basic needs, emergency awards, housing and connecting to campus resources.",
+     "what": "People whose whole job is helping you get food, housing, emergency money and to the right office.",
      "cost": null,
      "elig": "Currently enrolled UCSC undergrad and grad students",
      "where": "Hahn Student Services, Suite 245",
@@ -3959,7 +3959,7 @@ window.SS={
     },
     {
      "name": "Slug Support (Dean of Students)",
-     "what": "Non-clinical case managers help with basic needs, emergency awards, housing and connecting to campus resources.",
+     "what": "People whose whole job is helping you get food, housing, emergency money and to the right office.",
      "cost": null,
      "elig": "Currently enrolled UCSC undergrad and grad students",
      "where": "Hahn Student Services, Suite 245",

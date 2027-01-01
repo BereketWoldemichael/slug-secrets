@@ -6,6 +6,8 @@ Thanks for helping other Slugs.
 
 Use the buttons in the app (About → Help shape it), or open an issue with the **Suggest a secret** or **Report outdated info** form. Include an official link. Don't post personal situations. If you need help now, call CAPS at 831-459-2628 (24/7).
 
+Not a GitHub person? Write it in the app at `#share` and copy it to whoever runs this. How things get checked: [docs/MODERATION.md](docs/MODERATION.md).
+
 ## Code or data changes
 
 1. Fork, then create a branch.

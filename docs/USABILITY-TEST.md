@@ -1,4 +1,13 @@
-# A short test with real students
+# Test it with real students
+
+Three sizes. Start with the small one.
+
+## Five minutes, in line for food
+Hand them your phone on the home page. Say: "Find something here you didn't know you had." Then be quiet.
+Write down: what they tapped first, what they found, and whether they said "wait, really?" Ask: "Who would you send this to?"
+Five people is enough to see a pattern.
+
+## Twenty minutes, sitting down
 
 Five to eight people, 20 minutes each, on their own phone. Try for a first-year, a transfer, a commuter, someone outside STEM, and someone who uses larger text or a screen reader. Ask before you take notes. No recording, no names.
 
@@ -18,6 +27,12 @@ New in v32. Pick two of these:
 9. "Find something you could apply for, and start it."
 10. "Plan next week so it includes one thing you love."
 
+New in v33. Pick one:
+
+11. "Tell it your real situation. Is the plan right?" (What would you do if you were me)
+12. "Find a way to make your first $20 with your major."
+13. "You know nobody in your field. What do you do this week?"
+
 Write down: finished or not, seconds, first tap, and anything they said twice.
 Ask at the end: "What would make you open this again?" and "What felt like too much?"
 
@@ -26,3 +41,14 @@ Fix anything two people trip on. Good enough to launch: everyone finishes 2 and 
 ## Seven days later
 
 Send one message: "Did you open it again? For what? Did it help you actually do anything?" Count only real actions: applied, emailed, went, booked, got an answer. Three of eight doing one real thing is a good first result. Nobody has run this test yet. Browser simulations don't count as students.
+
+## Is it working? Numbers that mean something
+| What | Good sign |
+|---|---|
+| Finds food or help in under 60 seconds | 5 of 5 people |
+| Finds something they didn't know | 4 of 5 |
+| Opens it again within 7 days without being asked | 3 of 8 |
+| Did one real thing (applied, emailed, booked, went) | 3 of 8 |
+| Says "too much" | Fewer than 2 of 8 |
+
+Visits and likes don't count. Ask; don't track.

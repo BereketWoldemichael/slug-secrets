@@ -32,7 +32,7 @@ run('skipping sticks, and leaves one small way back', async () => {
 run('someone who used the app before is never interrupted and keeps their things', async () => {
   const kept = { ss_saved: '{"metro":1}', ss_favs: '["map","food"]' }, v = await visit(kept); assert.ok(!v.open()); assert.ok(v.d.getElementById('wlCard')); assert.deepEqual(v.favs(), ['#map', '#food'].map((x, i) => v.favs()[i])); assert.equal(v.favs().length, 2);
   v.tap('#wlGo'); v.tap('#wlN'); v.tap('[data-want=job]'); v.tap('#wlN'); v.tap('#wlN'); await wait(50); assert.equal(v.favs().length, 2, 'their own shortcuts win'); assert.equal(kept.ss_saved, '{"metro":1}'); v.end();
-  const old = await visit({ ss_profile: '{"year":"frosh","goals":["music","food"],"flags":["firstgen"],"budget":"tight"}' }); assert.ok(!old.open()); assert.equal(old.d.getElementById('wlCard'), null); assert.match(old.d.querySelector('.pmo').closest('section').textContent, /Picked for you/); old.end();
+  const old = await visit({ ss_profile: '{"year":"frosh","goals":["music","food"],"flags":["firstgen"],"budget":"tight"}' }); assert.ok(!old.open()); assert.equal(old.d.getElementById('wlCard'), null); assert.match(old.d.querySelector('.pmo').closest('section').textContent, /You might be missing out/); old.end();
 });
 run('never opens over help, a search or a shared link', async () => {
   for (const h of ['#help', '#sos', '#friend', '#lost', '#search/i%20feel%20unsafe', '#map', '#r/metro']) { const v = await visit({}, h); assert.ok(!v.open(), h); if (h === '#help') { v.w.location.hash = '#home'; await wait(900); assert.ok(!v.open(), 'nor after coming back from help'); } v.end(); }

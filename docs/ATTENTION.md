@@ -18,10 +18,8 @@ Nothing.
 - Program Television Academy spring and summer internships. Due 2027-01-13
 - Program The Cloisters summer internship. Due 2027-01-13
 - Program Penn MindCORE summer program. Due 2027-01-11
-- 6 of 19 field programs still need opening by hand (they block robots): Audio Engineering Society, Cambridge Music Technology, ProZ, Wildlife Society jobs, Climatebase, California Life Sciences.
-- Career resources: 30 of 31 opened on the right page December 31, 2026. LinkedIn Jobs still needs opening by hand.
-
-- UCSC's extended transfer deadline ends 2027-01-10. The box on `#transfer/here` hides itself
+- 7 field programs not looked up this year. Listed in docs/COVERAGE.md
+- 5 career resources not checked this year. LinkedIn Jobs, LeetCode, Grind 75, Behavioral interview guide, NYFA jobs
 
 ## Later
 

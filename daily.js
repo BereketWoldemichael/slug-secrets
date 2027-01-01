@@ -107,53 +107,6 @@ window.SSDaily = X => {
     draw(); X.onClose(() => { if (/^#day/.test(location.hash)) { day(); $('dyE')?.focus(); } });
   }
 
-  /* ---------- what am I missing? ---------- */
-  const Q = [
-    ['year', 'What year are you?', [['frosh', 'First year'], ['soph', 'Second year'], ['junior', 'Third year'], ['senior', 'Fourth year+'], ['transfer', 'Transfer'], ['grad', 'Grad student']]],
-    ['major', 'What do you study?', [['cs', 'CS or engineering'], ['sci', 'Science or math'], ['soc', 'Social science'], ['hum', 'Humanities'], ['arts', 'Arts, film or music'], ['und', 'Not sure yet']]],
-    ['college', 'Which college are you in?', [...D.colleges.map(c => [c.n, c.n]), ['', 'Not sure']]],
-    ['living', 'Where do you live?', [['on', 'On campus'], ['off', 'Off campus'], ['commute', 'I commute']]],
-    ['want', 'What do you want more of? Pick any.', [['save', 'Money in my pocket'], ['fund', 'Scholarships'], ['intern', 'Internships'], ['meet', 'Friends'], ['grades', 'Better grades'], ['research', 'Research'], ['create', 'Making things'], ['fun', 'Adventures']], 1],
-    ['fit', 'Do any of these fit? Totally optional.', [['firstgen', 'First-gen'], ['tight', 'Money is tight'], ['parent', 'Student parent'], ['intl', 'International'], ['drc', 'Disability or injury'], ['newish', 'New here'], ['work', 'I work on campus'], ['alonef', 'Haven’t found my people'], ['athlete', 'Athlete'], ['biz', 'Starting something'], ['leaving', 'Graduating soon']], 1]
-  ];
-  const WANT = { save: r => ['Food & money', 'Save on fees', 'Software'].includes(r.c), fund: r => !!r.m || ['alumschol', 'foley', 'gilman', 'blum', 'niebanck'].includes(r.id), intern: r => ['cuip', 'careertools', 'resume', 'ucdc', 'closet', 'photo', 'jobs', 'stemdiv'].includes(r.id), meet: r => ['slugstart', 'trips', 'gx', 'tix', 'surf', 'wo', 'kzsc', 'events', 'rainbow'].includes(r.id), grades: r => ['lss', 'writing', 'reserves', 'wnp', 'pnp', 'repeat', 'spaces', 'letstalk'].includes(r.id), research: r => ['urdb', 'research', 'stemdiv', 'citris', 'stranding', 'blum'].includes(r.id), create: r => r.c === 'Create', fun: r => r.c === 'Explore' || r.c === 'Fitness' };
-  const WHY = { save: 'You want to keep more money', fund: 'You asked about scholarships', intern: 'You want an internship', meet: 'You want to meet people', grades: 'You want better grades', research: 'You’re curious about research', create: 'You like making things', fun: 'You want more adventure' };
-  let qa = null, qi = 0;
-  function missing() {
-    const p = X.profile() || {}; if (!qa) { qa = { year: p.year || null, major: p.major || null, college: p.college ?? null, living: p.living || null, want: new Set(), fit: new Set() }; qi = 0; }
-    if (qi >= Q.length) return result();
-    const [k, t, opts, multi] = Q[qi]; const on = v => multi ? qa[k].has(v) : qa[k] === v;
-    root().innerHTML = head('What am I missing?', 'Six quick taps. I’ll show you what people like you usually find out too late.') +
-      `<section class="panel quiz"><div class="qbar" role="img" aria-label="Question ${qi + 1} of ${Q.length}">${Q.map((_, i) => `<i class="${i <= qi ? 'on' : ''}"></i>`).join('')}</div><h2 id="qT" tabindex="-1">${esc(t)}</h2><div class="chips wrapx qopts" role="group" aria-labelledby="qT">${opts.map(([v, l]) => `<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${on(v)}">${esc(l)}</button>`).join('')}</div>
-      <div class="row">${qi ? '<button type="button" class="btn ghost" id="qB">Back</button>' : ''}<button type="button" class="btn ${multi ? 'gold' : 'ghost'}" id="qN">${multi ? (qi === Q.length - 1 ? 'Show me' : 'Next') : 'Skip'}</button></div>${k === 'fit' ? '<p class="mut small">These answers aren’t saved. They only shape this list.</p>' : ''}</section>`;
-    const move = d => { qi += d; missing(); const h = $('qT') || root().querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } window.scrollTo?.(0, 0); };
-    root().querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const v = b.dataset.v; if (multi) { qa[k].has(v) ? qa[k].delete(v) : qa[k].add(v); b.setAttribute('aria-pressed', qa[k].has(v)); } else { qa[k] = v; move(1); } });
-    $('qN').onclick = () => move(1); if ($('qB')) $('qB').onclick = () => move(-1);
-  }
-  function pick() { // plain scoring, so every suggestion can say why it's there
-    const a = qa, marks = X.marks(), tag = new Set(); if (a.year === 'frosh' || a.fit.has('newish')) tag.add('frosh'); if (a.year === 'transfer') tag.add('transfer'); if (['cs', 'sci'].includes(a.major)) tag.add('stem'); if (a.major === 'arts' || a.want.has('create')) tag.add('creator'); if (a.fit.has('tight')) tag.add('budget'); if (a.fit.has('firstgen')) tag.add('firstgen'); if (['off', 'commute'].includes(a.living)) tag.add('commuter');
-    const TW = { frosh: 'Good when you’re new', transfer: 'Made for transfers', stem: 'Fits what you study', creator: 'You like making things', budget: 'Costs little or nothing', firstgen: 'Made with first-gen students in mind', commuter: 'Useful when you don’t live on campus' };
-    const F = { senior: ['alum', 'resume', 'photo'], junior: ['cuip', 'careertools', 'resume'], intl: ['letstalk'], drc: ['drc'], parent: [] };
-    return D.resources.filter(r => marks[r.id] !== 'knew' && !/paused/i.test(r.t)).map(r => { let s = 0, why = ''; a.want.forEach(w => { if (WANT[w](r)) { s += 4; why = why || WHY[w]; } }); r.w.forEach(w => { if (tag.has(w)) { s += 2; why = why || TW[w]; } });
-      if ((F[a.year] || []).includes(r.id)) { s += 4; why = 'Worth it before you graduate'; } a.fit.forEach(f => { if ((F[f] || []).includes(r.id)) { s += 6; why = 'You said this might fit'; } }); if (a.fit.has('tight')) { if (r.$ === 'cost') s -= 4; if (r.$ === 'need') s += 2; } if (r.$ === 'competitive' && !a.want.has('fund') && !a.want.has('research')) s -= 2; if (r.id === 'gilman' && a.fit.has('intl')) s -= 9; if (['fafsa', 'calfresh'].includes(r.id) && a.fit.has('intl')) s -= 9; return { r, s, why }; }).filter(x => x.s > 1).sort((x, y) => y.s - x.s);
-  }
-  function result() {
-    const all = pick(), used = new Set(); const take = (f, n) => all.filter(x => !used.has(x.r.id) && f(x.r)).slice(0, n).map(x => (used.add(x.r.id), x));
-    // up to two for each thing they asked for, so one answer can't fill the whole list
-    const cnt = {}, top = []; [...qa.want].forEach(w => { const x = all.find(y => !used.has(y.r.id) && WANT[w](y.r)); if (x && top.length < 5) { used.add(x.r.id); cnt[w] = 1; top.push({ ...x, why: WHY[w] }); } });
-    all.forEach(x => { if (top.length >= 5 || used.has(x.r.id)) return; const w = [...qa.want].find(k => WANT[k](x.r)) || x.why; if ((cnt[w] || 0) >= (qa.want.size > 1 ? 2 : 5)) return; cnt[w] = (cnt[w] || 0) + 1; used.add(x.r.id); top.push(x); });
-    const money = take(r => ['Food & money', 'Save on fees', 'Software'].includes(r.c) || r.m, 3), exp = take(r => ['Explore', 'Fitness', 'Create'].includes(r.c), 3), car = take(r => r.c === 'Career', 3);
-    const fall = top.length ? top : ['jobs', 'metro', 'gym', 'spaces', 'laptop'].filter(i => byId[i]).map(i => ({ r: byId[i], why: 'Every student gets this' }));
-    const row = ({ r, why }) => `<button type="button" class="wrow" data-open="${esc(r.id)}"><span class="hmain"><b>${esc(r.t)}</b><small>${esc(why || '')}</small></span>${ic('chevron')}</button>`;
-    const sec = (t, l) => l.length ? `<section class="sec"><h2>${esc(t)}</h2><div class="panel wlist">${l.map(row).join('')}</div></section>` : '';
-    const more = [['Find clubs by interest', 'explore/people'], ['Scholarships you can track', 'money/finder'], ...(qa.college ? [[qa.college + ' perks', 'explore/colleges']] : []), ...(qa.fit.has('parent') ? [['Student parent support', 'sos/student-parent-needs-support']] : []), ...(qa.fit.has('intl') ? [['Money and work for international students', 'sos/intl-money-and-work']] : []), ...(qa.want.has('research') ? [['Your first time applying for research', 'first/research']] : []), ...(qa.fit.has('work') ? [['Missing or wrong paycheck', 'sos/paycheck-missing']] : []), ...(qa.fit.has('alonef') ? [['Things you can join alone', 'friends']] : []), ...(qa.fit.has('athlete') ? [['Gym, pool and club sports', 'r/gym']] : []), ...(qa.fit.has('biz') ? [['Start a business', 'into/startup']] : []), ...(qa.fit.has('leaving') || qa.year === 'senior' ? [['Before you graduate', 'plan/grad'], ['Your email and files after graduation', 'sos/losing-ucsc-email']] : []), ...(qa.year === 'grad' ? [['Talk to someone at CAPS', 'r/caps'], ['Campus jobs', 'jobs']] : []), ['Find hidden places on campus', 'hidden'], ...(qa.want.has('create') ? [['Start something new from zero', 'explore/into']] : []), ['Perks from your email', 'money/perks']];
-    root().innerHTML = head('Here’s what I’d put you on', 'Start with one. You don’t need to do all of this.') + `<section class="sec"><h2>Do these first</h2><div class="panel wlist pmo">${fall.map(row).join('')}</div></section>` + sec('Money and free stuff', money) + sec('Things to do', exp) + sec('For your future', car) + `<section class="sec"><h2>Keep looking</h2><div class="row wrapx">${more.map(([t, u]) => link(t, u)).join('')}</div></section>
-      <div class="row"><button type="button" class="btn gold small" id="msS">${ic('star')} Save my top ${fall.length}</button><button type="button" class="btn ghost small" id="msP">Remember my year, major and college</button><button type="button" class="linkbtn" id="msR">Start over</button></div><p class="mut small">Check each official page to see if you qualify. We only match on what you tapped.</p>`;
-    $('msS').onclick = () => { X.save(fall.map(x => x.r.id)); toast('Saved. They’re in My UCSC.'); };
-    $('msP').onclick = () => { X.setProfile({ year: qa.year, major: qa.major, college: qa.college, living: qa.living }); toast('Remembered on this device'); };
-    $('msR').onclick = () => { qa = null; missing(); };
-  }
-
   /* ---------- help a friend ---------- */
   function friend(id) {
     const f = C.friend.find(x => x.id === id); const li = a => `<ul class="tight">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -167,5 +120,5 @@ window.SSDaily = X => {
   }
 
   const nextClass = () => { const st = dayState(), c = st.cur || st.next; if (!c) return null; const i = st.list.indexOf(c); return st.cur ? { t: `${c.c} is going on now`, s: `Until ${L.fmtTime(c.e)}${c.p ? ' in ' + c.p : ''}.${st.next ? ` Then ${st.next.c} at ${L.fmtTime(st.next.s)}.` : ' Then you’re done for the day.'}`, u: 'day', b: 'See my day' } : { t: `${c.c} at ${L.fmtTime(c.s)}`, s: `${c.p ? c.p + '. ' : ''}Starts in ${mins(mm(c.s) - st.n.min)}.`, u: c.p ? 'walk' : 'day', b: c.p ? 'Plan the walk' : 'See my day' }; };
-  return { next: nextClass, five: () => todayFive(X.events().filter(e => new Date(e.s).toDateString() === new Date().toDateString()).slice(0, 3)), pages: { near, day, missing, friend }, homeCard, docs: () => C.friend.map(f => ({ type: 'friends', id: 'fr-' + f.id, title: 'Help a friend: ' + f.t.replace(/^I’m /, 'I’m ').toLowerCase(), kw: 'help support my friend roommate', text: f.hi, boost: 0, go: 'friend/' + f.id })) };
+  return { next: nextClass, five: () => todayFive(X.events().filter(e => new Date(e.s).toDateString() === new Date().toDateString()).slice(0, 3)), pages: { near, day, friend }, homeCard, docs: () => C.friend.map(f => ({ type: 'friends', id: 'fr-' + f.id, title: 'Help a friend: ' + f.t.replace(/^I’m /, 'I’m ').toLowerCase(), kw: 'help support my friend roommate', text: f.hi, boost: 0, go: 'friend/' + f.id })) };
 };

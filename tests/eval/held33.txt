@@ -1,0 +1,25 @@
+# V33 held-out. Written January 2027 before any v33 change, scored first on v32, then once at the end. By Claude, not students.
+# regex the first answer's words or links must match | phrase;phrase
+missing|qualify|opps|what am i paying for that i dont use;what should every freshman know about;tell me stuff nobody told me;what are people sleeping on here
+ifme|next|ifi|gameplan|im a junior in cs with a 3.5 and no internship what would you do;what would you do if you were me;im a senior with no plan and no money what now
+journey|timeline|ahead|getahead|road|what should i be doing sophomore year;when do people start applying for internships;junior year checklist;what do i need to do before i graduate
+earn|freelance|major|how can i make money with my major;freelance as a college student;what business can i start with no money;how do i get my first client;what can i do with a history degree;jobs for psych majors;careers for bio majors who dont want med school
+network|alum|crew|how do i find alumni who work at pixar;how do i introduce myself to someone important;going to a conference by myself;how do i stay in touch with someone i met;i emailed 5 people and no one wrote back
+life|after|negotiate|benefits|what is a 401k match;how do i know if a job offer is good;can i negotiate my first job;what happens to my health insurance when i graduate;do i lose spotify student when i graduate;save my google drive before graduating
+pay|money|finder|free|perks|r/|who can pay for me to go to a conference;money for a gre test;free photoshop;borrow a laptop for the quarter;need nice clothes for an interview;im paying for things ucsc gives free;cheapest way to get around
+housing|lease|rent|roommate|questions to ask when touring an apartment;what to agree on with roommates;is 1200 a month normal for a room;how do i not get scammed on facebook marketplace housing;living off campus vs on campus cost
+comeback|sos|repeat|drop|withdraw|aid|adviser|i failed two classes this quarter;should i drop or take the f;i might lose my scholarship;im about to get disqualified;i stopped going to class
+stuck|ready|resume|interview|gameplan|proof|how do i get experience if every job wants experience;what goes on a resume with no jobs;i have an interview tomorrow help;ghosted after final round;how many jobs should i apply to
+gradschool|masters|grad|post-bacc with low gpa;do i need research for a phd;how much is law school;can i do a masters here in one year;gap year before med school
+letters|i need a letter by next friday;prof i took last year letter;who else can write me one besides a professor
+research|urdb|lab|professor|cold email a professor about their lab;do i need experience for research;research as a humanities major
+dream|artist|music|i make beats and want people to hear them;how do i get my song on the radio here;i wanna act;i want to start a clothing brand;photographer for events
+friends|crew|people|clubs|i eat lunch alone every day;transfer no friends;how do i make friends as a commuter;fun stuff without drinking
+food|pantry|calfresh|im out of money for food;free groceries this week;late night food on campus
+help|caps|letstalk|i feel empty lately;im so overwhelmed i cant breathe;everyone else has it figured out and im falling apart;talk to a therapist free
+map|metro|bus|parking|saferide|bus to downtown late at night;where can i park for free;how do i get to the beach from campus
+disab|drc|accommod|extra time on tests;my wheelchair cant get up this hill;note taking help for adhd
+intl|visa|iss|can i work off campus on f1;opt deadline;scholarships for international students
+undoc|ab540|dream|im undocumented can i get aid;daca work on campus
+parent|childcare|i have a kid and class at 8am;childcare on campus
+class|lss|tutor|hw|easiest way to pass physics;tutor for cse 30;my ta doesnt explain anything
