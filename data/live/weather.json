@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T21:24:56.375Z",
+ "updated": "2027-01-01T22:27:53.057Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
   "temp": 51,
   "unit": "F",
-  "short": "Chance Light Rain"
+  "short": "Slight Chance Light Rain"
  },
  "today": {
   "name": "New Year's Day",
-  "text": "A chance of rain before 4pm. Mostly cloudy. High near 53, with temperatures falling to around 48 in the afternoon. North wind around 5 mph. Chance of precipitation is 30%. New rainfall amounts between a tenth and quarter of an inch possible."
+  "text": "A slight chance of rain before 4pm. Mostly cloudy. High near 53, with temperatures falling to around 48 in the afternoon. North wind around 5 mph. Chance of precipitation is 20%. New rainfall amounts between a tenth and quarter of an inch possible."
  },
  "alerts": [
   {
