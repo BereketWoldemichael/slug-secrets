@@ -1,33 +1,7 @@
 {
- "fetchedAt": "2026-12-31T20:58:59.971Z",
+ "fetchedAt": "2027-01-01T07:23:02.736Z",
  "source": "https://events.ucsc.edu/",
  "events": [
-  {
-   "uid": "10015797",
-   "title": "Carlos Motta: When Time Stands Still",
-   "start": "2026-12-31T20:00:00Z",
-   "end": "2027-01-01T01:00:00Z",
-   "allDay": false,
-   "location": "Institute of the Arts and Sciences",
-   "url": "https://events.ucsc.edu/event/carlos-motta-when-time-stands-still/2026-12-31/",
-   "categories": [
-    "Exhibits"
-   ],
-   "food": false
-  },
-  {
-   "uid": "10016096",
-   "title": "Victor ‘Marka27’ Quiñonez: Ni de Aquí, Ni de Allá",
-   "start": "2026-12-31T20:00:00Z",
-   "end": "2027-01-01T01:00:00Z",
-   "allDay": false,
-   "location": "Institute of the Arts and Sciences",
-   "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2026-12-31/",
-   "categories": [
-    "Exhibits"
-   ],
-   "food": false
-  },
   {
    "uid": "10005666",
    "title": "First Saturday Tour at the Arboretum",
@@ -598,6 +572,19 @@
    "url": "https://events.ucsc.edu/event/victor-marka27-quinonez-ni-de-aqui-ni-de-alla/2027-01-14/",
    "categories": [
     "Exhibits"
+   ],
+   "food": false
+  },
+  {
+   "uid": "16169",
+   "title": "Info Session: Global Seminar Cultures of Southern Spain",
+   "start": "2027-01-14T23:00:00Z",
+   "end": "2027-01-15T00:00:00Z",
+   "allDay": false,
+   "location": "Zoom",
+   "url": "https://events.ucsc.edu/event/info-session-global-seminar-cultures-of-southern-spain/",
+   "categories": [
+    "Meetings &amp; Conferences"
    ],
    "food": false
   }

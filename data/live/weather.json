@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T02:42:13.873Z",
+ "updated": "2027-01-01T07:23:01.707Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 50,
+  "temp": 47,
   "unit": "F",
   "short": "Slight Chance Light Rain"
  },
  "today": {
   "name": "Tonight",
-  "text": "A chance of rain. Cloudy, with a low around 42. East wind 1 to 5 mph. Chance of precipitation is 50%. New rainfall amounts between a tenth and quarter of an inch possible."
+  "text": "A chance of rain. Cloudy. Low around 42, with temperatures rising to around 44 overnight. East northeast wind around 5 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible."
  },
  "alerts": [
   {
