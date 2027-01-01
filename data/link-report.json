@@ -1,6 +1,6 @@
 {
  "checked": "2027-01-01",
- "total": 1826,
+ "total": 1896,
  "bad": [
   {
    "url": "https://www.siggraph.org",
@@ -13,14 +13,19 @@
    "where": "program"
   },
   {
-   "url": "https://humanities.ucsc.edu/?p=4794",
-   "status": "404",
-   "where": "data.js"
-  },
-  {
    "url": "https://www.linkedin.com/school/ucsantacruz/people/",
    "status": "999",
    "where": "new: life"
+  },
+  {
+   "url": "https://science.osti.gov/wdts/suli/How-to-Apply",
+   "status": "502",
+   "where": "data.js, game plan: Department of Energy SULI"
+  },
+  {
+   "url": "https://www.usgs.gov/youth-and-education-in-science",
+   "status": "504",
+   "where": "program"
   }
  ],
  "persistent": [
@@ -35,21 +40,12 @@
    "where": "program"
   },
   {
-   "url": "https://humanities.ucsc.edu/?p=4794",
-   "status": "404",
-   "where": "data.js"
-  },
-  {
    "url": "https://www.linkedin.com/school/ucsantacruz/people/",
    "status": "999",
    "where": "new: life"
   }
  ],
  "blocked": [
-  {
-   "url": "https://ucsc.mywconline.com/",
-   "status": 403
-  },
   {
    "url": "https://library.ucsc.edu/news/new-browse-feature-for-finding-streaming-videos",
    "status": 403
@@ -80,10 +76,6 @@
   },
   {
    "url": "https://www.figma.com/education/apply",
-   "status": 403
-  },
-  {
-   "url": "https://www.perplexity.ai/students",
    "status": 403
   },
   {
@@ -120,10 +112,6 @@
   },
   {
    "url": "https://localwiki.org/santacruz/UCSC_Classes",
-   "status": 403
-  },
-  {
-   "url": "https://www.training.nih.gov/research-training/pb/sip/",
    "status": 403
   },
   {
@@ -212,6 +200,50 @@
   },
   {
    "url": "https://www.calstate.edu/apply/transfer",
+   "status": 403
+  },
+  {
+   "url": "https://www.daad.de/en/",
+   "status": 403
+  },
+  {
+   "url": "https://ostem.org/",
+   "status": 403
+  },
+  {
+   "url": "https://www.semi.org/en/workforce-development",
+   "status": 403
+  },
+  {
+   "url": "https://www.aps.org/initiatives/inclusion/gender-inclusive/cu2mip",
+   "status": 403
+  },
+  {
+   "url": "https://nsbp.org/",
+   "status": 403
+  },
+  {
+   "url": "https://www.aza.org/jobs",
+   "status": 403
+  },
+  {
+   "url": "https://www.montereybayaquarium.org/about-us/jobs-volunteering",
+   "status": 405
+  },
+  {
+   "url": "https://www.peacecorps.gov/",
+   "status": 403
+  },
+  {
+   "url": "https://aam-us-jobs.careerwebsite.com/",
+   "status": 403
+  },
+  {
+   "url": "https://www.score.org/",
+   "status": 403
+  },
+  {
+   "url": "https://www.hillel.org/",
    "status": 403
   },
   {
@@ -311,11 +343,11 @@
    "status": 403
   },
   {
-   "url": "https://ncph.org",
+   "url": "https://discover.submittable.com",
    "status": 403
   },
   {
-   "url": "https://www.hillel.org",
+   "url": "https://ncph.org",
    "status": 403
   },
   {
@@ -395,12 +427,12 @@
    "status": 403
   },
   {
-   "url": "https://marinemammalscience.org",
+   "url": "https://careers.wildlife.org",
    "status": 403
   },
   {
-   "url": "https://www.montereybayaquarium.org",
-   "status": 405
+   "url": "https://marinemammalscience.org",
+   "status": 403
   },
   {
    "url": "https://climatebase.org",
@@ -479,6 +511,14 @@
    "status": 403
   },
   {
+   "url": "https://www.montereybayaquarium.org",
+   "status": 405
+  },
+  {
+   "url": "https://www.hillel.org",
+   "status": 403
+  },
+  {
    "url": "https://www.apartments.com/baytree-apartments-scotts-valley-ca/m9l4zpl",
    "status": 403
   },
@@ -535,10 +575,6 @@
    "status": 403
   },
   {
-   "url": "https://graduate.ucsc.edu/student-life/",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/2026/01/five-student-projects-funded-by-2025-26-citris-tech-for-social-good-program/",
    "status": 403
   },
@@ -547,7 +583,7 @@
    "status": 403
   },
   {
-   "url": "https://transportation.ucsc.edu/biking-walking/bike-safety-licensing",
+   "url": "https://play.ucsc.edu/academics/career-success-in-the-arts",
    "status": 429
   },
   {
@@ -555,39 +591,11 @@
    "status": 403
   },
   {
-   "url": "https://caps.ucsc.edu/groups-and-workshops/groups.html",
-   "status": 429
-  },
-  {
-   "url": "https://housing.ucsc.edu/living/mail-packages/",
-   "status": 429
-  },
-  {
-   "url": "https://sbs.ucsc.edu/for-students/students-how-to-sign-up-for-direct-deposit/",
-   "status": 429
-  },
-  {
-   "url": "https://basicneeds.ucsc.edu/food-security/off-campus/",
-   "status": 429
-  },
-  {
-   "url": "https://globallearning.ucsc.edu/advising",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-2025-jennie-lin-at-google/",
    "status": 403
   },
   {
-   "url": "https://health.ucsc.edu/resources/kiosk/",
-   "status": 429
-  },
-  {
-   "url": "https://housing.ucsc.edu/living/maintenance-request/",
-   "status": 429
-  },
-  {
-   "url": "https://dining.ucsc.edu/locations-hours/banana-joes/",
+   "url": "https://caps.ucsc.edu/resources/lets-talk/index.html",
    "status": 429
   },
   {
@@ -595,7 +603,7 @@
    "status": 429
   },
   {
-   "url": "https://globallearning.ucsc.edu/programs/uceap/",
+   "url": "https://transportation.ucsc.edu/travel-commute/getting-home/",
    "status": 429
   },
   {
@@ -603,128 +611,40 @@
    "status": 403
   },
   {
-   "url": "https://classrooms.ucsc.edu/ss1-135-computer-lab/",
-   "status": 429
-  },
-  {
-   "url": "https://its.ucsc.edu/computer-labs/",
-   "status": 429
-  },
-  {
-   "url": "https://careers.ucsc.edu/grad-school/medical-health/",
-   "status": 429
-  },
-  {
-   "url": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/final-exam-calendar/",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/academics/engineering/computer-science-engineering/",
    "status": 403
-  },
-  {
-   "url": "https://its.ucsc.edu/about/jobs/",
-   "status": 429
-  },
-  {
-   "url": "https://transportation.ucsc.edu/buses-shuttles/campus-shuttles/",
-   "status": 429
   },
   {
    "url": "https://news.ucsc.edu/2023/11/teresa-faasolo/",
    "status": 403
   },
   {
-   "url": "https://housing.ucsc.edu/dates-deadlines/",
-   "status": 429
-  },
-  {
-   "url": "https://spaces.ucsc.edu/namaste-lounge/",
-   "status": 429
-  },
-  {
-   "url": "https://careers.ucsc.edu/jobs/onboarding/",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-allysa-kazhe-at-apple/",
    "status": 403
-  },
-  {
-   "url": "https://financialaid.ucsc.edu/managing-aid/step-by-step-guide/",
-   "status": 429
-  },
-  {
-   "url": "https://housing.ucsc.edu/start-here/continuing/timeline/",
-   "status": 429
-  },
-  {
-   "url": "https://dining.ucsc.edu/locations-hours/ucen-cafe/",
-   "status": 429
-  },
-  {
-   "url": "https://its.ucsc.edu/services/teaching-and-learning/ed-discussion",
-   "status": 429
   },
   {
    "url": "https://news.ucsc.edu/2025/09/ryan-haraden/",
    "status": 403
   },
   {
-   "url": "https://transportation.ucsc.edu/?p=976",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-serena-ramirez-at-pivotal-and-northeastern-university/",
    "status": 403
-  },
-  {
-   "url": "https://health.ucsc.edu/appointments/",
-   "status": 429
-  },
-  {
-   "url": "https://its.ucsc.edu/software/mathematics-and-statistics/matlab/",
-   "status": 429
-  },
-  {
-   "url": "https://advising.ucsc.edu/navigate-a-change-of-plans/barment-appeals/",
-   "status": 429
   },
   {
    "url": "https://news.ucsc.edu/tags/alumni-profile/page/3/",
    "status": 403
   },
   {
-   "url": "https://dining.ucsc.edu/locations-hours/porter-market/",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/?p=57113",
    "status": 403
-  },
-  {
-   "url": "https://housing.ucsc.edu/contact",
-   "status": 429
   },
   {
    "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-maddison-brodeur-at-girl-scouts-heart-of-central-california-and-maddisons-communitea/",
    "status": 403
   },
   {
-   "url": "https://spaces.ucsc.edu/cowell-courtyard/",
-   "status": 429
-  },
-  {
-   "url": "https://careers.ucsc.edu/jobs/search/",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/tags/lbr/",
    "status": 403
-  },
-  {
-   "url": "https://careers.ucsc.edu/jobs/handshake/",
-   "status": 429
   },
   {
    "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-brock-hrehor-at-the-capitol-forum/",
@@ -765,14 +685,6 @@
   {
    "url": "https://news.ucsc.edu/page/2/?tag=alumni",
    "status": 403
-  },
-  {
-   "url": "https://its.ucsc.edu/services/communication-and-collaboration/campus-notifications-cruzalert-slugsafe",
-   "status": 429
-  },
-  {
-   "url": "https://its.ucsc.edu/google/google-services-alumni.html",
-   "status": 429
   }
  ],
  "unreachable": [
@@ -787,29 +699,14 @@
    "where": "data.js"
   },
   {
-   "url": "https://science.osti.gov/wdts/suli/How-to-Apply",
-   "status": "timeout",
-   "where": "data.js, game plan: Department of Energy SULI"
-  },
-  {
-   "url": "https://www.lsadc.org/careers",
-   "status": "network error (UND_ERR_CONNECT_TIMEOUT)",
-   "where": "data.js, game plan: Linguistic Society careers"
-  },
-  {
-   "url": "https://www.mla.org",
-   "status": "timeout",
-   "where": "data.js"
-  },
-  {
    "url": "https://spatial.cisr.ucsc.edu/",
    "status": "network error (EAI_AGAIN)",
    "where": "lab: Center for Integrated Spatial Research"
   },
   {
-   "url": "https://www.daad.de/en/",
-   "status": "network error (UND_ERR_CONNECT_TIMEOUT)",
-   "where": "new: next school"
+   "url": "https://picoctf.org/",
+   "status": "network error (EAI_AGAIN)",
+   "where": "new: majors"
   },
   {
    "url": "https://design.adobe.com/circle/",
@@ -822,18 +719,8 @@
    "where": "program"
   },
   {
-   "url": "https://discover.submittable.com",
-   "status": "network error (UND_ERR_CONNECT_TIMEOUT)",
-   "where": "program"
-  },
-  {
-   "url": "https://www.comap.org",
-   "status": "network error (UND_ERR_CONNECT_TIMEOUT)",
-   "where": "program"
-  },
-  {
    "url": "https://labcit.ligo.caltech.edu/LIGO_web/students/SURF/",
-   "status": "network error (UND_ERR_CONNECT_TIMEOUT)",
+   "status": "network error (UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
    "where": "program"
   }
  ]
