@@ -4,6 +4,7 @@ December 31, 2026. Made-up questions and scenarios, not real students.
 
 | Check | v30 | v31 |
 |---|---|---|
+| Automated tests | 147 of 147 | 154 of 154 |
 | Accessibility (axe), pages at 4 sizes and themes | 0 issues on 192 views | 0 issues on 276 views |
 | Every feature on a phone | 126 of 126 | 127 of 127 |
 | Student scenarios, first full run | 1,770 of 1,792 | 1,778 of 1,792. One real bug (a dream opened from search could be empty) was fixed after. The full set wasn't repeated |
@@ -41,6 +42,7 @@ December 31, 2026. Made-up scenarios, not real students.
 | Check | v29 | v30 |
 |---|---|---|
 | Automated tests | 142 of 142 | 147 of 147 |
+| Automated tests | 147 of 147 | 154 of 154 |
 | Accessibility (axe), pages at 4 sizes and themes | 0 issues on 104 views | 0 issues on 192 views |
 | Every feature on a phone | 113 of 113 | 126 of 126 |
 | Student scenarios | 1,780 of 1,792 | 1,770 on the full run. The 10 new misses were fixed and pass when run again. The full set wasn't repeated after that |
@@ -72,6 +74,7 @@ December 31, 2026. Private copy only. Made-up scenarios, not real students.
 | Check | v28 | v29 |
 |---|---|---|
 | Automated tests | 137 of 137 | 142 of 142 |
+| Automated tests | 147 of 147 | 154 of 154 |
 | Accessibility (axe), pages at 4 sizes and themes | 0 issues on 72 views | 0 issues on 104 views |
 | Every feature on a phone | 111 of 111 | 113 of 113 |
 | Student scenarios | 1,780 of 1,792 | 1,780 of 1,792 |
