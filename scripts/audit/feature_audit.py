@@ -24,3 +24,16 @@ with sync_playwright() as p:
     for x in out:
         if not x['ok'] or not x['found'] or x['small'] or not x['back']: print(x['id'],x['go'],'ok',x['ok'],'len',x['len'],'over',x['over'],'found',x['found'],'small',x['small'],'back',x['back'])
     b.close()
+# writes docs/FEATURES.md, so the list can't fall behind again
+import datetime
+head=f"""# Feature audit ({datetime.date.today():%B %-d, %Y})
+
+{len(out)} features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+"Works on a phone screen" means it loaded, had no script errors and nothing ran off the side. It was not tested on a physical phone.
+"Taps" counts from the home page. Two-tap features go through **See everything**. How fresh the facts behind each one are is in FRESHNESS.md.
+
+| Feature | Where it lives | Taps | Found by search | Works on a phone screen |
+|---|---|---|---|---|
+"""
+rows=''.join(f"| {x['n']} | {x['c'][0]} (`#{x['go']}`) | {x['taps']} | {'Yes' if x['found'] else 'No'} | {'Yes' if x['ok'] else 'No'} |\n" for x in out)
+open('docs/FEATURES.md','w').write(head+rows+"\n## Adding a feature\n\nAdd one line to `list` in `features.js`. Everything, search, suggestions, related links and shortcuts pick it up. `tests/features.test.mjs` fails if a tab, tool or page exists that isn't listed.\n")
