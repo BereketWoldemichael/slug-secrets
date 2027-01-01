@@ -1481,3 +1481,4 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 .emiss{border-left:4px solid var(--gold);padding:4px 0 4px 14px;margin:12px 0;max-width:66ch}
 .eplace{padding:16px 0;border-top:1px solid var(--line);max-width:66ch}.eplace h2{font-size:23px}.eplace p{margin:6px 0 0}.ewalk{max-width:66ch}
 .relat{margin:20px 0 0}.relat h3{font-size:19px}.relat ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 20px}.relat a{display:flex;align-items:center;min-height:44px;font-weight:600}
+.lay-3.few>:first-child{grid-column:auto}.lay-3.few>:only-child{grid-column:1/-1}.lay-split+#liveBox{margin-top:18px}
