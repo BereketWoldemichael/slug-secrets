@@ -6,7 +6,7 @@ Made by `node scripts/coverage.mjs` from the site's own data. Research date: Dec
 
 - Majors: 75. Every one has at least 40 different resources. The most is 78.
 - **Looked up on the research date: at least 32 per major. 75 majors have 30 or more looked up. 0 don't yet.** The rest of each count is known groups and job boards that nobody has re-checked this year. The site says that next to them.
-- Shared career resources: 97 (92 looked up). Field and major programs: 292 (284 looked up, 32 with a date that expires by itself).
+- Shared career resources: 97 (92 looked up). Field and major programs: 292 (285 looked up, 32 with a date that expires by itself).
 - A resource on two lists counts once. Clubs, advice, stories and search tips aren't counted.
 - Same for every major: recruiting pattern, resume before-and-after, notes for transfer, first-gen, low-income and international students. The patterns are general guidance with no source per major.
 - Certification prices are in words only. No exact fee has been confirmed, so none is shown.
@@ -17,7 +17,7 @@ Sorted with the thinnest first, by how many were looked up.
 | Major | Different resources | Looked up | Programs, money, groups | Job sites | Prep tools and lessons | At UCSC | With a date now | Clubs | Alumni stories | Careers | Still missing |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Music (B.M.) | 40 | 32 | 26 | 6 | 5 | 3 | 3 | 5 | none | Music and audio; Theater, dance and live events; Teaching | a check by someone in the field, an alumni story |
-| Film and Digital Media (B.A.) | 40 | 33 | 24 | 8 | 4 | 4 | 2 | 4 | none | Film, TV and video; Journalism, writing and publishing; Design and UX; Consulting, marketing and business | a check by someone in the field, an alumni story |
+| Film and Digital Media (B.A.) | 40 | 34 | 24 | 8 | 4 | 4 | 2 | 4 | none | Film, TV and video; Journalism, writing and publishing; Design and UX; Consulting, marketing and business | a check by someone in the field, an alumni story |
 | Education, Democracy, and Justice (B.A.) | 40 | 35 | 25 | 8 | 4 | 3 | 3 | 3 | none | Teaching; Social work, nonprofits and organizing; Government, policy and campaigns | a check by someone in the field, an alumni story |
 | Global and Community Health (B.A.) | 42 | 35 | 26 | 8 | 5 | 3 | 5 | 6 | 1 | Public health; Social work, nonprofits and organizing; Medicine, nursing and PA; Government, policy and campaigns | a check by someone in the field |
 | Theater Arts (B.A.) | 40 | 35 | 23 | 9 | 4 | 4 | 2 | 6 | 2 | Theater, dance and live events; Film, TV and video; Teaching; Consulting, marketing and business | a check by someone in the field |
@@ -135,7 +135,7 @@ Sorted with the thinnest first, by how many were looked up.
 | Titmouse mentorship | Opened for 2027 on November 2. End date not confirmed |  | yes | https://titmouse.net |
 | Duke’s creative industry job roundup | Active |  | yes | https://careerhub.students.duke.edu |
 | Staff Me Up | Active |  | yes | https://staffmeup.com |
-| Mandy | Not checked this year |  | no | https://www.mandy.com |
+| Mandy | Active |  | yes | https://www.mandy.com |
 | FilmFreeway | Active |  | yes | https://filmfreeway.com |
 | Film Independent | Active |  | yes | https://www.filmindependent.org |
 | California Humanities | Active |  | yes | https://calhum.org |
@@ -477,7 +477,7 @@ Sorted with the thinnest first, by how many were looked up.
 | Entertainment Careers | Active | December 29, 2026 | https://www.entertainmentcareers.net |
 | GRAMMY U | Page opened | December 29, 2026 | https://www.grammy.com/membership/grammy-u/join/ |
 | Getty Marrow internships | Active | December 29, 2026 | https://www.getty.edu/projects/getty-marrow-undergraduate-internships/ |
-| NYFA jobs | Not checked this year | no | https://www.nyfa.org/jobs/ |
+| NYFA jobs | Active | no | https://www.nyfa.org/jobs/ |
 | ARTSEARCH | Page opened | December 29, 2026 | https://www.tcg.org |
 | GDC scholarships | Check which are open | December 29, 2026 | https://gdconf.com/scholarships |
 | Work With Indies | Active | December 29, 2026 | https://workwithindies.com |

@@ -1,0 +1,45 @@
+# V32 held-out. Written before any v32 search change. Scored first on v31, then once at the end. Never tuned on.
+# A line: regex the first answer's words or links must match | phrase;phrase
+rec|letter|who can write me a letter of rec;my professor never answered about my recommendation;can a ta write my rec letter;how early should i ask for a letter;i need 3 letters and know zero professors;what do i give someone writing my recommendation;thank you note for my recommender;prof said no to my rec letter
+gradschool|masters|grad|is a masters even worth it;should i work before grad school;how do people pay for a phd;what is a statement of purpose;gre or no gre;grad school with a 2.9;mba right after college;how do i pick a masters program;i missed the 4+1 deadline
+transfer|i wanna leave for berkeley;can i transfer to sjsu from here;will my units transfer to ucsd;transfer to davis as a junior;im at cabrillo and want to go to ucsc;should i stay or transfer;do i lose credits if i transfer
+behind|sos|retake|repeat|failed|fail|i failed calc what now;got an F in chem;do i have to retake a class i failed
+aid|appeal|financial|i lost my financial aid;my aid got taken away because of my grades;sap appeal
+stuck|reject|interview|gameplan|no one will hire me;100 applications and nothing;i bombed my interview;got rejected from my dream internship
+admin/leaving|time off|leave|withdraw|i need to take a quarter off;can i pause school and come back;going through something and cant finish the quarter
+major|i didnt get into my major;denied from the cs major;can i still do cs if i failed the intro class
+integrity|accused|cheat|my professor says i cheated;academic misconduct letter what do i do;accused of using chatgpt
+life/after|gameplan|after|job|graduating in june with no job;i graduate soon and im scared;what do i do after i graduate
+housing|rent|i cant afford rent next month;cheap places to live near ucsc;need a roommate by fall
+friends|people|lonely|clubs|eating alone every day;how do i make friends as a transfer;i want friends who have goals;everyone already has a friend group
+clubs|friends|people|explore|week|want to meet other ethiopian students;clubs for filipino students;something to do besides parties;where do runners meet up
+network|ready|say|i dont know a single person in my field;how do i find a mentor;what do i say to an alum on linkedin;how to ask for a referral;follow up email after no reply
+research|urdb|how do undergrads get into labs;paid research for freshmen;how do i get published
+pay|conference|fund|who pays for me to go to a conference;travel money for presenting my research;grant for my short film
+finder|scholarship|money|opps|r/|scholarships for first gen students;money for undocumented students;my parents lost their job and i need help paying tuition;extra money before rent is due
+jobs|earn|work|job on campus that lets me study;how do i make money this weekend;summer job back home;jobs that dont need experience
+life|credit|tax|paycheck|insur|how do i read my paycheck;do i need a credit card;how do taxes work if i have two jobs;what is a deductible
+life|offer|negotiate|is it ok to ask for more money;they offered me 28 an hour is that good;two job offers which one do i take
+lease|rent|housing|rights|landlord wont give back my deposit;what should i check before signing a lease
+week|plan|day|goals|quarter|dream|how do i fit work school and music in one week;too many things to do and no time;make me a schedule
+dream|music|say|i want to do music and cs;i wanna be somebody;rapper but also engineer
+dream|sports|i love basketball but im not good enough to go pro
+dream|photo|earn|build|make money taking pictures
+dream|screen|stage|i wanna be in movies
+c/broke|pantry|calfresh|food|i have 6 dollars until friday;food stamps for students
+food.*|sleep|shelter|housing|need food and somewhere to stay tonight
+slugsupport|help|lost|caps|friend|everything is going wrong at once;i feel like giving up on school;nobody believes in me
+988|CAPS|i dont see a reason to keep going;im thinking about ending things
+911|someone collapsed in the library
+parent|i have a kid and im in school;childcare for students
+drc|accommod|disab|i have adhd and need extra time on tests;how do i get a notetaker
+undoc|dream act|eop|rights|daca student help;im undocumented can i get aid
+intl|international|iss|cpt|opt|can i work off campus on an f1 visa;what is cpt
+spots|study|library|quiet place to study right now;where can i study after midnight
+print|where can i print before class
+studio|aps|music|where do i record vocals;is there a mic i can borrow
+bus|metro|transit|last bus to campus tonight;how do i get to the beach without a car
+getahead|graduat|credit|i want to finish early and get a masters;class at cabrillo this summer;can i skip a prereq
+park|parking|i got a parking ticket;free parking on weekends
+r/|sos|help|health|std test;plan b on campus;i think i have the flu
+orient|first|freshman|missing|just got here what should i know;what do i not know about that i should

@@ -44,9 +44,9 @@
       'Check your To-Do List in MyUCSC for the appeal and its due date.',
       'Write down what happened, what changed, and your plan. Gather proof.',
       'Go to virtual or in-person advising before you submit.'], [
-      O('Financial Aid and Scholarship Office', 'Runs the appeal (called SAP). If it’s approved, you follow an academic plan and keep getting aid.', { cost: 'Free', where: '205 Hahn Student Services', hours: 'Virtual Mon–Fri 9 AM–12 PM, in person 1–5 PM', url: 'https://financialaid.ucsc.edu/financial-aid-policies/undergraduate-sap.html' }), ADV, EOP, AID],
+      O('Financial Aid and Scholarship Office', 'Runs the appeal (called SAP). If it’s approved, you follow an academic plan and keep getting aid.', { cost: 'Free', where: '205 Hahn Student Services', hours: 'Virtual Mon–Fri 9 AM–12 PM, in person 1–5 PM', url: 'https://financialaid.ucsc.edu/aid-resources/satisfactory-academic-progress/' }), ADV, EOP, AID],
       'While you wait, search for scholarships that don’t need SAP, ask about emergency aid, and keep food free with the campus pantries.',
-      'Hi, I got a notice that I’m not meeting SAP. I’d like to appeal. Can you tell me which part I missed, what documents help, and when it’s due?', ['https://financialaid.ucsc.edu/financial-aid-policies/undergraduate-sap.html'],
+      'Hi, I got a notice that I’m not meeting SAP. I’d like to appeal. Can you tell me which part I missed, what documents help, and when it’s due?', ['https://financialaid.ucsc.edu/aid-resources/satisfactory-academic-progress/'],
       { intro: 'Losing aid usually isn’t the end of it. There’s an official appeal.', note: 'Full-time students need to pass at least 12 credits a quarter. Check the official page for the current appeal deadline.' }),
     S('surprise-medical-bill', 'Health', 'I got a medical bill I can’t pay', [
       'Don’t pay it yet, and don’t ignore it. Call the number on the bill and ask for an itemized bill.',

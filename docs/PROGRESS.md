@@ -1,6 +1,30 @@
 # Checklist and where to pick up
 
-Updated December 31, 2026. Live: v31.0.2. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v31`. Start here.
+Updated December 31, 2026. Live: v32.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v32`. Start here.
+
+## v32: From finding it to doing it
+| Part of the request | Status | Where |
+|---|---|---|
+| Audit, 35 weaknesses ranked | Complete | `docs/V32-AUDIT.md` |
+| Help me start | Complete | `move.js` `START`, `KNOWN`. `#start/r/id`, `#start/o/id`, `#start/club/handle` |
+| What do I qualify for, radar | Complete | `match()` in `move.js`. Reads dates from `opps.js` only |
+| My next move | Complete | `pool()` in `move.js` |
+| A week that fits, calendar file | Complete. Reminders are whatever your calendar does | `week()` |
+| When it goes wrong | 16 plans, read from official pages. Not reviewed by staff | `BACK`, `docs/REVIEW.md` |
+| Find my people | 12 goals, real clubs only | `CREW` |
+| Letters | Complete | `letters.js` |
+| Grad tracker, offers, by year, four new program types | Complete. Program types are general | `nextschool.js` |
+| Transfer, in and out | Complete. Other UCs' extended dates not confirmed | `here()`, `askp()` |
+| Unwritten rules, after college | 16 new guides | `life.js` |
+| Real journeys | Six, from UCSC stories | `PATHS` in `gameplan.js` |
+| Playbooks and dreams | Not rewritten. Counts in the coverage report | |
+| Older pages | Life, Class Connect, Explore, Money, Help, My UCSC changed. The rest looked at, not redone | |
+| Map light and dark on real tiles | Checked December 31 in Chrome. Dark made brighter | |
+| Blocked links | 5 of 12 opened by hand. Left: LinkedIn Jobs, AES, Cambridge Music Technology, ProZ, Wildlife Society, Climatebase, California Life Sciences | |
+| 23 photos, rental data | Still open | |
+| Feedback and public submissions | Built, off | `docs/FEEDBACK.md` |
+
+Lessons: search stored copies can be old. UCSC's transfer page had changed since the search engine's copy (computer science is allowed in TAG now, with extra rules, and the deadline moved to January 10). Open the real page before writing a rule. Two rules in `bro.js` that start with "be a" stole dream searches, so run `tests/eval/search31.txt` after adding any.
 
 ## v31: Dreams as said, and Get ahead
 | Part of the requests | Status | Where |

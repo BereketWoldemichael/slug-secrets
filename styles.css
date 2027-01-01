@@ -1372,7 +1372,7 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 .seg.hoseg{overflow-x:auto!important;max-width:100%}#v-more .drf textarea{min-height:84px;height:84px}.drmore{margin:4px 0 14px}
 .needh{font:700 clamp(21px,3.4vw,26px)/1.2 var(--display);margin:26px 0 10px}.drtm{max-width:240px;margin:10px 0 4px}
 /* maps: quieter streets so the pins stand out. Dark mode flips the same free tiles */
-.leaflet-tile-pane{filter:saturate(.42) brightness(1.06) contrast(.92)}[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.35) brightness(.82) contrast(.88)}
+.leaflet-tile-pane{filter:saturate(.42) brightness(1.06) contrast(.92)}[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.45) brightness(1.15) contrast(.82)}
 .clus span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1f5a45;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;border:3px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.35)}.clus.hm span{width:92px;height:32px;border-radius:16px;font-size:13px;border-width:2px}.clus:focus-visible{outline:3px solid #f7c531;outline-offset:2px;border-radius:50%}
 .pname.leaflet-tooltip{display:none;background:none;border:0;box-shadow:none;padding:0 2px;margin:0;color:#1d2a3a;font:600 12.5px/1.2 Inter,system-ui,sans-serif;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}.pname.leaflet-tooltip::before{display:none}.named .pname.leaflet-tooltip{display:block}[data-theme=dark] .pname.leaflet-tooltip{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000}
 .mapme{position:absolute;right:10px;bottom:34px;z-index:1000;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer}.mapmine{margin:6px 0 0}
@@ -1395,3 +1395,15 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 .seg.drseg a{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.seg.drseg a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .drcat summary,.drmore summary{overflow-wrap:anywhere}.drcat .chip{max-width:100%;white-space:normal;text-align:left;height:auto;min-height:40px}
 #drAq,#drO{scroll-margin-top:170px}
+
+/* v32: doing things */
+.nextmove .row{margin-top:10px}.stackf .field,#lqF{width:100%;max-width:62ch}#lqF{margin:4px 0 10px}
+.nxl{list-style:none;padding:0;margin:8px 0}.nxl li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.nxl span{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nxc h2{outline:0}
+.stackf{display:grid;gap:12px;max-width:62ch}.stackf textarea{min-height:76px}
+.wkf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:560px}.wkf label{font-size:14px;text-align:center}.wkf .field{padding:8px 4px;text-align:center;min-width:0;width:100%}
+.wkl{list-style:none;padding:0;margin:6px 0;max-width:560px}.wkl li{display:flex;gap:10px;align-items:center;min-height:48px;border-top:1px solid var(--line)}.wkl label{flex:1}.wkl .field{width:72px!important;flex:none;text-align:center;padding:8px 4px}.wkl input[type=checkbox],.wkd input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#1f5a45}
+.wkd{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin:10px 0}.wkd>div{padding:12px 0;border-top:1px solid var(--line)}.wkd .now{border-top:3px solid #e0a91c}.wkd h3{margin:0 0 2px;font-size:17px}.wkd p{margin:0}.wkd ul{list-style:none;margin:0;padding:0}.wkd li{display:flex;gap:10px;align-items:center;min-height:44px}.wkd label{flex:1;min-width:0}.wkd small{color:var(--mut);white-space:nowrap}.wkd :checked+label{text-decoration:line-through;color:var(--mut)}.wkm{width:78px;min-height:36px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mut);font:inherit;font-size:14px;padding:0 6px}
+.chkrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px;margin:6px 0}
+.mtoday>.mlinks{position:relative;z-index:1}.mtoday>.mlinks a{color:#fff}.saybox{white-space:pre-line}
+@media print{body:has(#lpT) :is(header,nav,footer,.pagehead,#lpF,.row,.mut,h2){display:none!important}#lpT{border:0;font-size:12pt}}
+.gres.two{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.gres.two li:first-child{border-top:1px solid var(--line)}
