@@ -1,0 +1,84 @@
+# V31: what people type into the main search. Left: what the first answer should lead to. Written before search was tuned for v31.
+dream/screen|movie star;i want to be a movie star;how do i become an actor;how can i get into acting professionally;be a hollywood actress
+dream/filmmaker|film director;how do i become a filmmaker;i want to direct movies
+dream/(artist|say)|i want to be a rapper;music artist;how do i become a famous singer;become a recording artist;pop star;i want to be the biggest artist in the world
+dream/producer|music producer;i want to be a music producer;how do i become a beat maker
+dream/bball|nba player;i want to be a professional basketball player;how do i go pro in soccer
+dream/coach|basketball coach;i want to be a basketball coach
+dream/fashion|fashion designer;become a fashion designer
+dream/model|fashion model;how do i become a model
+dream/esports|pro gamer;i want to be a professional gamer
+dream/gamedev|gameplan/game|game developer;i want to be a game designer
+dream/(biz|finance|aiml)|gameplan/biz|business analyst;i want to be a business analyst
+dream/startup|gameplan/startup|into/startup|entrepreneur;i want to be an entrepreneur;i want to start a business
+dream/medres|gameplan/biores|medical researcher;i want to cure cancer
+dream/doctor|gameplan/clinical|i want to be a surgeon;how do i become a doctor;i want to go to med school
+dream/editor|video editor;i want to be a video editor
+dream/creator|content creator;i want to be a youtuber;how do i become an influencer
+dream/pm|product manager;how do i become a product manager
+dream/swe|gameplan/swe|software engineer;i want to be a software engineer;cs internship;software engineering internship;how do i get a tech internship
+dream/photographer|photographer;i want to be a photographer
+dream/dp|cinematographer;become a cinematographer
+dream/astronaut|astronaut;i want to be an astronaut
+dream/pilot|i want to be a pilot;airline pilot
+dream/comedian|comedian;i want to be a comedian
+dream/dancer|professional dancer;i want to be a dancer
+dream/voice|voice actor;how to become a voice actor
+dream/writer|gameplan/write|i want to be an author;novelist
+dream/journalist|gameplan/write|journalist;i want to be a journalist
+dream/lawyer|gameplan/law|how do i become a lawyer;i want to be a public defender
+dream/teacher|gameplan/teach|i want to be a teacher;how do i become a high school teacher
+dream/therapist|gameplan/therapy|i want to be a therapist;how do i become a psychologist
+dream/nurse|gameplan/clinical|i want to be a nurse;how do i become a physician assistant
+dream/ocean|gameplan/eco|marine biologist;i want to be a marine biologist
+dream/leader|gameplan/gov|i want to be president;i want to run for office;politician
+dream/engineer|gameplan/hard|i want to be a mechanical engineer;become a robotics engineer
+dream/chef|i want to be a chef;i want to open a restaurant
+dream/architect|architect;i want to be an architect
+dream/animator|animator;i want to work at pixar as an animator
+dream/detective|i want to be an fbi agent;become a detective
+dream/firstresp|i want to be a firefighter;how do i become an emt
+dream/realtor|real estate agent;i want to be a real estate investor
+dream/(graphic|ux|fashion)|designer;i want to be a designer
+dream/(producer|filmmaker)|producer
+dream/(artist|screen|creator)|i want to be famous;celebrity
+dream/say|i want to be a software engineer and a rapper;be a doctor and a musician;i want to work at google and become a famous singer
+dream|what do i want to become;i dont know what i want to do with my life;what should i do with my life
+dream/own|dream/say|i want to be a puppeteer;i want to become a magician
+getahead/plan|getahead|when can i graduate;graduation planner;can i graduate early;graduate in 3 years;how do i graduate early;finish a quarter early;how many credits do i need to graduate
+getahead/credit|getahead|ways to earn credit;take a class at community college;can i take classes at cabrillo;does my ap credit count;uc online classes;take a class at another uc;get credit for an internship;challenge a course
+getahead/save|getahead|how much would i save graduating early;is it cheaper to graduate early
+getahead|ahead|get ahead;how do i get ahead;what should i be doing now;what do people find out too late;what do most students find out too late
+getahead|grades|sos|petition a class;can i take more than 19 credits;part time student;ge substitution
+tour|tour;take a tour;tutorial;onboarding;how does this work;whats new;what's new
+behind|sos|r/|failing my classes;i failed my midterm;im behind in everything
+gradschool|i want to go to grad school;how do i get a phd
+transfer|i want to transfer to ucla;transfer out of ucsc
+masters|4+1|4\+1;accelerated masters
+r/caps|therapist;i need a therapist;talk to someone;i need counseling
+r/health|sos|health|doctor;i need a doctor;im sick
+parking|parking;where can i park
+food|dining|menu|whats for dinner;dining hall hours
+r/aps|into/music|dream|recording studio;where can i record a song
+r/dsc-cam|into|borrow a camera;rent a camera
+explore/clubs|into|clubs|dance clubs;film club
+map|baskin|where is baskin engineering;mchenry library
+pantry|food|im hungry;free food
+sos|homeless|housing|help|i have nowhere to sleep tonight
+911|i cant breathe;my friend is unconscious
+988|i want to die;i want to kill myself;i dont want to be here anymore
+988|caps|i want to disappear
+r/|money|scholarships;emergency money
+explore/buy|r/|i need a laptop
+r/tax|life|free tax help
+housing|off campus housing;find a roommate
+bus|metro|transit|bus to downtown;when is the next bus
+into/basketball|hoops|courts|week|map|basketball court;play basketball
+friends|i have no friends;how do i make friends
+r/resume|ready|gameplan|resume help
+opps|internships|jobs|scholarships due soon;campus jobs
+r/urdb|research|say/research|how do i get into research
+r/abroad|study abroad
+first/office|officehours|office|office hours
+plan/grad|getahead|apply to graduate
+major|change my major;declare a major

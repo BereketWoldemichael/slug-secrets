@@ -1,0 +1,7 @@
+// Does it understand the dream? node tests/eval/dreams31.mjs [dev|held|all] [-v]. Held = every third phrase. Strict: nothing missing, and no unrelated extra unless it's listed.
+import { readFileSync } from 'node:fs'; const W = {}; new Function('window', readFileSync('dreamlex.js', 'utf8'))(W);
+const part = process.argv[2] || 'all', v = process.argv.includes('-v'); let n = 0, ok = 0, tot = 0; const SOFT = new Set(['world', 'free', 'gpa', 'job', 'intern', 'healthy']);
+for (const l of readFileSync('tests/eval/dreams31.txt', 'utf8').split('\n')) { if (!l || l[0] === '#') continue; const [w, p] = [l.slice(0, l.indexOf('|')), l.slice(l.indexOf('|') + 1)]; for (const q of p.split(';')) { const held = n++ % 3 === 2; if (part === 'held' ? !held : part === 'dev' ? held : 0) continue; tot++; const r = W.SSLex.read(q); let g;
+  if (w[0] === '?') { const c = w.slice(1).split(','); g = !!r.ask && c.some(i => r.ask.ids.includes(i)); } else if (w === 'own') g = !r.ids.length && !r.ask && !!r.own; else { const need = w.split('+').map(x => x.split('/')); g = need.every(a => a.some(i => r.ids.includes(i))) && r.ids.every(i => need.flat().includes(i) || (need.length > 0 && SOFT.has(i) && r.ids.length > need.length && r.ids[0] !== i)); }
+  ok += g; if (!g && v) console.log(`${w} <- ${q} => ${JSON.stringify([r.ids, r.ask && r.ask.ids, r.own])}`); } }
+console.log(`${part}: ${ok}/${tot} (${(100 * ok / tot).toFixed(1)}%)`);

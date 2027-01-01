@@ -1,6 +1,6 @@
 # What needs attention
 
-Made 2026-12-30 by `node scripts/maintain.mjs`. Things that expire hide or relabel themselves. This page is for what a person should look at.
+Made --help by `node scripts/maintain.mjs`. Things that expire hide or relabel themselves. This page is for what a person should look at.
 
 ## Now
 
@@ -8,12 +8,6 @@ Nothing.
 
 ## Soon
 
-- Opportunity n-suli. Closes 2027-01-06
-- Opportunity n-mccain. Closes 2027-01-05
-- Career resource MLT Ascend. Its dates end 2027-01-04
-- Career resource MLH Fellowship. Its dates end 2027-01-04
-- Career resource Department of Energy SULI. Its dates end 2027-01-06
-- Program Penn MindCORE summer program. Due 2027-01-11
 - 19 field programs not looked up this year. Listed in docs/COVERAGE.md
 - 31 career resources not checked this year. Rewriting the Code, Society of Women Engineers, LinkedIn Jobs, Wellfound, Y Combinator jobs, Built In, NeetCode, LeetCode, Grind 75, HackerRank, CodeSignal, CS50, The Odin Project, freeCodeCamp, Full Stack Open, roadmap.sh, GitHub Student Developer Pack, System Design Primer, Exponent practice, Behavioral interview guide, Good First Issue, Registered Behavior Technician, AAMC Fee Assistance, LSAT fee waiver, Khan Academy LSAT help, USAJOBS, Daybook, GRAMMY U, NYFA jobs, ARTSEARCH, Occupational Outlook Handbook
 
