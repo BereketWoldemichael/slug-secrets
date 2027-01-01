@@ -57,7 +57,7 @@ jobs:
         run: |
           node scripts/serve-build.mjs _site 4173 & sleep 1
           SITE=http://127.0.0.1:4173/slug-secrets/ EXPECT_SHA=${{ needs.plan.outputs.sha }} node scripts/live-check.mjs
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with: { path: _site }
   browsers:
     # Safari's engine and Firefox. After code changes, not after every data refresh.
@@ -72,7 +72,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with: { path: ~/.cache/ms-playwright, key: "pw-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}" }
       - run: npx playwright-core install --with-deps ${{ matrix.engine }}
       - run: npm run build
@@ -88,14 +88,14 @@ jobs:
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url || steps.d2.outputs.page_url }}' }
     steps:
       - id: d
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       - name: Try once more if GitHub Pages had a hiccup
         if: steps.d.outcome == 'failure'
         run: echo "::warning::GitHub Pages refused the first try. Trying once more." && sleep 45
       - id: d2
         if: steps.d.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
   live-check:
     # Opens the real site. It has to show the commit that was just sent, and everything important has to work.
     needs: [plan, deploy]
