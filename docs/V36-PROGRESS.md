@@ -28,3 +28,9 @@ Home, My UCSC, Collections, Explore, dreams, #early, #belong, #talk, transfer/be
 - No active Ethiopian, Eritrean or African student group confirmed. African Student Union listed in 2019–20.
 - UC to UC transfer: UC campus transfer pages. UCEAP needs a UCSC step and a UCEAP step.
 - General career advice in `deep.js` is craft advice, not sourced facts, and says nothing about UCSC that isn't in data.js.
+
+## Checked
+- 199 automated tests, on GitHub's Node version, on a clean copy. Chrome, iPhone, iPad and Mac Safari's engine, and Firefox before going live. 88 accessibility views (phone, small phone, desktop, dark), 0 problems found by axe.
+- 1,792 simulated student situations. First run: 1,590 passed, 42 failed, 160 couldn't run. The 160 were the script still opening the old pop-up and the old My UCSC; it now takes the new steps. Two searches and the tool links were fixed in the app. Rerunning the 202 leaves 25 failures from 12 questions: 1,767 of 1,792. Nothing in the danger group failed. Two of the 12 are nonsense words (zorbing, quidditch robes) that should say "I don't know" and don't. The other ten get a reasonable answer that the old answer key doesn't list.
+- Rollback: one practice run, then a real one on the live site (364465b back to 21a1548), then forward again.
+- Simulated browsers are not students.
