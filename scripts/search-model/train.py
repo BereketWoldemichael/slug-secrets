@@ -11,12 +11,12 @@ for f in ['train_h','train_h2']:
         if a in ids and q: X.append(q.lower());y.append(a)
 extra=[]  # further hand-written lines
 try:
-    for l in open('train2.txt'):
+    for l in list(open('train2.txt'))+list(open('train3.txt')):
         a,_,q=l.strip().partition('|')
         for z in q.split(';'):
             if z: X.append(z);y.append(a)
 except FileNotFoundError: pass
-A_=[l.rstrip('\n').split('|',1) for f in ('../../tests/eval/v34/setA.txt','../../tests/eval/v34/setB.txt','../../tests/eval/v34/setC.txt') for l in open(f)]
+A_=[l.rstrip('\n').split('|',1) for f in ('eval/setA.txt','eval/setB.txt','eval/setC.txt','eval/setD.txt') for l in open(f)]
 C=sorted(ids); ci={c:i for i,c in enumerate(C)}; Y=[np.eye(len(C))[ci[a]] for a in y]
 if FINAL:
     for i,q in A_:
@@ -24,7 +24,7 @@ if FINAL:
         for k,a in enumerate(t): v[ci[a]]+=[1,.5,.3][k]
         X.append(q);Y.append(v/v.sum());y.append(t[0])
 Y=np.array(Y,dtype=np.float32); E=enc(X); H=Y.argmax(1); T=LogisticRegression(C=8,max_iter=400).fit(E,H)
-saf=[l.strip().split('|',1) for f in ['safety.txt','safety2.txt'] for l in open(f) if '|' in l]
+saf=[l.strip().split('|',1) for f in ['/home/claude/writer/safety.txt','safety2.txt','safety3.txt'] for l in open(f) if '|' in l]
 def toks(s): return re.sub(r"[^a-z0-9$ ]"," ",s.lower().replace("’","'").replace("'","")).split()
 pre=['','','how do i deal with ','help ','hey so ','ngl ','idk what to do ','i need help with ','lowkey ','can someone tell me ','ok so ','please help ','where do i go if ','is there anything for ','yo ']; post=['','','',' rn',' lol',' pls',' and idk what to do',' what do i do',' any advice',' at ucsc',' asap',' tbh',' im so stressed','???']
 def typo(s):

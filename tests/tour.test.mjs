@@ -14,7 +14,7 @@ const gone = async v => { for (let i = 0; i < 20 && (v.$('.tour') || v.$('.tr-ch
 const run = (name, f) => test(name, { timeout: 60000 }, f), OLD = { ss_ob: '{"s":"done"}', ss_saved: '{"metro":1}', ss_favs: '["map","food"]', ss_profile: '{"year":"junior","goals":["job"],"flags":[]}' };
 
 run('new visitor: offered once after the welcome, seven stops, then never again', async () => {
-  const kept = {}, v = await visit(kept); assert.equal(v.$('#trCard'), null, 'no second invitation behind the welcome'); v.tap('#wlS'); await wait(500);
+  const kept = {}, v = await visit(kept); assert.equal(v.$('#trCard'), null, 'no second invitation behind the welcome'); v.tap('#wlGo'); v.tap('#wlB'); v.tap('#wlS'); await wait(500);
   assert.match(v.$('#onboard').textContent, /Hey, welcome to Slug Secrets\. Think of me as that older Slug who wants to put you on/); assert.equal(v.$('#trGo').textContent, 'Show me around'); assert.equal(v.$('#trNo').textContent, 'I’ll explore myself'); v.tap('#trGo'); await wait(50);
   const seen = []; for (let i = 0; i < 7; i++) { seen.push(v.$('#trT').textContent); assert.ok(v.$('#trP').textContent.split(' ').length <= 18, 'short: ' + seen.at(-1)); assert.equal(v.$('#trB').hidden, i === 0); assert.equal(v.$('#trN').textContent, i === 6 ? 'Finish' : 'Next'); assert.equal(v.$('#trD').getAttribute('aria-label'), `Step ${i + 1} of 7`); v.tap('#trN'); }
   assert.deepEqual(seen, ['Ask Slug', 'Say the dream out loud', 'Your shortcuts', 'You might be missing out', 'My UCSC', 'Help', 'See everything']); assert.equal(v.$('.tour'), null); assert.equal(JSON.parse(kept.ss_tour).s, 'done'); v.end();
@@ -25,7 +25,7 @@ run('someone already here gets one card, once, and keeps everything', async () =
   const b = await visit(kept); assert.equal(b.$('#trCard'), null); for (const k in OLD) assert.deepEqual(JSON.parse(kept[k]), JSON.parse(OLD[k]), k); b.end();
 });
 run('help always wins: no offer on the way to help, and the tour lets go', async () => {
-  const v = await visit({}); v.tap('#wlH'); await wait(600); assert.ok(v.$('#onboard').hidden && !v.$('.tour')); v.end();
+  const v = await visit({}); v.tap('#wlGo'); v.tap('#wlB'); v.tap('#wlH'); await wait(600); assert.ok(v.$('#onboard').hidden && !v.$('.tour')); v.end();
   const b = await visit({ ...OLD }, '#tour/quick'); assert.ok(b.$('.tour')); await b.go('#help'); await gone(b); assert.ok(!b.$('.tour') && !b.$('.tr-chip')); await b.go('#tour/quick'); await wait(100); await b.go('#search/my%20friend%20cant%20breathe'); assert.match(b.$('.best').textContent, /Call 911/); await gone(b); assert.ok(!b.$('.tour') && !b.$('.tr-chip'));
   for (const ms of [0, 60, 130, 190]) { b.w.location.hash = '#tour/quick'; await wait(ms); b.w.location.hash = '#help'; await wait(500); assert.ok(!b.$('.tour') && !b.$('.tr-chip') && !b.$('#trGo'), 'never lands on top of help, ' + ms); } b.end();
 });
@@ -44,7 +44,7 @@ run('pick a tour, leave it, pick it back up, and what’s new shows once', async
   const kept = { ...OLD, ss_tour: '{"s":"skip"}' }, v = await visit(kept, '#tour'); assert.match(v.$('#onboard').textContent, /Where should I take you/); assert.equal(v.d.querySelectorAll('.trl [data-tr]').length, 9); for (const t of ['30-second', 'Show me everything', 'Get ahead', 'career', 'Save money', 'Explore', 'dreams', 'hard time']) assert.match(v.$('.trl').textContent, new RegExp(t));
   v.tap('#trH'); await wait(150); assert.equal(v.w.location.hash, '#help'); assert.ok(v.$('#onboard').hidden); await v.go('#tour'); await wait(200);
   v.tap('[data-tr=ahead]'); await wait(900); assert.equal(v.w.location.hash, '#getahead'); v.tap('#trN'); await wait(600); assert.equal(v.w.location.hash, '#getahead/plan'); v.tap('#trS'); assert.equal(v.$('.tour'), null); await v.go('#tour'); await wait(200); assert.match(v.$('#trR').textContent, /Get ahead in school, stop 2/); v.tap('#trR'); await wait(700); assert.equal(v.$('#trT').textContent, 'When could I graduate?'); v.end();
-  const b = await visit({ ...OLD, ss_tour: '{"s":"done"}' }); assert.match(b.$('#trCard').textContent, /learned some new things/); b.end(); const c = await visit({ ...OLD, ss_tour: '{"s":"done"}', ss_news: '"34"' }); assert.equal(c.$('#trCard'), null); c.end();
+  const b = await visit({ ...OLD, ss_tour: '{"s":"done"}' }); assert.match(b.$('#trCard').textContent, /learned some new things/); b.end(); const c = await visit({ ...OLD, ss_tour: '{"s":"done"}', ss_news: '"35"' }); assert.equal(c.$('#trCard'), null); c.end();
 });
 run('every stop points at something real, and each how-to is offered once', async () => {
   const kept = { ...OLD, ss_tour: '{"s":"skip"}' }, v = await visit(kept), T = v.w.SSTour({ store: { get: () => null } }); for (const [s, t] of T.MAIN) assert.ok(v.$(s), t);

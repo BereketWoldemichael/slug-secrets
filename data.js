@@ -14961,6 +14961,11 @@ window.SS={
   }
  ],
  "resNeeds": {
+  "aotc": ["tuition","books"],
+  "artspay": ["internship"],
+  "anthmoney": ["research","conference"],
+  "zimmerman": ["tuition"],
+  "villagecheap": ["rent"],
   "calkids": ["tuition", "books", "rent"],
   "mcs": ["tuition"],
   "bluegold": ["tuition"],
@@ -15110,6 +15115,11 @@ window.SS={
   ]
  },
  "planb": {
+  "aotc": {"c": "finaid", "ask": "Can someone check if my family should claim the American Opportunity credit for me?", "alt": ["caleitc", "tax", "mcs"]},
+  "artspay": {"c": "finaid", "ask": "I have an internship offer and can’t cover living costs. What can I apply for?", "alt": ["cuip", "ucdc", "careertools"]},
+  "anthmoney": {"c": "finaid", "ask": "Which department awards can I still apply for this year?", "alt": ["projfund", "blum", "alumschol"]},
+  "zimmerman": {"c": "finaid", "ask": "Does my department nominate anyone for the Gabriel Zimmerman scholarship?", "alt": ["blum", "alumschol", "niebanck"]},
+  "villagecheap": {"c": "housing", "ask": "What’s the lowest-cost room I’m eligible for, and when do applications open?", "alt": ["rentals", "emhouse", "calfresh"]},
   "calkids": {"c": "finaid", "ask": "Is there any state or campus money I qualify for that I haven’t claimed?", "alt": ["mcs", "bluegold", "calfresh"]},
   "mcs": {"c": "finaid", "ask": "Was I considered for the Middle Class Scholarship, and if not, why?", "alt": ["bluegold", "alumschol", "calkids"]},
   "bluegold": {"c": "finaid", "ask": "My family makes under $100,000. Can you check if Blue and Gold is covering my tuition?", "alt": ["mcs", "calkids", "faadvance"]},
@@ -18191,6 +18201,11 @@ window.SS={
   }
  ],
  "resources": [
+  {"id": "aotc", "nw": "2026-12-31", "c": "Food & money", "t": "Up to $2,500 back on taxes for college costs (AOTC)", "d": "A federal tax credit for your first four years of college. It counts tuition, fees and required books your family paid. If you’re claimed on your parents’ return, they claim it, so send them this. Part of it can come back as a refund for some people. Students under 24 often only get the part that lowers tax owed.", "h": "Get your 1098-T from UCSC by early February and keep book receipts. Whoever claims you files Form 8863 with their return. For 2026 taxes you both need a Social Security number valid for work, and the school’s tax ID goes on the form. Costs already covered by grants don’t count. Free tax help on campus can check.", "u": "https://www.irs.gov/credits-deductions/individuals/education-credits-aotc-and-llc", "w": ["firstgen", "budget"], "k": [], "$": "free", "m": {"amt": "Up to $2,500 a year", "kind": "Tax credit", "who": "Undergrads in their first four years, at least half-time, or the parent who claims them. Family income under $90,000, or $180,000 for a couple", "when": "Tax season, by April 15, 2027"}, "ck": "2027-01-01", "f": true},
+  {"id": "artspay", "nx": 1, "nw": "2027-01-15", "c": "Career", "t": "Up to $3,000 to live on during an arts internship", "d": "The Arts Division helps pay living costs when an internship doesn’t pay enough, or you’d have to move or quit a job to take it. Any Arts major can apply. You need the offer first.", "h": "Get a written internship offer. Fill out the budget on the form, say why you need it, and upload the offer. Applications are due April 30, 2027, and decisions come by June 1. Graduating seniors can use it that summer. It counts toward your aid package, so ask Financial Aid how it changes yours.", "u": "https://arts.ucsc.edu/research/arts-professional-pathways-internship-scholarship", "w": ["arts"], "k": [], "$": "free", "m": {"amt": "Up to $3,000", "kind": "Scholarship", "who": "Arts majors with an internship offer", "when": "Due April 30, 2027"}, "ck": "2027-01-01", "f": true},
+  {"id": "anthmoney", "nx": 1, "nw": "2027-01-22", "c": "Food & money", "t": "Anthropology has its own money, $500 to $2,000", "d": "Three awards for anthropology majors. Ryan Heumann pays $500 to $1,500 for research or a conference trip. Midori Arima gives $500 to $2,000, mostly to older students and student parents. The Jeremy Marx award is about $500 for a paper you already wrote.", "h": "Heumann needs a two-page plan, a budget and a professor’s name. Marx needs your best paper and a short summary. Both open March 29 and close April 11, 2027. Arima opens in spring and the date isn’t posted. Ask your professor in February, not April.", "u": "https://anthro.ucsc.edu/?p=206", "w": ["firstgen"], "k": [], "$": "free", "m": {"amt": "$500 to $2,000", "kind": "Award", "who": "Anthropology majors", "when": "March 29 to April 11, 2027"}, "ck": "2027-01-01", "f": true},
+  {"id": "zimmerman", "nw": "2027-01-01", "c": "Food & money", "t": "The Zimmerman scholarship opens January 15", "d": "For undergrads who work on public service and social issues. Anthropology and Sociology each pick students to put forward. You don’t have to show financial need, but it can count. The page doesn’t say how much it pays.", "h": "Start the two to three page essay now. You’ll also need an unofficial transcript and a resume. Anthropology takes applications January 15 to February 7, 2027. In Sociology, email socyadvising@ucsc.edu. In another major, ask your department if they nominate.", "u": "https://anthro.ucsc.edu/?p=206", "w": ["firstgen"], "k": [], "$": "free", "m": {"amt": "Amount not posted", "kind": "Scholarship", "who": "Undergrads doing public service", "when": "January 15 to February 7, 2027"}, "ck": "2027-01-01", "f": true},
+  {"id": "villagecheap", "c": "Save on fees", "t": "The cheapest room UCSC rents is $10,458 a year", "d": "A small double in The Village is the lowest price on UCSC’s 2026–27 list. A residence hall triple with a meal plan starts at $17,361. Apartments, The Village, University Town Center and the new Delaware Apartments don’t need a meal plan, so you can cook and use CalFresh if you qualify.", "h": "Use the calculator to see what fits your budget. Then check who can live where, since each place has its own rules. Delaware is for upper-division students. Campus applications for fall came in February last year, and this year’s dates aren’t posted yet.", "u": "https://housing.ucsc.edu/rates-payments/rates/", "w": ["budget"], "k": [], "$": "cost", "ck": "2027-01-01", "f": true},
   {
    "id": "calkids",
    "nw": "2027-01-01",
@@ -18283,6 +18298,7 @@ window.SS={
   },
   {
    "id": "chafee",
+ "nx": 1,
    "nw": "2027-01-01",
    "c": "Food & money",
    "t": "Were you in foster care? Up to $5,000 a year (Chafee Grant)",

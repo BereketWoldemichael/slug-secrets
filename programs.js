@@ -3,7 +3,20 @@
    "for" lists playbook fields; @id means one major. Checked 1 = looked up, or its page opened, December 29 to 31, 2026. Blank = a known place, not looked up this year.
    Dates never roll forward. After the last good day the page says the dates have passed. */
 (() => {
-  const L = `music film~Simplify’s music internship guide~https://simplify.jobs/blog/music-industry-internships~Labels, streaming and live events in one list~Free~It counted 99 open U.S. music internships on December 8, and lists Sony Music as due January 15~2027-01-15~1
+  const L = `music stage art film @havc @creative-tech @agpm~UCSC Arts internship scholarship~https://arts.ucsc.edu/research/arts-professional-pathways-internship-scholarship~Up to $3,000 toward living costs when you already have an internship offer~Free, pays you~Due April 30, 2027. Decisions by June 1~2027-04-30~1
+music~UCSC Music awards~https://music.ucsc.edu/scholarships~Department money for guitar, piano, cello, voice, classical and private lessons. Ask your instructor to nominate you in spring~Free~A 2024 list has over a dozen. Ask the department which are open this year~~1
+film~UCSC Film awards: Korduner and Hollander~https://arts.ucsc.edu/?p=4410~Two awards for film students. The Arts Division names them without saying how to apply, so email film@ucsc.edu~Free~On a 2024 list. Confirm this year~~1
+stage~UCSC theater awards~https://arts.ucsc.edu/?p=4410~Costume design projects, performers, and a script by a junior or senior. Also the African American Theater Arts Troupe scholarship, open to everyone who takes part~Free~On a 2024 list. Ask the department for dates~~1
+@havc~Clare Wedding award~https://arts.ucsc.edu/?p=4410~For art history students here, mostly those studying Pacific Rim art~Free~On a 2024 list. Ask your adviser for dates~~1
+art~UCSC Art awards: Irwin and Carrillo~https://art.ucsc.edu/?p=5311~Irwin Scholars get a show and support. Faculty nominate people early in winter quarter, so tell a professor you want it now~Free~The page says nominations happen in winter quarter~~1
+anth~Ryan Heumann award~https://anthro.ucsc.edu/?p=206~$500 to $1,500 for research or a conference, for anthropology majors with a professor behind them~Free, pays you~March 29 to April 11, 2027~2027-04-11~1
+anth~Jeremy Marx paper award~https://anthro.ucsc.edu/?p=206~About $500 for an anthropology paper you already wrote~Free, pays you~March 29 to April 11, 2027~2027-04-11~1
+anth~Midori Arima scholarship~https://anthro.ucsc.edu/?p=206~$500 to $2,000, mostly for older students and student parents. 3.0 in the major~Free, pays you~Spring. Date not posted~~1
+soc anth~Gabriel Zimmerman scholarship~https://anthro.ucsc.edu/?p=206~For people doing public service. Your department puts you forward~Free~Anthropology takes applications January 15 to February 7, 2027~2027-02-07~1
+edu math phys chem bio @sci-ed @math-ed~Cal Teach~https://calteach.science.ucsc.edu/?p=104~Time in a real classroom with a mentor teacher, and class credit. Later steps have come with $300 to $600~Free, small scholarships if funds allow~First step runs in fall and winter. Apply any time~~1
+health~Health Sciences Internship~https://gch.ucsc.edu/?p=5318~A weekly spot in a local hospital or clinic, for units. Go to an info session first~Free, unpaid~You apply about two quarters ahead~~1
+@lals @lals-pol pol~Joel Frankel scholarship~https://lals.ucsc.edu/?p=275~Any undergrad can apply. Merrill students and people studying Latin American and Latino issues go first~Free~Ask the LALS adviser for dates~~1
+music film~Simplify’s music internship guide~https://simplify.jobs/blog/music-industry-internships~Labels, streaming and live events in one list~Free~It counted 99 open U.S. music internships on December 8, and lists Sony Music as due January 15~2027-01-15~1
 music~ASCAP Foundation~https://www.ascapfoundation.org/~Scholarships and programs for young songwriters and composers~Free~Active. Look under programs for this year’s dates~~1
 music~BMI Foundation~https://bmifoundation.org/~Awards, scholarships and grants for people who write, perform or study music~Free~Active. Each award has its own dates~~1
 music~National Association of Teachers of Singing~https://www.nats.org/~Workshops, auditions and a teaching path for singers~Membership fee~Active~~1
