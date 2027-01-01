@@ -1,5 +1,7 @@
 # Checklist and where to pick up
 
+**V36 (January 1, 2027): see `docs/V36-PROGRESS.md`. Every update follows `docs/DEPLOY.md`, "Every update after that".**
+
 Updated January 1, 2027. Live: v35.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v35`. Start here.
 
 ## v35: Answers, not directions

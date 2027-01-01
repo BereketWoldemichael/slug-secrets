@@ -36,7 +36,7 @@
       b: [['Find your classrooms before the first day', 'map'], ['Go to one event alone', 'week']], c: [['Learn who your college adviser is before you need them', 'first/adviser'], ['Use one free thing your fees already paid for', 'savings']],
       no: [['Feels like everyone already has friends?', 'They met last week. Keep showing up for three weeks.', 'do/friends'], ['Homesick?', 'It’s common, and it eases. Call home, then do one thing here.', 'sos/lonely-or-homesick']], yr: {} },
     { id: 'behind', s: 1, k: 'Everyone’s ahead of me', t: 'You’re probably less behind than it feels', say: 'You see people’s wins, not their bad weeks. Pick one thing that bothers you most and do something small about it today.', go: 'behind',
-      re: /(everyone|everybody|they'?re all|my friends|people).{0,24}(ahead|figured out|smarter|better than me|know what they)|(i'?m|im|feel|feeling) (so |way )?behind (everyone|everybody|in life|other|my)|don'?t belong|imposter|impostor/,
+      re: /(everyone|everybody|they'?re all|my friends|people).{0,24}(ahead|figured out|smarter|better than me|know what they)|(i'?m|im|feel|feeling) (so |way )?behind (everyone|everybody|in life|other|my)|imposter|impostor/,
       needs: 'impostor', a: [['Name the part that stings: grades, work, friends or money', 'behind'], ['Do one thing that takes ten minutes', 'next']],
       b: [['Tell one older student. Ask what their second year looked like', 'ready/messages'], ['Ask a professor one question after class', 'first/office-hours']],
       c: [['Write down each thing you finish. You’ll forget otherwise', 'proof'], ['Find your corner: EOP, STARRS, a club for your major', 'firstgen']],
