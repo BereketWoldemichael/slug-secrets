@@ -37,6 +37,14 @@ A custom domain (about $15 a year) avoids step 5 forever. Buy it in the organiza
 
 **When 2030 comes:** add a few rows to `TERMS` in `cal.js` from the Registrar's "Key Dates & Future Calendars" page. One line per quarter.
 
+## Every February and August, for money and rooms
+- [ ] `mentor.js`: new room prices from the housing rates page go in `ON`. Change `checked` too. Old prices are worse than none.
+- [ ] `data.js`: entries with `nw` (the weekly finds). Delete what ended. Never move a date forward a year without reading the page.
+- [ ] `housing.js`: `RENT` from UCSC Community Rentals.
+
+## Your first week
+1. Read this page and `V35-AUDIT.md`. 2. Run `npm ci && npm test`. 3. Change one sentence in `mentor.js`, run the tests, push, and watch it go live. 4. Use the "Roll back" action once so you know it works. 5. Sit with one student using `#test`.
+
 ## Checking a fact
 
 1. Open the official page, not a search result or an AI summary.

@@ -1,0 +1,12 @@
+import subprocess,base64
+from playwright.sync_api import sync_playwright
+R=__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))  # needs: pip install playwright
+for r in('do','afford','money/perks','test'): subprocess.run(['node','scripts/make-qr.mjs','https://bereketwoldemichael.github.io/slug-secrets/',r],cwd=R,check=True)
+subprocess.run(['node','scripts/make-qr.mjs','https://bereketwoldemichael.github.io/slug-secrets/'],cwd=R,check=True)
+f=base64.b64encode(open(R+'/fonts/national-park.woff2','rb').read()).decode(); ic=open(R+'/icons/favicon.svg').read()
+def pg(h,s,q,l): 
+    im=base64.b64encode(open(f'{R}/launch/qr-{q}.png','rb').read()).decode()
+    return f'<section><div class=ic>{ic}</div><h1>{h}</h1><p class=s>{s}</p><div class=q><img src="data:image/png;base64,{im}"><p><b>Scan it.</b><br>{l}</p></div><footer>Slug Secrets. Made by a UCSC student. Not run by the university.</footer></section>'
+H=f'''<style>@font-face{{font-family:N;src:url(data:font/woff2;base64,{f})}}@page{{size:letter;margin:0}}body{{margin:0;font-family:N,sans-serif;color:#fbf6ec}}section{{width:8.5in;height:11in;background:#0b3a66;padding:.8in;box-sizing:border-box;position:relative;page-break-after:always;overflow:hidden}}.ic svg{{width:1in;height:1in}}h1{{font-size:82pt;line-height:.98;margin:.35in 0 .2in;letter-spacing:-.01em}}.s{{font-size:24pt;line-height:1.3;max-width:6.4in;margin:0}}.q{{position:absolute;left:.8in;bottom:1.35in;display:flex;gap:.35in;align-items:center;font-size:22pt;line-height:1.35}}.q img{{width:2.5in;border-radius:.16in}}.q b{{color:#f7c531}}footer{{position:absolute;left:.8in;right:.8in;bottom:.7in;font-size:12pt;opacity:.85}}em{{font-style:normal;color:#f7c531}}</style>'''+pg('Broke until <em>Friday?</em>','Campus has free groceries, and offices that can help with money. Find what you can use today.','do','Say what’s going on.<br>Get a plan.')+pg('Don’t know <em>anyone</em> yet?','You’re not the only one. Pick one thing to go to this week.','do','No account.<br>Nothing to download.')+pg('What can you <em>actually</em> afford?','Put in one number. See campus rooms and off-campus rent next to each other.','afford','Takes ten seconds.')
+with sync_playwright() as p:
+    b=p.chromium.launch();g=b.new_page();g.set_content(H);g.wait_for_timeout(500);g.pdf(path=R+'/launch/posters-draft.pdf',prefer_css_page_size=True,print_background=True);b.close()

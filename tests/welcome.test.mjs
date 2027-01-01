@@ -14,7 +14,7 @@ const run = (name, f) => test(name, { timeout: 60000 }, f);
 
 run('new visitor: four screens, 3 to 5 picks, and answers that last', async () => {
   const kept = {}, v = await visit(kept); try {
-    assert.ok(v.open()); assert.equal(v.title(), 'Welcome to Slug Secrets!'); const plain = v.favs();
+    assert.ok(!v.open(), 'no pop-up on the first visit'); v.tap('#wlGo'); assert.ok(v.open()); v.tap('#wlB'); assert.equal(v.title(), 'Welcome to Slug Secrets!'); const plain = v.favs();
     assert.match(v.d.querySelector('.wl').textContent, /No gatekeeping\. Just Slugs helping Slugs\./); assert.equal(v.d.getElementById('wlS').textContent, 'Skip for now');
     v.tap('#wlN'); assert.equal(v.d.querySelectorAll('[data-who]').length, 8); v.tap('[data-who=transfer]'); v.tap('#wlN');
     assert.equal(v.d.querySelectorAll('[data-want]').length, 14); v.tap('[data-want=fund]'); v.tap('[data-want=create]'); v.tap('#wlB'); assert.equal(v.d.querySelector('[data-who=transfer]').getAttribute('aria-pressed'), 'true', 'Back keeps answers'); v.tap('#wlN'); v.tap('#wlN');
@@ -25,7 +25,7 @@ run('new visitor: four screens, 3 to 5 picks, and answers that last', async () =
   } finally { v.w.close(); }
 });
 run('skipping sticks, and leaves one small way back', async () => {
-  const kept = {}, v = await visit(kept); v.tap('#wlS'); await wait(50); assert.ok(!v.open()); assert.equal(kept.ss_profile, undefined); v.end();
+  const kept = {}, v = await visit(kept); v.tap('#wlGo'); v.tap('#wlB'); v.tap('#wlS'); await wait(50); assert.ok(!v.open()); assert.equal(kept.ss_profile, undefined); v.end();
   const b = await visit(kept); assert.ok(!b.open()); b.tap('#wlGo'); assert.ok(b.open()); b.w.close();
   const c = await visit(kept); c.tap('#wlNo'); c.end(); const e = await visit(kept); assert.equal(e.d.getElementById('wlCard'), null); e.end();
 });

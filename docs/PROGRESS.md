@@ -1,7 +1,10 @@
 # Checklist and where to pick up
 
-Updated December 31, 2026. Live: v34.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v34`. Start here.
+Updated January 1, 2027. Live: v35.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v35`. Start here.
 
+## v35: Answers, not directions
+Details: `V35-AUDIT.md`. Plans, campus answers and prices: `mentor.js`. First paint: run `node scripts/make-shell.mjs` after any change to the top of Home. Launch: `LAUNCH-KIT.md`. Measuring: `OUTCOMES.md`. For CAPS: `CRISIS-REVIEW.md` .
+Lessons: a rule like `(?! (a|my))` also blocks "and", so end it with `\\b`. Test danger words with the model switched off. A pop-up on the first visit costs more than it gives.
 ## v34: Better, not bigger
 Details: `docs/V34-AUDIT.md` and `docs/SEARCH.md`. Search by meaning (`mean.js`), danger reading, seven money finds, five-answer cards, a weekly find, `#test` for friends, tests that can't hang.
 

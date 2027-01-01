@@ -4,14 +4,14 @@ Made by `node scripts/coverage.mjs` from the site's own data. Research date: Dec
 
 **No major is marked complete.** Every one still needs a check by someone who works in the field. "Checked" means search results or the program's page were looked at on the research date. It does not mean every rule was confirmed.
 
-- Majors: 75. Every one has at least 42 different resources. The most is 81.
-- **Looked up on the research date: at least 34 per major. 75 majors have 30 or more looked up. 0 don't yet.** The rest of each count is known groups and job boards that nobody has re-checked this year. The site says that next to them.
-- Shared career resources: 97 (92 looked up). Field and major programs: 292 (285 looked up, 32 with a date that expires by itself).
+- Majors: 75. Every one has at least 43 different resources. The most is 82.
+- **Looked up on the research date: at least 36 per major. 75 majors have 30 or more looked up. 0 don't yet.** The rest of each count is known groups and job boards that nobody has re-checked this year. The site says that next to them.
+- Shared career resources: 97 (92 looked up). Field and major programs: 305 (298 looked up, 36 with a date that expires by itself).
 - A resource on two lists counts once. Clubs, advice, stories and search tips aren't counted.
 - Same for every major: recruiting pattern, resume before-and-after, notes for transfer, first-gen, low-income and international students. The patterns are general guidance with no source per major.
 - Written for each major on its own (v33): first job titles, who hires, a first dollar, a small business, a problem worth solving, two projects that mix in something else, and a start from nothing. These are ideas, not promises, and nobody in the field has reviewed them.
 - Extra programs students usually hear about from a friend: 72 (58 pages opened by the link robot).
-- **Least served right now:** Music, Anthropology, Film and Digital Media, Global and Community Health, Education, Democracy, and Justice, Science Education, Theater Arts, History of Art and Visual Culture, Art, Business Management Economics.
+- **Least served right now:** Global and Community Health, Music, Anthropology, Education, Democracy, and Justice, Film and Digital Media, Science Education, Business Management Economics, Environmental Studies/Biology, Theater Arts, Earth Sciences/Anthropology.
 - Certification prices are in words only. No exact fee has been confirmed, so none is shown.
 - Alumni stories: 26, from public UCSC pages, no names used.
 
@@ -19,86 +19,99 @@ Sorted with the thinnest first, by how many were looked up.
 
 | Major | Different resources | Looked up | Programs, money, groups | Job sites | Prep tools and lessons | At UCSC | With a date now | Clubs | Alumni stories | Careers | Still missing |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Music (B.M.) | 42 | 34 | 28 | 6 | 5 | 3 | 3 | 5 | none | Music and audio; Theater, dance and live events; Teaching | a check by someone in the field, an alumni story |
-| Anthropology (B.A.) | 47 | 36 | 28 | 11 | 5 | 3 | 6 | 3 | none | Psychology and people research; Design and UX; Social work, nonprofits and organizing; Public health | a check by someone in the field, an alumni story |
-| Film and Digital Media (B.A.) | 42 | 36 | 26 | 8 | 4 | 4 | 2 | 4 | none | Film, TV and video; Journalism, writing and publishing; Design and UX; Consulting, marketing and business | a check by someone in the field, an alumni story |
 | Global and Community Health (B.A.) | 45 | 36 | 29 | 8 | 5 | 3 | 5 | 6 | 1 | Public health; Social work, nonprofits and organizing; Medicine, nursing and PA; Government, policy and campaigns | a check by someone in the field |
-| Education, Democracy, and Justice (B.A.) | 42 | 37 | 27 | 8 | 4 | 3 | 3 | 3 | none | Teaching; Social work, nonprofits and organizing; Government, policy and campaigns | a check by someone in the field, an alumni story |
-| Science Education (B.S.) | 44 | 37 | 28 | 10 | 4 | 2 | 3 | 3 | none | Teaching; Public health; Environment, climate and geology work | a check by someone in the field, an alumni story |
-| Theater Arts (B.A.) | 43 | 37 | 26 | 9 | 4 | 4 | 2 | 6 | 2 | Theater, dance and live events; Film, TV and video; Teaching; Consulting, marketing and business | a check by someone in the field |
-| History of Art and Visual Culture (B.A.) | 45 | 38 | 27 | 9 | 5 | 4 | 7 | 6 | 1 | Art, museums and galleries; Journalism, writing and publishing; Teaching; Law | a check by someone in the field |
-| Art (B.A.) | 45 | 39 | 27 | 11 | 4 | 3 | 7 | 6 | none | Art, museums and galleries; Design and UX; Film, TV and video; Teaching | a check by someone in the field, an alumni story |
+| Music (B.M.) | 44 | 36 | 30 | 6 | 5 | 3 | 4 | 5 | none | Music and audio; Theater, dance and live events; Teaching | a check by someone in the field, an alumni story |
+| Anthropology (B.A.) | 48 | 37 | 29 | 11 | 5 | 3 | 9 | 3 | none | Psychology and people research; Design and UX; Social work, nonprofits and organizing; Public health | a check by someone in the field, an alumni story |
+| Education, Democracy, and Justice (B.A.) | 43 | 38 | 28 | 8 | 4 | 3 | 3 | 3 | none | Teaching; Social work, nonprofits and organizing; Government, policy and campaigns | a check by someone in the field, an alumni story |
+| Film and Digital Media (B.A.) | 44 | 38 | 28 | 8 | 4 | 4 | 3 | 4 | none | Film, TV and video; Journalism, writing and publishing; Design and UX; Consulting, marketing and business | a check by someone in the field, an alumni story |
+| Science Education (B.S.) | 45 | 38 | 29 | 10 | 4 | 2 | 3 | 3 | none | Teaching; Public health; Environment, climate and geology work | a check by someone in the field, an alumni story |
 | Business Management Economics (B.A.) | 47 | 39 | 33 | 5 | 5 | 4 | 3 | 7 | 1 | Accounting; Investment banking and finance; Consulting, marketing and business; Starting a business | a check by someone in the field |
 | Environmental Studies/Biology (B.A.) | 48 | 39 | 24 | 12 | 5 | 7 | 0 | 4 | none | Ecology, wildlife and ocean work; Environment, climate and geology work; Biology research and biotech | a check by someone in the field, an alumni story |
-| Physics (B.S.) | 49 | 39 | 26 | 11 | 8 | 4 | 1 | 4 | none | Physics, space and labs; Hardware and robotics; Data and AI; Investment banking and finance | a check by someone in the field, an alumni story |
-| Applied Physics (B.S.) | 48 | 40 | 24 | 13 | 8 | 3 | 1 | 4 | none | Physics, space and labs; Hardware and robotics; Data and AI; Teaching | a check by someone in the field, an alumni story |
-| Creative Technologies (B.A.) | 47 | 40 | 26 | 11 | 6 | 4 | 7 | 6 | none | Design and UX; Game development; Art, museums and galleries; Film, TV and video | a check by someone in the field, an alumni story |
+| Theater Arts (B.A.) | 45 | 39 | 28 | 9 | 4 | 4 | 3 | 6 | 2 | Theater, dance and live events; Film, TV and video; Teaching; Consulting, marketing and business | a check by someone in the field |
 | Earth Sciences/Anthropology (B.A.) | 48 | 40 | 27 | 12 | 5 | 4 | 2 | 3 | none | Environment, climate and geology work; Art, museums and galleries; Government, policy and campaigns | a check by someone in the field, an alumni story |
 | Environmental Studies/Economics (B.A.) | 47 | 40 | 27 | 12 | 5 | 3 | 3 | 7 | none | Environment, climate and geology work; Economics and policy research; Consulting, marketing and business | a check by someone in the field, an alumni story |
-| Latin American and Latino Studies/Education, Democracy, and Justice (B.A.) | 45 | 40 | 31 | 8 | 4 | 2 | 3 | 3 | none | Teaching; Social work, nonprofits and organizing; Government, policy and campaigns | a check by someone in the field, an alumni story |
-| Music (B.A.) | 49 | 40 | 33 | 8 | 5 | 3 | 3 | 5 | none | Music and audio; Teaching; Film, TV and video; Consulting, marketing and business | a check by someone in the field, an alumni story |
+| Physics (B.S.) | 50 | 40 | 27 | 11 | 8 | 4 | 1 | 4 | none | Physics, space and labs; Hardware and robotics; Data and AI; Investment banking and finance | a check by someone in the field, an alumni story |
 | Spanish Studies (B.A.) | 50 | 40 | 32 | 10 | 5 | 3 | 5 | 4 | none | Languages, translation and language tech; Teaching; Social work, nonprofits and organizing; Medicine, nursing and PA | a check by someone in the field, an alumni story |
+| Applied Physics (B.S.) | 49 | 41 | 25 | 13 | 8 | 3 | 1 | 4 | none | Physics, space and labs; Hardware and robotics; Data and AI; Teaching | a check by someone in the field, an alumni story |
+| Art (B.A.) | 47 | 41 | 29 | 11 | 4 | 3 | 8 | 6 | none | Art, museums and galleries; Design and UX; Film, TV and video; Teaching | a check by someone in the field, an alumni story |
 | Environmental Studies/Earth Sciences (B.A.) | 47 | 41 | 27 | 11 | 5 | 4 | 2 | 3 | none | Environment, climate and geology work; Ecology, wildlife and ocean work; Government, policy and campaigns | a check by someone in the field, an alumni story |
+| History of Art and Visual Culture (B.A.) | 48 | 41 | 30 | 9 | 5 | 4 | 8 | 6 | 1 | Art, museums and galleries; Journalism, writing and publishing; Teaching; Law | a check by someone in the field |
+| Latin American and Latino Studies/Education, Democracy, and Justice (B.A.) | 46 | 41 | 32 | 8 | 4 | 2 | 3 | 3 | none | Teaching; Social work, nonprofits and organizing; Government, policy and campaigns | a check by someone in the field, an alumni story |
+| Creative Technologies (B.A.) | 49 | 42 | 28 | 11 | 6 | 4 | 8 | 6 | none | Design and UX; Game development; Art, museums and galleries; Film, TV and video | a check by someone in the field, an alumni story |
 | Environmental Studies (B.A.) | 51 | 42 | 23 | 13 | 5 | 10 | 0 | 4 | 1 | Environment, climate and geology work; Government, policy and campaigns; Ecology, wildlife and ocean work; Social work, nonprofits and organizing | a check by someone in the field |
 | Global and Community Health (B.S.) | 50 | 42 | 31 | 10 | 5 | 4 | 5 | 6 | none | Medicine, nursing and PA; Public health; Biology research and biotech | a check by someone in the field, an alumni story |
 | Language Studies (B.A.) | 52 | 42 | 30 | 13 | 5 | 4 | 3 | 4 | none | Languages, translation and language tech; Teaching; Government, policy and campaigns; Consulting, marketing and business | a check by someone in the field, an alumni story |
-| Mathematics Education (B.A.) | 49 | 42 | 33 | 9 | 6 | 1 | 3 | 3 | none | Teaching; Math, stats and actuarial work; Data and AI | a check by someone in the field, an alumni story |
-| Biochemistry and Molecular Biology (B.S.) | 48 | 43 | 26 | 12 | 5 | 5 | 5 | 4 | none | Biology research and biotech; Chemistry and materials; Medicine, nursing and PA; Law | a check by someone in the field, an alumni story |
+| Music (B.A.) | 51 | 42 | 35 | 8 | 5 | 3 | 4 | 5 | none | Music and audio; Teaching; Film, TV and video; Consulting, marketing and business | a check by someone in the field, an alumni story |
 | Global Economics (B.A.) | 51 | 43 | 31 | 12 | 5 | 3 | 3 | 7 | none | Investment banking and finance; Economics and policy research; Consulting, marketing and business; Government, policy and campaigns | a check by someone in the field, an alumni story |
+| Mathematics Education (B.A.) | 50 | 43 | 34 | 9 | 6 | 1 | 3 | 3 | none | Teaching; Math, stats and actuarial work; Data and AI | a check by someone in the field, an alumni story |
 | Network and Digital Technology (B.A.) | 53 | 43 | 26 | 12 | 11 | 4 | 1 | 6 | none | Software engineering; Hardware and robotics; Data and AI | a check by someone in the field, an alumni story |
 | Technology and Information Management (B.S.) | 53 | 43 | 28 | 10 | 12 | 3 | 1 | 6 | 1 | Consulting, marketing and business; Software engineering; Data and AI; Starting a business | a check by someone in the field |
-| Chemistry (B.A.) | 49 | 44 | 26 | 14 | 5 | 4 | 5 | 4 | none | Chemistry and materials; Teaching; Law; Environment, climate and geology work | a check by someone in the field, an alumni story |
+| Biochemistry and Molecular Biology (B.S.) | 49 | 44 | 27 | 12 | 5 | 5 | 5 | 4 | none | Biology research and biotech; Chemistry and materials; Medicine, nursing and PA; Law | a check by someone in the field, an alumni story |
 | Robotics Engineering (B.S.) | 52 | 44 | 27 | 12 | 10 | 3 | 0 | 4 | none | Hardware and robotics; Software engineering; Data and AI | a check by someone in the field, an alumni story |
+| Chemistry (B.A.) | 50 | 45 | 27 | 14 | 5 | 4 | 5 | 4 | none | Chemistry and materials; Teaching; Law; Environment, climate and geology work | a check by someone in the field, an alumni story |
 | Agroecology (B.A.) | 55 | 46 | 31 | 13 | 5 | 6 | 0 | 4 | none | Environment, climate and geology work; Ecology, wildlife and ocean work; Social work, nonprofits and organizing; Starting a business | a check by someone in the field, an alumni story |
-| Biology (B.A.) | 55 | 46 | 36 | 12 | 5 | 2 | 7 | 6 | none | Biology research and biotech; Teaching; Public health; Medicine, nursing and PA | a check by someone in the field, an alumni story |
 | Marine Biology (B.S.) | 57 | 46 | 28 | 14 | 5 | 10 | 0 | 4 | none | Ecology, wildlife and ocean work; Environment, climate and geology work; Biology research and biotech; Teaching | a check by someone in the field, an alumni story |
-| Chemistry (B.S.) | 54 | 47 | 26 | 14 | 7 | 7 | 5 | 4 | none | Chemistry and materials; Biology research and biotech; Environment, climate and geology work; Hardware and robotics | a check by someone in the field, an alumni story |
+| Biology (B.A.) | 56 | 47 | 37 | 12 | 5 | 2 | 7 | 6 | none | Biology research and biotech; Teaching; Public health; Medicine, nursing and PA | a check by someone in the field, an alumni story |
 | Plant Sciences (B.S.) | 56 | 47 | 30 | 14 | 5 | 7 | 0 | 4 | none | Ecology, wildlife and ocean work; Environment, climate and geology work; Biology research and biotech; Starting a business | a check by someone in the field, an alumni story |
 | Applied Linguistics and Multilingualism (B.A.) | 59 | 48 | 34 | 12 | 8 | 5 | 3 | 4 | none | Languages, translation and language tech; Teaching; Data and AI; Design and UX | a check by someone in the field, an alumni story |
+| Chemistry (B.S.) | 55 | 48 | 27 | 14 | 7 | 7 | 5 | 4 | none | Chemistry and materials; Biology research and biotech; Environment, climate and geology work; Hardware and robotics | a check by someone in the field, an alumni story |
 | Computer Science (B.A.) | 57 | 48 | 27 | 10 | 12 | 8 | 1 | 6 | 5 | Software engineering; Data and AI; Design and UX; Consulting, marketing and business | a check by someone in the field |
 | Economics/Mathematics (B.A.) | 56 | 48 | 35 | 10 | 8 | 3 | 3 | 7 | none | Economics and policy research; Investment banking and finance; Math, stats and actuarial work; Data and AI | a check by someone in the field, an alumni story |
 | Linguistics (B.A.) | 59 | 48 | 33 | 12 | 8 | 6 | 3 | 4 | 1 | Languages, translation and language tech; Data and AI; Design and UX; Teaching | a check by someone in the field |
 | Psychology (B.A.) | 56 | 48 | 27 | 9 | 5 | 15 | 5 | 5 | 3 | Therapy and counseling; Psychology and people research; Design and UX; Consulting, marketing and business | a check by someone in the field |
 | Computer Engineering (B.S.) | 57 | 49 | 27 | 15 | 11 | 4 | 0 | 4 | 1 | Hardware and robotics; Software engineering; Data and AI; Physics, space and labs | a check by someone in the field |
 | Ecology and Evolution (B.S.) | 58 | 49 | 26 | 14 | 5 | 13 | 0 | 4 | none | Ecology, wildlife and ocean work; Biology research and biotech; Environment, climate and geology work; Teaching | a check by someone in the field, an alumni story |
-| Latin American and Latino Studies/Politics (B.A.) | 57 | 50 | 40 | 8 | 6 | 3 | 5 | 8 | none | Government, policy and campaigns; Law; Social work, nonprofits and organizing | a check by someone in the field, an alumni story |
-| Latin American and Latino Studies/Sociology (B.A.) | 59 | 50 | 42 | 8 | 6 | 3 | 6 | 7 | none | Social work, nonprofits and organizing; Government, policy and campaigns; Law | a check by someone in the field, an alumni story |
-| Microbiology (B.S.) | 57 | 50 | 35 | 12 | 5 | 5 | 7 | 6 | none | Biology research and biotech; Medicine, nursing and PA; Public health; Chemistry and materials | a check by someone in the field, an alumni story |
-| Biotechnology (B.A.) | 58 | 51 | 36 | 11 | 5 | 6 | 7 | 6 | none | Biology research and biotech; Chemistry and materials; Consulting, marketing and business | a check by someone in the field, an alumni story |
-| Community Studies (B.A.) | 58 | 51 | 37 | 9 | 6 | 6 | 6 | 7 | 1 | Social work, nonprofits and organizing; Government, policy and campaigns; Public health; Law | a check by someone in the field |
 | Earth Sciences (B.S.) | 57 | 51 | 31 | 17 | 5 | 4 | 2 | 3 | none | Environment, climate and geology work; Physics, space and labs; Teaching; Government, policy and campaigns | a check by someone in the field, an alumni story |
 | Economics (B.A.) | 59 | 51 | 35 | 10 | 8 | 6 | 3 | 7 | none | Investment banking and finance; Economics and policy research; Data and AI; Consulting, marketing and business | a check by someone in the field, an alumni story |
 | Electrical Engineering (B.S.) | 60 | 51 | 26 | 19 | 11 | 4 | 0 | 4 | 1 | Hardware and robotics; Physics, space and labs; Software engineering; Environment, climate and geology work | a check by someone in the field |
+| Latin American and Latino Studies/Politics (B.A.) | 58 | 51 | 41 | 8 | 6 | 3 | 5 | 8 | none | Government, policy and campaigns; Law; Social work, nonprofits and organizing | a check by someone in the field, an alumni story |
+| Latin American and Latino Studies/Sociology (B.A.) | 60 | 51 | 43 | 8 | 6 | 3 | 7 | 7 | none | Social work, nonprofits and organizing; Government, policy and campaigns; Law | a check by someone in the field, an alumni story |
+| Microbiology (B.S.) | 58 | 51 | 36 | 12 | 5 | 5 | 7 | 6 | none | Biology research and biotech; Medicine, nursing and PA; Public health; Chemistry and materials | a check by someone in the field, an alumni story |
 | Philosophy (B.A.) | 59 | 51 | 41 | 9 | 5 | 4 | 5 | 5 | 1 | Law; Journalism, writing and publishing; Design and UX; Government, policy and campaigns | a check by someone in the field |
-| Biology (B.S.) | 60 | 52 | 35 | 13 | 5 | 7 | 7 | 6 | none | Biology research and biotech; Medicine, nursing and PA; Ecology, wildlife and ocean work; Public health | a check by someone in the field, an alumni story |
-| Legal Studies (B.A.) | 59 | 52 | 38 | 10 | 6 | 5 | 5 | 8 | 1 | Law; Government, policy and campaigns; Social work, nonprofits and organizing; Consulting, marketing and business | a check by someone in the field |
-| Mathematics (B.A.) | 61 | 52 | 43 | 9 | 7 | 2 | 7 | 3 | none | Math, stats and actuarial work; Teaching; Data and AI; Investment banking and finance | a check by someone in the field, an alumni story |
-| Politics (B.A.) | 59 | 52 | 35 | 11 | 6 | 7 | 5 | 8 | 1 | Government, policy and campaigns; Law; Economics and policy research; Journalism, writing and publishing | a check by someone in the field |
-| Art & Design: Games + Playable Media (B.A.) | 62 | 53 | 33 | 12 | 11 | 6 | 1 | 4 | 2 | Game development; Design and UX; Software engineering; Film, TV and video | a check by someone in the field |
+| Biotechnology (B.A.) | 59 | 52 | 37 | 11 | 5 | 6 | 7 | 6 | none | Biology research and biotech; Chemistry and materials; Consulting, marketing and business | a check by someone in the field, an alumni story |
+| Community Studies (B.A.) | 59 | 52 | 38 | 9 | 6 | 6 | 7 | 7 | 1 | Social work, nonprofits and organizing; Government, policy and campaigns; Public health; Law | a check by someone in the field |
+| Biology (B.S.) | 61 | 53 | 36 | 13 | 5 | 7 | 7 | 6 | none | Biology research and biotech; Medicine, nursing and PA; Ecology, wildlife and ocean work; Public health | a check by someone in the field, an alumni story |
 | Environmental Sciences (B.S.) | 60 | 53 | 32 | 14 | 8 | 6 | 2 | 3 | none | Environment, climate and geology work; Ecology, wildlife and ocean work; Data and AI; Government, policy and campaigns | a check by someone in the field, an alumni story |
-| Feminist Studies (B.A.) | 61 | 53 | 39 | 9 | 6 | 7 | 6 | 7 | 1 | Social work, nonprofits and organizing; Law; Government, policy and campaigns; Journalism, writing and publishing | a check by someone in the field |
+| Legal Studies (B.A.) | 60 | 53 | 39 | 10 | 6 | 5 | 5 | 8 | 1 | Law; Government, policy and campaigns; Social work, nonprofits and organizing; Consulting, marketing and business | a check by someone in the field |
+| Mathematics (B.A.) | 62 | 53 | 44 | 9 | 7 | 2 | 7 | 3 | none | Math, stats and actuarial work; Teaching; Data and AI; Investment banking and finance | a check by someone in the field, an alumni story |
+| Politics (B.A.) | 60 | 53 | 36 | 11 | 6 | 7 | 5 | 8 | 1 | Government, policy and campaigns; Law; Economics and policy research; Journalism, writing and publishing | a check by someone in the field |
+| Art & Design: Games + Playable Media (B.A.) | 63 | 54 | 34 | 12 | 11 | 6 | 2 | 4 | 2 | Game development; Design and UX; Software engineering; Film, TV and video | a check by someone in the field |
 | Computer Science: Computer Game Design (B.S.) | 63 | 54 | 35 | 11 | 11 | 6 | 1 | 4 | none | Game development; Software engineering; Design and UX; Data and AI | a check by someone in the field, an alumni story |
-| Critical Race and Ethnic Studies (B.A.) | 62 | 54 | 39 | 9 | 6 | 8 | 6 | 7 | 2 | Social work, nonprofits and organizing; Law; Government, policy and campaigns; Journalism, writing and publishing | a check by someone in the field |
+| Feminist Studies (B.A.) | 62 | 54 | 40 | 9 | 6 | 7 | 7 | 7 | 1 | Social work, nonprofits and organizing; Law; Government, policy and campaigns; Journalism, writing and publishing | a check by someone in the field |
 | Jewish Studies (B.A.) | 62 | 54 | 45 | 8 | 5 | 4 | 5 | 5 | none | Journalism, writing and publishing; Teaching; Social work, nonprofits and organizing; Law | a check by someone in the field, an alumni story |
-| Mathematics Theory and Computation (B.S.) | 63 | 54 | 40 | 14 | 8 | 1 | 7 | 3 | none | Math, stats and actuarial work; Economics and policy research; Physics, space and labs; Data and AI | a check by someone in the field, an alumni story |
-| Physics (Astrophysics) (B.S.) | 63 | 54 | 32 | 17 | 11 | 3 | 1 | 4 | none | Physics, space and labs; Data and AI; Software engineering; Teaching | a check by someone in the field, an alumni story |
 | Ancient Studies (B.A.) | 64 | 55 | 45 | 10 | 5 | 4 | 5 | 5 | none | Journalism, writing and publishing; Art, museums and galleries; Teaching; Law | a check by someone in the field, an alumni story |
 | Computer Science (B.S.) | 65 | 55 | 32 | 13 | 11 | 9 | 1 | 6 | 5 | Software engineering; Data and AI; Hardware and robotics; Game development | a check by someone in the field |
+| Critical Race and Ethnic Studies (B.A.) | 63 | 55 | 40 | 9 | 6 | 8 | 7 | 7 | 2 | Social work, nonprofits and organizing; Law; Government, policy and campaigns; Journalism, writing and publishing | a check by someone in the field |
 | History (B.A.) | 63 | 55 | 43 | 9 | 5 | 6 | 5 | 5 | 1 | Law; Teaching; Government, policy and campaigns; Journalism, writing and publishing | a check by someone in the field |
 | Literature (B.A.) | 63 | 55 | 45 | 9 | 5 | 4 | 5 | 5 | none | Journalism, writing and publishing; Law; Teaching; Consulting, marketing and business | a check by someone in the field, an alumni story |
-| Molecular, Cell, and Developmental Biology (B.S.) | 63 | 56 | 35 | 12 | 5 | 11 | 7 | 6 | 1 | Biology research and biotech; Medicine, nursing and PA; Chemistry and materials; Public health | a check by someone in the field |
-| Latin American and Latino Studies (B.A.) | 65 | 57 | 45 | 10 | 6 | 4 | 7 | 7 | none | Social work, nonprofits and organizing; Government, policy and campaigns; Law; Teaching | a check by someone in the field, an alumni story |
-| Neuroscience (B.S.) | 65 | 57 | 38 | 12 | 8 | 7 | 7 | 6 | none | Biology research and biotech; Medicine, nursing and PA; Psychology and people research; Data and AI | a check by someone in the field, an alumni story |
-| Sociology (B.A.) | 66 | 58 | 40 | 12 | 5 | 9 | 6 | 7 | 1 | Social work, nonprofits and organizing; Psychology and people research; Government, policy and campaigns; Consulting, marketing and business | a check by someone in the field |
+| Mathematics Theory and Computation (B.S.) | 64 | 55 | 41 | 14 | 8 | 1 | 7 | 3 | none | Math, stats and actuarial work; Economics and policy research; Physics, space and labs; Data and AI | a check by someone in the field, an alumni story |
+| Physics (Astrophysics) (B.S.) | 64 | 55 | 33 | 17 | 11 | 3 | 1 | 4 | none | Physics, space and labs; Data and AI; Software engineering; Teaching | a check by someone in the field, an alumni story |
+| Molecular, Cell, and Developmental Biology (B.S.) | 64 | 57 | 36 | 12 | 5 | 11 | 7 | 6 | 1 | Biology research and biotech; Medicine, nursing and PA; Chemistry and materials; Public health | a check by someone in the field |
+| Neuroscience (B.S.) | 66 | 58 | 39 | 12 | 8 | 7 | 7 | 6 | none | Biology research and biotech; Medicine, nursing and PA; Psychology and people research; Data and AI | a check by someone in the field, an alumni story |
+| Latin American and Latino Studies (B.A.) | 67 | 59 | 47 | 10 | 6 | 4 | 8 | 7 | none | Social work, nonprofits and organizing; Government, policy and campaigns; Law; Teaching | a check by someone in the field, an alumni story |
+| Sociology (B.A.) | 67 | 59 | 41 | 12 | 5 | 9 | 7 | 7 | 1 | Social work, nonprofits and organizing; Psychology and people research; Government, policy and campaigns; Consulting, marketing and business | a check by someone in the field |
 | Cognitive Science (B.S.) | 71 | 61 | 39 | 12 | 11 | 9 | 5 | 5 | 1 | Design and UX; Data and AI; Psychology and people research; Software engineering | a check by someone in the field |
-| Applied Mathematics (B.S.) | 73 | 64 | 49 | 11 | 10 | 3 | 7 | 3 | none | Math, stats and actuarial work; Data and AI; Investment banking and finance; Software engineering | a check by someone in the field, an alumni story |
-| Mathematics (B.S.) | 74 | 65 | 51 | 11 | 10 | 2 | 7 | 3 | none | Math, stats and actuarial work; Data and AI; Investment banking and finance; Software engineering | a check by someone in the field, an alumni story |
-| Biomolecular Engineering and Bioinformatics (B.S.) | 81 | 72 | 46 | 16 | 11 | 8 | 7 | 6 | 1 | Biology research and biotech; Data and AI; Hardware and robotics; Software engineering | a check by someone in the field |
+| Applied Mathematics (B.S.) | 74 | 65 | 50 | 11 | 10 | 3 | 7 | 3 | none | Math, stats and actuarial work; Data and AI; Investment banking and finance; Software engineering | a check by someone in the field, an alumni story |
+| Mathematics (B.S.) | 75 | 66 | 52 | 11 | 10 | 2 | 7 | 3 | none | Math, stats and actuarial work; Data and AI; Investment banking and finance; Software engineering | a check by someone in the field, an alumni story |
+| Biomolecular Engineering and Bioinformatics (B.S.) | 82 | 73 | 47 | 16 | 11 | 8 | 7 | 6 | 1 | Biology research and biotech; Data and AI; Hardware and robotics; Software engineering | a check by someone in the field |
 
 ## Programs by field
 
 | Name | Status shown | Last good day | Looked up | Link |
 |---|---|---|---|---|
+| UCSC Arts internship scholarship | Due April 30, 2027. Decisions by June 1 | 2027-04-30 | yes | https://arts.ucsc.edu/research/arts-professional-pathways-internship-scholarship |
+| UCSC Music awards | A 2024 list has over a dozen. Ask the department which are open this year |  | yes | https://music.ucsc.edu/scholarships |
+| UCSC Film awards: Korduner and Hollander | On a 2024 list. Confirm this year |  | yes | https://arts.ucsc.edu/?p=4410 |
+| UCSC theater awards | On a 2024 list. Ask the department for dates |  | yes | https://arts.ucsc.edu/?p=4410 |
+| Clare Wedding award | On a 2024 list. Ask your adviser for dates |  | yes | https://arts.ucsc.edu/?p=4410 |
+| UCSC Art awards: Irwin and Carrillo | The page says nominations happen in winter quarter |  | yes | https://art.ucsc.edu/?p=5311 |
+| Ryan Heumann award | March 29 to April 11, 2027 | 2027-04-11 | yes | https://anthro.ucsc.edu/?p=206 |
+| Jeremy Marx paper award | March 29 to April 11, 2027 | 2027-04-11 | yes | https://anthro.ucsc.edu/?p=206 |
+| Midori Arima scholarship | Spring. Date not posted |  | yes | https://anthro.ucsc.edu/?p=206 |
+| Gabriel Zimmerman scholarship | Anthropology takes applications January 15 to February 7, 2027 | 2027-02-07 | yes | https://anthro.ucsc.edu/?p=206 |
+| Cal Teach | First step runs in fall and winter. Apply any time |  | yes | https://calteach.science.ucsc.edu/?p=104 |
+| Health Sciences Internship | You apply about two quarters ahead |  | yes | https://gch.ucsc.edu/?p=5318 |
+| Joel Frankel scholarship | Ask the LALS adviser for dates |  | yes | https://lals.ucsc.edu/?p=275 |
 | Simplify’s music internship guide | It counted 99 open U.S. music internships on December 8, and lists Sony Music as due January 15 | 2027-01-15 | yes | https://simplify.jobs/blog/music-industry-internships |
 | ASCAP Foundation | Active. Look under programs for this year’s dates |  | yes | https://www.ascapfoundation.org/ |
 | BMI Foundation | Active. Each award has its own dates |  | yes | https://bmifoundation.org/ |
@@ -334,7 +347,7 @@ Sorted with the thinnest first, by how many were looked up.
 | NASA DEVELOP | Three terms a year |  | yes | https://appliedsciences.nasa.gov/get-involved/training/develop |
 | American Geosciences Institute careers | Active |  | yes | https://www.americangeosciences.org |
 | State Geologist licensing (California) | Active |  | yes | https://www.bpelsg.ca.gov |
-| USGS student jobs | Active |  | yes | https://www.usgs.gov/youth-and-education-in-science |
+| USGS student jobs | Active |  | yes | https://www.usgs.gov/studentopportunities |
 | Yale Conservation Scholars | This year’s info session has passed or is close. Check the date now |  | yes | https://conservationscholars.yale.edu |
 | Green Corps | Several deadlines a year |  | yes | https://greencorps.org |
 | Conservation Job Board | Active |  | yes | https://www.conservationjobboard.com |

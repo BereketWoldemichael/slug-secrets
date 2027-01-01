@@ -1,0 +1,300 @@
+foodnow,calfresh|i keep skipping meals bc groceries are so expensive now, idk if theres like a monthly thing i can get or somewhere to grab stuff today
+foodnow|stomach been growling all lecture and my wallet is dry
+calfresh,paycheck|does my campus job paycheck mess up my food stamps, also my direct deposit still isnt showing
+dining|where can i get boba or coffee near baskin
+dining|is oakes cafe open on sunday
+mealplan|slug pts
+mealplan,dining|burning thru my meal plan way too fast, which dining hall is even worth a swipe
+emergencymoney|car repair just wiped my account, does school help w stuff like that
+emergencymoney,rentcost|i literally cannot make rent this month, is there a grant or somethin
+aid,probation|if i get put on academic notice do i lose my aid
+scholarships|any scholarships for a 2nd year bio major
+scholarships|free money for school that i dont gotta pay back, where do ppl even find those
+bill,aid|my bill says i owe 4k but my aid was supposed to cover it??
+projectmoney|our club needs funding for a spring showcase
+projectmoney|does ucsc pay for flights to present at a conference
+projectmoney|need like $300 for parts for my robot thing, any school money for that
+campusjob|where do i find on campus jobs
+campusjob,noexperience|never had a job in my life can i even get one on campus
+earnmoney|side hustle ideas that dont eat my whole week
+earnmoney|tryna make a quick bag this weekend fr
+earnmoney|wanna do freelance design but idk how to get ppl to pay me
+paycheck|my check was short like 6 hours
+workproblem|got fired yesterday and idk if that was even legal
+workproblem|manager schedules me during my midterms even after i told them, i wanna quit so bad
+taxes|how do i file taxes first time ever
+taxes|got a 1098t no idea what to do w it
+budget|how to build credit with no credit
+budget|should i get a credit card as a freshman or nah
+discounts|free nyt for students?
+discounts|what stuff do i get free just for being a slug
+discounts|student discount spotify hulu
+software|adobe creative cloud w ucsc email
+software|do we get microsft word or do i gotta buy it
+borrowtech|laptop loaner
+borrowtech,library|forgot my charger, does mchenry lend them out
+print|ok random but my printer at home died and this thing is due on paper in class tmrw morning, where on campus can i even do that and does it cost money
+print|printer
+print|need to scan a signed form and i dont own a scanner
+makerspace|i have this cosplay build i wanna finish and i need to cut some foam and print a few pieces, does the school have somewhere i can do that
+makerspace|is there a sewing machine i can use lol my jeans ripped
+makerspace|laser cutter access for non engineering majors?
+studio|where can i record a song on campus
+studio,borrowtech|filming a short and need a space with lights plus a camera to check out
+practice|practice room w a piano
+practice|can non music majors join orchestra or jazz band
+practice|i miss playing my violin but my roommates would kill me
+artsfun|is there a pottery class
+artsfun|how do i get tickets to the theater show
+artsfun|wanna host a radio show at kzsc
+studyspot|quiet spots
+studyspot|my dorm is so loud i cant focus where do u guys go
+library|so i need like five peer reviewed sources for this paper and every time i click one it wants me to pay 40 dollars, theres gotta be another way right
+library|s&e library course reserves
+textbooks|free pdf of textbook or rent?
+textbooks,library|prof says the reading is on reserve, idk what that means and i dont wanna buy it
+tutoring|is there writing help before i turn in my essay
+tutoring|msi sec times for math 19a
+tutoring,failing|got a 41 on the cse 30 mt, i need someone to explain this stuff before i tank the class
+failing|gonna fail physics 6a what are my options
+failing,dropclass|im def failing ochem, is it too late to bail
+behindwork|havent been to class in 3 weeks
+behindwork|i keep putting everything off until 2am and now theres a mountain
+behindwork,stressed|im so behind that i cant even open canvas without my chest getting tight
+extension|paper due tmrw and theres no way, can i get more time
+extension,sick|been throwing up all night and my lab report is due at noon
+missedexam|i slept through my final
+missedexam|missed the quiz deadline on canvas by like 4 minutes
+finalcalc|what do i need on the final to get a b-
+finalcalc|how to calculate gpa
+finalcalc|my gpa is a 2.4 how many A's till i hit 3.0
+passnopass|so im probably getting a C minus in this class that isnt for my major and im wondering if theres a way to keep it from wrecking my gpa
+passnopass|can i switch to p/np still
+passnopass|if i take a ge pass no pass does it still count
+dropclass|drop deadline
+dropclass|i signed up for 19 units and im drowning, wanna ditch one
+addclass|perm number
+addclass,graduateplan|need this one class to graduate in june and its full
+chooseclass|easy ge classes
+chooseclass|still need a CC and an ER ge, any recs
+major|i came in thinking i was gonna be a doctor but honestly i love my anthro class way more, how does switching even work and who do i have to tell
+major,careerchoice|i hate my major but idk what else id even do after
+probation|got an email saying im on academic notice
+probation|what happens if im disqualifed
+cheating|prof said my code looks copied and im getting reported
+cheating|turnitin flagged me for ai but i wrote it myself
+gradedispute|i did literally everything on the rubric and still got a C while my friend who wrote basically the same thing got an A, is it worth pushing back
+gradedispute|final grade is wrong i think, who do i fight
+advisor|how to book advising appt
+advisor|confused about the major requirements rules and need a real person
+graduateplan|5th year is that allowed lol
+ceremony|when is grad walk and do i need to sign up
+ceremony|its my last quarter what do i need to do before i leave
+leavecollege|honestly ive been thinking about just not coming back next quarter, i dont know if thats dropping out or what, what happens if i do that
+leavecollege|how to withdraw without wrecking my aid
+leavecollege,familyemergency|my dad had a stroke and i might need to go home for the rest of the quarter
+transferout|how do i transfer to ucla from here
+transferout|i dont think santa cruz is for me, wanna go somewhere else next year
+transferin|just transferred from cabrillo and my credits arent showing
+transferin|everyone else already has their friend groups and internships and i just got here from cc
+abroad|ucdc
+abroad|how does ucdc work
+abroad,aid|can i use my finacial aid if i study in spain
+accommodations|how do i get extra time on tests
+injury|broke my ankle how am i supposed to get up to science hill
+injury|on crutches for 6 wks, is there a cart or something
+sick|urgent care near campus open weekends
+insurance|waive ship
+insurance,bill|why was i charged 1500 for health insurance when im on my parents plan
+dental|my tooth is killing me
+dental|lost a contact lens and need an eye exam
+prescription|where to refill my adderall near campus
+prescription|can the student health center pharmacy take my rx from home
+sexualhealth|ok dont judge me but the condom broke last night and im not on anything, where do i go today and is it gonna be expensive
+sexualhealth|std testing on campus is it free
+sexualhealth|period is 2 weeks late and im freaking out
+counseling|caps appt
+stressed|anxiety thru the roof w finals
+sad|we broke up on monday after three years and i keep rereading the texts and i havent really been able to do anything since
+sad|my grandma passed last week and i still have to act normal in sec
+sad,counseling|been really down since the breakup, maybe i should see someone
+lonely|i eat alone every single day
+lonely,makefriends|moved here from out of state and haven't talked to anyone but the barista in a week, how do ppl even meet each other
+makefriends|wheres a good place to meet someone to date
+impostor|everyone in my classes seems like they already know everything
+impostor|first one in my fam to go to college and i feel like they admitted me by mistake
+friendhelp|my friend has been acting really off and wont leave their room
+friendhelp|how do i help my roomie who keeps crying and not eating
+assault|my partner checks my phone and gets scary when im out, is that abuse
+assault|title ix
+discrimination|a prof made a racist comment in lecture
+discrimination|ta keeps mocking my accent, where do i report that
+substance|where to get narcan
+substance|i think ive been drinking way too much lately
+unsafe|walking back to college 8 at night freaks me out, can someone walk w me
+unsafe|creepy guy hanging around the parking lot by my dorm
+findhousing|im getting kicked out of the dorms after this year basically and i have no idea how ppl find places here, when do i even start looking
+findhousing|looking for 2 roommates for a house on the westside next year
+findhousing,rentscam|found a room on fb marketplace for $600, how do i know its legit
+rentcost|whats normal rent for a single in sc
+rentcost|splitting a 3br 5 ways is that enough to afford it
+rentscam|landlord wants deposit on zelle before i can tour, sus?
+rentscam|i sent $800 to some guy and now he blocked me
+lease|our landlord says hes keeping the whole deposit for carpet stains that were literally there when we moved in, and i have pics, what can we even do
+lease|theres a leak for 2 months and my landlord ignores me
+lease|can they evict us with 3 days notice
+dorm|i have to fill out the housing thing soon and i cant tell if i should pick a triple to save money or pay more for a double, what do ppl usually do
+dorm|which college has the best dorms
+dorm|what day can freshmen move in
+dormproblem|locked myself out in a towel pls
+dormproblem|heater broke and its freezing in my room
+roommate|roommate has their partner over every single night
+roommate|she takes my food and leaves dishes forever, how do i bring it up
+homeless|sleeping in my car this week
+homeless|my sublet fell through and i have nowhere to go friday
+moveout|where to store stuff over summer
+moveout|how to get rid of a futon
+moveout|can i stay in the dorm over winter break
+bus|what metro goes downtown from campus
+bus|loop bus schedule
+parking|where can i park for 2 hrs near R lot
+parking|taps permit for commuters
+ticket|my car got towed omg
+ride|how do i get to sjc for thanksgiving
+ride|stuck at the library at 1am, buses stopped
+bike|someone stole my bike from the rack
+bike|can i bring an ebike on the bus and where do i lock it
+cartrouble|someone smashed my window and took my backpack
+cartrouble|car wont start in the west remote lot
+campusfind|nearest bathroom and water fountain by classroom unit
+campusfind|i keep getting lost between the redwoods, is there a map that shows the bridges
+hiddenspots|sunset spot
+hiddenspots|where are the caves
+nature|beach gear rental
+nature|can i rent a wetsuit or camping stuff somewhere
+gym|intramurals
+gym|do we pay extra for the gym
+thingstodo|im so bored this weekend
+thingstodo|cheap date idea in santa cruz
+thingstodo|anything happening friday night
+clubs|how do i join a club
+clubs|are there frats here
+volunteer|need volunteer hours
+volunteer|wanna help out at an animal shelter or something on weekends
+internship,noexperience|want an internship but my resume is literally blank
+noexperience|nothing to put on my resume but high school
+resume|linkedin headshot
+resume|i have no blazer for my interview thursday
+interview|mock interview
+interview|i finally got a callback and its on thursday and ive never done one of these before, is there anyone who will fake interview me first
+noresponse|applied everywhere and its just crickets
+noresponse|no one ever emails me back after i apply, is something wrong w my app
+offer|got an offer, how do i ask for more money
+offer|two job offers and have to pick by monday
+network|how to message alumni on linkedin without being weird
+network|i dont know anybody in the industry, need a mentor
+careerchoice|what can i even do with a history degree
+afterjob|graduating in june with nothing lined up and im scared
+gradschool|do i need the gre for masters
+gradschool|got rejected from every phd program
+prehealth|premed advising
+prehealth|im a first year and everyone says i should already be doing stuff for med school but i dont even know what counts or who to ask
+prelaw|lsat and law school help
+research|how do i get into a lab as a sophmore
+research,recletter|want to join a bio lab and eventually get a letter out of it for grad school
+recletter|need 3 rec letters and no prof knows my name
+professor|this is dumb but ive never gone to office hours and im scared the prof will think my question is stupid, like what are you supposed to do there
+professor|how to email a prof i never talked to
+startup|i have an app idea where do i start
+startup|me and my friend wanna sell our own hot sauce as a real business
+creativecareer|how do i actually become a filmmaker
+creativecareer,studio|tryna drop my first ep and blow up as a rapper, where do i even record
+techcareer|how to get into cybersecurity
+techcareer|roadmap for data science jobs
+undocumented|im daca can i still get a campus job
+undocumented|ab540 paperwork
+international|can i work off campus on f1
+international|my i20 expires soon what do i do
+parent|where can i pump on campus
+parent|i have a 3 yr old and need childcare while im in class
+veteranfoster|gi bill certifcation
+veteranfoster|i aged out of foster care, is there any program for me
+lgbtq|how do i change my name on canvas
+lgbtq|queer groups on campus
+culture|is there a mosque or prayer space nearby
+culture|any ethiopian or black student community here
+lostitem|lost my wallet on the loop bus
+lostitem,idcard|cant find my student id anywhere, how do i get a new one
+account|duo mfa not working new phone
+account|locked out of gold password
+mail|my mom said she sent a care package like a week ago and the tracking says delivered but i have no idea where it actually went
+mail|whats my dorm mailing address
+transcript|how to send transcript to another school
+idcard|where do i get my slug card
+pets|can i have an emotional support cat in the dorms
+legal|got an mip last night, do i need a lawyer
+voting|how do i register to vote with my dorm address
+motivation|i wanna actually do college right this year, give me one thing to do
+motivation,newstudent|new here and i dont wanna waste my 4 years, whats the game plan
+deadlines|quarter start date
+deadlines|do we have class on mlk day
+sleep|its 4am again and i cant sleep
+sleep|how to fix my cooked sleep schedule
+hygiene|free pads or tampons anywhere
+hygiene|where do i shower if i commute and go to the gym, and is there free soap stuff
+report|elevator in my building has been broken forever who do i tell
+report|where to complain about the university
+appquestion|who made this thing and do u save what i type
+foodnow,calfresh|ok so this is kinda embarrassing but i havent had a real meal since like tuesday and i dont get paid till the 15th, is there food somewhere and also can students get that monthly grocery card thing
+dining|so my friend from sjsu is visiting this weekend and i wanna take them somewhere on campus to eat that isnt totally mid, whats even open on a saturday
+mealplan,budget|i keep blowing through my slug points by week 6 and then im spending real money on takeout, how do ppl actually pace this stuff
+aid,bill|hi so im kinda panicking, my aid still says pending and the thing i owe is due friday and im scared theyll drop me from all my classes, what do i do
+emergencymoney,familyemergency|my dad lost his job and my mom just had surgery so i cant ask them for anything and im short on everything this month, is there any kind of help from school
+scholarships,gradschool|im a senior thinking about a masters but theres no way i can pay for it, are there fellowships or anything i should be looking at now
+campusjob,international|hii im an international student in my first year and i want to work somewhere on campus but im not sure what my visa lets me do or where to even look
+paycheck,campusjob|just started at the dining hall like 3 weeks ago and everyone else got paid but me?? did i forget to turn something in
+workproblem,discrimination|my boss at my campus job only gives the crappy shifts to me and the other latina girl and makes little comments, idk if thats something i can report
+budget|can u help me figure out how to stop being broke lol like i have a job and aid but somehow im at zero every month and my credit card is starting to scare me
+studyspot|so my housemates are loud af and the library is packed during finals, is there some lowkey spot nobody knows about where i can actually lock in
+tutoring|i transferred into engineering and my calc background is kinda weak, like i go to lecture and office hours and still dont get it, is there someone who can sit with me weekly
+failing,stressed|i just saw my midterm score and its so far below the average, i cried in the bathroom at baskin and now i cant focus on anything else
+behindwork,sick|had covid for like 10 days and now im two psets and a bunch of lectures behind in everything, how do i even dig out
+extension,familyemergency|my brother got in a bad accident and im driving home tonight, i have two things due this week, how do i tell my professors
+missedexam,sick|woke up with a 103 fever and my midterm was this morning, what happens now
+addclass,major|im a proposed cs student and the class i need to declare filled up before my enrollment time even opened, what am i supposed to do
+chooseclass,advisor|i have no idea what to take next quarter, theres so many requirements and the website makes no sense, can someone just look at it with me
+graduateplan,transferin|came in from community college with a bunch of units and i cant tell if im on track to finish in two years
+accommodations,injury|broke my right wrist skateboarding so i cant write, finals are in 2 weeks
+counseling,lonely|ive been feeling kinda empty since i moved here and i dont really have anyone to tell, is there someone at school i can talk to
+impostor,internship|all my friends already have summer stuff at big companies and i havent even gotten a single callback, starting to think im not cut out for this
+assault,unsafe|this guy from my section keeps showing up where i am even after i told him to stop, i dont feel ok walking alone anymore
+homeless,emergencymoney|so basically my roommates kicked me out and ive been couch surfing for a week and i dont have enough for a new deposit
+roommate,dormproblem|my roomate keeps the window open all night and now theres like mildew everywhere and they say its not their fault
+parking,ride|i commute from watsonville and parking is killing me, is there any other way to get here
+internship,resume|career fair is next week and i have no clue what to hand people or say, i really need something for the summer
+afterjob,careerchoice|im about to graduate and everyone keeps asking what im doing next and i genuinely have no idea and no job
+techcareer,noexperience|im a math major who kinda wants to get into ai stuff but ive never built anything, is it too late
+parent,extension|my kid has been sick all week and daycare wont take her, i need to ask for more time on a project but idk if thats a valid reason
+veteranfoster,aid|got out of the army last year and im 26, confused how my benefits work with the rest of my financial aid
+international,internship|can i do an internship this summer as an f1 student or do i need some special form
+undocumented,aid|my parents dont have papers and im scared to fill out anything, how do i get money for school
+culture,lonely|im from eritrea and i havent met a single person here who gets it, are there any communities like that
+newstudent,makefriends|hey so i start in the fall and im honestly nervous, i dont know anybody going there, what should i be doing this summer and first week
+thingstodo,makefriends|its friday and everyone on my floor went home and i dont wanna sit in my room again, is there anything going on where i could meet people
+campusfind,newstudent|first day tmrw and i have no idea how to get from cowell to jbeck lol
+sleep,stressed|my brain wont shut off at night bc of all the stuff due and then i sleep thru my morning class
+software,borrowtech|my chromebook cant run solidworks, is there a computer i can use or borrow that has it
+dental,insurance|chipped my front tooth, does the school insurance cover that
+lostitem,account|left my phone on the metro and now i cant even log into canvas bc of the code thing
+calfresh|ebt
+aid|fafsa help
+bill|acct hold
+textbooks|free textbooks
+counseling|caps
+bus|loop sched
+ticket|parking ticket
+gym|gym hrs
+wifi|wifi broken
+transcript|transcripts
+accommodations|drc
+clubs|join clubs

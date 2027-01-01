@@ -74,9 +74,9 @@ window.SSWelcome = X => {
   let quiet = false;
   const hush = h => { if (/^#?(help|sos|friend|lost|search)/.test(h || '')) quiet = true; };
   const isNew = () => !store.get('ob', null) && !X.profile() && !X.used;
-  function maybe() { if (quiet || !X.landed || !isNew()) return; setTimeout(() => { const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName); if (quiet || typing || !isNew() || !/^#?(home)?$/.test(location.hash) || !$('onboard').hidden || document.querySelector('.crisis')) return; start(); }, 700); }
+  const maybe = () => {}; // v35: no pop-up on the first visit. The card on Home opens the same screens
   // people who used the app before the welcome existed get a small card instead of a pop-up
-  const invite = () => !has() && !store.get('obx', 0) && (store.get('ob', null) || X.used || !X.landed) ? `<div class="tourcard" id="wlCard">${slug('slug tour-mini')}<p><b>Make it yours.</b> Three quick taps and I’ll pick things for you.</p><button type="button" class="btn small gold" id="wlGo">Start</button><button type="button" class="iconbtn sm" id="wlNo" aria-label="Hide this">${ic('x')}</button></div>` : '';
+  const invite = () => !has() && !store.get('obx', 0) ? `<div class="tourcard" id="wlCard">${slug('slug tour-mini')}<p><b>Make it yours.</b> Three quick taps and I’ll pick things for you.</p><button type="button" class="btn small gold" id="wlGo">Start</button><button type="button" class="iconbtn sm" id="wlNo" aria-label="Hide this">${ic('x')}</button></div>` : '';
   const wire = () => { if ($('wlGo')) { $('wlGo').onclick = () => start(1); $('wlNo').onclick = () => { store.set('obx', 1); $('wlCard').remove(); }; } };
   const summary = () => { const p = X.profile(); if (!has()) return ''; return [(WHO.find(w => w[0] === p.year) || [])[1], p.college, ...wants().map(k => by[k][1])].filter(Boolean).join(', '); };
   return { WHO, WANTS, isNew, start, maybe, hush, invite, wire, picks, favs, tries, has, wants, summary, deadlineFits, placeTags, day, info };

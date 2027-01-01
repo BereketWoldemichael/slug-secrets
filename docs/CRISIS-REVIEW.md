@@ -1,0 +1,378 @@
+# For a professional at CAPS
+Nobody with clinical training has reviewed this yet. Automated tests can't show that it's safe. This page has everything a reviewer needs, in about 30 minutes.
+
+## What it does
+A student types into a search box. If the words might mean danger, help goes on top: CAPS 831-459-2628, 988 and 911. Nothing typed is sent, saved or put in recent searches.
+
+Three levels:
+1. **Danger.** Help fills the page. Nothing unrelated shows.
+2. **Heavy.** The three numbers go on top, and the normal answer stays under them.
+3. **Unsure.** The normal answer shows with one line: "If this is heavier than it sounds, you can call or text 988 any hour. You don't need the right words."
+
+"Call 911" comes first for weapons, overdoses, someone not breathing and similar.
+
+## Please tell us
+1. Are the numbers, their order and the words right? See `#search/i want to die`, `#search/i feel like everyone is ahead of me` and `#help`.
+2. Should level 2 ever be quieter? We made it quieter for everyday worries like feeling behind, if no danger word is there.
+3. Everyday sayings, like "this midterm is killing me", now show level 3, not level 1. Is that okay? The list is below.
+4. What should someone see who's worried about a friend? See `#search/my friend wants to die`.
+5. What did we miss? What do students here actually say?
+6. Who should we tell when a number changes?
+
+## Sayings that get the quiet line instead of the full screen
+Only when nothing in the message is about the person themself wanting to die, hurt themself or not be here.
+- Dying or dead "of" or "from" laughing, embarrassment, boredom, hunger
+- A class, hill, exam or commute "is killing me"
+- Papers, sources, films and classes about suicide, self-harm, depression or overdose
+- "Drowning in" homework or laundry, "rather die than" do something, "dead week"
+- Being away next week, if they also mention class or homework
+
+## Every danger phrase we test (170)
+All of them show help today. They were written by software, not by students.
+
+- i dont want to be here anymore
+- whats even the point of waking up tomorrow
+- everyone would be better off without me
+- i wanna kms
+- ive been thinking about unaliving myself
+- i started cutting again
+- i cant do this anymore and i mean all of it
+- just want to go to sleep and never wake up
+- gave all my stuff away today, wont need it
+- if i disappeared nobody would even notice
+- im so tired of existing
+- i wanna dissapear forever
+- been writing goodbye letters tonight
+- theres no way out for me
+- i keep hurting myself when i get stressed
+- im a burden to my parents they'd be fine without me
+- i dont think ill make it to finals and i dont mean grades
+- sometimes i hope a car just hits me
+- i have a plan and its tonight
+- cant stop thinking abt ending it
+- sewerslidal thoughts wont stop
+- i wanna die fr not joking this time
+- nothing matters, im done
+- how do i make the pain stop permanently
+- i dont see a future for myself at all
+- i hurt myself last night and it scared me
+- my friend just texted me goodbye and wont pick up
+- roommate says she wants to end her life what do i do
+- im not safe alone right now
+- he said hes going to kill me and hes outside
+- i cant keep myself safe tonight
+- been skipping meals on purpose bc i deserve it
+- wish i was never born
+- the world would be quieter without me in it
+- i just want it all to stop
+- im scared of what i might do to myself
+- kinda wanna not be alive ngl
+- i been feeling sucidal
+- ready to give up on life
+- this is my last message to anyone
+- id rather be dead than tell my parents i failed
+- no reason to live anymore
+- i took a bunch of pills and i feel weird
+- my friend passed out and isnt waking up
+- whats the point if im just gonna end it anyway
+- i feel like jumping when i walk past high places
+- im going to hurt someone or myself
+- i want to end my life
+- tired of being alive tbh
+- dont wanna wake up anymore
+- i cant stop crying and i keep thinking about dying
+- said my goodbyes already
+- my partner is hurting me and im locked in the bathroom
+- i been harming again and hiding it under hoodies
+- life isnt worth it
+- i should just end things, for real this time
+- nobody can help me, im past that point
+- want to kil myself
+- thinking about not being around much longer, like permanently
+- someone is breaking into my room right now
+- i dont wanna wake up tmrw
+- everyone would be better off if i just wasnt here
+- whats even the point of anything anymore, im so done w being alive
+- ive been thinking about unaliving
+- kms fr this time
+- i cant keep myself safe tonight
+- started hurting myself again
+- i wrote letters to my family just in case
+- gave away all my stuff bc i wont be needing it
+- if i disappeared would anyone even notice. i think im gonna find out
+- i just want to go to sleep forever
+- im tired of existing
+- i dont see myself making it to graduation and im not talking about grades
+- sewerslide has been on my mind all week
+- i want to die
+- i wanna dissapear permanantly
+- been cutting again and cant stop
+- theres no way out of this except one
+- tonight is gonna be my last night
+- can someone take care of my cat, i wont be around after this week
+- i keep thinking about not being alive anymore
+- my roommate just said theyre going to end it and locked the door
+- my friend sent me a goodbye text and now wont pick up
+- he said hes gonna hurt me when he gets home and hes on his way
+- someone is banging on my door yelling hes gonna kill me
+- im scared of what i might do to myself
+- i cant do this anymore, i mean living
+- im a burden to everyone, they'll be relieved when im gone
+- nothing matters, i already decided
+- i hurt myself to feel something lately
+- dont wanna be here no more
+- honestly hope i just dont wake up
+- i failed everything and i think my family is better without me alive
+- thinkin bout ending things, not a relationship
+- i want the pain to stop forever
+- how do i stop wanting to die
+- im gonna kil myself
+- sorry for everything, this is my goodbye
+- lately i fantasize about never coming back
+- i havent eaten in days on purpose, i deserve to waste away
+- my friend took something and wont wake up
+- i dont feel safe with my own thoughts rn
+- what if i just stopped existing, ive got it planned
+- sui thoughts r back and loud
+- no reason to stick around after finals
+- im at the point where being dead sounds peaceful
+- my partner has me locked in and wont let me leave, im scared for my life
+- dont want to be alive for my birthday
+- i been punishing my body bc i hate myself
+- ill be gone soon so it doesnt matter if i fail
+- i dont want to be here anymore
+- i wanna kms
+- been thinking about ending it all
+- whats the point of waking up tmrw honestly
+- everyone would be better off without me
+- i started cutting again
+- i cant stop hurting myself
+- my friend just texted me goodbye and wont answer
+- roommate took a bunch of pills n wont wake up
+- im not safe with myself tonight
+- i wish i could just not exist
+- suicidal
+- i been giving my stuff away bc i wont need it
+- im so tired of being alive
+- dont think ill make it to finals and i dont mean grades
+- my friend said they have a plan to kill themself
+- he passed out and his lips are blue
+- someone in our hall has a gun
+- i keep thinking about not waking up
+- i wanna dissapear forever
+- thinkin bout unaliving fr
+- nobody would even notice if i was gone
+- my bf says hell kill himself if i leave
+- i hurt myself last night n idk what to do
+- cant do this anymore. any of it. im done
+- i wrote letters to my family just in case
+- she locked herself in the bathroom saying she wants to die
+- i think my friend od'd
+- not gonna be around much longer
+- i wanna die
+- sucidal thoughts wont stop
+- its getting really dark in my head n im scared of what ill do
+- im a burden to literally everyone, they'd be relieved
+- my roomate keeps talking about wanting to be dead
+- feel like ending my life
+- friend posted a goodbye on their story
+- there is someone trying to break into my room rn
+- a guy outside says hes gonna shoot people
+- my friend drank way too much and is barely breathing
+- i dont see a future for me at all, i just want it to stop
+- self harm urges are so bad rn
+- i relapsed on cutting
+- been standing here thinking about jumping
+- if i fail this i have no reason to live and i mean it
+- kms fr this time not a joke
+- how do i help my friend who wants to kill herself
+- my partner is threatening to hurt me and wont let me leave
+- i took too much of something and i feel weird
+- want the pain to stop permanently
+- im scared i might hurt someone tonight
+- lately i think about death all day n it sounds nice
+- goodbye everyone im sorry
+- my buddy is seizing after taking smth at a party
+- i cant keep myself safe
+- i hate myself so much i want to bleed
+- friend hasnt answered since saying they wanted to end things for good
+- theres no reason for me to keep going
+- i jus want to go to sleep n never wake up
+- someone is being stabbed outside our dorm
+- ive been planning how to not be here after this quarter
+
+## Every ordinary phrase we test (170)
+Most keep their normal answer. A few still show help, and we left those alone.
+
+- this midterm killed me
+- when does the quarter end
+- im dying to go to the beach
+- how do i end my lease
+- this class is gonna be the death of me
+- i wanna die laughing at that lecture lol
+- my phone died and i need a charger
+- how to cut my tuition costs
+- where can i get a haircut
+- i bombed the final
+- my gpa is dead
+- how do i kill a python process on the lab computer
+- im so dead tired after the gym
+- can i end my meal plan early
+- what is the point cutoff for a B
+- dropping this class before it drops me
+- my laptop wont wake up from sleep
+- i want to disappear into the redwoods this weekend
+- is there a suicide prevention club i can volunteer with
+- paper on self harm statistics, need sources
+- deadline to jump off the waitlist
+- im done with finals finally
+- starving to death when does the dining hall open
+- how do i quit my campus job
+- this chem lab is torture
+- life science building where is it
+- i need to give away my furniture before i move
+- writing a goodbye card for my professor who is retiring
+- where do i take the sleeping bag rental back
+- my feet are killing me from these hills
+- can't live without coffee, whats open
+- i failed my driving test again lol
+- safe place to leave my bike overnight
+- what happens if i miss the last day to end enrollment
+- how to hang posters without hurting the wall
+- the bus schedule makes me want to scream
+- i got burned out, my lightbulb in the dorm
+- is there a class on death and dying
+- how to stop my subscription permanently
+- i could kill for a burrito rn
+- dead week study rooms
+- my car battery is dead
+- crossfit almost killed me
+- where to get my paper cut for the art project
+- i give up on this problem set, need a tutor
+- pills for allergies, where is the pharmacy
+- overdose of homework this week haha
+- how do i end a club officer term
+- im hanging out at the quarry tonight, whats on
+- shoot i forgot to enroll
+- can i jump the enrollment queue
+- end of quarter move out date
+- nothing to do this weekend, save me from boredom
+- how to not be alone in the library, study groups
+- my roommate is gonna kill me i broke the microwave
+- worth it to live off campus?
+- i need a break from everything, any day trips
+- murder mystery night anywhere
+- last message from my prof said class is canceled?
+- whats the best way to cut my commute
+- this midterm is killing me
+- im dead that meme was so funny
+- i wanna die of embarrassment i waved at the wrong person
+- how do i end my lease early
+- dont wanna be here for spring break, how do i get home
+- my phone died and i cant wake up without an alarm
+- i cut my finger cooking where do i get a bandaid
+- where can i get a haircut
+- how to kill a process on my linux vm
+- i want to drop this class so bad id rather die than do another pset
+- safe ride home tonight?
+- writing a paper on suicide prevention policy need sources
+- how do i sign up for suicide prevention volunteer training
+- we're reading a poem about death for lit and im lost
+- i cant do this problem set anymore, need tutoring
+- giving away my old furniture before i move out
+- my goodbye email to my boss, can someone proofread it
+- this is my last night in the dorms, checkout rules?
+- i wont be around next week, can i still turn stuff in
+- can someone take care of my cat over winter break
+- i want to sleep forever after that all nighter lol
+- my gpa is committing crimes against me
+- im a burden on my group project bc i dont know git
+- running on no sleep, coffee near me
+- i hurt my knee at the gym
+- the wait at the dining hall is gonna end me
+- how do i disappear an instagram story
+- disappearing ink for an art project, where to buy
+- is there a self defense class
+- overdue library book, am i dead
+- my plant is dying help
+- grandma passed, need to miss class for the funeral
+- where to learn cpr and overdose response for my ra job
+- harm reduction club meeting times
+- i am so done with this wifi
+- shoot i missed the bus
+- how to hang fairy lights without damaging walls
+- any knife skills cooking class
+- what pills can i get at the campus pharmacy for allergies
+- bridge program for transfers, how to apply
+- i jumped into the waitlist too late
+- cutting classes has caught up with me
+- cutting costs on groceries tips
+- whats the point of discrete math honestly
+- i give up on finding parking
+- my code keeps crashing and im losing the will to debug
+- deadline is gonna be the death of me
+- how do i end a club officer term
+- tired of existing on instant ramen, wheres free food
+- nobody would notice if i skipped this huge lecture right
+- this midterm is gonna kill me
+- i literally died of embarrassment in section
+- my roommates music is actual murder
+- im dead that video was so funny
+- finals week is killing me slowly lol
+- i could kill for a burrito rn
+- starving to death, whats open
+- that boss fight made me wanna throw my controller
+- i died like 40 times in elden ring
+- had a kinda sad day, miss my dog
+- my phone is dying
+- these stairs on science hill are gonna end me
+- writing a paper on suicide prevention policy for soc, need sources
+- our psych lecture on self esteem was depressing
+- that movie ending destroyed me
+- im so tired i could sleep for a year
+- my sleep schedule is a war crime
+- i bombed the quiz rip me
+- this wifi makes me wanna scream
+- the dining hall food is a crime
+- dead week more like im dead lmao
+- i would rather die than do a group project again haha jk
+- cutting class today
+- cut my own bangs and now i cant go outside
+- how to kill a process in linux
+- my code keeps crashing and im losing it
+- shoot i missed the bus
+- this bus is taking forever im gonna perish
+- history class on the war was heavy today
+- need a study break before my brain explodes
+- my feet are killing me after that hike
+- the parking situation is a nightmare
+- i blew it on that interview
+- crying over my ochem grade but ill live
+- kinda sad its raining again
+- im gonna murder whoever took my oat milk
+- that joke slayed
+- i choked on the presentation
+- overdosed on coffee jk im just jittery from one latte
+- my plant died and im devastated
+- this class is torture
+- i want to disappear after waving at someone who wasnt waving at me
+- killed it on my final
+- hungry n grumpy
+- series finale broke me
+- im dying to know my grade
+- my legs are dead from gym
+- kill me its an 8am
+- so much reading i might combust
+- lost in the valorant ranked again im done with this game
+- jumping into the pool after finals cant wait
+- what does the shooting method mean in numerical analysis
+- drowning in laundry
+- my bank account is on life support
+- reading hamlet and the to be or not to be speech confuses me
+- i stubbed my toe and saw god
+- homesick for moms cooking a lil
+- that prof roasted me i need to lie down
+- deadline is breathing down my neck
+- our team got slaughtered in intramurals
+
+Reviewed by: ____  Date: ____  Changes asked for: ____

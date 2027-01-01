@@ -1,6 +1,6 @@
 # What’s fresh and what isn’t
 
-Made 2027-01-01 by `node scripts/register.mjs`. 864 entries: 831 fine, 0 due for a look, 2 with a broken link, 5 ended, 26 never confirmed.
+Made 2027-01-01 by `node scripts/register.mjs`. 882 entries: 849 fine, 0 due for a look, 2 with a broken link, 5 ended, 26 never confirmed.
 
 A working link doesn’t prove the facts are right. UCSC staff haven’t reviewed any of this. Entries that go stale stop being recommended by themselves, and students see a “may be out of date” label.
 
