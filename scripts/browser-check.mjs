@@ -26,7 +26,7 @@ for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']
   }
   await p.fill('#hq', 'im hungry and everything is closed'); await p.press('#hq', 'Enter'); await wait(500);
   if (!/pantry/i.test(await p.locator('.best').first().innerText().catch(() => ''))) bad.push(name + ': search answer missing');
-  await p.evaluate(() => { location.hash = 'search/' + encodeURIComponent('im broke and dont know what to do'); }); await wait(1500); if (!/Today/.test(await p.locator('.best .doplan').first().innerText().catch(() => ''))) bad.push(name + ': plan missing from the answer');
+  await p.evaluate(() => { location.hash = 'search/' + encodeURIComponent('im broke and dont know what to do'); }); await p.locator('.best .doplan').first().waitFor({ timeout: 9000 }).catch(() => {}); if (!/Today/.test(await p.locator('.best .doplan').first().innerText().catch(() => ''))) bad.push(name + ': plan missing from the answer');
   for (const r of ['home', 'do', 'do/broke', 'afford', 'all', 'day', 'near/water', 'missing', 'friend/money', 'explore/secrets', 'explore/buy', 'money/perks', 'plan', 'help', 'sos/car-towed', 'food', 'map', 'parking', 'me', 'r/laptop']) {
     await p.evaluate(x => { location.hash = x; }, r); await wait(/map|parking/.test(r) ? 3000 : 500);
     const v = await p.evaluate(() => { const v = [...document.querySelectorAll('.view:not([hidden])')]; return [v.length, v[0]?.innerText.trim().length || 0, document.documentElement.scrollWidth > innerWidth + 1]; });
