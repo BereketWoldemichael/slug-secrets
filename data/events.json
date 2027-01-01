@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2027-01-01T07:23:02.736Z",
+ "fetchedAt": "2027-01-01T21:24:58.471Z",
  "source": "https://events.ucsc.edu/",
  "events": [
   {
@@ -586,6 +586,17 @@
    "categories": [
     "Meetings &amp; Conferences"
    ],
+   "food": false
+  },
+  {
+   "uid": "15739",
+   "title": "Hackathon at UCSC CruzHacks 2027: Empowering the Next Generation of Tech Innovators",
+   "start": "2027-01-15T08:00:00Z",
+   "end": "2027-01-18T07:59:59Z",
+   "allDay": true,
+   "location": "Stevenson Event Center",
+   "url": "https://events.ucsc.edu/event/hackathon-at-ucsc-cruzhacks-2027-empowering-the-next-generation-of-tech-innovators/",
+   "categories": [],
    "food": false
   }
  ]

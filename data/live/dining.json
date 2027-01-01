@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T07:23:33.951Z",
+ "updated": "2027-01-01T21:25:29.713Z",
  "source": "https://nutrition.sa.ucsc.edu/",
  "notice": {
   "name": "Winter Break",
@@ -9,13 +9,282 @@
  "missing": [],
  "days": [
   {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "locations": [],
    "failed": []
   },
   {
-   "date": "2027-01-01",
-   "locations": [],
+   "date": "2027-01-02",
+   "locations": [
+    {
+     "id": "nine-jrl",
+     "meals": [
+      {
+       "meal": "Dinner",
+       "items": [
+        "Creamy Broccoli Cheddar Soup",
+        "Vegan Split Pea Soup",
+        "Cajun Lightning Chicken",
+        "Quinoa with Lemon and Thyme",
+        "Roasted Broccoli and Carrots",
+        "Cheese Pizza",
+        "Pepperoni Pizza",
+        "Allergen Free Halal Chicken Thigh",
+        "Steamed Rice",
+        "Tofu with Kosher Salt",
+        "Apple Pie",
+        "Gluten-Free Snickerdoodle Cookie",
+        "Beef and Lamb Gyro with Peppers & Onion",
+        "Condiments",
+        "Falafels",
+        "Gyro Bar",
+        "Pita Bread",
+        "Roasted Eggplant",
+        "Tabouleh Salad",
+        "Tahini Sauce",
+        "Tzatziki Sauce",
+        "Deli Bar",
+        "Salad Bar"
+       ],
+       "tags": {
+        "Creamy Broccoli Cheddar Soup": [
+         "veggie"
+        ],
+        "Vegan Split Pea Soup": [
+         "vegan"
+        ],
+        "Cajun Lightning Chicken": [
+         "halal"
+        ],
+        "Quinoa with Lemon and Thyme": [
+         "vegan"
+        ],
+        "Roasted Broccoli and Carrots": [
+         "vegan"
+        ],
+        "Cheese Pizza": [
+         "veggie"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ],
+        "Apple Pie": [
+         "veggie"
+        ],
+        "Gluten-Free Snickerdoodle Cookie": [
+         "veggie"
+        ],
+        "Beef and Lamb Gyro with Peppers & Onion": [
+         "halal"
+        ],
+        "Falafels": [
+         "veggie"
+        ],
+        "Pita Bread": [
+         "vegan"
+        ],
+        "Roasted Eggplant": [
+         "vegan"
+        ],
+        "Tabouleh Salad": [
+         "vegan"
+        ],
+        "Tahini Sauce": [
+         "vegan"
+        ],
+        "Tzatziki Sauce": [
+         "veggie",
+         "halal"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "cowell-stevenson",
+     "meals": [
+      {
+       "meal": "Dinner",
+       "items": [
+        "Three Sisters Crave Soup",
+        "Orange Glazed Shrimp",
+        "Sesame Yakisoba Noodles",
+        "Steamed Broccoli",
+        "Teriyaki Tofu",
+        "Cheese Quesadilla",
+        "Vegan Mushroom Spinach Quesadilla",
+        "Cheese Pizza",
+        "Vegan Spinach and Roasted Garlic Pizza",
+        "Allergen Free Halal Chicken Thigh",
+        "Steamed Rice",
+        "Tofu with Kosher Salt",
+        "Apple Pie",
+        "Gluten-Free Snickerdoodle Cookie",
+        "Available Upon Request: Gluten Free Rotini Pasta",
+        "Bolognese Sauce",
+        "Chicken Tenders",
+        "Condiments",
+        "Focaccia Breadsticks",
+        "Marinara Sauce",
+        "Pasta Bar",
+        "Penne",
+        "Steamed Broccoli",
+        "White Beans",
+        "Deli Bar",
+        "Salad Bar"
+       ],
+       "tags": {
+        "Three Sisters Crave Soup": [
+         "vegan"
+        ],
+        "Sesame Yakisoba Noodles": [
+         "vegan"
+        ],
+        "Steamed Broccoli": [
+         "vegan"
+        ],
+        "Teriyaki Tofu": [
+         "vegan"
+        ],
+        "Cheese Quesadilla": [
+         "veggie"
+        ],
+        "Vegan Mushroom Spinach Quesadilla": [
+         "vegan"
+        ],
+        "Cheese Pizza": [
+         "veggie"
+        ],
+        "Vegan Spinach and Roasted Garlic Pizza": [
+         "vegan"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ],
+        "Apple Pie": [
+         "veggie"
+        ],
+        "Gluten-Free Snickerdoodle Cookie": [
+         "veggie"
+        ],
+        "Available Upon Request: Gluten Free Rotini Pasta": [
+         "vegan"
+        ],
+        "Bolognese Sauce": [
+         "halal"
+        ],
+        "Focaccia Breadsticks": [
+         "vegan"
+        ],
+        "Marinara Sauce": [
+         "vegan"
+        ],
+        "Penne": [
+         "vegan"
+        ],
+        "White Beans": [
+         "vegan"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "rcc-oakes",
+     "meals": [
+      {
+       "meal": "Dinner",
+       "items": [
+        "Apple Pie",
+        "Gluten-Free Snickerdoodle Cookie",
+        "Deli Bar",
+        "Salad Bar",
+        "Allergen Free Halal Chicken Thigh",
+        "Available Upon Request: Gluten Free Rotini Pasta",
+        "Bolognese Sauce",
+        "Chicken Tenders",
+        "Condiments",
+        "Focaccia Breadsticks",
+        "Hearty Beef Chili",
+        "Marinara Sauce",
+        "Pasta Bar",
+        "Penne",
+        "Steamed Broccoli",
+        "Steamed Rice",
+        "Three Sisters Crave Soup",
+        "Tofu with Kosher Salt",
+        "White Beans",
+        "Orange Glazed Shrimp",
+        "Sesame Yakisoba Noodles",
+        "Steamed Broccoli",
+        "Teriyaki Tofu"
+       ],
+       "tags": {
+        "Apple Pie": [
+         "veggie"
+        ],
+        "Gluten-Free Snickerdoodle Cookie": [
+         "veggie"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Available Upon Request: Gluten Free Rotini Pasta": [
+         "vegan"
+        ],
+        "Bolognese Sauce": [
+         "halal"
+        ],
+        "Focaccia Breadsticks": [
+         "vegan"
+        ],
+        "Hearty Beef Chili": [
+         "halal"
+        ],
+        "Marinara Sauce": [
+         "vegan"
+        ],
+        "Penne": [
+         "vegan"
+        ],
+        "Steamed Broccoli": [
+         "vegan"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Three Sisters Crave Soup": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ],
+        "White Beans": [
+         "vegan"
+        ],
+        "Sesame Yakisoba Noodles": [
+         "vegan"
+        ],
+        "Teriyaki Tofu": [
+         "vegan"
+        ]
+       }
+      }
+     ]
+    }
+   ],
    "failed": []
   }
  ]
