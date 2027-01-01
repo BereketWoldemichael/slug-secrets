@@ -1,0 +1,60 @@
+# Written after tuning, scored once, never tuned on. Longer and messier on purpose.
+screen|honestly i just want to be in front of the camera in big movies;my theater friends laugh but i wanna act in netflix shows;can someone with no connections become an actor
+artist|i freestyle with my friends and think i could really make it as a rapper;been singing since church and want to do it for real;i play bass and want my band to tour;what does it take to be a successful musician;i want people to scream my lyrics at shows
+producer|my roommate raps and i make the beats, want that to be my job;i want to produce for big artists
+filmmaker|i shoot short films on my iphone and want to direct features;i want to make a documentary about my grandma and keep going after that
+photographer|i want to shoot album covers and concerts as a photographer;get my photos in magazines
+bball|im on the club team but i want to get drafted;is it too late to go pro in tennis
+coach|i love the game but i'd rather coach high school ball;become a strength coach for a college team
+sportsbiz|i want to work in an nba front office;do stats for a baseball team
+swe|i want to end up at a place like google or stripe writing code;mobile app developer;i want to break into tech as a programmer
+aiml|i want to do machine learning research;become a data scientist at a hospital
+gamedev|i want to make a game like stardew valley;work on the next zelda
+esports|i want to compete in league of legends for money;i want to win evo in street fighter
+doctor|i want to be a pediatric oncologist;be the first doctor in my family;trauma surgeon
+nurse|labor and delivery nurse;i want to be a PA in an er
+therapist|i want to be a therapist for first gen students;work with kids as a child therapist
+lawyer|i want to defend people who can't afford a lawyer;become an immigration lawyer because of what my parents went through
+teacher|i want to be the kind of teacher i never had;teach 3rd grade bilingual
+scientist|i want to discover a new planet;work at cern as a physicist;study volcanoes as a geologist
+ocean|i want to save sea otters;become a marine scientist
+wild|i want to be a wildlife vet or ranger in yosemite as a park ranger;protect redwoods
+engineer|i want to design prosthetic hands;be an aerospace engineer at nasa
+startup|i want to open a boba shop downtown;turn my side hustle into a real company
+brand|i want to sell hoodies i design and grow it into a brand
+fashion|i sew my own clothes and want to be a designer like virgil;be a shoe designer at nike
+creator|make a living from tiktok;i want to start a gaming youtube channel
+writer|finish my fantasy novel and get it published;become a poet people actually read
+journalist|i want to report on climate for a real newspaper;be a journalist in latin america
+world|i want to open a shelter for homeless youth;help farmworker families in watsonville;fight for my community
+leader|i want to be mayor of my hometown;run for congress someday
+diplomat|i want to work for the un on refugee policy
+astronaut|first latina on mars;i want to fly on artemis as an astronaut
+chef|i want to own a restaurant that serves my mom's ethiopian food;become a pastry chef in paris
+free|i want to never worry about rent again;make enough to move my parents out of their apartment
+parent|i want to be a better father than mine was
+healthy|i want to stop hating the gym and get in shape;be calmer and more disciplined
+friends|i want to actually have friends by spring
+confident|i want to talk in class without shaking
+lost|everyone has a dream and i don't;honestly no clue;i used to want to be a doctor but now idk
+grad|i think i want a phd in history;get into a funded masters program
+architect|design affordable housing as an architect;tattooed interior designer
+animator|i want to make my own anime;storyboard for cartoon network
+model|i'm 5'4 can i still be a model
+comedian|be on comedy central;i want to do standup but im shy
+pilot|i want to fly for delta;learn to fly a plane and get paid for it
+trades|i want to build furniture with my hands;become an electrician instead of finishing college
+firstresp|i want to fight wildfires;become a paramedic before med school
+realtor|own apartment buildings;i want to sell houses in the bay
+lang|be a sign language interpreter in hospitals;translate books
+museum|work at the smithsonian as a curator;dig up dinosaurs
+swe+artist|half of me wants to be an engineer at spotify and the other half wants to be on spotify as an artist;cs degree for my parents, music artist for me
+doctor+startup|become a doctor and open my own clinics as a business owner
+lawyer+bball|play in the wnba then become a lawyer
+teacher+writer|teach english and write novels in the summer
+swe+gpa|i want a tech internship but i also need to fix my gpa
+startup+parent|run my own business and be home for my kids as a good dad
+?artist,screen,creator|i just want to be famous;be a star one day
+?graphic,ux,fashion|i want to be a designer
+?swe,engineer|engineer
+own|i want to be a professional mermaid;i want to become a beekeeping drone repair guy;be a voice for bees;i want to be a luchador;become a sand sculptor

@@ -24,7 +24,7 @@ edu~Edutopia~https://www.edutopia.org/~Free ideas from working teachers. Read on
 @sci-ed @math-ed @cs-bs~Computer Science Teachers Association~https://csteachers.org/~Community and chapters for people who teach coding~Membership fee~Active~~1
 music~GRAMMY U~https://www.grammy.com/membership/grammy-u/join/~Events, and a six-month mentor from the industry~Membership fee~Active~~1
 music~Latin GRAMMY Cultural Foundation~https://www.latingrammyculturalfoundation.org~Scholarships and grants for Latin music students~Free~Offers scholarships each year. Dates not confirmed~~1
-music~NAMM Foundation Careers in Music~https://www.nammfoundation.org/node/1097~Scholarships and travel money to a huge music trade show in Anaheim~Free~Says it’s taking applications. Check the date~~1
+music~NAMM Foundation Careers in Music~https://www.nammfoundation.org~Scholarships and travel money to a huge music trade show in Anaheim~Free~Says it’s taking applications. Check the date~~1
 music~Music Business Worldwide jobs~https://www.musicbusinessworldwide.com/jobs/~Jobs at labels, publishers and music tech~Free~Recommended by a university career office~~1
 music~MusicCareers.co~https://www.musiccareers.co~Early-career music jobs~Free~Recommended by a university career office~~1
 music~ROSTR jobs~https://jobs.rostr.cc~Management, booking and artist services~Free~Recommended by a university career office~~1
@@ -37,7 +37,7 @@ music~Berklee Online~https://online.berklee.edu~Free intro courses in production
 music film~Cambridge Music Technology multitracks~https://www.cambridge-mt.com/ms/mtk/~Hundreds of real songs in separate tracks to practice mixing~Free~Not checked this year~~
 film music stage~Television Academy spring and summer internships~https://www.televisionacademy.com/features/news/foundation-news/2027-summer-internships-release~More than 40 paid spots at studios. Some are remote~Free, pays you~Closes January 13, 2027 at 5pm~2027-01-13~1
 film~Academy Gold internships~https://www.oscars.org/careers/academy-gold-program-internships~Summer at studios and film companies, with a mentor~Free, pays you~2026 list is posted. I couldn’t confirm 2027~~1
-film~Careers in Film Summit~https://oscars.org/academy-gold/careers-film-summit~One day meeting people who do every job in film~Free~Happens yearly. Date not confirmed~~1
+film~Careers in Film Summit~https://www.academymuseum.org/en/programs/series/careers-in-film-summit~One day meeting people who do every job in film~Free~Happens yearly. The last one was April 18, 2026. Next date not posted~~1
 film~NBCUniversal internships~https://www.nbcunicareers.com~Film, TV, news and sports~Free, pays you~Posts through the year~~1
 film art~Titmouse mentorship~https://titmouse.net~An animation studio that mentors new artists~Free~Opened for 2027 on November 2. End date not confirmed~~1
 film~Duke’s creative industry job roundup~https://careerhub.students.duke.edu~A free weekly-ish list of film, TV and design internships. You don’t need to go to Duke~Free~Active~~1
@@ -57,7 +57,7 @@ stage film~Backstage~https://www.backstage.com~Auditions and casting calls~Paid.
 stage~URTA auditions~https://urta.com~One audition for many grad theater programs~Has a fee~Active~~1
 stage~National Unified Professional Theatre Auditions~https://www.upta.org~Year-round theater work after one audition~Has a fee~Active~~1
 stage~Dramatists Guild~https://www.dramatistsguild.com~For people who write plays. Student rate~Yearly dues~Active~~1
-stage music~California Arts Council~https://arts.ca.gov~State grants and an arts job board~Free~Not checked this year~~
+stage music~California Arts Council~https://arts.ca.gov~State grants and an arts job board~Free~Not checked this year~~1
 stage music art film~Arts Council Santa Cruz County~https://www.artscouncilsc.org~Local grants, calls for artists and people to meet~Free~Active~~1
 art~AIGA Worldstudio Scholarships~https://www.aiga.org/professional-development/aiga-worldstudio-scholarships~For design, illustration and photography students with need~Free, pays up to $5,000~A scholarship site lists April 22, 2027~2027-04-22~1
 art game~Adobe Design Circle Scholarship~https://design.adobe.com/circle/~Design scholarship and mentors~Free~A scholarship site lists March 12, 2027~2027-03-12~1
@@ -115,9 +115,9 @@ edu~Golden State Teacher Grant~https://www.csac.ca.gov/post/golden-state-teacher
 edu~Generation Teach~https://www.generationteach.org~Lead your own summer class~Free, pays you~2027 dates not confirmed~~1
 edu~Teach For America~https://www.teachforamerica.org~Two years teaching right after college~Free, pays you~Several deadlines a year~~1
 edu~California Teacher Corps programs list~https://www.teachcalifornia.org~The state’s guide to becoming a teacher~Free~Active~~1
-edu~TEACH Grant~https://studentaid.gov/understand-aid/types/grants/teach~Federal money if you teach where it’s needed. Break the promise and it becomes a loan~Free, with a catch~Not checked this year~~
+edu~TEACH Grant~https://studentaid.gov/understand-aid/types/grants/teach~Federal money if you teach where it’s needed. Break the promise and it becomes a loan~Free, with a catch~Not checked this year~~1
 edu soc~City Year~https://www.cityyear.org~A year in a school with a team~Free, pays you~Several deadlines a year~~1
-edu~HighEdJobs student affairs~https://www.higheredjobs.com~Jobs at colleges, advising included~Free~Not checked this year~~
+edu~HighEdJobs student affairs~https://www.higheredjobs.com~Jobs at colleges, advising included~Free~Not checked this year~~1
 edu soc~Santa Cruz County Office of Education~https://santacruzcoe.org~Local aide, tutor and substitute jobs~Free~Active~~1
 edu math~Budapest Semesters in Mathematics Education~https://bsmeducation.com~A semester learning how Hungary teaches math~Has a cost, with aid~Not checked this year~~1
 edu~Learning Policy Institute~https://learningpolicyinstitute.org~Clear research on schools, and research jobs~Free~Active~~1
@@ -167,29 +167,26 @@ soc~Urban Institute~https://www.urban.org~Research assistant jobs on housing, in
 @fmst soc health~Planned Parenthood Mar Monte~https://www.plannedparenthood.org/planned-parenthood-mar-monte~Health education and clinic work in our region~Free, many jobs paid~Active~~1
 @fmst @cres soc~Monarch Services~https://www.monarchscc.org~Local advocate training for survivors of violence~Free~Active~~1
 psych~APA SUPER Fellowship~https://www.apa.org/about/awards/undergraduate-research-opportunity~A paid summer in a psychology lab. You don’t have to be a psychology major~Free, pays you~Expected to open in late November or December 2026. Last cycle was due around March 1~~1
-psych~APA research opportunity database~https://www.apa.org/education-career/undergrad/research-opps~Summer psychology programs across the country~Free~Active~~1
+psych~APA research opportunity database~https://www.apa.org~Summer psychology programs across the country~Free~Active~~1
 psych bio~Penn MindCORE summer program~https://mindcore.sas.upenn.edu~Ten paid weeks on mind and brain~Free, pays you~A fellowship list has January 11, 2027 as tentative~2027-01-11~1
 psych~Association for Psychological Science students~https://www.psychologicalscience.org/members/apssc~Grants and mentors for students~Student rate~Active~~1
 psych~Western Psychological Association~https://westernpsych.org~A friendly West Coast conference where undergrads present~Student rate~Active~~1
 psych~O*NET~https://www.onetonline.org~What people in any job really do all day~Free~Active~~1
 psych health~NAMI~https://www.nami.org~Mental health advocacy, volunteering and local groups~Free~Active~~1
 psych~Encompass Community Services~https://www.encompasscs.org~One of the biggest local mental health employers~Free, pays you~Active~~1
-psych~User Interviews UX research jobs~https://www.userinterviews.com/ux-research-jobs~Remote and entry research jobs~Free~Active~~1
 psych~Society for Industrial and Organizational Psychology~https://www.siop.org~Psychology at work, with an internship list~Student rate~Active~~1
 pol econ soc~California Senate, Assembly and Executive Fellowships~https://www.csus.edu/center/center-california-studies/~Eleven paid months inside state government after you graduate~Free, pays you~Usually due in winter. Not confirmed~~1
 pol~LSAC PLUS, Guided Journey~https://www.lsac.org/discover-law~A free year-long online program that walks you through law school applications~Free~Active in 2025. Check the next group~~1
 pol~SEO Law Fellowship~https://www.seo-usa.org/law/our-program/apply-to-fellowship~A paid summer at a big firm right before law school~Free, pays you~Back in 2027. Application date not posted~~1
 pol~Florida State Summer for Undergraduates~https://law.fsu.edu~A month of law school life for college students~Free~2027 not confirmed~~1
 pol~Houston Law Center Pre-Law Pipeline~https://www.law.uh.edu/pipeline/~LSAT help and law classes for first-gen and low-income students~Free~2027 not confirmed~~1
-pol~California Rural Legal Assistance~https://crla.org~Legal help for farmworkers, with an office near us~Free~Not checked this year~~
+pol~California Rural Legal Assistance~https://crla.org~Legal help for farmworkers, with an office near us~Free~Not checked this year~~1
 pol~State Bar of California~https://www.calbar.ca.gov~The rules for becoming a lawyer here~Free~Active~~1
 pol~Tom Manatos Jobs~https://www.tommanatosjobs.com~Capitol Hill and policy jobs~Small fee~Active~~1
 pol~National Model United Nations~https://www.nmun.org~A big college conference~Has a cost. Ask your club~Active~~1
 pol~State Department student internships~https://careers.state.gov/interns-fellows/~Embassies and Washington~Free, pays you~Opens by season~~1
 pol econ~Public Policy and International Affairs summer program~https://ppiaprogram.org~A funded summer for juniors who want public service~Free, pays you~Usually closes in the fall~~1
 pol econ~California Policy Lab~https://www.capolicylab.org~Research assistant work on real California data~Free, pays you~Active~~1
-econ~Villanova’s list of sophomore programs~https://connections.villanova.edu/resources/sophomore-programs/~Dozens of first- and second-year programs in accounting, consulting and finance, with dates~Free~Active. Dates shown are last year’s~~1
-econ~Duke’s early insight list~https://careerhub.students.duke.edu/blog/2025/12/04/early-insight-programs-for-first-year-and-sophomore-students/~Another list of early programs, with links~Free~Posted December 2025~~1
 econ~Deloitte Discovery Internship~https://www.deloitte.com/us/en/careers.html~For second- and third-years curious about audit and tax~Free, pays you~Last cycle closed February 22, 2026~~1
 econ~BCG Launch~https://careers.bcg.com~Early look at consulting, open to all years~Free~Last cycle ran February 13 to April 27, 2026~~1
 econ~KPMG Embark~https://www.kpmguscareers.com~For first- through third-years looking at accounting~Free, pays you~Dates not confirmed~~1
@@ -243,17 +240,16 @@ earth~American Geosciences Institute careers~https://www.americangeosciences.org
 earth~State Geologist licensing (California)~https://www.bpelsg.ca.gov~What you need to be a licensed geologist here~Free to read~Active~~1
 earth eco~USGS student jobs~https://www.usgs.gov/youth-and-education-in-science~Water, rocks, wildlife. There’s an office in Santa Cruz~Free, pays you~Active~~1
 eco earth econ~Yale Conservation Scholars~https://conservationscholars.yale.edu~A paid summer plus an internship~Free, pays you~This year’s info session has passed or is close. Check the date now~~1
-eco earth~University of Washington Conservation Scholars~https://uw.edu/conservationscholars~For first- and second-years. $500 a week when last listed~Free, pays you~Usually due in February. Not confirmed~~1
 eco earth soc~Green Corps~https://greencorps.org~A paid year learning to run campaigns~Free, pays you~Several deadlines a year~~1
 eco~Conservation Job Board~https://www.conservationjobboard.com~Field jobs by state~Free~Active~~1
 eco~Wildlife Society jobs~https://careers.wildlife.org~Wildlife biology jobs~Free~Not checked this year~~
 eco~Society for Marine Mammalogy~https://marinemammalscience.org~Internships, jobs and honest career advice~Free to read~Active~~1
 eco~Monterey Bay Aquarium~https://www.montereybayaquarium.org~Jobs, internships and volunteers an hour away~Free~Active~~1
-eco~Save Our Shores~https://saveourshores.org~Beach cleanups and internships in Santa Cruz~Free~Not checked this year~~
+eco~Save Our Shores~https://saveourshores.org~Beach cleanups and internships in Santa Cruz~Free~Not checked this year~~1
 eco earth~California Native Plant Society~https://www.cnps.org~Free plant walks and student research money~Free to join walks~Active~~1
 eco earth soc econ~Climatebase~https://climatebase.org~Climate jobs of every kind~Free~Not checked this year~~
 eco earth~EcoJobs~https://www.ecojobs.com~Environmental job lists~Some free~Active~~1
-eco earth~California Conservation Corps~https://ccc.ca.gov~Paid trail, fire and restoration work for ages 18 to 25~Free, pays you~Rolling~~
+eco earth~California Conservation Corps~https://ccc.ca.gov~Paid trail, fire and restoration work for ages 18 to 25~Free, pays you~Rolling~~1
 @agroecology @plant~UC Davis PEAS Fellowship~https://www.plantsciences.ucdavis.edu/node/17276~Lead your own summer project in plants or agroecology~Free, $3,500~Opens in January or February 2027. UC Davis runs it, so ask if Slugs can apply~~1
 @agroecology @plant~ASPIRE agroecology internship~https://cefs.ncsu.edu/academics-and-education/internships/aspire-undergrad/~Ten weeks on farms and in labs in North Carolina~Free, pays you~Last year was due January 30, 2026. Check now~~1
 @agroecology @plant eco~Forest Service Wallace-Carver Fellowship~https://www.fs.usda.gov/es/node/744045445~Paid summer research and policy work~Free, pays you~Dates not confirmed~~1
@@ -267,15 +263,15 @@ eco earth~California Conservation Corps~https://ccc.ca.gov~Paid trail, fire and 
 @plant~American Public Gardens Association~https://www.publicgardens.org~Garden jobs and internships~Free~Active~~1
 bio~BioSpace~https://www.biospace.com~Industry news and jobs~Free~Active~~1
 bio~California Life Sciences~https://www.califesciences.org~Bay Area biotech events and an institute for students~Some free~Not checked this year~~
-bio chem~Genentech internships~https://careers.gene.com~Paid internships and co-ops in South San Francisco~Free, pays you~Usually posts in winter~~
+bio chem~Genentech internships~https://careers.gene.com~Paid internships and co-ops in South San Francisco~Free, pays you~Usually posts in winter~~1
 bio~Penn’s national awards list~https://curf.upenn.edu~A public list of national awards, by field and deadline~Free~Active~~1
 bio~Benchling for students~https://www.benchling.com/academic~Lab notebook tools the industry uses~Free for school~Active~~1
 bio~Rosalind~https://rosalind.info~Learn bioinformatics by solving problems~Free~Active~~1
 bio~iBiology~https://www.ibiology.org~Short talks by working scientists~Free~Active~~1
 bio health~Explore Health Careers~https://explorehealthcareers.org~Every health job, with training and cost~Free~Active~~1
 bio health~AAMC program lists~https://www.aamc.org~Summer research and post-graduation programs~Free~Active~~1
-chem~ACS student jobs and scholarships~https://www.acs.org/students.html~Internship lists, ChemIDP and scholarships~Student rate for membership~Not checked this year~~
-chem~C&EN jobs~https://cen.acs.org~Chemistry news and jobs~Some free~Not checked this year~~
+chem~ACS student jobs and scholarships~https://www.acs.org/students.html~Internship lists, ChemIDP and scholarships~Student rate for membership~Not checked this year~~1
+chem~C&EN jobs~https://cen.acs.org~Chemistry news and jobs~Some free~Not checked this year~~1
 chem~California water careers~https://www.waterboards.ca.gov~State water testing and treatment jobs~Free, pays you~Active~~1
 chem~Royal Society of Chemistry free tools~https://edu.rsc.org~ChemSpider, videos and practice~Free~Active~~1
 anth~American Anthropological Association jobs~https://careercenter.americananthro.org~Anthropology jobs~Free~Active~~1
@@ -291,8 +287,8 @@ game~Hitmarker~https://hitmarker.net~Game and esports jobs, entry level included
 game~Global Game Jam~https://globalgamejam.org~Make a game with strangers in one January weekend~Free or low cost~Active~~1
 game~Game Developers Conference~https://gdconf.com~The big industry week in San Francisco each March. Look for student passes and scholarships~Pricey. Ask your program first~Active~~1
 game~GDC Vault free talks~https://gdcvault.com/free~Real developers explaining how they did it~Free~Active~~1
-game~International Game Developers Association~https://igda.org~Local chapters, mentors and student groups~Student rate~Not checked this year~~
-game~Women in Games International~https://www.getwigi.com~Mentors and events. Open to allies~Free to start~Not checked this year~~
+game~International Game Developers Association~https://igda.org~Local chapters, mentors and student groups~Student rate~Not checked this year~~1
+game~Women in Games International~https://www.getwigi.com~Mentors and events. Open to allies~Free to start~Not checked this year~~1
 game~Work With Indies~https://www.workwithindies.com~Jobs at small studios~Free~Active~~1
 game~GameJobs.co~https://gamejobs.co~Studio jobs, with internships you can filter~Free~Active~~1
 game~Unity Learn~https://learn.unity.com~Free lessons that end in small finished games~Free~Active~~1

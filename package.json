@@ -1,6 +1,6 @@
 {
   "name": "slug-secrets",
-  "version": "30.0.0",
+  "version": "31.0.0",
   "private": true,
   "description": "A student-made guide to everything UC Santa Cruz offers that students miss.",
   "scripts": {

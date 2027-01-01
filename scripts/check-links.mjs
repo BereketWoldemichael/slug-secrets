@@ -17,8 +17,8 @@ const seen = v => { if (typeof v === 'string') { if (/^https:\/\//.test(v) && !u
 seen(D);
 { const w = { SS: { survival: [] } }; for (const f of ['features.js', 'intent.js', 'guides.js', 'care.js', 'explore.js', 'opps.js', 'kit.js']) new Function('window', readFileSync(f, 'utf8'))(w); seen(w.SS_G); seen(w.SS_K); seen(w.SS_O.NEW); seen(w.SS_O.W); { const q = {}; new Function('window', readFileSync('playbooks.js', 'utf8'))(q); seen(q.SS_P.LK); for (const f of ['depth.js', 'gameplan.js']) new Function('window', readFileSync(f, 'utf8'))(q); q.SS_DP.LABS.forEach(l => add(l.u, 'lab: ' + l.n)); q.SS_DP.NEW.forEach(n => add(n[2], n[1])); Object.values(q.SS_GP.R).forEach(r => add(r.u, 'game plan: ' + r.n)); q.SS_GP.SLUGS.forEach(s => add(s[3], 'alumni story')); q.SS_P.list.forEach(m => seen(m.cat)); } seen(w.SS_D); seen(w.SS.survival); w.SS_F.answers.forEach(a => a.a.forEach(x => { if (/^https:/.test(x[1])) add(x[1], 'answer: ' + a.id); })); }
 for (const m of (readFileSync('app.js', 'utf8') + readFileSync('more.js', 'utf8') + readFileSync('bro.js', 'utf8') + readFileSync('discover.js', 'utf8')).matchAll(/'(https:\/\/[^'`$\s]+)'/g)) if (!urls.has(m[1]) && !/\.js$|[?&](query|text)=$/.test(m[1])) add(m[1], 'app.js');
-{ const w = {}; w.window = w; const take = (v, n) => { if (typeof v === 'string') (v.match(/https:\/\/[^\s'"`,]+/g) || []).forEach(u => add(u, n)); else if (v && typeof v === 'object') Object.values(v).forEach(x => take(x, n)); }; for (const f of ['nextschool', 'life', 'housemap']) { new Function('window', 'document', readFileSync(f + '.js', 'utf8'))(w, {}); } take(w.SS_NS, 'new: next school'); take(w.SS_LF, 'new: life'); take((w.SS_HM || {}).H, 'new: housing map'); }
-const ONLY = process.env.LINKS_ONLY; if (ONLY) for (const [u, w] of urls) if (!w.some(x => x.includes(ONLY))) urls.delete(u); // a quick look at one part. Doesn't touch the saved report
+{ const w = {}; w.window = w; const take = (v, n) => { if (typeof v === 'string') (v.match(/https:\/\/[^\s'"`,]+/g) || []).forEach(u => add(u, n)); else if (v && typeof v === 'object') Object.values(v).forEach(x => take(x, n)); }; for (const f of ['nextschool', 'life', 'housemap']) { new Function('window', 'document', readFileSync(f + '.js', 'utf8'))(w, {}); } take(w.SS_NS, 'new: next school'); take(w.SS_LF, 'new: life'); take((w.SS_HM || {}).H, 'new: housing map'); for (const f of ['opps', 'programs', 'dreamlex', 'dream', 'getahead']) new Function('window', 'document', readFileSync(f + '.js', 'utf8'))(w, {}); take(w.SS_GA, 'new: get ahead'); take((w.SS_PR || {}).all, 'program'); }
+const ONLY = process.env.LINKS_ONLY; if (ONLY) for (const [u, w] of urls) if (!w.some(x => ONLY.split('|').some(o => x.includes(o)))) urls.delete(u); // a quick look at one part. Doesn't touch the saved report
 const UA = 'SlugSecretsLinkCheck/1.0 (student-made; checks links weekly)';
 // Reads the page itself: some sites answer 200 with an error page inside.
 export function errorPage(html) {
@@ -33,7 +33,7 @@ async function check(u) {
     if ([401, 403, 405, 429].includes(r.status)) { blocked.push({ url: u, status: r.status }); return null; } // site refuses robots; people may still get in
     if (!r.ok) return String(r.status);
     if (!/html/.test(r.headers.get('content-type') || '')) return null;
-    return errorPage(await r.text());
+    const t = await r.text(); if (process.env.LINKS_ONLY) console.log('OPENED', u, '|', ((t.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s+/g, ' ').trim().slice(0, 90)); return errorPage(t);
   } catch (err) { unreachable.set(u, err.name === 'TimeoutError' ? 'timeout' : 'network error' + (err.cause?.code ? ` (${err.cause.code})` : '')); return null; } // may just be the site refusing this robot, so it is not counted as broken
 }
 const blocked = [], unreachable = new Map(), hostFails = {};

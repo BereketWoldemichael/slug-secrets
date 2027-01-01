@@ -1,0 +1,158 @@
+# V31: what students say they want to become. Left: what must be understood (a+b = all of these; a/b = either is right; ?a,b = it should ask, offering these; own = keep their words). Right: phrases.
+# Written before the new engine was tuned. Every third phrase (by count) is held back: see dreams31.mjs.
+screen|movie star;i want to be a movie star;how do i become an actress;wanna be an actor in hollywood;i want to act in movies and shows;be on a netflix show;how do people get cast in films;actor;i want to win an oscar for best actress;my dream is acting in films;i wanna be the next zendaya in movies like an actress;become a tv actor;actng career;i want to be in marvel movies;how do i get an acting agent
+theater|broadway star;i want to be on broadway;perform in musicals;theater actress;i was a theater kid and want to do it for real;stage actor;be in plays professionally;musical theatre performer
+voice|voice actor;i want to do voices for cartoons;voice acting for anime;how do i get into voiceover work;narrate audiobooks;voice video game characters;voice artist
+comedian|stand up comedian;i wanna do standup;be a comedian;i want to be on snl;be a comic;get paid to be funny;improv comedian;tell jokes for a living
+dancer|professional dancer;i want to be a choreographer;backup dancer for beyonce;ballerina;dance for a living;be in a dance company;hip hop dancer;teach dance
+artist|rapper;music artist;i wanna be a rapper;famous singer;pop star;i want to be a rock star;make it in music;i make music and want to blow up;singer songwriter;recording artist;be a kpop idol;play guitar in a band;i want to sell out madison square garden;drop an album and go on tour;jazz musician;r&b singer;become the biggest artist in the world;i wanna be the next kendrick;country singer;mariachi singer;get signed to a label as a singer;musican;rappr;concert pianist;drummer in a band;opera singer;i want to win a grammy;how do i get more streams on my songs;become a professional violinist;i rap
+producer|music producer;i want to produce beats;make beats for rappers;beat maker;produce for drake;be a hip hop producer;sell my beats online;i make beats in fl studio and want to do it full time;music produser;record producer
+dj|dj;be a dj at festivals;i want to dj in clubs;edm dj;become a famous dj;house music dj;dj weddings and parties
+audio|audio engineer;sound engineer;i want to mix and master songs;mixing engineer;do sound for concerts;sound designer for movies;recording studio engineer
+composer|film composer;write music for movies;composer;score video games;write orchestral music;orchestra conductor
+musicbiz|run a record label;manage artists;music manager;work at a record label;be an a&r;start my own label;concert promoter;tour manager;work in the music industry
+filmmaker|film director;movie director;filmmaker;i want to direct movies;make documentaries;direct music videos;produce movies;make horror movies;next christopher nolan as a director;documentary filmmaker;i want to make short films;showrunner;director of movies
+dp|cinematographer;director of photography;camera operator;i want to shoot music videos;videographer;be the camera guy on set;film weddings as a videographer
+editor|video editor;edit videos for youtubers;film editor;i like editing videos and want to get paid;motion graphics designer;vfx artist;colorist
+photographer|photographer;i want to take photos for national geographic;wedding photographer;fashion photographer;sports photographer;concert photographer;professional photography;photogrpher
+screenwriter|screenwriter;write movies;write for tv shows;tv writer;i want to write scripts;playwright;be in a writers room
+model|fashion model;i want to be a model;runway model;how do i become a model with no experience;do modeling;plus size model;instagram model;model for nike;get signed to a modeling agency
+fashion|fashion designer;design clothes;costume designer;i want to design sneakers;have my own fashion line on runways as a designer;jewelry designer;make clothes for a living;fasion designer
+stylist|celebrity stylist;fashion stylist;personal shopper;style people for red carpets;wardrobe stylist
+beauty|makeup artist;hairstylist;i want to open a salon;be a barber;nail tech;lash tech;own a barbershop;do hair and makeup for movies;esthetician
+brand|start a clothing brand;my own streetwear brand;launch a clothing line;i want to own a sneaker brand;tshirt business;make merch and sell it as a brand
+artistv|painter;tattoo artist;illustrator;i want to sell my paintings;comic book artist;muralist;sculptor;manga artist;concept artist for games;make art for a living;ceramic artist;childrens book illustrator
+animator|animator;work at pixar;make anime;animate for disney;3d animator;storyboard artist;character designer;make my own cartoon
+graphic|graphic designer;design logos;art director;creative director;make album covers;poster designer;brand identity designer
+ux|ux designer;product designer;design apps;ui ux;ux research;web designer;design how apps look
+architect|architect;interior designer;design buildings;landscape architect;set designer;design houses;urban designer
+creator|youtuber;tiktok star;content creator;influencer;twitch streamer;start a podcast;i want to be instagram famous;next mrbeast;be a streamer;ugc creator;food blogger;make youtube videos full time;influncer;go viral and make content for a living;travel vlogger
+host|news anchor;sports broadcaster;talk show host;be on espn;radio host;sports commentator;tv host;game show host
+writer|author;novelist;write a book;publish a novel;poet;i want to be a writer;fantasy author;bestselling author;copywriter;technical writer;write childrens books;auther
+journalist|journalist;investigative reporter;write for the new york times;war correspondent;news reporter;photojournalist;magazine writer;sports journalist
+bball|nba player;play in the nba;professional basketball player;pro soccer player;go to the olympics;wnba;be a professional athlete;nfl;play overseas basketball;pro surfer;ufc fighter;professional tennis player;f1 driver;i wanna go pro in baseball;play d1 soccer;professional skateboarder;olympic swimmer;hoop overseas;boxer;pro golfer
+coach|basketball coach;coach a soccer team;high school football coach;coach in the nba;be a head coach;coach kids;college basketball coach;tennis coach
+sportsbiz|sports agent;general manager of an nba team;sports analytics;work for the warriors;sports marketing;work in sports management;own an nba team;be a scout
+referee|referee;nba ref;umpire;be a soccer referee;ref basketball games
+trainer|personal trainer;yoga instructor;open my own gym;fitness coach;strength and conditioning coach;athletic trainer;bodybuilder;pilates instructor
+hoops|get better at basketball;improve my jumpshot;play pickup basketball more;get better at soccer;learn to surf;get good at volleyball;play intramurals
+esports|pro gamer;professional gamer;get paid to play video games;esports player;go pro in valorant;competitive smash player;chess grandmaster;play league professionally
+gamedev|game developer;make video games;game designer;work at nintendo;make my own indie game;roblox developer;build games in unity;game programmer;work at riot games;design video games
+swe|software engineer;coder;work at google;swe;i want to build apps;programmer;web developer;get a cs internship;work in big tech;ios developer;backend engineer;be a dev at apple;learn to code and get a job;software enginer;full stack developer;work at a faang company;computer programmer;get a software internship at nvidia;tech bro at meta
+pm|product manager;become a pm at google;technical program manager;project manager;apm programs;product managment
+aiml|data scientist;machine learning engineer;work in ai;ai researcher;data analyst;build ai models;work at openai;statistician;ai engineer;data enginer;work on ai safety
+cyber|ethical hacker;cybersecurity analyst;penetration tester;security engineer;work in cyber security;be a hacker legally;infosec
+engineer|mechanical engineer;build robots;work at spacex;aerospace engineer;electrical engineer;inventor;build rockets;design cars;civil engineer;robotics engineer;chip designer;biomedical engineer;invent something that matters;work at tesla as an engineer
+astronaut|astronaut;go to space;walk on the moon;work as an astronaut for nasa;astronot;i wanna go to mars;space explorer
+pilot|pilot;airline pilot;fly planes;fighter pilot;helicopter pilot;learn to fly planes;commercial pilot;air traffic controller
+doctor|doctor;surgeon;get into med school;pediatrician;neurosurgeon;cardiologist;psychiatrist;er doctor;i want to be a docter;dermatologist;premed and want to be a physician;heart surgeon;work in medicine as an md;anesthesiologist
+nurse|nurse;become a nurse practitioner;physician assistant;go to pa school;registered nurse;midwife;travel nurse;nursing school after ucsc
+healthpro|dentist;veterinarian;pharmacist;optometrist;get into vet school;orthodontist;animal doctor;dental school
+rehab|physical therapist;occupational therapist;speech pathologist;sports medicine;go to pt school;help athletes recover from injuries;speech therapist
+firstresp|firefighter;paramedic;emt;be a lifeguard;wildland firefighter;drive an ambulance;search and rescue
+pubhealth|work in public health;epidemiologist;dietitian;doctors without borders;nutritionist;work on health policy;run a hospital as an administrator
+medres|cancer researcher;cure cancer;medical researcher;neuroscientist;genetic counselor;work in biotech;find a cure for alzheimers;drug discovery scientist
+scientist|scientist;physicist;chemist;astronomer;work in a lab;mathematician;do research;astrophysicist;geologist;win a nobel prize;climate scientist;quantum physicist;forensic scientist
+ocean|marine biologist;work with dolphins;oceanographer;study sharks;save the ocean;work at monterey bay aquarium;scuba diver for work;marine bioligist
+wild|park ranger;zookeeper;work with animals in the wild;wildlife biologist;save the planet;fight climate change;conservationist;work in national parks;environmental scientist;botanist
+farmer|farmer;own a farm;winemaker;grow organic food;beekeeper;florist;own a vineyard;start an urban farm
+therapist|therapist;psychologist;school counselor;marriage counselor;child psychologist;mental health counselor;help people with their mental health as a therapist;therapst;life coach
+social|social worker;help foster kids;case manager;child welfare;work with homeless youth as a social worker;youth worker
+teacher|teacher;high school math teacher;elementary school teacher;teach english abroad;special ed teacher;be a principal;preschool teacher;teach kids to read;music teacher;teech kindergarten
+professor|professor;college professor;teach at a university;historian;philosopher;be a tenured professor;stay in academia
+lawyer|lawyer;public defender;judge;go to law school;entertainment lawyer;immigration attorney;civil rights lawyer;supreme court justice;paralegal;district attorney;laywer;environmental lawyer;sports lawyer
+leader|president of the united states;senator;run for mayor;politician;congresswoman;work in politics;governor of california;city council member;work in the white house;policy analyst;campaign manager
+diplomat|diplomat;ambassador;work for the united nations;foreign service officer;join the peace corps;work in international relations;humanitarian aid worker
+detective|detective;fbi agent;police officer;cia agent;crime scene investigator;spy;private investigator;criminal profiler;forensic investigator
+military|join the navy;army officer;be a marine;air force officer;navy seal;rotc officer;space force
+world|change the world;help my community;start a nonprofit;activist;help refugees;make a difference;end homelessness;give back to where i came from;community organizer;help people;help kids in my neighborhood;fight for social justice;empower underserved communities
+startup|entrepreneur;start a business;own my own company;be a ceo;start a startup;tech founder;be my own boss;next elon musk;open a coffee shop;small business owner;enterprenuer;dropshipping;launch an app;get into y combinator;build a billion dollar company
+finance|investment banker;work on wall street;hedge fund manager;venture capitalist;stock trader;work at goldman sachs;financial advisor;private equity;quant;financial analyst
+acct|accountant;become a cpa;auditor;work at a big 4 firm;tax accountant;actuary;forensic accountant
+biz|management consultant;business analyst;work at mckinsey;human resources manager;operations manager;supply chain;recruiter;work in consulting;buisness analyst
+marketer|marketing manager;social media manager;work in advertising;publicist;brand manager;digital marketing;public relations
+realtor|real estate agent;real estate investor;flip houses;property developer;realtor;own rental properties;real estate mogul
+chef|chef;open a restaurant;own a food truck;baker;pastry chef;cook for a living;open a bakery;private chef;own a boba shop;shef
+events|wedding planner;event planner;plan festivals;throw parties for a living;own a nightclub;event coordinator;put on concerts
+travel|flight attendant;travel the world;travel agent;tour guide;digital nomad;get paid to travel;hotel manager;work on a cruise ship
+lang|translator;interpreter;linguist;learn five languages;sign language interpreter;court interpreter;work with languages;be a polyglot
+museum|museum curator;librarian;archaeologist;work in a museum;paleontologist;archivist;anthropologist;art historian;be like indiana jones
+trades|electrician;carpenter;welder;mechanic;plumber;build houses;furniture maker;work in construction;woodworker
+faith|pastor;imam;rabbi;missionary;youth pastor;chaplain;buddhist monk;become a priest
+parent|good dad;be a good mom;have a family one day;be a better husband;stay at home parent;provide for my family;be a great father
+free|rich;financially free;millionaire;make a lot of money;buy my mom a house;retire my parents;get out of poverty;be financially independent;stop being broke;generational wealth;financially stable;never worry about money again;retire early;own a house someday
+intern|get an internship;my first internship;land a summer internship;i need work experience;get an intership with no experience
+job|get a job after college;find a good job after i graduate;get hired after graduation;have a stable career;full time job after ucsc
+grad|go to grad school;get a phd;get my masters;get into stanford for grad school;masters degree;do an mba;get a doctorate;maybe a master's
+transfer|transfer to berkeley;transfer to ucla;leave ucsc for another school;transfer out;switch to ucsd;go to usc instead
+gpa|get a 4.0;raise my gpa;get better grades;pass all my classes;graduate with honors;be a better student;make the deans list;improve academically;stop failing my classes;straight a student
+major|change my major;switch my major to something i like;pick a major;double major;figure out my major
+early|graduate early;finish in 3 years;graduate a quarter early;get out of college faster
+friends|make friends;be popular;find my people;have a girlfriend;be less lonely;make real friends;have a better social life;be more social
+confident|more confident;stop being shy;good at public speaking;be braver;believe in myself;speak up in class more;motivational speaker
+healthy|get in shape;lose weight;get jacked;healthier;be happy;more disciplined;stop procrastinating;better version of myself;stop being so stressed;be a better person;sleep better;gain muscle
+abroad|study abroad;live in japan;move to paris;live in another country;spend a year in korea;work in london
+lost|i don't know;idk;no idea what i want;i don't know what i want to do with my life;undecided;not sure yet;find my purpose;make my parents proud;somebody;successful;im lost;still figuring it out;idk what to do after college;i have no clue what i want to be
+?filmmaker,theater|director
+?producer,filmmaker|producer
+?graphic,ux,fashion|designer;i want to design things
+?artist,artistv|artist;i want to be an artist;be a famous artist
+?artist,screen,creator|famous;star;be a celebrity;i want to be famous;performer;entertainer
+?swe,engineer|engineer;i want to be an engineer
+?coach,trainer|coach
+?bball,esports|player
+?esports,gamedev|gamer;do something with video games
+?biz,aiml,finance|analyst
+?pm,biz|manager
+?editor,writer|editor
+?medres,scientist|researcher
+?screen,filmmaker|work in film;get into hollywood;something in the movie industry
+?fashion,model|work in fashion;do fashion
+?artist,producer|something in music;work in music;music
+?doctor,nurse|work in healthcare;work in a hospital
+?healthpro,wild|work with animals
+?sportsbiz,bball|something with sports
+?swe,pm|work in tech;tech
+?startup,biz|business;get into business
+?astronaut,engineer|something with space
+swe+artist|software engineer and rapper;i code and i make music;cs major who wants to be a singer;work at google and drop albums;i want to be a music artist and a software engineer
+swe+gpa|get a software engineering internship and keep a high gpa;swe internship and better grades
+artist+startup|be a rapper and own businesses;singer and entrepreneur;make music and start a company
+doctor+artist|doctor who makes music;be a surgeon and a singer
+swe+gpa+grad+artist|i want a swe internship, a strong gpa, maybe a masters, and to be a famous rapper
+bball+startup|play in the nba and start a business;pro athlete and entrepreneur
+bball+swe|i want to hoop professionally but also be a software engineer
+filmmaker+writer|make films and write novels;direct movies and publish books
+teacher+coach|teach high school and be a basketball coach;math teacher and track coach
+creator+brand|youtuber with my own clothing brand;influencer and start a clothing line
+scientist+artistv|be a physicist and a painter
+lawyer+world|lawyer who helps my community;become a lawyer and fight for justice
+therapist+artist|therapist and musician;psychologist who sings in a band
+chef+creator|chef with a youtube channel;start a food truck and be a tiktoker
+model+startup|be a model and run my own business
+ocean+photographer|marine biologist and photographer
+aiml+healthy|work in ai and get in shape
+friends+healthy|make friends and get fit;be healthier and meet people to be friends with
+grad+friends|get into grad school and make friends
+parent+doctor|be a doctor and a good dad
+engineer+astronaut|aerospace engineer then astronaut
+journalist+lang|journalist who speaks five languages
+gamedev+artist|make video games and make music
+free+parent|financially stable and a good mom
+dancer+doctor|dancer and doctor
+swe+startup+healthy|build apps, start a company and stay healthy
+wild+lawyer|save the environment as a lawyer
+nurse+parent|be a nurse and have a family
+editor+creator|edit videos and be a youtuber
+realtor+free|real estate investor and retire early
+artist|i'm a bio major but i want to be a rapper;my parents want me to be a doctor but i want to sing;i already released 3 songs and i want to go on tour;am i too old to become a singer;can a stem major make it as a music artist;i don't want to be an engineer i want to be a rapper
+doctor|i hate coding i want to be a doctor;can an art major become a doctor;everyone says its too hard but i want to be a doctor
+screen|how does a cs major become an actor;not a director, an actor;i was an extra once and want to act in movies
+swe|i've never coded but i want to be a software engineer;can a film major get a tech job as a software engineer;i had two internships and want to work at google
+startup|i'm broke but i want to start a business;my mom has a shop and i want to own a business too
+bball|i didn't make the team but i still want to go to the nba;im 5'6 can i play professional basketball
+writer|i'm an engineering major who secretly wants to write novels
+chef|im studying politics but i really want to open a restaurant
+teacher|first gen and i want to be a teacher;i want to quit cs and teach elementary school
+lawyer|my gpa is 2.7 can i still be a lawyer
+own|puppeteer;i want to be a puppeteer;magician;stunt double;locksmith;taxidermist;blacksmith's apprentice;wedding officiant;clown;circus acrobat;hypnotist;perfumer;toy maker;ice sculptor;train conductor;crossword writer;watchmaker;escape room designer;mortician;cartographer;ventriloquist;sommelier;balloon artist;puzzle maker

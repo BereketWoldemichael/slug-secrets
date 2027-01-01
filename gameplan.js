@@ -11,11 +11,11 @@ codepath|CodePath|https://www.codepath.org|Real courses in interview prep, web, 
 seo|SEO Career|https://career.seo-usa.org/apply-faq/|Training and a coach for internships in finance, tech, real estate and business. First- through third-years at four-year colleges|Free|Reported as rolling. Check their page for this round|1
 btt|Break Through Tech AI|https://www.breakthroughtech.org/programs/the-ai-program|A year of machine learning, a team project for a company and a mentor. Online, any U.S. undergrad|Free|Closed for 2026–27. The last deadline was in February 2026. New dates aren’t posted|1
 headstarter|Headstarter|https://headstarter.co|Short project-building fellowship|Listed as free|Not confirmed. The newest proof I found is from an older round. Look them up before you give them your time|1
-rtc|Rewriting the Code|https://rewritingthecode.org|Network for women in tech|Free|Not checked this year|
+rtc|Rewriting the Code|https://rewritingthecode.org|Network for women in tech|Free|Page opened|1
 outintech|Out in Tech|https://outintech.com|LGBTQ+ people in tech, with mentoring|Free|Active|1
 nsbe|NSBE|https://nsbe.org|Black engineers and scientists. UCSC has a chapter|Yearly dues|Convention is March 31 to April 4, 2027, in Boston|1
 shpe|SHPE|https://shpe.org|Hispanic engineers. Scholarships, mentors and a huge career fair|Yearly dues|Convention is October 27 to 30, 2027, in Salt Lake City|1
-swe|Society of Women Engineers|https://swe.org|Conference, scholarships and mentors. Open to everyone|Yearly dues|Not checked this year|
+swe|Society of Women Engineers|https://swe.org|Conference, scholarships and mentors. Open to everyone|Yearly dues|Page opened|1
 sase|SASE|https://www.saseconnect.org|Asian scientists and engineers. UCSC has a chapter|Check with the chapter|Active|1
 mlhf|MLH Fellowship|https://fellowship.mlh.com|12 weeks on real open source with a mentor. Remote. A way to get experience without an internship|Free, stipend in some rounds|Spring round reported to close January 4, 2027|1
 mlh|Major League Hacking|https://mlh.io|Hackathons most weekends, plus free tools|Free|Active|1
@@ -28,24 +28,24 @@ speedy|SpeedyApply list|https://github.com/speedyapply/2027-SWE-College-Jobs|A s
 simp|Simplify|https://simplify.jobs|Fills in applications for you and tracks them|Free for the basics|Active|1
 handshake|Handshake|https://ucsc.joinhandshake.com/login|Where companies that want Slugs post|Free|Active|1
 linkedin|LinkedIn Jobs|https://www.linkedin.com/jobs/|Set an alert for “intern” plus your job title. Sort by newest|Free|Active|
-wellfound|Wellfound|https://wellfound.com|Startup jobs. You can message founders|Free|Active|
-yc|Y Combinator jobs|https://www.ycombinator.com/jobs|Startups, often small and quick to answer|Free|Active|
-builtin|Built In|https://builtin.com/jobs/internships|Tech jobs by city|Free|Active|
-neet|NeetCode|https://neetcode.io|Interview problems in a good order, with videos|Free to start|Active|
+wellfound|Wellfound|https://wellfound.com|Startup jobs. You can message founders|Free|Active|1
+yc|Y Combinator jobs|https://www.ycombinator.com/jobs|Startups, often small and quick to answer|Free|Active|1
+builtin|Built In|https://builtin.com/jobs/internships|Tech jobs by city|Free|Active|1
+neet|NeetCode|https://neetcode.io|Interview problems in a good order, with videos|Free to start|Active|1
 leet|LeetCode|https://leetcode.com|Practice problems. The free ones are enough|Free to start|Active|
 grind|Grind 75|https://www.techinterviewhandbook.org/grind75/|Builds a problem list from the hours you have. Includes the Blind 75 classics|Free|Active|
-hackerrank|HackerRank|https://www.hackerrank.com|Practice on a site many companies test with|Free|Active|
-codesignal|CodeSignal|https://codesignal.com|Another common test site. Try the practice test so the clock isn’t new to you|Free to practice|Active|
-cs50|CS50|https://cs50.harvard.edu/x/|Harvard’s first computer science course, for real beginners|Free|Active|
-odin|The Odin Project|https://www.theodinproject.com|Web development from zero|Free|Active|
-fcc|freeCodeCamp|https://www.freecodecamp.org|Short coding lessons|Free|Active|
-fso|Full Stack Open|https://fullstackopen.com/en/|Modern web development, after you know the basics|Free|Active|
-roadmap|roadmap.sh|https://roadmap.sh|Shows what to learn next for each tech job|Free to start|Active|
-pack|GitHub Student Developer Pack|https://education.github.com/pack|Paid tools, free with your student email|Free|Active|
-sysd|System Design Primer|https://github.com/donnemartin/system-design-primer|For later. Most internships don’t ask system design|Free|Active|
-exponent|Exponent practice|https://www.tryexponent.com/practice|Mock interviews with other people|Free to start|Not checked this year|
+hackerrank|HackerRank|https://www.hackerrank.com|Practice on a site many companies test with|Free|Active|1
+codesignal|CodeSignal|https://codesignal.com|Another common test site. Try the practice test so the clock isn’t new to you|Free to practice|Active|1
+cs50|CS50|https://cs50.harvard.edu/x/|Harvard’s first computer science course, for real beginners|Free|Active|1
+odin|The Odin Project|https://www.theodinproject.com|Web development from zero|Free|Active|1
+fcc|freeCodeCamp|https://www.freecodecamp.org|Short coding lessons|Free|Active|1
+fso|Full Stack Open|https://fullstackopen.com/en/|Modern web development, after you know the basics|Free|Active|1
+roadmap|roadmap.sh|https://roadmap.sh|Shows what to learn next for each tech job|Free to start|Active|1
+pack|GitHub Student Developer Pack|https://education.github.com/pack|Paid tools, free with your student email|Free|Active|1
+sysd|System Design Primer|https://github.com/donnemartin/system-design-primer|For later. Most internships don’t ask system design|Free|Active|1
+exponent|Aced (used to be Exponent)|https://www.tryexponent.com/practice|Mock interviews with other people|Free to start|Page opened|1
 behav|Behavioral interview guide|https://www.techinterviewhandbook.org/behavioral-interview/|How to turn what you’ve done into short stories|Free|Active|
-gfi|Good First Issue|https://goodfirstissue.dev|Small open source tasks for new people|Free|Active|
+gfi|Good First Issue|https://goodfirstissue.dev|Small open source tasks for new people|Free|Active|1
 ghc|Grace Hopper Celebration|https://ghc.anitab.org|Giant conference for women and nonbinary people in tech|Paid, with scholarships|2027 dates aren’t posted. The 2026 one was in Anaheim in October|1
 kamala|AnitaB.org Kamala Scholars|https://ghc.anitab.org/kamala-scholars|Covers travel and hotel to Grace Hopper for Black and Latine computing students|Free|Closed. The last deadline was September 8, 2026|1
 afro|AfroTech|https://afrotechconference.com|Black tech conference with recruiters|Paid. Early prices end March 1, 2027|November 1 to 5, 2027, in Houston. They retired the student scholarship, so ask a company or your department|1
@@ -64,16 +64,16 @@ beta|Beta Alpha Psi and the AICPA|https://www.thiswaytocpa.com|What it takes to 
 actuary|Be an Actuary|https://www.beanactuary.org|Which exam comes first and how to study|Free|Active|1
 psyfs|UCSC Psychology Field Study|https://psychology.ucsc.edu/?p=151|Internships for credit in mental health, schools and law. Go to an info session a quarter ahead|Free|Active|1
 bbs|California Board of Behavioral Sciences|https://www.bbs.ca.gov/applicants/lmft.html|The state’s own rules for becoming a therapist|Free to read|Active|1
-rbt|Registered Behavior Technician|https://www.bacb.com/rbt/|A short training that can lead to paid work with kids. Many employers pay for it|Has fees|Not checked this year|
+rbt|Registered Behavior Technician|https://www.bacb.com/rbt/|A short training that can lead to paid work with kids. Many employers pay for it|Has fees|Page opened|1
 crisis|Crisis Text Line volunteering|https://www.crisistextline.org/become-a-volunteer/|Trains you to support people by text, from home|Free|Active|1
 hsi|UCSC Health Sciences Internship|https://gch.ucsc.edu/?p=5318|A placement in a clinic or hospital, with credit|Free|Active. For certain majors|1
-aamcfap|AAMC Fee Assistance|https://students-residents.aamc.org/fee-assistance-program/fee-assistance-program|Cuts the cost of the MCAT and medical school applications|Free|Not checked this year|
-lsacw|LSAT fee waiver|https://www.lsac.org/node/861|Covers the LSAT and some applications if money is tight|Free|Not checked this year|
-khlsat|Khan Academy LSAT help|https://www.khanacademy.org|Free basics. LSAC’s own LawHub has free practice tests|Free|Not checked this year|
+aamcfap|AAMC Fee Assistance|https://students-residents.aamc.org/fee-assistance-program/fee-assistance-program|Cuts the cost of the MCAT and medical school applications|Free|Page opened|1
+lsacw|LSAT fee waiver|https://www.lsac.org/node/861|Covers the LSAT and some applications if money is tight|Free|Page opened|1
+khlsat|Khan Academy LSAT help|https://www.khanacademy.org|Free basics. LSAC’s own LawHub has free practice tests|Free|Page opened|1
 uclaf|UCLA Law Fellows|https://law.ucla.edu/sites/default/files/PDFs/Outreach/Law_Fellows_Program_FAQ-2027.pdf|Saturday law academies, in person in Los Angeles|Free|2027 dates are in their FAQ|1
 ucdc|UCDC and UC Center Sacramento|https://catalog.ucsc.edu/en/current/general-catalog/undergraduate-information/undergraduate-academic-program/field-and-exchange-programs|A quarter interning in Washington or at the state capitol|Your aid can apply|Apply quarters ahead|1
-usajobs|USAJOBS|https://www.usajobs.gov|Federal internships. Search “student trainee”|Free|Active|
-daybook|Daybook|https://www.daybook.com|Policy and Capitol Hill jobs|Free|Not checked this year|
+usajobs|USAJOBS|https://www.usajobs.gov|Federal internships. Search “student trainee”|Free|Active|1
+daybook|Daybook|https://www.daybook.com|Policy and Capitol Hill jobs|Free|Page opened|1
 idealist|Idealist|https://www.idealist.org|Nonprofit jobs and internships|Free|Active|1
 ameri|AmeriCorps|https://americorps.gov|A year or summer of service with a living allowance|Free, pays you|Active|1
 excel|UCSC Humanities EXCEL|https://humanities.ucsc.edu/employing-humanities/internships/|Paid internships with local partners for humanities majors and minors|Free, pays you|Active|1
@@ -86,10 +86,10 @@ edjoin|EdJoin|https://www.edjoin.org|Where California schools post jobs, substit
 ctc|California teaching credentials|https://www.ctc.ca.gov|The state’s rules, straight from the source|Free to read|Active|1
 tva|Television Academy internships|https://www.televisionacademy.com/foundation/programs/internships/summer|Paid summer in Los Angeles|Free, pays you|Closes January 13, 2027|1
 ecn|Entertainment Careers|https://www.entertainmentcareers.net|Film, TV and music jobs|Free to look|Active|1
-gammyu|GRAMMY U|https://www.grammy.com/membership/grammy-u/join/|Events and mentors for music students|Has a fee|Not checked this year|
+gammyu|GRAMMY U|https://www.grammy.com/membership/grammy-u/join/|Events and mentors for music students|Has a fee|Page opened|1
 getty|Getty Marrow internships|https://www.getty.edu/projects/getty-marrow-undergraduate-internships/|Paid museum summers around Los Angeles|Free, pays you|Active|1
 nyfa|NYFA jobs|https://www.nyfa.org/jobs/|Art jobs and internships, nationwide|Free|Not checked this year|
-artsearch|ARTSEARCH|https://www.tcg.org|Theater jobs, from box office to stage crew|May have a fee|Not checked this year|
+artsearch|ARTSEARCH|https://www.tcg.org|Theater jobs, from box office to stage crew|May have a fee|Page opened|1
 gdc|GDC scholarships|https://gdconf.com/scholarships|Ways into the Game Developers Conference, March 1 to 5, 2027, in San Francisco|Free if chosen|Check which are open|1
 wwi|Work With Indies|https://workwithindies.com|Jobs at small game studios|Free|Active|1
 teamwork|TeamWork Online|https://www.teamworkonline.com|Where many pro teams post jobs and internships|Free|Active|1
@@ -99,7 +99,7 @@ lsa|Linguistic Society careers|https://www.lsadc.org/careers|Jobs for linguists 
 pred|Predoc.org|https://predoc.org|Two-year paid research jobs before an economics PhD|Free, pays you|Active|1
 aam|Museum job board|https://www.aam-us.org|Museum jobs and advice|Free|Active|1
 sps|Physics summer internships|https://www.aip.org/aip/sps-internship-program-takes-paige-nolan-to-the-cosmos|Ten weeks in research, teaching or policy|Free, pays you|Reported open to January 15, 2027|1
-ooh|Occupational Outlook Handbook|https://www.bls.gov/ooh/|Real pay and training for any job|Free|Active|
+ooh|Occupational Outlook Handbook|https://www.bls.gov/ooh/|Real pay and training for any job|Free|Active|1
 idea|SBDC in Santa Cruz|https://www.santacruzsbdc.org|Free advice for new businesses|Free|Active|1
 `);
   // the last day each printed status is true. After that the page says so by itself; dates never roll forward

@@ -1,5 +1,17 @@
 # Changelog
 
+## 31.0.0 (December 31, 2026)
+- Dreams: 93 of them (was 35), each with its own plan. "Movie star" is an actor now, not a filmmaker. Rapper, singer and band all open Music artist, with steps for the kind of music.
+- A word with two meanings gets a question. A dream I don't know keeps its own name and gets honest first steps.
+- Long, messy sentences are read for clues. If it's close, it asks.
+- Plans change if you've already started, or if time or money is tight. New look: photo, three next moves, one stage at a time, progress.
+- "Slugs who did it": real UCSC people, from a public list, with the link.
+- Get ahead (`#getahead`): graduation planner with six paths, 11 ways to earn credit, 14 academic moves, savings, and what people find out too late.
+- Tours: eight to choose from, plus What's new. Pick up where you left off. They can move between pages.
+- 12 interests that had no classes now have real ones from the catalog.
+- Search: graduation, credit, petition and transfer-out questions answered. Crisis phrases widened after a check found four that were missed.
+- Home: second line is option B.
+
 ## 30.0.0 (December 31, 2026)
 - What do you want to become? Say it in your own words, pick up to five, any major. A plan from today to after UCSC, and where your dreams meet
 - Help me transfer: your units and GPA against 11 schools' own rules, what it costs, and what's different when you come from UCSC

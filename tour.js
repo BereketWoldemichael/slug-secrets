@@ -4,17 +4,34 @@
 window.SSTour = X => {
   const { ic, esc, slug, store, go, toast, $, count } = X;
   const nav = k => `#bottomnav [data-nav=${k}],#topnav [data-nav=${k}]`;
-  const MAIN = [
-    ['#homeSearch', 'Ask Slug', 'Ask anything about UCSC in your own words. Typos are fine.'],
-    ['#v-home .short6', 'Your shortcuts', 'Your everyday stuff, one tap away. You can swap these in My UCSC.'],
-    ['#v-home .puton', 'Picked for you', () => X.personal() ? 'Good finds based on what you told me you want.' : 'Good finds to start with. Tell me your interests and these become yours.'],
-    ['#v-home [aria-labelledby=liveh]', 'Live at UCSC', 'Weather, dining, library hours and events, all at a glance.'],
-    [nav('explore'), 'Explore', 'Find places, people, clubs and something new to try.'],
-    [nav('money'), 'Money', 'Scholarships, free stuff, student discounts and help with costs.'],
-    [nav('me'), 'My UCSC', 'What needs you today, your goals and everything you saved. Only on this device.'],
-    [nav('help'), 'Help', 'When something goes wrong, start here. In an emergency, call 911.'],
-    ['#v-home .allbtn', 'See everything', () => `All ${count()} features in one organized list. Come back whenever you’re curious.`]
-  ];
+  // a stop: what to light up, a title, a short line, and the page it's on (home unless it says). If the thing isn't on the page, the tour moves on
+  const pg = '#v-more .pagehead', TOURS = {
+    quick: ['The 30-second tour', 'The few things you’ll use every week', [
+      ['#homeSearch', 'Ask Slug', 'Ask anything about UCSC in your own words. Typos are fine.'],
+      ['#v-home .dreamh', 'Say the dream out loud', 'Any dream, any major. I’ll show you how to start it here.'],
+      ['#v-home .short6', 'Your shortcuts', 'Your everyday stuff, one tap away. You can swap these in My UCSC.'],
+      ['#v-home .puton', 'Picked for you', () => X.personal() ? 'Good finds based on what you told me you want.' : 'Good finds to start with. Tell me your interests and these become yours.'],
+      [nav('me'), 'My UCSC', 'What needs you today, your goals and everything you saved. Only on this device.'],
+      [nav('help'), 'Help', 'When something goes wrong, start here. In an emergency, call 911.'],
+      ['#v-home .allbtn', 'See everything', () => `All ${count()} features in one organized list. Come back whenever you’re curious.`]]],
+    dream: ['Help me go after my dreams', 'Pick more than one. We’ll make them fit together', [
+      [pg, 'What do you want to become?', 'Say it like you’d say it to a friend. I’ll ask if I’m not sure what you mean.', 'dream'], ['#v-more .drtiles,#v-more .drcat', 'Keep more than one', 'Keep up to eight. Each one gets its own road, and I’ll show where they meet.', 'dream'], ['#v-more .nextmove', 'Always three next moves', 'Check one off and the next one shows up.', 'dream/artist'], ['#v-more .drseg', 'One stage at a time', 'Today, this month, before you graduate and after.', 'dream/artist'], ['#mpForm', 'Where it happens', 'The map can show the studios, labs and stages for your dream.', 'map/for/artist']]],
+    ahead: ['Get ahead in school', 'Graduate earlier, earn credit, skip the surprises', [
+      ['#v-more .nextmove', 'What I’d do this week', 'Three things, based on your year.', 'getahead'], ['#gaF', 'When could I graduate?', 'Put in what’s left and compare six ways to finish.', 'getahead/plan'], ['#v-more .msec', 'Ways to earn credit', 'Community college, UC Online, exams, research and more.', 'getahead/credit'], ['#gaS', 'What it really saves', 'Sometimes thousands. Sometimes nothing. Use your own numbers.', 'getahead/save'], [pg, 'Find out before everyone else', 'The things most people learn in senior year.', 'getahead/early']]],
+    career: ['Prepare for a career', 'Playbooks, real deadlines and how to get hired', [
+      [pg, 'Career playbooks', 'Every major has one: skills, places to look, and what to do first.', 'gameplan'], ['.kform', 'What’s open right now', 'Internships, research and programs with dates I’ve checked.', 'opps'], [pg, 'No experience yet?', 'How to build something worth showing from nothing.', 'proof'], [pg, 'Not hearing back?', 'Find out which part is stuck and fix that one.', 'stuck'], [pg, 'Know nobody?', 'Most people start there. Here’s what to send.', 'network']]],
+    money: ['Save money', 'Free things, grants and what not to buy', [
+      ['#buyForm', 'Check before you buy', 'Type what you’re about to buy. UCSC might lend it or give it to you.', 'explore/buy'], ['#v-money h1,#v-money h2', 'Money you can apply for', 'Answer a few questions and see what fits.', 'money/finder'], ['#v-money h1,#v-money h2', 'Student discounts', 'Software, music, transit and more.', 'money/perks'], [pg, 'Ways to make money', 'Campus jobs, paid research and first clients.', 'earn'], ['#gaS', 'The biggest bill', 'See what finishing a quarter early would change.', 'getahead/save']]],
+    explore: ['Explore UCSC', 'Places, people and things to do', [
+      ['#exBody,#v-explore h1', 'Explore', 'Places, clubs, classes and things worth trying.', 'explore'], ['#mpForm', 'The map', 'Find a building, food, a quiet spot or the nearest bus.', 'map'], [pg, 'Places people walk past', 'Real photos and how to get there.', 'hidden'], [pg, 'This week', 'What’s happening, mostly free.', 'week'], [pg, 'Find your people', 'Ways to meet people that aren’t weird.', 'friends']]],
+    struggle: ['I’m having a hard time', 'Slow, short, and no fixing you', [
+      [nav('help'), 'Help is always lit up', 'Every number you might need is one tap away. In an emergency, call 911.'], ['#homeSearch', 'Say it how it is', 'Type “I’m failing chem” or “I can’t pay rent.” Nobody sees it but you.'], [pg, 'Behind in class?', 'There’s almost always more you can do than it feels like.', 'behind'], [pg, 'One office for all of it', 'Slug Support can help with money, housing and the hard stuff in one talk.', 'r/slugsupport']]],
+    new: ['What’s new', 'The short version', [
+      ['#v-more .drcat,#v-more .drtiles', 'More dreams, understood better', 'Movie star isn’t filmmaker anymore. If a word means two things, I’ll ask.', 'dream'], ['#v-more .nextmove', 'Plans that start where you are', 'Already have songs out? Tell me and I’ll skip the beginner steps.', 'dream/artist'], ['#v-more .nextmove', 'Get ahead', 'What to do now, so you’re not finding out senior year.', 'getahead'], ['#gaF', 'A graduation planner', 'Six ways to finish, quarter by quarter.', 'getahead/plan'], ['#v-more .pagehead', 'Tours that fit you', 'Pick a short one whenever you want. They live in My UCSC.', 'getahead/early']]]
+  };
+  TOURS.all = ['Show me everything', 'The whole place, one stop each. About two minutes', [
+    ...TOURS.quick[2].slice(0, 4), ['#v-home [aria-labelledby=liveh]', 'Live at UCSC', 'Weather, dining, library hours and events, all at a glance.'], TOURS.dream[2][2], TOURS.ahead[2][0], TOURS.ahead[2][1], TOURS.career[2][0], TOURS.career[2][1], TOURS.explore[2][0], TOURS.explore[2][1], TOURS.money[2][0], TOURS.money[2][1], [nav('me'), 'My UCSC', 'Your goals, dates and saved things. Only on this device.'], TOURS.quick[2][5], TOURS.quick[2][6]]];
+  const ORDER = ['quick', 'all', 'ahead', 'career', 'money', 'explore', 'dream', 'struggle'], MAIN = TOURS.quick[2], NEWS = '31';
   // id, page it belongs to, the one-line tip, then the steps
   const MINI = {
     parking: ['parking', /^parking$/, 'Pick your permit and time, and I’ll show where you can legally park. The posted sign always wins.', [
@@ -32,7 +49,7 @@ window.SSTour = X => {
     me: ['me', /^me$/, 'This page is yours. It starts with what needs you today.', [
       ['#meToday', 'Today', 'The one thing worth doing first. Classes and deadlines you add show up here.'], ['#me-saved summary', 'Your saved things', 'Tap the star on anything and it waits for you here.'], ['#me-settings summary', 'Make it look like you', 'Change your home shortcuts, pick a banner or back up your stuff.']]]
   };
-  const st = () => store.get('tour', null), save = s => store.set('tour', { s, at: new Date().toISOString().slice(0, 10) });
+  const st = () => store.get('tour', null), save = (s, k, i) => store.set('tour', { s, at: new Date().toISOString().slice(0, 10), ...(k && i ? { k, i } : {}) });
   const HELPISH = /^#?(help|sos|friend|lost)/, root = h => (h || '').replace(/^#/, '').split('/')[0] || 'home';
   const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   const shown = s => { const l = [...document.querySelectorAll(s)]; return l.find(e => e.getClientRects().length) || l[0] || null; };
@@ -41,19 +58,19 @@ window.SSTour = X => {
   function build() {
     el = document.createElement('div'); el.className = 'tour'; el.id = 'tour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', on.mini ? 'How this works' : 'Guided tour'); el.setAttribute('aria-describedby', 'trText');
     el.innerHTML = `<div class="tr-dim" aria-hidden="true"></div><div class="tr-ring" aria-hidden="true"></div><div class="tr-b"><div class="tr-top">${slug('slug tr-slug', '', 'yay')}<div id="trText" aria-live="polite"><b id="trT"></b><p id="trP"></p></div></div>
-      <div class="tr-f"><button type="button" class="linkbtn" id="trS">Skip</button><span class="tr-dots" role="img" id="trD"></span><button type="button" class="btn ghost small" id="trB">Back</button><button type="button" class="btn gold small" id="trN">Next</button></div></div>`;
+      <div class="tr-f"><button type="button" class="linkbtn" id="trS">Skip</button><span class="tr-dots" role="img" id="trD"></span><span class="tr-n" id="trC" aria-hidden="true"></span><button type="button" class="btn ghost small" id="trB">Back</button><button type="button" class="btn gold small" id="trN">Next</button></div></div>`;
     document.body.appendChild(el); $('trS').onclick = () => end('skip'); $('trB').onclick = () => step(on.i - 1, -1); $('trN').onclick = () => step(on.i + 1, 1);
   }
-  function begin(steps, i, mini, page) {
-    end(null, true); back = document.activeElement; on = { steps, i: 0, mini, page, cur: null }; build(); step(i, 1); $('trN').focus({ preventScroll: true }); paint(); requestAnimationFrame(frame);
+  function begin(steps, i, mini, page, kind) {
+    end(null, true); back = document.activeElement; on = { steps, i: 0, mini, page, home: page, kind, cur: null }; build(); step(i, 1); $('trN').focus({ preventScroll: true }); paint(); requestAnimationFrame(frame);
   }
   function step(i, dir) {
     if (!on) return; if (i >= on.steps.length) return end('done'); if (i < 0) return;
     on.i = i; on.dir = dir; on.t0 = Date.now(); on.moved = 0; on.wait = false;
-    const [, t, p] = on.steps[i], n = on.steps.length, last = i === n - 1;
+    const [, t, p, u] = on.steps[i], n = on.steps.length, last = i === n - 1, want = on.mini ? '' : u || on.home; if (want && (location.hash.slice(1) || 'home') !== want) { on.page = root(want); on.cur = null; go(want); }
     $('trT').textContent = t; $('trP').textContent = typeof p === 'function' ? p() : p; $('trN').textContent = last ? 'Finish' : 'Next';
     if (!i && document.activeElement === $('trB')) $('trN').focus({ preventScroll: true }); $('trB').hidden = !i; $('trS').style.visibility = last ? 'hidden' : '';
-    $('trD').setAttribute('aria-label', `Step ${i + 1} of ${n}`); $('trD').innerHTML = on.steps.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'was' : ''}"></i>`).join('');
+    $('trC').textContent = n > 9 ? `${i + 1} of ${n}` : ''; $('trD').hidden = n > 9; $('trD').setAttribute('aria-label', `Step ${i + 1} of ${n}`); $('trD').innerHTML = on.steps.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'was' : ''}"></i>`).join('');
     bring();
   }
   const band = () => { const g = $('gbar'), t = (g && !g.hidden && g.getClientRects().length ? g : document.querySelector('.top')).getBoundingClientRect().bottom, b = $('bottomnav'), bt = b.getClientRects().length ? b.getBoundingClientRect().top : innerHeight; return [Math.max(0, t), bt]; };
@@ -87,7 +104,7 @@ window.SSTour = X => {
   }
   function end(how, quiet) {
     unchip(); if (!on) return; const o = on; on = null; el.remove(); el = null; if (o.mini || quiet) { if (!quiet) refocus(); return; }
-    save(how || 'skip'); X.done(how); refocus(); if (how === 'done') { window.scrollTo?.({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); toast('That’s the tour. It’s in My UCSC if you want it again.'); }
+    how === 'done' ? save('done') : save('skip', o.kind, o.i); X.done(how); refocus(); if (how === 'done') { window.scrollTo?.({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); toast('That’s the tour. There are more in My UCSC.'); }
   }
   function refocus() { const b = back; back = null; if (b && b !== document.body && document.contains(b) && b.getClientRects().length) return b.focus({ preventScroll: true }); const h = document.querySelector('.view:not([hidden]) h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
 
@@ -96,9 +113,9 @@ window.SSTour = X => {
   const unchip = () => { chip?.el.remove(); chip = null; };
   const urgent = () => HELPISH.test(location.hash.slice(1)) || [...document.querySelectorAll('.view:not([hidden]) .crisis,.view:not([hidden]) a[href="tel:911"],.view:not([hidden]) a[href^="tel:988"]')].length > 0;
   function moved() {
-    if (on) { if (root(location.hash) === on.page) return; const o = on; end(null, true); if (o.mini) return; save('skip'); if (urgent()) return; const next = o.i + 1; if (next >= MAIN.length) { save('done'); return; }
-      const d = document.createElement('div'); d.className = 'tr-chip'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Tour paused'); d.innerHTML = `<button type="button" class="btn gold small">Back to the tour (${next + 1} of ${MAIN.length})</button><button type="button" class="iconbtn sm" aria-label="End the tour">${ic('x')}</button>`; document.body.appendChild(d); chip = { el: d, n: 0 };
-      d.children[0].onclick = () => start(next); d.children[1].onclick = unchip; return; }
+    if (on) { if (root(location.hash) === on.page) return; const o = on; end(null, true); if (o.mini) return; const next = o.i + 1; save('skip', o.kind, Math.min(next, o.steps.length - 1)); if (urgent()) return; if (next >= o.steps.length) { save('done'); return; }
+      const d = document.createElement('div'); d.className = 'tr-chip'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Tour paused'); d.innerHTML = `<button type="button" class="btn gold small">Back to the tour (${next + 1} of ${o.steps.length})</button><button type="button" class="iconbtn sm" aria-label="End the tour">${ic('x')}</button>`; document.body.appendChild(d); chip = { el: d, n: 0 };
+      d.children[0].onclick = () => start(next, o.kind); d.children[1].onclick = unchip; return; }
     if (chip && (urgent() || ++chip.n > 3)) unchip(); // looked around on their own, so let them
   }
   addEventListener('hashchange', () => setTimeout(moved, 0));
@@ -110,27 +127,33 @@ window.SSTour = X => {
     const l = [...el.querySelectorAll('button'), ...(t ? (t.matches(f) ? [t] : [...t.querySelectorAll(f)]) : [])].filter(can); if (!l.length) return; const at = l.indexOf(document.activeElement); e.preventDefault(); l[(at + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus({ preventScroll: true });
   }, true);
 
-  function start(i = 0) { const home = root(location.hash) === 'home'; if (!home) go('home'); setTimeout(() => begin(MAIN, i, false, 'home'), home ? 0 : 80); }
+  function start(i = 0, k = 'quick') { const t = TOURS[k] || TOURS.quick, u = t[2][i][3] || 'home', here = (location.hash.slice(1) || 'home') === u; if (!here) go(u); setTimeout(() => begin(t[2], i, false, 'home', k), here ? 0 : 80); }
+  /* pick a tour, or pick up where you left off. Opens from Home, My UCSC, About, See everything and search */
+  function choose() {
+    const s = st(), left = s && s.k && TOURS[s.k] && s.i > 0 && s.i < TOURS[s.k][2].length ? s : null;
+    X.sheet(`<div class="trw"><p>Short ones you can leave anytime. Nothing here blocks Help.</p>${left ? `<button type="button" class="btn gold" id="trR">Keep going: ${esc(TOURS[left.k][0])}, stop ${left.i + 1}</button>` : ''}<div class="trl">${ORDER.map(k => `<button type="button" data-tr="${k}"><b>${esc(TOURS[k][0])}</b><small>${esc(TOURS[k][1])}</small></button>`).join('')}</div><p class="mlinks"><button type="button" class="linkbtn" data-tr="new">What’s new</button><a href="#me/settings">Personalize instead</a></p></div>`, 'Where should I take you?');
+    const go1 = (i, k) => { X.close(); start(i, k); }; if ($('trR')) $('trR').onclick = () => go1(left.i, left.k); document.querySelectorAll('[data-tr]').forEach(b => { b.onclick = () => go1(0, b.dataset.tr); }); (document.querySelector('#trR,[data-tr]')).focus({ preventScroll: true });
+  }
   function mini(id) { const m = MINI[id]; if (!m) return; begin(m[3], 0, true, root(m[0])); }
   /* asked once, right after the welcome is finished or skipped */
   function offer() {
     { if (st() || on || /* right away, so it never lands under a tap */ root(location.hash) !== 'home' || !$('onboard').hidden || urgent() || typingAny()) return; save('seen'); inv = false;
-      X.sheet(`<div class="trw"><div class="wl-hi">${slug('slug wl-slug', '', 'yay')}</div><p>Hey, welcome to Slug Secrets! Let me show you around. There’s a lot here that most students don’t even know exists.</p><div class="row"><button type="button" class="btn gold big" id="trGo">Show me around</button><button type="button" class="btn ghost" id="trNo">I’ll explore myself</button></div><p class="mut small">Under a minute. Stop whenever you want.</p></div>`, 'Want a quick tour?');
-      $('trGo').onclick = () => { X.close(); start(); }; $('trNo').onclick = () => { save('skip'); X.close(); }; $('trGo').focus({ preventScroll: true }); }
+      X.sheet(`<div class="trw"><div class="wl-hi">${slug('slug wl-slug', '', 'yay')}</div><p>Hey, welcome to Slug Secrets. Think of me as that older Slug who wants to put you on to everything you wish someone told you sooner.</p><div class="row wrapx"><button type="button" class="btn gold big" id="trGo">Show me around</button><button type="button" class="btn ghost" id="trNo">I’ll explore myself</button></div><p class="mut small">Thirty seconds. Stop whenever you want. <button type="button" class="linkbtn" id="trMore">Pick a different tour</button></p></div>`, 'Want a quick tour?');
+      $('trGo').onclick = () => { X.close(); start(); }; $('trNo').onclick = () => { save('skip'); X.close(); }; $('trMore').onclick = () => choose(); $('trGo').focus({ preventScroll: true }); }
   }
   const typingAny = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
-  /* people who were here before the tour existed get one small card, on one visit */
+  /* people who were here before this version get one small card, on one visit. New people don't: it's all new to them */
   let inv = null;
-  const invite = brandNew => { if (inv === null) { inv = !st() && !brandNew; if (inv) save('seen'); } return inv ? `<div class="tourcard tr-inv" id="trCard">${slug('slug tour-mini', '', 'yay')}<p><b>New: I can show you around.</b> See where everything is in under a minute.</p><button type="button" class="btn small gold" data-tour>Show me</button><button type="button" class="iconbtn sm" id="trHide" aria-label="Hide this">${ic('x')}</button></div>` : ''; };
-  const wire = () => { if ($('trHide')) $('trHide').onclick = () => { inv = false; save('skip'); $('trCard').remove(); $('trLink')?.focus(); }; };
-  document.addEventListener('click', e => { if (!e.target.closest?.('[data-tour]')) return; e.preventDefault(); if (inv) { inv = false; $('trCard')?.remove(); } if (!$('onboard').hidden) X.close(); start(); });
+  const invite = brandNew => { if (inv === null) { inv = !brandNew && store.get('news', '') !== NEWS; store.set('news', NEWS); if (inv && !st()) save('seen'); } return inv ? `<div class="tourcard tr-inv" id="trCard">${slug('slug tour-mini', '', 'yay')}<p><b>I learned some new things.</b> Bigger dreams, a graduation planner and tours that fit you.</p><button type="button" class="btn small gold" data-tour="new">Show me</button><button type="button" class="iconbtn sm" id="trHide" aria-label="Hide this">${ic('x')}</button></div>` : ''; };
+  const wire = () => { if ($('trHide')) $('trHide').onclick = () => { inv = false; $('trCard').remove(); $('trLink')?.focus(); }; };
+  document.addEventListener('click', e => { const tb = e.target.closest?.('[data-tour]'); if (!tb) return; e.preventDefault(); if (inv) { inv = false; $('trCard')?.remove(); } if (!$('onboard').hidden) X.close(); tb.dataset.tour ? start(0, tb.dataset.tour) : choose(); });
   /* the tip on a bigger page, the first time it opens */
   function tip(h, box) {
     const hit = Object.entries(MINI).find(([, m]) => m[1].test(h)), seen = store.get('mini', {}); if (!hit || on || chip || seen[hit[0]]) return false; store.set('mini', { ...seen, [hit[0]]: 1 });
     box.innerHTML = `${slug('slug tour-mini')}<p>${esc(hit[1][2])}</p><span class="tr-tipb"><button type="button" class="btn small gold">Show me how</button><button type="button" class="btn small ghost">Got it</button></span>`; box.hidden = false; const [a, b] = box.querySelectorAll('button'); a.onclick = () => { box.hidden = true; mini(hit[0]); }; b.onclick = () => { box.hidden = true; }; return true;
   }
   /* #tour and #tour/parking open it from a link, from search and from See everything. Returns the page to show underneath. */
-  function route(h) { const m = /^#tour(?:\/([a-z]+))?$/.exec(h); if (!m) return null; const k = MINI[m[1]] ? m[1] : null; setTimeout(() => k ? mini(k) : start(), 120); return '#' + (k ? MINI[k][0] : 'home'); }
+  function route(h) { const m = /^#tour(?:\/([a-z]+))?$/.exec(h); if (!m) return null; const k = MINI[m[1]] ? m[1] : null, t = TOURS[m[1]] ? m[1] : null; setTimeout(() => k ? mini(k) : t ? start(0, t) : choose(), 120); return '#' + (k ? MINI[k][0] : t ? TOURS[t][2][0][3] || 'home' : 'home'); }
 
   /* ---------- finding it by search, typos included ---------- */
   const SAY = ['onboarding', 'onboard', 'tutorial', 'walkthrough', 'walk through', 'walkthru', 'tours', 'getting started', 'get started', 'show me around', 'how to use', 'guided tour', 'take a tour', 'take the tour', 'site tour', 'website tour', 'app tour', 'tour', 'quick tour', 'how does this work', 'how this works', 'how do i use this', 'how to use this', 'how to use slug secrets', 'how to use this app', 'how to use the app', 'how to use this website', 'how to use the website', 'how it works', 'instructions', 'user guide', 'walk me through', 'give me a tour', 'tour guide'];
@@ -143,6 +166,6 @@ window.SSTour = X => {
     if (/^how (?:do|can|to|does|should) (?:i |you |we )?(?:use|navigate|work) (?:this|teh|the|slug secrets)(?: (?:app|site|website|web site|thing|page|slug secrets))?$/.test(s)) return 'main'; // “how…” is never guessed at: one letter off can be a very different question
     if (s.length < 6) return null; const lim = s.length < 8 ? 1 : 2, best = l => Math.min(...l.map(x => Math.abs(x.length - s.length) > lim ? 9 : dist(s, x))), d = best(SAY.filter(x => x.length > 5 && !/^how/.test(x))); return d <= lim && d < best(NOT) ? 'main' : null;
   }
-  const answer = q => { const k = asked(q); if (!k) return null; return k === 'main' ? { id: 'tour', t: 'Let me show you around', say: 'A quick tour of where everything is. Under a minute, and you can stop anytime.', a: [['Show me around', 'tour'], ['See everything', 'all']], score: 9 } : { id: 'tour', t: 'Here’s how it works', say: MINI[k][2], a: [['Show me how', 'tour/' + k]], score: 9 }; };
-  return { MAIN, MINI, start, mini, offer, invite, wire, tip, route, answer, asked, active: () => !!on };
+  const answer = q => { const k = asked(q); if (!k) return null; return k === 'main' ? { id: 'tour', t: 'Let me show you around', say: 'Thirty seconds, or pick one that fits what you need. You can stop anytime.', a: [['Show me around', 'tour/quick'], ['Pick a tour', 'tour'], ['What’s new', 'tour/new'], ['See everything', 'all']], score: 9 } : { id: 'tour', t: 'Here’s how it works', say: MINI[k][2], a: [['Show me how', 'tour/' + k]], score: 9 }; };
+  return { MAIN, MINI, TOURS, ORDER, choose, start, mini, offer, invite, wire, tip, route, answer, asked, active: () => !!on };
 };
