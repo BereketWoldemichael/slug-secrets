@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-30",
+ "checked": "2027-01-01",
  "ok": false,
  "fix": [
-  "4 links have been broken for two weeks or more. See status.html for the list."
+  "3 links have been broken for two weeks or more. See status.html for the list."
  ],
  "fine": [
-  "Website is up, version 27.0.0",
+  "Website is up, version 35.0.0",
   "Live at UCSC (data sync)",
   "Weekly link check",
   "Campus data and official page watch (weekly)",
