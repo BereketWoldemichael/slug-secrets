@@ -1,6 +1,6 @@
 # Feature audit (January 1, 2027)
 
-140 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+142 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on a phone screen" means it loaded, had no script errors and nothing ran off the side. It was not tested on a physical phone.
 "Taps" counts from the home page. Two-tap features go through **See everything**. How fresh the facts behind each one are is in FRESHNESS.md.
 
@@ -56,6 +56,8 @@
 | Free counseling | Health and personal support (`#r/caps`) | 2 | Yes | Yes |
 | My first time | Academics and classes (`#first`) | 2 | Yes | Yes |
 | Everyday campus problems | Housing and everyday life (`#all/everyday`) | 2 | Yes | Yes |
+| A plan for what’s going on | Friends and community (`#do`) | 1 | Yes | Yes |
+| What can I afford? | Housing and everyday life (`#afford`) | 2 | Yes | Yes |
 | Find somewhere to live | Housing and everyday life (`#housing`) | 1 | Yes | Yes |
 | What do you want to become? | Career and professional growth (`#dream`) | 2 | Yes | Yes |
 | My timeline | Academics and classes (`#timeline`) | 2 | Yes | Yes |
