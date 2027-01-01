@@ -14,7 +14,7 @@ aps~music film write~A free recording studio in the library. Any major
 dsc-cam~film art music out~Borrow a real camera and mics before you buy one
 slugworks~build art code biz~Free 3D printers and laser cutters, open to any major
 slug48~film perform write music~Two days, one film, and you meet everyone who makes them
-kzsc~music write perform biz~You can have your own radio show. People have built careers from it
+kzsc~music write perform biz~You can have your own radio show
 practice~music perform~Rooms with pianos. Open to non-majors when they’re free
 rainbow~perform art alone~A theater troupe that takes people who’ve never acted
 citris~code biz build help~Money and teams for tech that helps people
@@ -25,11 +25,11 @@ econlab~money~You get paid to play decision games. It’s real research
 cuip~job int0~Paid internships on campus, made for people without experience
 resume~job resume0 senior~A person fixes your resume, free
 closet~job senior~Interview clothes, free, yours to keep
-photo~job senior~Free headshots. No appointment
+photo~job senior~Free LinkedIn headshots
 careertools~job code biz~Free interview practice tools the career office pays for
-alum~job senior prof0~Alumni who signed up to talk to students
+alum~job senior prof0~The career office still works with you after you leave
 trips~out alone~Trips with gear and rides included, easy to join alone
-surf~out sport~Cheaper lessons than anywhere in town
+surf~out sport~Classes and boards through campus rec. Beginners welcome
 boating~out sport~Learn to sail for a student price
 gym~sport tired~You already pay for it
 gx~sport alone tired~Classes where you don’t have to talk to anyone
@@ -50,20 +50,20 @@ swipes~money~Free dining hall meals when you’re short. You just ask
 pantries~money~Free groceries on campus, no questions
 slugsupport~money home tired~One office for money, housing and the hard stuff
 faadvance~money~An advance on your aid when timing is the problem
-slugcents~money~Someone who’ll look at your budget with you
+slugcents~money~Student money mentors. Drop in with your budget
 legal~home money~Cheap legal advice, for leases too
 starrs~tr~Made for transfers, older students and parents
 eop~fg money~Advising and programs for first-gen and low-income students
 letstalk~alone tired~A short talk with a counselor. No paperwork
 slugstart~alone fr~Made for meeting people early
-abroad~travel~Study abroad can cost about what a quarter here costs
+abroad~travel~Your aid can come with you
 gilman~travel~Money to study abroad if you get a Pell Grant
 ucdc~travel help~A quarter working in Washington
-cowell~art help~Small projects get funded here
-foley~travel art~Travel money for projects
-reyna~travel write~Travel money for students
+cowell~money alone~Coffee, soup and baked goods, free, at Cowell
+foley~travel art~Money to study or research abroad. Any college can apply
+reyna~art write~Money for Latinx culture projects. One award is open to any college
 blum~help research~Money for summer work on poverty
-svc~help~Places that want volunteers now
+svc~job build~A weekday shuttle to UCSC’s Silicon Valley campus. Reserve a seat
 farm~out help~A working farm, on campus
 `.trim().split('\n').map(l => { const [id, t, why] = l.split('~'); return { id, t: t.split(' '), why }; });
 
@@ -129,13 +129,13 @@ farm~out help~A working farm, on campus
 
     /* the feed. One list, a reason on every line, never the same thing twice after they answer */
     function feed(v, n = 6) { const st = store.get('fy', {}), marks = X.marks(), tg = tags(v), out = [], day = s => Math.round((Date.parse(s) - Date.parse(now())) / 864e5), wk = Math.floor(Date.parse(now()) / 6048e5), add = (id, k, t, why, u, s, x = {}) => { if (!st[id]) out.push({ id, k, t, why, u, s, ...x }); };
-      for (const e of X.opps()) { const m = M().match(e, v, t => X.fits(v.maj, t)); if (!m || m.pile === 'confirm' && v.yr) continue; const d = e.s.due ? day(e.s.due) : null; if (m.pile === 'match') add('o:' + e.o.id, 'apply', e.o.t, [m.fit && v.maj ? 'Your field is on their list' : m.why[0] || 'Open to students like you', d !== null && d >= 0 ? `Due ${nice(e.s.due)}` : 'Takes applications all year'].join('. '), 'start/o/' + e.o.id, (m.fit ? 74 : /strong fit for/i.test(e.w.maj || '') ? 26 : 54) + (d !== null && d <= 30 ? 14 : 0) + (m.last ? 6 : 0), { d: e.s.due || '' }); else if (m.pile === 'look') add('o:' + e.o.id, 'apply', e.o.t, `${e.o.who ? dot(e.o.who) + ' ' : ''}${m.ask[0]}`, 'start/o/' + e.o.id, (m.fit ? 52 : 34) + (d !== null && d >= 0 && d <= 30 ? 8 : 0)); else if (m.pile === 'later') add('o:' + e.o.id, 'later', e.o.t, e.w.open && day(e.w.open) > 0 ? `Opens ${nice(e.w.open)}. Get your papers ready now` : `${m.why[0]}. Know it’s coming`, 'start/o/' + e.o.id, m.fit || !e.w.maj || /^any/i.test(e.w.maj) ? 42 : 20 - (v.yr ? 0 : 20)); }
-      for (const w of WHY) { const r = byId[w.id]; if (!r || marks[w.id] === 'knew') continue; const hit = w.t.filter(t => t !== '*' && tg.has(t)); if (!hit.length && !w.t.includes('*')) continue; add('r:' + w.id, 'have', r.t, w.why, 'start/r/' + w.id, 46 + hit.length * 9 + (hit.some(h => v.str.includes(h)) ? 12 : 0) - (marks[w.id] ? 6 : 0) - (v.str.includes('time') && /^(ucdc|abroad|trips|surf|boating)$/.test(w.id) ? 40 : 0) + (wk + w.id.length) % 5); }
-      const J = v.maj && MJ() && MJ().M[v.maj]; if (J) J.keys.forEach((k, i) => { const p = MJ().K[k]; if (p && p.ck) add('k:' + k, 'group', p.n, `${p.d}. ${p.w ? dot(p.w) : dot(p.who)}`, p.u, 50 - i * 2 + (wk + i) % 4); });
+      for (const e of X.opps()) { const m = M().match(e, v, t => X.fits(v.maj, t)); if (!m || m.pile === 'confirm' && v.yr) continue; const d = e.s.due ? day(e.s.due) : null; if (m.pile === 'match') add('o:' + e.o.id, 'apply', e.o.t, [m.fit && v.maj ? 'Your field is on their list' : m.why[0] || 'Open to students like you', d !== null && d >= 0 ? `Due ${nice(e.s.due)}` : 'Takes applications all year'].join('. '), 'start/o/' + e.o.id, (m.fit ? 74 : /strong fit for/i.test(e.w.maj || '') ? 26 : 54) + (d !== null && d <= 30 ? 14 : 0) + (m.last ? 6 : 0), { d: e.s.due || '' }); else if (m.pile === 'look') add('o:' + e.o.id, 'apply', e.o.t, `${e.o.who ? dot(e.o.who) + ' ' : ''}${/GPA/.test(m.ask[0]) && /GPA/.test(e.o.who || '') ? 'Check that first.' : m.ask[0]}`, 'start/o/' + e.o.id, (m.fit ? 52 : 34) + (d !== null && d >= 0 && d <= 30 ? 8 : 0)); else if (m.pile === 'later') add('o:' + e.o.id, 'later', e.o.t, e.w.open && day(e.w.open) > 0 ? `Opens ${nice(e.w.open)}. Get your papers ready now` : `${m.why[0]}. Know it’s coming`, 'start/o/' + e.o.id, m.fit || !e.w.maj || /^any/i.test(e.w.maj) ? 42 : 20 - (v.yr ? 0 : 20)); }
+      for (const w of WHY) { const r = byId[w.id]; if (!r || marks[w.id] === 'knew') continue; const hit = w.t.filter(t => t !== '*' && tg.has(t)); if (!hit.length && !w.t.includes('*')) continue; add('r:' + w.id, 'have', r.t, w.why, 'start/r/' + w.id, 46 + hit.length * 9 + (hit.some(h => v.str.includes(h)) ? 12 : 0) - (marks[w.id] ? 6 : 0) - (r.ck && day(r.ck) < -270 ? 30 : r.ck && day(r.ck) < -180 ? 12 : 0) - (v.str.includes('time') && /^(ucdc|abroad|trips|surf|boating)$/.test(w.id) ? 40 : 0) + (wk + w.id.length) % 5); }
+      const J = v.maj && MJ() && MJ().M[v.maj]; if (J) J.keys.forEach((k, i) => { const p = MJ().K[k]; if (p && p.ck && day(MJ().checked2) > -365) add('k:' + k, 'group', p.n, `${p.d}. ${p.w ? dot(p.w) : dot(p.who)}`, p.u, 50 - i * 2 + (wk + i) % 4); });
       for (const c of M().CREW) { const link = { producers: 'music', startup: 'biz', interviews: 'code', film: 'film', hoop: 'sport', give: 'help', scientist: 'research', transfer: 'tr', sober: 'alone', beginner: 'perform' }[c.id]; if (link && tg.has(link)) add('c:' + c.id, 'people', cap(c.t.replace(/^I want (to )?|^I’m a |^I /, '')), 'Real clubs, and the first line to send.', 'crew/' + c.id, 48 + (v.str.includes('alone') ? 14 : 0)); }
       if (+v.yr === 3) add('p:41', 'later', 'A master’s in one more year', 'Some 4+1 programs need you to decide in junior year.', 'masters', 58); if (+v.yr >= 3 && !v.did.includes('prof')) add('p:let', 'later', 'Two people who could write for you', 'Letters take a quarter or two of being known.', 'letters/none', 56); if (+v.yr === 4) add('p:grad', 'later', 'What ends when you graduate', 'Your files, software and insurance each have a date.', 'graduating', 66);
       const cap2 = { apply: 2, have: 3, group: 1, people: 1, later: 1 }, c = {}, pick = []; out.sort((p, q) => q.s - p.s); for (const x of out) { if (pick.length >= n) break; if ((c[x.k] = (c[x.k] || 0) + 1) <= cap2[x.k]) pick.push(x); } for (const x of out) { if (pick.length >= n) break; if (!pick.includes(x)) pick.push(x); } return pick; }
-    const KN = { apply: 'You could apply', have: 'You already have this', group: 'People in your field', people: 'Your people', later: 'Get ready' };
+    const KN = { apply: 'You could apply', have: 'Already here for you', group: 'People in your field', people: 'Your people', later: 'Get ready' };
     const rowF = x => `<li data-fid="${esc(x.id)}"><p class="kick">${KN[x.k]}</p>${a(x.u, `<b>${esc(x.t)}</b>`)}<p>${esc(dot(x.why))}</p><p class="mlinks"><button type="button" class="linkbtn" data-fy="save">Save</button><button type="button" class="linkbtn" data-fy="knew">I knew that</button><button type="button" class="linkbtn" data-fy="no">Not for me</button></p></li>`;
     const chips = (k, L, v) => `<div class="chips wrapx" role="group">${L.map(([i, t]) => `<button type="button" class="chip" data-mc="${k},${i}" aria-pressed="${v.includes(i)}">${t}</button>`).join('')}</div>`, sel = (id, t, o, val) => `<label class="fl">${t}<select class="field" data-mq="${id}">${o.map(([k, n]) => `<option value="${k}"${String(val ?? '') === String(k) ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
     const about = v => `<div class="drfit">${sel('yr', 'Year', [['', 'Skip'], [1, 'First year'], [2, 'Sophomore'], [3, 'Junior'], [4, 'Senior']], v.yr)}${sel('maj', 'Major', [['', 'Skip'], ...X.majors().map(m => [m.id, m.n])], v.maj)}${sel('time', 'Free time a week', [['', 'Skip'], ['s', 'Under 3 hours'], ['m', '3 to 8 hours'], ['l', 'More than 8']], v.time)}${sel('car', 'How I get around', [['', 'Skip'], ['bus', 'Bus, bike or walking'], ['car', 'I have a car']], v.car)}${sel('need', 'Is money tight?', [['', 'Skip'], ['y', 'Yes'], ['n', 'Not really']], v.need)}</div><label class="gac"><input type="checkbox" data-mx="tr"${v.tr ? ' checked' : ''}> I transferred here</label><label class="gac"><input type="checkbox" data-mx="fg"${v.fg ? ' checked' : ''}> First in my family to go to college</label><h3>What I’m into</h3>${chips('int', INT, v.int)}<h3>What’s hard right now</h3>${chips('str', STR, v.str)}<h3>What I’ve already done</h3>${chips('did', DID, v.did)}`;

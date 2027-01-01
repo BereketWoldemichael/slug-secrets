@@ -12,7 +12,7 @@ module.exports = {
     ['get into research', /research/i, 0, /what to expect/i], ['everyone is ahead of me', /behind/i, 0, /one thing/i], ['cap and gown cost', /graduation/i, 0, /isn’t required/i], ['how do i get off the waitlist', /waitlist/i, 0, /permission|waitlist/i], ['free resume help', /resume/i, null, null]
   ],
   'First-generation student': [
-    ['my parents dont know anything about college', /guide|map|college/i, 0, /EOP/i], ['i dont belong here', /belong/i, 0, /first|belong/i], ['first in my family to go to college', /guide|college/i, 0, /459-2296/i], ['what am i missing out on', /find out/i, 0, /what year/i],
+    ['my parents dont know anything about college', /guide|map|college/i, 0, /EOP/i], ['i dont belong here', /belong/i, 0, /first|belong/i], ['first in my family to go to college', /guide|college/i, 0, /459-2296/i], ['what am i missing out on', /find out/i, 0, /Money is tight|Year/],
     ['how do i pay for books', /pay|textbook|book/i, null, null], ['i lost my financial aid', /aid/i, 0, /appeal/i], ['got a sap notice', /aid/i, 0, /2\.0/i], ['how do i ask for a letter of rec', /letter|recommend/i, null, null], ['scholarships for me', /scholarship/i, 0, /open to all/i], ['fafsa', /aid|fafsa/i, null, null], ['whats an adviser', /adviser/i, 0, /what to expect/i], ['i feel so behind', /behind/i, 0, /Let’s Talk/i]
   ],
   'International student': [

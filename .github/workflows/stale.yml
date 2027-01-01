@@ -11,6 +11,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 'lts/*' }
       - run: node scripts/validate-data.mjs 2> stale.txt || true
+      - run: node scripts/register.mjs || true # one list of every source: fine, due for a look, broken, ended
       - run: node scripts/maintain.mjs || true # what expired, what ends soon, what nobody has checked
       - name: Open an issue if anything is stale
         run: |

@@ -1412,3 +1412,4 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 .fyl .kick{margin:0 0 2px}.usemx{border-top:1px solid var(--line);padding:12px 0}.usemx h3{margin:0 0 4px}.msec summary small.mut{font-weight:400}#ifF{max-width:68ch}#ifF textarea{width:100%}
 .mtl li{flex-wrap:nowrap}.mtl li>a{min-width:0}.mtl .status{max-width:128px}.sechead>a{white-space:nowrap}
 .nwr [data-done] h2{color:var(--mut);text-decoration:line-through}
+@media (max-width:420px){.mtoday .mt-slug{display:none}}

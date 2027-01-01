@@ -18,7 +18,7 @@ function makeForm() {
   f.addParagraphTextItem().setTitle('What happened, or what should I know?').setRequired(true);
   const page = f.addTextItem().setTitle('Page (filled in for you, okay to delete)');
   f.addTextItem().setTitle('Want a reply? Leave an email or Instagram (optional)');
-  kind.setChoices(['Report a bug', 'Incorrect information', 'Suggest a resource', 'Suggest a feature', 'Something I couldn’t find', 'General feedback'].map(c => kind.createChoice(c, rest)).concat(kind.createChoice('Quick check-in', check)));
+  kind.setChoices(['Report a bug', 'Incorrect information', 'Suggest a resource', 'Suggest a feature', 'Something I couldn’t find', 'Something I know that others should', 'General feedback'].map(c => kind.createChoice(c, rest)).concat(kind.createChoice('Quick check-in', check)));
   f.setConfirmationMessage('Got it. Thank you for making this better for the next Slug.');
   try { f.setPublished(true); } catch (e) {}
   ScriptApp.newTrigger('tellMe').forForm(f).onFormSubmit().create();
