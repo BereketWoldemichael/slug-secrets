@@ -28,7 +28,11 @@ def one(b,U,c):
         g.goto(U+c.get('start',''),wait_until='load');g.wait_for_timeout(60);g.clock.run_for(1200);g.wait_for_timeout(60)
         w=g.query_selector('#wlS')
         if k=='welcome':
-            want('welcome opened',w and w.is_visible());g.click('#wlN');g.get_by_role('button',name=c['year'],exact=True).click();g.click('#wlN');g.get_by_role('button',name=c['pick'],exact=True).click();g.click('#wlN');m=g.evaluate("()=>document.querySelector('#onboard').innerText.replace(/\\s+/g,' ')");n=g.evaluate("()=>document.querySelectorAll('.wl-p a').length");want('3 to 5 picks',3<=n<=5,n);want('picks fit what they asked for',has(c['why'],m),m);g.click('.wl-p a');g.wait_for_timeout(250);want('first pick opens something real',len(g.evaluate(MAIN))>150)
+            go=g.query_selector('#wlGo')
+            if go: go.click();g.wait_for_timeout(200)
+            w=g.query_selector('#wlN');want('welcome opened',w and w.is_visible())
+            if not go: g.click('#wlN')
+            g.get_by_role('button',name=c['year'],exact=True).click();g.click('#wlN');g.get_by_role('button',name=c['pick'],exact=True).click();g.click('#wlN');m=g.evaluate("()=>document.querySelector('#onboard').innerText.replace(/\\s+/g,' ')");n=g.evaluate("()=>document.querySelectorAll('.wl-p a').length");want('3 to 5 picks',3<=n<=5,n);want('picks fit what they asked for',has(c['why'],m),m);g.click('.wl-p a');g.wait_for_timeout(250);want('first pick opens something real',len(g.evaluate(MAIN))>150)
         elif w and w.is_visible():
             w.click();g.wait_for_timeout(60);g.clock.run_for(50);o=g.query_selector('#trNo')
             if o and o.is_visible(): o.click();g.wait_for_timeout(40) # new students get one tour offer. This one wants to explore alone
@@ -70,7 +74,7 @@ def one(b,U,c):
                 l[0].click();g.wait_for_timeout(180);g.clock.run_for(400)
             else: m=g.evaluate(MAIN);want('found it by tapping',has(c['fact'],m),g.evaluate('location.hash')+' | '+m)
         elif k=='saved':
-            g.evaluate("location.hash='#me'");g.wait_for_timeout(200);m=g.evaluate("()=>{const e=document.querySelector('#v-me');return e.innerText.replace(/\\s+/g,' ')}");i=m.find('Saved');z=m[i:i+500];want('saved thing is there',not has('Tap the star on anything',z),z)
+            g.evaluate("location.hash='#me'");g.wait_for_timeout(200);g.click('.metabs a[href="#me/saved"]');g.wait_for_timeout(200);m=g.evaluate("()=>{const e=document.querySelector('#v-me');return e.innerText.replace(/\\s+/g,' ')}");i=m.find('Saved');z=m[i:i+500];want('saved thing is there',not has('Tap the star on anything',z),z)
             a=g.query_selector(f"#v-me a[href='#r/{c['rid']}']")
             if c['at'].startswith('2027-06') and c['rid'] in('cuip','stemdiv','fafsa','waitlist'): want('says the date has passed',has(r'passed|closed|over|ended|next|usually',z),z)
             if a: a.click();g.wait_for_timeout(200);want('opens',len(g.evaluate(MAIN))>150)

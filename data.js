@@ -19584,7 +19584,7 @@ window.SS={
   {
    "id": "cuip",
    "c": "Career",
-   "t": "A paid campus internship worth up to $5,500",
+   "t": "A paid campus internship worth up to $5,500 (CUIP)",
    "d": "The Chancellor’s Undergraduate Internship Program (CUIP) gives up to a $5,500 scholarship (depending on your aid package) for a 300-hour internship, about 10 hours a week, plus a 2-unit seminar.",
    "h": "Positions post on Handshake in January 2027. Applications run January–February.",
    "u": "https://careers.ucsc.edu/intern/cuip",
