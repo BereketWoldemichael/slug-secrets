@@ -1,0 +1,8 @@
+// Serves a build the way GitHub Pages does, at /slug-secrets/, so every check can run before anything goes live.
+// node scripts/serve-build.mjs [folder] [port]. The only change: config.js points at this address, so offline mode and updates can be tested too.
+import { createServer } from 'node:http'; import { readFileSync, existsSync, statSync } from 'node:fs'; import { join, normalize } from 'node:path'; import { fileURLToPath } from 'node:url';
+const dir = join(fileURLToPath(new URL('../', import.meta.url)), process.argv[2] || '_site'), port = +(process.argv[3] || 4173), at = `http://127.0.0.1:${port}/slug-secrets/`;
+const T = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', woff2: 'font/woff2' };
+createServer((q, r) => { const u = decodeURIComponent(new URL(q.url, at).pathname), f0 = u.startsWith('/slug-secrets/') ? u.slice(14) : null, f = f0 === null ? '' : normalize(join(dir, f0 === '' || f0.endsWith('/') ? f0 + 'index.html' : f0)), ok = f.startsWith(dir) && existsSync(f) && statSync(f).isFile();
+  let b = readFileSync(ok ? f : join(dir, '404.html')); if (ok && f0 === 'config.js') b = Buffer.from(b.toString().replace(/siteUrl: '[^']+'/, `siteUrl: '${at}'`));
+  r.writeHead(ok ? 200 : 404, { 'content-type': T[(ok ? f : '.html').split('.').pop()] || 'application/octet-stream', 'content-length': b.length, 'cache-control': 'max-age=600' }); r.end(b); }).listen(port, '127.0.0.1', () => console.log('serving ' + at));

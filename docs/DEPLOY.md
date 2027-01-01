@@ -14,3 +14,38 @@ Nothing is public until you do step 3.
 7. **Get notified only when needed:** on GitHub, click Watch → Custom → Issues. Workflows open **one** issue only when a human is needed (links broken two weeks in a row, the academic calendar running out, expired offers, stale info). Otherwise you hear nothing.
 8. **QR codes:** `npm run qr -- https://<your-site>/` for flyers and orientation slides.
 9. **Check `status.html`** on your live site. Green means nothing to do.
+
+---
+
+# Every update after that (required, since January 1, 2027)
+
+An update isn't done when it's pushed. It's done when GitHub says so **and** the real site shows that exact commit.
+
+1. Commit. Then `npm run preflight` with Node 24 (`.nvmrc`). It runs GitHub's checks on a clean copy of what you committed.
+2. Push to `main`. Watch "Test and deploy to GitHub Pages" until every job is green. A green "deploy" alone isn't enough: wait for `live-check`.
+3. Open `https://bereketwoldemichael.github.io/slug-secrets/build.json`. `commit` has to be the commit you pushed.
+4. Open the site yourself on a phone. Search something. Open Help.
+5. Write in `docs/PROGRESS.md` what you checked and what you couldn't.
+
+## What the workflow does
+
+| Job | What it does | If it fails |
+|---|---|---|
+| plan | Picks the newest commit on `main`. Every later job uses that one. Stops if the site already shows it. | Nothing is deployed |
+| test (3 machines) | Every test, split in three | Nothing is deployed |
+| build | Makes `_site` (only files students need), stamps the commit, opens the build in Chrome in 4 sizes with the accessibility check | Nothing is deployed |
+| browsers (4) | iPhone, iPad and Mac Safari's engine, and Firefox. Skipped when only data changed | Nothing is deployed |
+| deploy | Puts that build online | The old version stays |
+| live-check | Opens the real address. Right commit, search, 911 and 988, plans, housing calculator, photos, saved things, offline, noindex, beta label | `restore` goes back to the last good version, and GitHub emails you |
+
+Version numbers: `35.0.235284296` is release 35.0 plus a number made from the code. New code always gets a new number, so phones can't mix old and new files. Data changes keep the number.
+
+## Going back
+
+- **By itself:** if the live check fails twice, the last version that passed comes back.
+- **By hand:** Actions → "Roll back to a working version" → Run workflow. About 5 minutes. The older version has to pass the Chrome check first.
+- **Practice:** same button, tick "drill". Nothing changes.
+- From a computer: `bash scripts/ci/rollback.sh last-good`, then push.
+- It can't go back past January 1, 2027, when this setup started.
+
+The story behind this setup, with every cause we found: `docs/CI-REPORT.md`.

@@ -135,9 +135,9 @@ Every Tuesday `geo.yml` pulls UCSC's public pages and `scripts/geo/watch-pages.m
 
 **Every release:** run `python3 tools/stamp.py 13.0.3 .` with the new number, and set the same number in `sw.js` and `package.json`. A test fails if they differ.
 
-## After every deploy
+## After every deploy (required)
 
-`scripts/live-check.mjs` opens the real site in Chrome at phone, tablet and desktop size and checks the version, beta label, noindex, main pages, map, search and offline copy. If it fails, GitHub emails you.
+Follow "Every update after that" in `docs/DEPLOY.md`. An update is done when `live-check` is green and `build.json` on the real site shows your commit.
 
 ## About how much work is this?
 

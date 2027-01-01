@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs'; import { JSDOM, VirtualConsole } from 'jsdom'; import { fileURLToPath } from 'node:url';
+import { settle } from './settle.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs'; import { JSDOM, VirtualConsole } from 'jsdom'; import { fileURLToPath } from 'node:url';
 const U = f => new URL('../' + f, import.meta.url), R = f => readFileSync(U(f), 'utf8'); const db = JSON.parse(R('photos.json'));
 const w = { document: { addEventListener() {} } }; for (const f of ['data', 'explore', 'photos', 'photo', 'housemap']) new Function('window', 'document', R(f + '.js'))(w, w.document);
 test('every photo is one real file with alt text, a name, an open license and its source', () => {
@@ -23,7 +23,7 @@ test('service worker: photos keep their own cache, every script is cached with t
 test('in the page: gallery, filters, saving, a place with no photo, the photo viewer and the housing list', async t => {
   const errs = [], vc = new VirtualConsole(); vc.on('jsdomError', e => { if (!/Not implemented|Could not load/.test(e.message)) errs.push(e.message); });
   const d = await JSDOM.fromFile(fileURLToPath(U('index.html')), { runScripts: 'dangerously', resources: 'usable', virtualConsole: vc, pretendToBeVisual: true, beforeParse(x) { x.matchMedia = () => ({ matches: false }); x.scrollTo = () => {}; x.Element.prototype.scrollIntoView = () => {}; const m = new Map(); Object.defineProperty(x, 'localStorage', { value: { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) } }); } }), x = d.window, $$ = s => [...x.document.querySelectorAll(s)]; t.after(() => x.close()); await new Promise(r => x.addEventListener('load', r));
-  const go = async (h, ms = 150) => { x.location.hash = h; await new Promise(r => setTimeout(r, ms)); };
+  const go = async (h, ms = 150) => { x.location.hash = h; await settle(x, ms); };
   assert.ok($$('#v-home img').length <= 2, 'home stays light'); await go('hidden'); assert.ok($$('.pcard2 img').length >= 25); assert.ok($$('.pcard2 img').every(i => i.getAttribute('loading') === 'lazy' || i.closest('.lead')));
   $$('[data-tg=sunset]')[0].click(); assert.ok($$('.pcard2').length > 5); $$('.pcard2 [data-hs]')[0].click(); assert.equal(JSON.parse(x.localStorage.getItem('ss_hsave')).length, 1);
   await go('hidden/labyrinth'); assert.match(x.document.querySelector('#v-more').textContent, /See it on UCSC’s page/); assert.equal($$('#v-more img').length <= 3, true);

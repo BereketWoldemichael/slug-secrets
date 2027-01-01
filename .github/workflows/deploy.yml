@@ -1,76 +1,129 @@
 name: Test and deploy to GitHub Pages
-# Runs tests on every push. Deploys only from main, and only if every test passes.
-# Turn on once: Settings → Pages → Source: GitHub Actions.
+# One commit goes through every step: tested, built, opened in Chrome, Safari's engine and Firefox, and only then put online.
+# After that the real site is opened too, and has to show that exact commit. If it doesn't work, the last good version comes back by itself.
+# How it works and what to do when it fails: docs/DEPLOY.md
 on:
-  push: { branches: [main] }
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', 'README.md', 'CHANGELOG.md', 'ROADMAP.md', 'CONTRIBUTING.md'] # words for maintainers never reach the site
   workflow_dispatch:
-  # Commits made by the data-sync bot don't trigger 'push', so redeploy when those workflows finish.
+  # Commits made by the data robots don't trigger 'push', so look again when those workflows finish. Nothing new = nothing happens.
   workflow_run:
     workflows: ['Live at UCSC (data sync)', 'Class schedule sync (off by default)', 'Weekly link check', 'Watchdog (looks after the other jobs)']
     types: [completed]
     branches: [main]
-permissions: { contents: read, pages: write, id-token: write }
-# Let a running deploy finish; the newest one waits its turn.
+permissions: { contents: read }
+# One deploy at a time. A running one always finishes, and the newest waits its turn.
 concurrency: { group: pages, cancel-in-progress: false }
+env: { SITE: 'https://bereketwoldemichael.github.io/slug-secrets/' }
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { sha: '${{ steps.p.outputs.sha }}', go: '${{ steps.p.outputs.go }}', code: '${{ steps.p.outputs.code }}' }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main, fetch-depth: 200 }
+      - id: p
+        env: { FORCE: "${{ github.event_name == 'workflow_dispatch' }}" }
+        run: bash scripts/ci/plan.sh
   test:
+    needs: plan
+    if: needs.plan.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 12 # a stuck test must never hold up the site
+    strategy: { fail-fast: false, matrix: { part: [1, 2, 3] } } # every test still runs, split over three machines
     steps:
       - uses: actions/checkout@v5
-        with: { ref: main }
+        with: { ref: '${{ needs.plan.outputs.sha }}' }
       - uses: actions/setup-node@v5
-        with: { node-version: 'lts/*', cache: npm }
+        with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
-      - run: npm test
-      - run: npm run validate
-  deploy:
-    needs: test
+      - run: npm test -- --test-shard=${{ matrix.part }}/3
+  build:
+    needs: plan
+    if: needs.plan.outputs.go == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: '${{ needs.plan.outputs.sha }}' }
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run build
+      - name: Open the finished build in Chrome, with the accessibility check
+        run: |
+          node scripts/serve-build.mjs _site 4173 & sleep 1
+          SITE=http://127.0.0.1:4173/slug-secrets/ EXPECT_SHA=${{ needs.plan.outputs.sha }} node scripts/live-check.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  browsers:
+    # Safari's engine and Firefox. After code changes, not after every data refresh.
+    needs: plan
+    if: needs.plan.outputs.go == 'true' && needs.plan.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { include: [{ name: iPhone, engine: webkit }, { name: iPad, engine: webkit }, { name: Mac, engine: webkit }, { name: Firefox, engine: firefox }] } }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: '${{ needs.plan.outputs.sha }}' }
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}" }
+      - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - run: npm run build
+      - run: |
+          node scripts/serve-build.mjs _site 4173 & sleep 1
+          ONLY=${{ matrix.name }} SITE=http://127.0.0.1:4173/slug-secrets/ node scripts/browser-check.mjs
+  deploy:
+    needs: [plan, test, build, browsers]
+    if: "!cancelled() && needs.test.result == 'success' && needs.build.result == 'success' && (needs.browsers.result == 'success' || (needs.browsers.result == 'skipped' && needs.plan.outputs.code == 'false'))"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url || steps.d2.outputs.page_url }}' }
     steps:
-      - uses: actions/checkout@v5
-        with: { ref: main }
-      - name: Make link previews for shared guides
-        run: node scripts/make-share.mjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: '.' }
       - id: d
         uses: actions/deploy-pages@v4
         continue-on-error: true
       - name: Try once more if GitHub Pages had a hiccup
         if: steps.d.outcome == 'failure'
-        run: sleep 45
+        run: echo "::warning::GitHub Pages refused the first try. Trying once more." && sleep 45
       - id: d2
         if: steps.d.outcome == 'failure'
         uses: actions/deploy-pages@v4
   live-check:
-    # Opens the real site in Chrome. A failure here emails the owner; it can't undo the deploy.
-    needs: deploy
+    # Opens the real site. It has to show the commit that was just sent, and everything important has to work.
+    needs: [plan, deploy]
+    if: "!cancelled() && needs.deploy.result == 'success'"
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v5
-        with: { ref: main }
+        with: { ref: '${{ needs.plan.outputs.sha }}' }
       - uses: actions/setup-node@v5
-        with: { node-version: 'lts/*' }
-      - run: npm i --no-save playwright-core@1
-      - run: node scripts/live-check.mjs
-      - name: Remember this version as the one to roll back to
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - name: Check the real site (a second try rules out a bad connection)
+        env: { EXPECT_SHA: '${{ needs.plan.outputs.sha }}' }
+        run: node scripts/live-check.mjs || { echo "::warning::First try failed. Trying once more in 30 seconds."; sleep 30; node scripts/live-check.mjs; }
+      - name: Remember this version as the one to go back to
         run: git tag -f last-good && git push -f origin last-good
-        continue-on-error: true
-  browsers:
-    # Safari's engine and Firefox. Only after code changes, not after every data refresh.
-    needs: live-check
-    if: github.event_name != 'workflow_run'
+  restore:
+    # Only when the real site failed twice. This run stays red, so the owner still gets the email.
+    needs: [plan, live-check]
+    if: "!cancelled() && needs.live-check.result == 'failure'"
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    permissions: { contents: read, actions: write }
     steps:
       - uses: actions/checkout@v5
-        with: { ref: main }
-      - uses: actions/setup-node@v5
-        with: { node-version: 'lts/*' }
-      - run: npm i --no-save playwright@1 && npx playwright install --with-deps webkit firefox
-      - run: node scripts/browser-check.mjs
+        with: { ref: '${{ needs.plan.outputs.sha }}', fetch-depth: 0 }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          if git diff --quiet last-good HEAD -- . ':!data' ':!docs' ':!.github'; then echo "::error::The live check failed, but the code is the same as the last good version. Going back wouldn't help. Look at the site."; exit 0; fi
+          gh workflow run rollback.yml --ref main -f version=last-good -f drill=false && echo "::error::The live check failed twice. Going back to the last good version now."

@@ -27,7 +27,7 @@ async function main() {
   const w = {}; new Function('window', readFileSync(P('config.js'), 'utf8'))(w); const url = w.SS_CONFIG.siteUrl.replace(/\/?$/, '/'); let site = { ok: false, why: 'no answer' };
   // Don't judge the site while a new version is on its way out.
   for (let i = 0; i < 20; i++) { const d = await (await api('actions/workflows/deploy.yml/runs?per_page=5')).json(); if (!(d.workflow_runs || []).some(r => r.status !== 'completed')) break; await new Promise(r => setTimeout(r, 30000)); }
-  try { const r = await fetch(url + '?check=' + Date.now(), { signal: AbortSignal.timeout(30000) }), t = await r.text(), fx = await (await fetch(url + 'features.js?check=' + Date.now())).text(); site = { ok: r.ok, why: 'HTTP ' + r.status, version: (/app-version" content="([^"]+)/.exec(t) || [])[1], crisis: /tel:911/.test(fx) && /8314592628/.test(fx) }; } catch (e) { site.why = e.message; }
+  try { const r = await fetch(url + '?check=' + Date.now(), { signal: AbortSignal.timeout(30000) }), t = await r.text(), fx = await (await fetch(url + 'features.js?check=' + Date.now())).text(); site = { ok: r.ok, why: 'HTTP ' + r.status, version: (await fetch(url + 'build.json?check=' + Date.now()).then(x => x.json()).catch(() => ({}))).base, crisis: /tel:911/.test(fx) && /8314592628/.test(fx) }; } catch (e) { site.why = e.message; }
   const res = judge({ jobs, site, version: json('package.json').version, links: json('data/link-report.json'), live: json('data/live/status.json') });
   const old = json('data/health.json'), next = { checked: new Date().toISOString().slice(0, 10), ok: res.ok, fix: res.fix, fine: res.fine, woke };
   // Save when something changed, or once a month so GitHub sees the repository is alive and keeps the schedules on.
