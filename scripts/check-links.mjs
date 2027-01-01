@@ -33,7 +33,7 @@ async function check(u) {
     if ([401, 403, 405, 429].includes(r.status)) { blocked.push({ url: u, status: r.status }); return null; } // site refuses robots; people may still get in
     if (!r.ok) return String(r.status);
     if (!/html/.test(r.headers.get('content-type') || '')) return null;
-    return errorPage(await r.text());
+    const t = await r.text(); if (process.env.LINKS_ONLY) console.log('OPENED', u, '|', ((t.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s+/g, ' ').trim().slice(0, 90)); return errorPage(t);
   } catch (err) { unreachable.set(u, err.name === 'TimeoutError' ? 'timeout' : 'network error' + (err.cause?.code ? ` (${err.cause.code})` : '')); return null; } // may just be the site refusing this robot, so it is not counted as broken
 }
 const blocked = [], unreachable = new Map(), hostFails = {};
