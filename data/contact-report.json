@@ -1,7 +1,7 @@
 {
- "at": "2027-01-01T21:50:24.372Z",
+ "at": "2027-01-01T22:28:25.760Z",
  "numbers": 76,
- "confirmed": 53,
+ "confirmed": 51,
  "open": [
   {
    "n": "8314592468",
@@ -45,6 +45,36 @@
      "Santa Cruz County Health Center (Emeline)",
      "not on page",
      "https://santacruzhealth.org/healthcenters.aspx"
+    ]
+   ]
+  },
+  {
+   "n": "8007656003",
+   "l": [
+    [
+     "UC SHIP Dental (Delta Dental PPO)",
+     "unreadable 429",
+     "https://health.ucsc.edu/billing-insurance/uc-ship/dental-vision-reference/"
+    ]
+   ]
+  },
+  {
+   "n": "8314261050",
+   "l": [
+    [
+     "UC SHIP Vision (Blue View Vision)",
+     "unreadable 429",
+     "https://health.ucsc.edu/billing-insurance/uc-ship/dental-vision-reference/"
+    ]
+   ]
+  },
+  {
+   "n": "8314592360",
+   "l": [
+    [
+     "UCSC Pharmacy",
+     "unreadable 429",
+     "https://health.ucsc.edu/services/pharmacy/"
     ]
    ]
   },
@@ -94,36 +124,6 @@
    ]
   },
   {
-   "n": "8314597043",
-   "l": [
-    [
-     "Campus housing emergency maintenance",
-     "unreadable 429",
-     "https://housing.ucsc.edu/?p=462"
-    ],
-    [
-     "Urgent repairs, weekdays",
-     "unreadable 429",
-     "https://housing.ucsc.edu/living/maintenance-request/"
-    ]
-   ]
-  },
-  {
-   "n": "8314594861",
-   "l": [
-    [
-     "Campus housing emergency maintenance",
-     "unreadable 429",
-     "https://housing.ucsc.edu/?p=462"
-    ],
-    [
-     "Urgent repairs, nights, weekends and holidays",
-     "unreadable 429",
-     "https://housing.ucsc.edu/living/maintenance-request/"
-    ]
-   ]
-  },
-  {
    "n": "8314592296",
    "l": [
     [
@@ -134,12 +134,42 @@
    ]
   },
   {
+   "n": "8314593630",
+   "l": [
+    [
+     "CAPS \"Living with Loss\" group",
+     "unreadable 429",
+     "https://caps.ucsc.edu/groups-and-workshops/groups.html"
+    ]
+   ]
+  },
+  {
    "n": "8778587463",
    "l": [
     [
      "California LifeLine",
-     "unreadable 429",
+     "not on page",
      "https://basicneeds.ucsc.edu/technology/"
+    ]
+   ]
+  },
+  {
+   "n": "8315028029",
+   "l": [
+    [
+     "CAPS Undergrad Support Group",
+     "unreadable 429",
+     "https://caps.ucsc.edu/groups-and-workshops/groups.html"
+    ]
+   ]
+  },
+  {
+   "n": "8315027192",
+   "l": [
+    [
+     "CAPS Undergrad Support Group",
+     "unreadable 429",
+     "https://caps.ucsc.edu/groups-and-workshops/groups.html"
     ]
    ]
   },
@@ -153,33 +183,13 @@
     ],
     [
      "STARRS student parent support",
-     "unreadable 429",
+     "not on page",
      "https://belong.ucsc.edu/diverse-pathways/student-parents/"
     ],
     [
      "STARRS Commuter Lounge",
-     "unreadable 429",
-     "https://studentsuccess.ucsc.edu/community/spaces/"
-    ]
-   ]
-  },
-  {
-   "n": "8314592858",
-   "l": [
-    [
-     "International Student Services & Programming (ISSP)",
-     "unreadable 429",
-     "https://issp.ucsc.edu/about/"
-    ],
-    [
-     "ISSP employment advising",
-     "unreadable 429",
-     "https://issp.ucsc.edu/students/current-f-1/employment/oncampus/"
-    ],
-    [
-     "Global Engagement / Global Learning (study abroad)",
      "not on page",
-     "https://global.ucsc.edu/"
+     "https://studentsuccess.ucsc.edu/community/spaces/"
     ]
    ]
   },
@@ -188,7 +198,7 @@
    "l": [
     [
      "UCSC Surplus Store",
-     "unreadable 429",
+     "not on page",
      "https://receiving.ucsc.edu/surplus/store/"
     ]
    ]
@@ -224,32 +234,22 @@
    ]
   },
   {
+   "n": "8314592488",
+   "l": [
+    [
+     "UCSC Payroll help",
+     "unreadable 429",
+     "https://ucpath.ucsc.edu/help/"
+    ]
+   ]
+  },
+  {
    "n": "8314591960",
    "l": [
     [
      "FDM Checkout Lab",
      "unreadable 429",
      "https://film.ucsc.edu/?p=5422"
-    ]
-   ]
-  },
-  {
-   "n": "8314592974",
-   "l": [
-    [
-     "PPD Academic Advising (Theater Arts & Dance)",
-     "unreadable 429",
-     "https://play.ucsc.edu/academics/advising/"
-    ]
-   ]
-  },
-  {
-   "n": "8314593850",
-   "l": [
-    [
-     "Global and Community Health program office",
-     "unreadable 429",
-     "https://gch.ucsc.edu/about/contact-us/"
     ]
    ]
   },
