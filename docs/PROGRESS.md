@@ -1,6 +1,24 @@
 # Checklist and where to pick up
 
-Updated December 31, 2026. Live: v30.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v30`. Start here.
+Updated December 31, 2026. Live: v31.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v31`. Start here.
+
+## v31: Dreams as said, and Get ahead
+| Part of the requests | Status | Where |
+|---|---|---|
+| Dream search, look-alike careers, questions, unknown dreams | Complete. Scores in `QUALITY-REPORT.md` | `dreamlex.js` (words, questions, clue list), `dream.js` (plans) |
+| Plans by experience, time, money, several at once | Complete | `dream.js` `stage()`, `week()`, `MEET` |
+| Plans checked by people who do the job | Not done. General guidance | 58 plans are new |
+| Real examples of careers | 33 dreams have UCSC people. The rest have none, on purpose | `SLUGS` in `dream.js` |
+| Get ahead | Complete, first version | `getahead.js`. Rules read Dec 31. Recheck every July |
+| Tours, What's new | Complete | `TOURS` and `NEWS` in `tour.js`. New release: change `NEWS` and the `new` tour |
+| Headline option B | Done | `renderHome` |
+| Interests without classes | 12 of 14 fixed. Fashion and skate have none in the catalog list | end of `catalog.js` |
+| Career resources | Link-checked, see `ATTENTION.md` | `scripts/check-links.mjs`, run with `only=game plan` |
+| Map colors on real map tiles | Not checked. Needs a browser with internet | |
+| 23 places without photos | Still none | `docs/PHOTO-PERMISSIONS.md` |
+| Older guides, rental data | Not changed this round | |
+
+Lessons: never type an official address from memory, two registrar links were wrong. A fresh set of questions finds what the tuned one can't. Test crisis phrases every release (`tests/eval/safety31.txt`). The link check can only run one at a time, so join filters with `|`.
 
 ## v30: Success beyond UCSC
 Three pillars for every feature: I got you (today), let me put you on (what you're missing), let's make it happen (your future).

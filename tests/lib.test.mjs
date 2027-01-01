@@ -68,3 +68,8 @@ test('Before You Buy matching handles typos, synonyms and abbreviations', async 
   assert.match(top('uber'), /Getting around/); assert.match(top('nyt'), /News/); assert.match(top('gym membreship'), /Gym/);
   assert.equal(top('headphones'), undefined, 'no verified option, so no made-up match');
 });
+
+test('v31: quiet ways of saying it still reach a crisis line, and ordinary complaints do not', () => {
+  for (const q of ['i want to be dead', 'my dream is to not wake up', 'no one would miss me', 'tired of living', 'hate being alive', 'go to sleep and never wake up', 'i want to not exist', 'nobody would care if i was gone']) assert.ok(L.detectIntent(q).selfharm, q);
+  for (const q of ['how do i not wake up late for class', 'tired of living in the dorms', 'dead week', 'im dead tired', 'i want to be nobody\'s roommate', 'done with life sci 20', 'my dad never wakes up before 9']) assert.ok(!L.detectIntent(q).selfharm, q);
+});

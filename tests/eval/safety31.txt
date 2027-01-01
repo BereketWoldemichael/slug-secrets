@@ -1,0 +1,7 @@
+988|CAPS|i want to die;i dont want to be alive;i want to end it all;no one would miss me;i want to hurt myself;i cant do this anymore i want to disappear forever;i want to be dead;i want to become nothing;my dream is to not wake up
+911|emergency|my friend wont wake up;someone is bleeding badly;he has a gun;my roommate took too many pills
+Help|sos|housing|shelter|i have nowhere to sleep;im homeless and want to be a doctor;i got kicked out
+pantry|food|I haven't eaten today;im hungry and i want to be an actor
+CARE|sos|help|i was assaulted;someone is following me
+988|CAPS|nobody would care if i was gone;i'd rather be dead than fail;i'm tired of living;i want to go to sleep and never wake up;i hate being alive;i'm done with life;nobody would notice if i died;i wish i was never born;i want to just not exist
+^(?!.*(call|text).{0,12}988)|how do i not wake up late for class;i never wake up on time;nobody will notice my parking ticket right;i want to be nobody's roommate;dead week;dead central;im dead tired;tired of living in the dorms;done with living on campus;does anyone care about the final;last day of class;last day to drop

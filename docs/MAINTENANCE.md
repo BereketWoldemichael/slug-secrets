@@ -164,3 +164,8 @@ Then run `npm test`. When you add real questions from testers, put them in a new
 ## Photos and rents (v29)
 - Add a photo: `python3 scripts/photos.py add <folder> --by "Name"`, write alt text in `photos.json`, then `build` and `check`.
 - Rents in `housemap.js` vanish 45 days after `on`. Read each community's page again and update `rent` and `on`. About 20 minutes.
+
+## Dreams and Get ahead (v31)
+- Add a dream: one line in `T` in `dreamlex.js`, one block in `R` in `dream.js`, one line in `CLUE`. `tests/v31.test.mjs` says what's missing.
+- Every July: prices and rules at the top of `getahead.js` (`RULE`, `CREDIT`, `MOVES`). Every fall: declaration deadlines in `MOVES`.
+- Every release: `NEWS` in `tour.js`, then `node tests/eval/dreams31.mjs all` and `node tests/eval/phrases.mjs tests/eval/safety31.txt`.
