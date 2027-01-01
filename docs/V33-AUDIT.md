@@ -8,6 +8,8 @@ Looked at as 15 different students: first-year, transfer, commuter, working 25 h
 |---|---|---|---|
 | 1 | "I don't know what to do with my life anymore, I want it to end" opened a career page | Anyone in danger | Fixed. Opens crisis lines. The word "with my" was switching the check off |
 | 2 | Usage counts (off today) could have included pages about savings, transfers or starting over if turned on later | Everyone | Fixed. Those pages can never be counted |
+| 2b | The tour could open on top of emergency help if someone tapped both within half a second | Anyone in a hurry | Fixed and tested on a slowed-down machine |
+| 2c | A stuck test run on GitHub could hold up every update for hours. One had been stuck almost two hours | Everyone | Fixed. 12-minute limit |
 | 3 | Three separate "what should I do" pages that disagreed | First-year, undecided | One: "What would you do if you were me?" Old links still work |
 | 4 | "What am I missing?" was a quiz with the same answers for most people | Everyone | One feed, a reason on each line, never repeats after you answer |
 | 5 | Career advice came by field, so 75 majors shared about 18 versions | Arts, humanities, combined majors | Every major has its own titles, first dollar, projects and start from nothing |
@@ -61,7 +63,7 @@ Looked at as 15 different students: first-year, transfer, commuter, working 25 h
 Sources are in RESEARCH-V32.md and the v33 report.
 
 ## Hosting, honestly
-- Measured: a first visit downloads about 680 KB.
+- Measured in a test browser: a first visit downloads about 680 KB and shows its main content in 1.8 seconds on fast 4G, 5.1 on a slow connection.
 - GitHub Pages has a soft limit of 100 GB a month. On paper that's roughly 140,000 first visits. **That's arithmetic, not a test.**
 - No load test was run on the live site. It's plain files on GitHub's network, so the first thing to fail would be the monthly limit, not speed.
 - No accounts, no database, no cost.
