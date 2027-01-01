@@ -35,7 +35,7 @@
   window.SS_HM = { H, each, fresh, STALE };
 
   window.SSHouseMap = X => { const { root, esc, ic, store, toast, now, head, tabs, leaflet, tiles, ph } = X, a = (u, t, c = '') => `<a ${c ? `class="${c}" ` : ''}href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-    let mem = null, map = null, pick = null, pinsBy = {};
+    let mem = null, map = null, pick = null, pinsBy = {}, clus = null;
     const DEF = { b: '', n: 2, sh: 0, car: 0, min: 0, w: [] }, get = () => mem || (mem = { ...DEF, ...store.get('hprefs', {}) }), keep = () => !!store.get('hprefs', null);
     const WANT = [['pets', 'Pets'], ['laundry', 'Laundry'], ['parking', 'Parking'], ['furnished', 'Furnished'], ['util', 'Utilities included'], ['lease', 'Lease under a year'], ['access', 'Step-free access']];
     const favs = () => store.get('hfav', []), setFav = id => { const f = favs(), on = !f.includes(id); store.set('hfav', on ? [...f, id] : f.filter(x => x !== id)); return on; };
@@ -56,7 +56,8 @@
     function side() { const p = get(), l = list(p), fits = l.filter(x => x.r.ok === true).length; root().querySelector('#hmL').innerHTML = `${pick ? detail(pick) : ''}<p role="status" class="hmn"><b>${l.length} places to contact.</b> ${p.b ? (fits ? `${fits} listed a rent that could fit ${money(p.b)} each.` : `None listed a rent that fits ${money(p.b)} each. Rooms and sublets usually cost less.`) : ''}</p><ul class="hml">${l.map(x => card(x, p)).join('')}</ul>
       <p class="mut small">These are apartment communities, not confirmed openings. Most students here live in shared houses instead, so ${'<a href="#housing">search rooms and sublets too</a>'}.</p>`; }
     const icon = (L, h, r, p) => L.divIcon({ className: 'hmpin' + (r.ok === true && p.b ? ' ok' : '') + (r.e ? '' : ' ask') + (pick === h.id ? ' on' : ''), html: `<span>${r.t}</span>`, iconSize: [66, 30], iconAnchor: [33, 15] });
-    function pins() { if (!map) return; const p = get(), L = window.L, keepIds = new Set(list(p).map(x => x.h.id)); H.forEach(h => { const m = pinsBy[h.id]; if (!m) return; keepIds.has(h.id) ? m.addTo(map) : m.remove(); m.setIcon(icon(L, h, pri(h, p), p)); m.setZIndexOffset(pick === h.id ? 999 : 0); }); }
+    function pins() { if (!map) return; const p = get(), L = window.L, keepIds = new Set(list(p).map(x => x.h.id)); const out = []; H.forEach(h => { const m = pinsBy[h.id]; if (!m) return; m.setIcon(icon(L, h, pri(h, p), p)); m.setZIndexOffset(pick === h.id ? 999 : 0); if (keepIds.has(h.id)) out.push({ m, y: h.y, x: h.x, n: h.n, solo: pick === h.id, v: (each(h, p.n, p.sh, now()) || {}).v }); else m.remove(); });
+      if (!clus || clus.map !== map) { const c = window.SSCluster(L, map, { gap: 30, gapX: 64, size: [92, 32], cls: 'hm', label: l => { const v = l.map(i => i.v).filter(Boolean); return v.length ? `${l.length} from $${Math.round(Math.min(...v)).toLocaleString('en-US')}` : l.length + ' places'; } }); clus = { map, set: c.set }; } clus.set(out); }
     const choose = (id, fromMap) => { pick = id; side(); pins(); const h = H.find(x => x.id === id); if (map && h && !fromMap) map.panTo([h.y, h.x]); const d = root().querySelector('.hmd'); if (d) { d.tabIndex = -1; d.focus({ preventScroll: true }); if (matchMedia?.('(max-width:899px)').matches) d.scrollIntoView({ block: 'start' }); } };
     return async function render() { if (map) { map.remove(); map = null; } pinsBy = {}; pick = null; const p = get();
       root().innerHTML = head('Find somewhere to live', 'Apartments around UCSC, the rent on their websites, and how long the trip to campus takes.') + tabs('map') + `

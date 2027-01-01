@@ -1,3 +1,34 @@
+# Slug Secrets v30: quality report
+
+December 31, 2026. Made-up scenarios, not real students.
+
+| Check | v29 | v30 |
+|---|---|---|
+| Automated tests | 142 of 142 | 147 of 147 |
+| Accessibility (axe), pages at 4 sizes and themes | 0 issues on 104 views | 0 issues on 192 views |
+| Every feature on a phone | 113 of 113 | 126 of 126 |
+| Student scenarios | 1,780 of 1,792 | 1,770 on the full run. The 10 new misses were fixed and pass when run again. The full set wasn't repeated after that |
+| Emergencies in those | 66 of 66 | 66 of 66 |
+| Main text on a simulated phone, fast and very slow | 1.7 to 1.8s, 4.8 to 5.1s | 1.7s, 4.9s |
+| First visit download | 628 KB | 640 KB |
+| Update from v27 and v29, saves kept, offline | Passed | Passed |
+
+## New questions
+| Set | First run | After fixes |
+|---|---|---|
+| BK's own examples (16) | 13 | 16 |
+| Fresh set used for tuning (59) | 10. Most of these pages didn't exist yet | 59 |
+| Held back to the very end (34) | 29 | Two of the five misses were safety problems and were fixed. Three went to the right career page instead of the new dreams page |
+| Older sets from v26 (354 and 199) | 339 and 177 in v28 | 338 and 176 |
+
+**Safety misses found and fixed:** "what's the point of any of this, I want to disappear" showed events. "I haven't eaten since yesterday and I want to be a doctor" gave career advice first.
+
+Links on the new pages: 74 checked by machine. One was dead and replaced. Nine sites block robots, so open those by hand.
+
+Not done: a real screen reader user, real phones, real students, or an adviser reading the transfer and grad school pages.
+
+---
+
 # Slug Secrets v29: quality report
 
 December 31, 2026. Private copy only. Made-up scenarios, not real students.

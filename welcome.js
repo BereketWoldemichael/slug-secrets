@@ -10,7 +10,7 @@ window.SSWelcome = X => {
     ['free', 'Discover free stuff', 'You like free stuff', ['c/free', 'r/metro', 'r/tix', 'r/dsc-cam', 'r/seymour', 'r/arb', 'r/photo'], 'free', ['What’s free with my student ID?', 'Free food today']],
     ['people', 'Make friends', 'You want to meet people', ['friends', 'explore/people', 'r/trips', 'week', 'r/kzsc'], 'friends', ['I want to make friends but I’m shy', 'What’s happening this weekend?']],
     ['job', 'Find a job', 'You’re looking for a job', ['money/jobs', 'say/campusjob', 'r/cuip', 'r/careertools', 'sos/first-campus-job-setup'], 'jobs', ['I need a job ASAP', 'Jobs with no experience']],
-    ['intern', 'Land an internship', 'You want an internship', ['r/cuip', 'r/resume', 'r/careertools', 'r/urdb', 'r/closet'], 'r-cuip', ['How do I find an internship?', 'Can someone look at my resume?']],
+    ['intern', 'Land an internship', 'You want an internship', ['r/cuip', 'r/resume', 'r/careertools', 'r/urdb', 'r/closet'], 'jobs', ['How do I find an internship?', 'Can someone look at my resume?']],
     ['grades', 'Improve my grades', 'You want better grades', ['r/lss', 'spots', 'first/office-hours', 'r/writing', 'tool/final', 'r/pnp'], 'spots', ['I’m failing two classes', 'Quiet place to study']],
     ['explore', 'Explore campus', 'You want to explore', ['hidden', 'r/arb', 'hidden/sunset', 'passport', 'r/pogonip', 'r/farm'], 'hidden', ['Where can I watch the sunset?', 'Secret spots on campus']],
     ['fund', 'Find scholarships', 'You’re looking for scholarships', ['money/finder', 'r/alumschol', 'money/pay', 'admin/scholarships', 'r/fafsa'], 'finder', ['Scholarships I can apply to now', 'Can UCSC pay for my laptop?']],
@@ -37,7 +37,7 @@ window.SSWelcome = X => {
     return out;
   }
   function favs() { // eight shortcuts: up to four from interests, then the essentials. Help is always there.
-    const w = wants(); if (!w.length) return null; const mine = [...new Set(w.map(k => by[k][4]).filter(Boolean))].slice(0, 4), base = ['food', 'map', 'free', 'classes', 'parking', 'jobs', 'friends']; const l = [...new Set([...mine, ...base])].filter(i => FT.byId[i]).slice(0, 7); return [...l, 'help'];
+    const w = wants(); if (!w.length) return null; const mine = [...new Set(w.map(k => by[k][4]).filter(Boolean))].slice(0, 4), base = ['jobs', 'food', 'map', 'free', 'classes', 'parking', 'housing']; const l = [...new Set([...mine, ...base])].filter(i => FT.byId[i]).slice(0, 7); return [...l, 'help'];
   }
   const tries = () => { const q = wants().flatMap(k => by[k][5].slice(0, 1)).concat(wants().flatMap(k => by[k][5].slice(1))); return [...new Set(q)].slice(0, 4); };
   const deadlineFits = r => { const w = wants(); if (!w.length || w.includes('all')) return true; return (w.includes('fund') && !!r.m) || ((w.includes('intern') || w.includes('job')) && r.c === 'Career') || (w.includes('hidden') || w.includes('create')); };
