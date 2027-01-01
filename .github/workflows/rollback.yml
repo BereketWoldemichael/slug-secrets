@@ -1,23 +1,32 @@
 name: Roll back to a working version
-# Actions → this workflow → Run workflow. Leave the box alone to go back to the last version that passed its check on the real site.
+# Actions → this workflow → Run workflow. Leave the boxes alone to go back to the last version that passed its check on the real site.
 # It makes a new commit, so nothing is lost and you can always go forward again. Live data and reports stay current.
+# Tick "drill" to practise: it does everything up to opening the old version in Chrome, and changes nothing.
 on:
   workflow_dispatch:
     inputs:
       version: { description: 'Tag, branch or commit to go back to', default: 'last-good', required: true }
+      drill: { description: 'Practice only, change nothing', type: boolean, default: false }
 permissions: { contents: write, actions: write }
+concurrency: { group: rollback, cancel-in-progress: false }
 jobs:
   rollback:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
         with: { ref: main, fetch-depth: 0 }
-      - env: { V: '${{ inputs.version }}', GH_TOKEN: '${{ github.token }}' }
+      - name: Put the old files back
+        env: { V: '${{ inputs.version }}' }
+        run: bash scripts/ci/rollback.sh "$V"
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: npm }
+      - name: Open the old version in Chrome before it goes anywhere
         run: |
-          git rev-parse --verify "$V^{commit}" >/dev/null || V="origin/$V"
-          git rev-parse --verify "$V^{commit}"
-          git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
-          comm -23 <(git ls-files | grep -vE '^(data|\.github)/' | sort) <(git ls-tree -r --name-only "$V" | sort) | xargs -r -d '\n' git rm -q --
-          git checkout "$V" -- . ':!data' ':!.github'
-          git diff --cached --quiet && echo "Already the same" || { git commit -qm "Roll back to $V"; git push; }
-          gh workflow run deploy.yml --ref main
+          npm ci && npm run build
+          node scripts/serve-build.mjs _site 4173 & sleep 1
+          SITE=http://127.0.0.1:4173/slug-secrets/ node scripts/live-check.mjs
+      - name: Put it online
+        if: ${{ !inputs.drill }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: git push origin HEAD:main && gh workflow run deploy.yml --ref main

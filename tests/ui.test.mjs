@@ -1,5 +1,5 @@
 // Smoke test of the real page in a simulated browser. Skips if jsdom isn't installed.
-import { mean } from './mean.mjs';
+import { settle } from './settle.mjs'; import { mean } from './mean.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -38,10 +38,10 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   go('#into/music'); assert.ok($$('.pweek').length === 4, 'Get Into roadmap with a 30-day plan'); $('#inGoal').click();
   go('#money/jobs'); assert.match($('#mBody').textContent, /Handshake/, 'Find a job hub');
   go('#help'); assert.ok($('a[href="tel:911"]') && $('a[href="tel:+18314592628"]'), 'crisis lines are one tap away');
-  if (w.SS.survival.length) { assert.ok($$('#survOut [data-surv]').length >= 50, 'Survival Center lists 50+ situations'); $('#survOut [data-surv]').click(); await new Promise(r => setTimeout(r, 60)); /* guides open through the address bar */ assert.ok($('.survdetail h3'), 'a situation opens with steps'); }
+  if (w.SS.survival.length) { assert.ok($$('#survOut [data-surv]').length >= 50, 'Survival Center lists 50+ situations'); $('#survOut [data-surv]').click(); await settle(w, 60); /* guides open through the address bar */ assert.ok($('.survdetail h3'), 'a situation opens with steps'); }
   go('#me'); assert.match($('#v-me').textContent, /CSE 20/, 'My UCSC shows saved classes'); assert.match($('#v-me').textContent, /music/i, 'My UCSC shows goals');
   go('#c/broke'); assert.ok($$('.colllist li').length > 5, 'collection deep link');
-  go('#ifi'); await new Promise(r => setTimeout(r, 900)); assert.equal(w.location.hash, '#ifme', 'old link still works'); const say = t => { $('#ifT').value = t; $('#ifF').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); }; say('junior, money is tight and I have no internship');
+  go('#ifi'); await settle(w, 900); assert.equal(w.location.hash, '#ifme', 'old link still works'); const say = t => { $('#ifT').value = t; $('#ifF').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); }; say('junior, money is tight and I have no internship');
   assert.match($('#ifO').textContent, /Cover this month[\s\S]*internship|first real experience/i, 'If you were me builds a plan');
   say('i want to die');
   assert.match($('#ifO').textContent, /CAPS 24\/7/, 'crisis words surface crisis lines');

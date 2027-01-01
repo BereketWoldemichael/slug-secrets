@@ -9,15 +9,21 @@
     "validate": "node scripts/validate-data.mjs",
     "links": "node scripts/check-links.mjs",
     "events": "node scripts/fetch-events.mjs",
-    "qr": "node scripts/make-qr.mjs"
+    "qr": "node scripts/make-qr.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve-build.mjs",
+    "check:site": "node scripts/live-check.mjs",
+    "check:browsers": "node scripts/browser-check.mjs",
+    "preflight": "bash scripts/ci/preflight.sh"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
+    "axe-core": "^4.14.1",
     "gtfs-realtime-bindings": "^1.1.1",
     "jsdom": "^25.0.0",
+    "playwright-core": "^1.66.1",
     "qrcode": "^1.5.4"
   }
 }

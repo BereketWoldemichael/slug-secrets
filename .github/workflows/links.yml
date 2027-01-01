@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with: { node-version: 'lts/*' }
+        with: { node-version-file: .nvmrc }
       - name: Check every official link
         id: check
         shell: bash
@@ -21,9 +21,7 @@ jobs:
         continue-on-error: true
       - name: Save the report for the status page
         if: ${{ !inputs.only }}
-        run: |
-          git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/link-report.json && git commit -m "Link report $(date +%F)" && git pull --rebase -q && git push || echo "no change"
+        run: bash scripts/ci/push-data.sh "Link report $(date +%F)" data/link-report.json
       - name: Open or update ONE issue, only if links failed two weeks in a row
         if: steps.check.outcome == 'failure' && !inputs.only
         env: { GH_TOKEN: '${{ github.token }}' }

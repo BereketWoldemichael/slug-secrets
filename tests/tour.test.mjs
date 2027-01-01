@@ -1,5 +1,5 @@
 // The guided tour: who gets asked, who doesn't, finding it by search, and never getting in the way of help.
-import test from 'node:test'; import assert from 'node:assert/strict'; import { fileURLToPath } from 'node:url';
+import { settle } from './settle.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import { fileURLToPath } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
 const file = fileURLToPath(new URL('../index.html', import.meta.url)), wait = ms => new Promise(r => setTimeout(r, ms));
 const visit = async (kept, hash = '') => {
@@ -7,8 +7,8 @@ const visit = async (kept, hash = '') => {
   const ls = { getItem: k => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); }, removeItem: k => { delete kept[k]; } };
   const store = new Proxy(ls, { get: (t, k) => t[k] ?? kept[k], ownKeys: () => Object.keys(kept), getOwnPropertyDescriptor: (t, k) => k in kept ? { enumerable: true, configurable: true, value: kept[k] } : undefined });
   const dom = await JSDOM.fromFile(file, { url: 'file://' + file + hash, runScripts: 'dangerously', resources: 'usable', virtualConsole: vc, pretendToBeVisual: true, beforeParse(w) { w.matchMedia = () => ({ matches: false, addEventListener() {} }); w.scrollTo = () => {}; w.scrollBy = () => {}; Object.defineProperty(w, 'localStorage', { value: store }); } });
-  const w = dom.window, d = w.document; await new Promise(r => d.readyState === 'complete' ? r() : w.addEventListener('load', r)); await wait(1000);
-  return { w, d, errs, $: s => d.querySelector(s), tap: s => { const e = d.querySelector(s); assert.ok(e, 'missing ' + s); e.click(); }, go: async h => { w.location.hash = h; await wait(150); }, end() { assert.deepEqual(errs, []); w.close(); } };
+  const w = dom.window, d = w.document; await new Promise(r => d.readyState === 'complete' ? r() : w.addEventListener('load', r)); await settle(w, 1000);
+  return { w, d, errs, $: s => d.querySelector(s), tap: s => { const e = d.querySelector(s); assert.ok(e, 'missing ' + s); e.click(); }, go: async h => { w.location.hash = h; await settle(w, 150); }, end() { assert.deepEqual(errs, []); w.close(); } };
 };
 const gone = async v => { for (let i = 0; i < 20 && (v.$('.tour') || v.$('.tr-chip')); i++) await wait(50); await wait(300); assert.ok(!v.$('.tour') && !v.$('.tr-chip'), 'and it stays gone'); }; // slow machines need a moment to let go
 const run = (name, f) => test(name, { timeout: 60000 }, f), OLD = { ss_ob: '{"s":"done"}', ss_saved: '{"metro":1}', ss_favs: '["map","food"]', ss_profile: '{"year":"junior","goals":["job"],"flags":[]}' };

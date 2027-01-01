@@ -1,12 +1,21 @@
 name: Tests
-on: [push, pull_request]
+# For pull requests, and by hand on any branch. Pushes to main are tested by "Test and deploy", so nothing runs twice,
+# and unfinished work on a branch no longer fails in public. Before pushing, run: npm run preflight
+on: { pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: 'tests-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with: { node-version: 'lts/*', cache: npm }
+        with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: npm test
+      - run: npm run validate
+      - run: npm run build
+      - run: |
+          node scripts/serve-build.mjs _site 4173 & sleep 1
+          SITE=http://127.0.0.1:4173/slug-secrets/ node scripts/live-check.mjs

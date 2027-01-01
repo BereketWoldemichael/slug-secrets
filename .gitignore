@@ -9,3 +9,4 @@ health.md
 __pycache__/
 scripts/search-model/*.pkl
 scripts/search-model/unl.json
+_site/

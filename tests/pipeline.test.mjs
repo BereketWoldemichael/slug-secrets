@@ -1,0 +1,17 @@
+// The rules that keep a bad update away from students. If one of these fails, the deploy setup got weaker.
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync, mkdtempSync, writeFileSync, mkdirSync, cpSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url';
+const P = f => fileURLToPath(new URL('../' + f, import.meta.url)), rd = f => readFileSync(P(f), 'utf8'), flows = readdirSync(P('.github/workflows')).map(f => [f, rd('.github/workflows/' + f)]), dep = rd('.github/workflows/deploy.yml');
+const job = n => dep.split(/\n  (?=[a-z-]+:\n)/).find(j => j.startsWith(n + ':')) || '';
+test('nothing goes online before the tests, the build check and the other browsers pass', () => {
+  assert.match(job('deploy'), /needs: \[plan, test, build, browsers\]/); for (const n of ['test', 'build', 'browsers']) { assert.match(job('deploy'), new RegExp(`needs\\.${n}\\.result == 'success'`)); assert.doesNotMatch(job(n), /continue-on-error/, n); }
+  for (const n of ['test', 'build', 'browsers', 'live-check']) assert.match(job(n), /ref: '\$\{\{ needs\.plan\.outputs\.sha \}\}'/, n + ' works on the planned commit'); assert.match(job('live-check'), /EXPECT_SHA/); assert.doesNotMatch(job('live-check'), /continue-on-error/);
+  assert.match(dep, /concurrency: \{ group: pages, cancel-in-progress: false \}/); assert.match(job('restore'), /rollback\.yml/);
+});
+test('every workflow uses the Node in .nvmrc, and robots save through the script that survives a race', () => { for (const [f, t] of flows) { assert.doesNotMatch(t, /lts\/\*|pull --rebase/, f); if (/setup-node/.test(t)) assert.match(t, /node-version-file: \.nvmrc/, f); } });
+test('two robots saving at once both keep their work', { timeout: 60000 }, () => {
+  const d = mkdtempSync(join(tmpdir(), 'race-')), g = (at, ...a) => execFileSync('git', a, { cwd: join(d, at), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }), put = (at, f, t) => { mkdirSync(join(d, at, f, '..'), { recursive: true }); writeFileSync(join(d, at, f), t); }, save = (at, m) => execFileSync('bash', ['scripts/ci/push-data.sh', m, 'data'], { cwd: join(d, at), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  g('.', 'init', '-q', '--bare', '-b', 'main', 'o.git'); g('.', 'clone', '-q', 'o.git', 'a'); put('a', 'data/live/weather.json', '1'); put('a', 'data/health.json', '1'); mkdirSync(join(d, 'a/scripts/ci'), { recursive: true }); cpSync(P('scripts/ci/push-data.sh'), join(d, 'a/scripts/ci/push-data.sh')); g('a', 'add', '.'); g('a', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'start'); g('a', 'push', '-q', 'origin', 'HEAD:main'); g('.', 'clone', '-q', '-b', 'main', 'o.git', 'b');
+  put('a', 'data/live/weather.json', '2'); put('a', 'data/health.json', 'from a'); save('a', 'a'); put('b', 'data/live/weather.json', '3'); save('b', 'b'); g('.', 'clone', '-q', '-b', 'main', 'o.git', 'c');
+  assert.equal(readFileSync(join(d, 'c/data/live/weather.json'), 'utf8'), '3'); assert.equal(readFileSync(join(d, 'c/data/health.json'), 'utf8'), 'from a'); assert.match(save('b', 'again'), /nothing to save/);
+});
+test('tests wait for the page, not for a guess', () => { for (const f of readdirSync(P('tests')).filter(f => f.endsWith('.test.mjs'))) assert.ok(!/location\.hash = [^;]+; await new Promise\(r => setTimeout/.test(rd('tests/' + f)), f + ': use settle() from settle.mjs'); });

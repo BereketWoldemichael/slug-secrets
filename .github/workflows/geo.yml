@@ -10,13 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with: { node-version: 'lts/*' }
+        with: { node-version-file: .nvmrc }
       - run: node scripts/geo/fetch-official.mjs
       - run: node scripts/geo/fetch-spaces.mjs
       - run: node scripts/geo/watch-pages.mjs
-      - run: |
-          git config user.name "slug-secrets-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/geo data/research; git diff --cached --quiet || (git commit -m "Campus map data $(date +%F)" && git pull --rebase -q && git push)
+      - run: bash scripts/ci/push-data.sh "Campus map data $(date +%F)" data/geo data/research
       - name: Open one issue if an official page we rely on changed
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |

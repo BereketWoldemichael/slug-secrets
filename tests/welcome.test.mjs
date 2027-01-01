@@ -1,5 +1,5 @@
 // The four kinds of visitor: brand new, skipped, finished, and someone who used the app before the welcome existed.
-import test from 'node:test'; import assert from 'node:assert/strict'; import { fileURLToPath } from 'node:url';
+import { settle } from './settle.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import { fileURLToPath } from 'node:url';
 import { JSDOM, VirtualConsole } from 'jsdom';
 const file = fileURLToPath(new URL('../index.html', import.meta.url)), wait = ms => new Promise(r => setTimeout(r, ms));
 const visit = async (kept, hash = '') => {
@@ -7,7 +7,7 @@ const visit = async (kept, hash = '') => {
   const ls = { getItem: k => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); }, removeItem: k => { delete kept[k]; } };
   const store = new Proxy(ls, { get: (t, k) => t[k] ?? kept[k], ownKeys: () => Object.keys(kept), getOwnPropertyDescriptor: (t, k) => k in kept ? { enumerable: true, configurable: true, value: kept[k] } : undefined });
   const dom = await JSDOM.fromFile(file, { url: 'file://' + file + hash, runScripts: 'dangerously', resources: 'usable', virtualConsole: vc, pretendToBeVisual: true, beforeParse(w) { w.matchMedia = () => ({ matches: false }); Object.defineProperty(w, 'localStorage', { value: store }); } });
-  const w = dom.window, d = w.document; await new Promise(r => d.readyState === 'complete' ? r() : w.addEventListener('load', r)); await wait(1000);
+  const w = dom.window, d = w.document; await new Promise(r => d.readyState === 'complete' ? r() : w.addEventListener('load', r)); await settle(w, 1000);
   return { w, d, errs, open: () => !d.getElementById('onboard').hidden && !!d.querySelector('.wl'), title: () => d.getElementById('obTitle')?.textContent, tap: s => { const e = d.querySelector(s); assert.ok(e, 'missing ' + s); e.click(); }, favs: () => [...d.querySelectorAll('.sc6')].map(a => a.getAttribute('href')), end: () => { assert.deepEqual(errs, []); w.close(); } };
 };
 const run = (name, f) => test(name, { timeout: 60000 }, f);

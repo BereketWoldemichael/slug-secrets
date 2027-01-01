@@ -1,4 +1,4 @@
-import { mean } from './mean.mjs';
+import { settle } from './settle.mjs'; import { mean } from './mean.mjs';
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { JSDOM, VirtualConsole } from 'jsdom'; import { fileURLToPath } from 'node:url';
 const R = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 globalThis.window = globalThis; globalThis.document ??= { addEventListener() {} };
@@ -30,7 +30,7 @@ test('college classes: KRSG 2 is here, no duplicates, every one has an official 
 test('in the page: recent searches skip private things, shortcuts save themselves and undo, new pages render', async t => {
   const errs = [], vc = new VirtualConsole(); vc.on('jsdomError', e => { if (!/Not implemented|Could not load/.test(e.message)) errs.push(e.message); });
   const d = await JSDOM.fromFile(fileURLToPath(new URL('../index.html', import.meta.url)), { runScripts: 'dangerously', resources: 'usable', virtualConsole: vc, pretendToBeVisual: true, beforeParse(x) { x.matchMedia = () => ({ matches: false }); x.scrollTo = () => {}; const m = new Map(); Object.defineProperty(x, 'localStorage', { value: { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), clear: () => m.clear() } }); } }), w = d.window, ls = k => JSON.parse(w.localStorage.getItem(k) || 'null'); t.after(() => w.close()); await new Promise(r => w.addEventListener('load', r));
-  const go = async (h, t = 60) => { w.location.hash = h; await new Promise(r => setTimeout(r, t)); }, rq = () => ls('ss_rq') || [];
+  const go = async (h, t = 60) => { w.location.hash = h; await settle(w, t); }, rq = () => ls('ss_rq') || [];
   await mean(w); for (const q of ['camera rental', 'i feel so alone', 'plan b', 'im hungry and broke', 'someone touched me', 'i want to die', 'i got evicted', 'krsg2']) await go('search/' + encodeURIComponent(q));
   assert.deepEqual(rq(), ['krsg2', 'camera rental']);
   await go('me/settings', 120); const off = w.document.querySelector('[data-rqo]'); assert.ok(off); off.click(); assert.deepEqual(rq(), []); await go('search/yoga'); assert.deepEqual(rq(), []);

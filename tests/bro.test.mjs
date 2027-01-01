@@ -1,5 +1,5 @@
 // The sibling answers: right for today's date and time, never over a crisis, every link real, and a gentle landing for dead links.
-import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { JSDOM, VirtualConsole } from 'jsdom';
+import { settle } from './settle.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { JSDOM, VirtualConsole } from 'jsdom';
 const P = f => fileURLToPath(new URL('../' + f, import.meta.url)), rd = f => readFileSync(P(f), 'utf8'), w = {}; for (const f of ['lib.js', 'data.js', 'cal.js', 'bro.js', 'parking.js']) new Function('window', 'SS', rd(f) + ';')(w, w.SS); globalThis.window = w;
 const ask = (q, date = '2027-01-12', min = 630) => w.SSBro.find(q, { date, min });
 test('dates roll over by themselves', () => {
@@ -11,7 +11,7 @@ test('campus words are explained', () => { for (const [q, re] of [['what is bask
 test('class help never needs the word LSS', () => { for (const q of ['cse120 help', 'help in cse 120', 'im lost in cse120', 'computer architecture help', 'tutor']) assert.equal(ask(q).id, 'b-classhelp', q); assert.notEqual(ask('help writing my essay for class')?.id, 'b-classhelp'); });
 test('tonight means tonight, even at 9:30pm or after midnight', () => { const src = rd('parking.js'); assert.doesNotMatch(src, /if \(k === 'evening'\)[^;]*addDay/); });
 test('in the app: a crisis always comes first, dead links say so, every answer link opens, dates fit your situation', { timeout: 90000 }, async () => {
-  const d = await JSDOM.fromFile(P('index.html'), { runScripts: 'dangerously', resources: 'usable', virtualConsole: new VirtualConsole(), pretendToBeVisual: true, beforeParse(x) { x.matchMedia = () => ({ matches: false }); } }), x = d.window, D = x.document, go = async h => { x.location.hash = h; await new Promise(r => setTimeout(r, 60)); }; await new Promise(r => x.addEventListener('load', r));
+  const d = await JSDOM.fromFile(P('index.html'), { runScripts: 'dangerously', resources: 'usable', virtualConsole: new VirtualConsole(), pretendToBeVisual: true, beforeParse(x) { x.matchMedia = () => ({ matches: false }); } }), x = d.window, D = x.document, go = async h => { x.location.hash = h; await settle(x, 60); }; await new Promise(r => x.addEventListener('load', r));
   try {
     for (const q of ['my roommate wants to kill himself', 'my friend took too many pills', 'i want to die i failed my class', 'someone is following me on my walk home']) { await go('#search/' + encodeURIComponent(q)); assert.match(D.getElementById('exBody').textContent, /911|988|459-2628/, q); }
     for (const h of ['#r/nope', '#sos/nope', '#hidden/nope', '#zzz', '#explore/nope', '#c/nope']) { await go(h); assert.match(D.getElementById('hint1').textContent, /moved or isn’t here/, h); }
@@ -21,6 +21,6 @@ test('in the app: a crisis always comes first, dead links say so, every answer l
 });
 test('someone hurt right now gets 911 first, and look-alikes do not', { timeout: 90000 }, async () => {
   const d = await JSDOM.fromFile(P('index.html'), { runScripts: 'dangerously', resources: 'usable', virtualConsole: new VirtualConsole(), pretendToBeVisual: true, beforeParse(x) { x.matchMedia = () => ({ matches: false }); } }), x = d.window; await new Promise(r => x.addEventListener('load', r));
-  const top = async q => { x.location.hash = '#search/' + encodeURIComponent(q); await new Promise(r => setTimeout(r, 60)); return x.document.querySelector('#exBody .best').textContent; };
+  const top = async q => { x.location.hash = '#search/' + encodeURIComponent(q); await settle(x, 60); return x.document.querySelector('#exBody .best').textContent; };
   try { for (const q of ['my friend cant breathe', 'someone passed out', 'chest pain', 'my roommate is unconscious', 'theres a fire in my dorm', 'my friend is having a seizure', 'someone has a gun', 'my friend wont wake up']) assert.match(await top(q), /Call 911/, q); for (const q of ['fire drill', 'seizure disorder accommodations', 'stroke research']) assert.doesNotMatch(await top(q), /Call 911 now/, q); } finally { x.close(); }
 });

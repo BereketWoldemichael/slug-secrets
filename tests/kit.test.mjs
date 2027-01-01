@@ -1,5 +1,5 @@
 // Cheat sheet, dictionary, opportunities, journey, rights, several problems at once, and calendar files.
-import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { JSDOM, VirtualConsole } from 'jsdom';
+import { settle } from './settle.mjs'; import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { JSDOM, VirtualConsole } from 'jsdom';
 const P = f => fileURLToPath(new URL('../' + f, import.meta.url)), rd = f => readFileSync(P(f), 'utf8'), w = {}; for (const f of ['data.js', 'features.js', 'guides.js', 'care.js', 'explore.js', 'opps.js', 'kit.js']) new Function('window', rd(f))(w); const K = w.SS_K, D = w.SS;
 const open = async () => { const d = await JSDOM.fromFile(P('index.html'), { runScripts: 'dangerously', resources: 'usable', virtualConsole: new VirtualConsole(), pretendToBeVisual: true, beforeParse(x) { x.matchMedia = () => ({ matches: false }); } }); return { x: d.window, D: d.window.document }; };
 test('every in-app link goes somewhere real and every outside link is https', () => {
@@ -8,18 +8,18 @@ test('every in-app link goes somewhere real and every outside link is https', ()
   for (const id of Object.keys(K.bring)) assert.ok(Q.has(id), id); for (const o of K.opps) assert.ok(o.who && o.when && o.how && K.kinds.some(k => k[0] === o.k), o.id); assert.equal(new Set(K.words.map(a => a[0])).size, K.words.length);
 });
 test('the pages work, remember what you did, and stay on the device', { timeout: 60000 }, async () => {
-  const { x, D: doc } = await open(); await new Promise(r => x.addEventListener('load', r)); const go = async h => { x.location.hash = h; await new Promise(r => setTimeout(r, 80)); }, $ = s => doc.querySelector(s), fire = (e, t) => e.dispatchEvent(new x.Event(t, { bubbles: true }));
+  const { x, D: doc } = await open(); await new Promise(r => x.addEventListener('load', r)); const go = async h => { x.location.hash = h; await settle(x, 80); }, $ = s => doc.querySelector(s), fire = (e, t) => e.dispatchEvent(new x.Event(t, { bubbles: true }));
   try {
     await go('#sheet'); $('#ksq').value = 'transcript'; fire($('#ksq'), 'input'); assert.equal(doc.querySelectorAll('.ksheet li').length, 1); $('#ksq').value = 'zzzz'; fire($('#ksq'), 'input'); assert.ok($('#ksl a[href^="#search/"]'));
     await go('#sheet/words'); $('#ksq').value = 'lss'; fire($('#ksq'), 'input'); assert.match($('#ksl').textContent, /tutoring/);
     await go('#opps/travel'); assert.ok(doc.querySelectorAll('.kopp').length >= 2); $('#koy').value = 'g'; fire($('#koy'), 'change'); assert.match($('#kol').textContent, /Dean’s Travel Grant/); const s = $('[data-kt]'); s.value = 'sent'; fire(s, 'change');
     await go('#opps/mine'); $('#kn').value = '<b>NVIDIA</b>'; $('#kd').value = '2099-01-01'; $('#kown').requestSubmit ? $('#kown').requestSubmit() : fire($('#kown'), 'submit'); assert.equal($('.kmine b').textContent, '<b>NVIDIA</b>'); assert.ok($('.kopp')); $('[data-del]').click(); assert.ok(!$('.kmine'));
-    await go('#journey'); $('#kjp').value = 'g'; fire($('#kjp'), 'change'); await new Promise(r => setTimeout(r, 60)); assert.match($('#kjs').textContent, /Finishing/); await go('#plan/roadmap'); assert.match($('h1').ownerDocument.getElementById('v-more').textContent, /College Journey/); const c = $('[data-kj]'); c.checked = true; fire(c, 'change'); await go('#home'); await go('#journey'); assert.ok($('[data-kj]').checked);
+    await go('#journey'); $('#kjp').value = 'g'; fire($('#kjp'), 'change'); await settle(x, 60); assert.match($('#kjs').textContent, /Finishing/); await go('#plan/roadmap'); assert.match($('h1').ownerDocument.getElementById('v-more').textContent, /College Journey/); const c = $('[data-kj]'); c.checked = true; fire(c, 'change'); await go('#home'); await go('#journey'); assert.ok($('[data-kj]').checked);
     await go('#rights/privacy'); assert.match(doc.getElementById('v-more').textContent, /FERPA/); await go('#rights/nope'); assert.match($('#hint1').textContent, /moved or isn’t here/);
     await go('#tool/goal'); for (const [i, v] of [['gg', 2.5], ['gc', 90], ['gt', 3], ['gn', 90]]) doc.getElementById(i).value = v; fire($('#gg'), 'input'); assert.match($('#ggOut').textContent, /3\.50/); await go('#tool/pay'); $('#pw').value = 20; fire($('#pw'), 'input'); assert.match($('#pOut').textContent, /368/);
   } finally { x.close(); }
 });
 test('several problems get one ordered answer, and an emergency still wins', { timeout: 60000 }, async () => {
-  const { x, D: doc } = await open(); await new Promise(r => x.addEventListener('load', r)); const ask = async q => { x.location.hash = '#search/' + encodeURIComponent(q); await new Promise(r => setTimeout(r, 80)); return doc.querySelector('#exBody .best'); };
+  const { x, D: doc } = await open(); await new Promise(r => x.addEventListener('load', r)); const ask = async q => { x.location.hash = '#search/' + encodeURIComponent(q); await settle(x, 80); return doc.querySelector('#exBody .best'); };
   try { const m = await ask('i cant pay rent, my car broke down and im failing chem'); assert.equal(m.querySelectorAll('.needs li').length, 3); assert.match(m.querySelector('.needs li').textContent, /money/i); assert.match((await ask('im broke and my friend cant breathe')).textContent, /Call 911/); assert.equal((await ask('i want to join a club but im shy')).querySelector('.needs'), null); assert.match((await ask('what does sap mean')).textContent, /Satisfactory Academic Progress/); } finally { x.close(); }
 });

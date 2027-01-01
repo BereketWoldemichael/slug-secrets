@@ -60,6 +60,7 @@ A custom domain (about $15 a year) avoids step 5 forever. Buy it in the organiza
 | The site is broken after a change | Actions → **Roll back to a working version** → Run workflow. Leave the box as it is. |
 | "Slug Secrets needs a look" issue | It says what to do. It closes itself. |
 | A feed is down | Nothing urgent. Students see the official link instead. Fix `scripts/live/<name>.mjs` when you can, or remove it from `run.mjs`. |
+| The site broke after an update | It goes back by itself if the live check fails. By hand: `docs/DEPLOY.md`, "Going back". |
 | Tests fail and nothing deploys | The last good version stays up. Read the failing test's name. It describes the rule that broke. |
 | Someone says a crisis number is wrong | Fix this today. Search the code for the number, since it's in several files. |
 
