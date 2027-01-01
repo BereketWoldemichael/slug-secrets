@@ -606,7 +606,7 @@ function renderHome() {
   <section class="sec puton"><div class="sechead"><h2>You might be missing out</h2><a href="#foryou">${store.get('fyc', null) ? 'See all' : 'Make it mine'}</a></div>${goSee()}<div class="panel flist one pmo">${putOn().map(([u, t, d]) => `<a class="frow" ${/^https:/.test(u) ? `href="${esc(u)}" target="_blank" rel="noopener"` : `href="#${esc(u)}"`}><span class="hmain"><b>${esc(t)}</b><small>${esc(d)}</small></span>${ic('chevron')}</a>`).join('')}</div></section>
   <section class="sec" aria-labelledby="liveh"><h2 id="liveh">Live at UCSC</h2><div id="liveBox">${liveHTML()}</div></section>
   ${WEL.invite()}
-  <p class="mlinks"><a class="allbtn" href="#all">See everything in the app</a><a href="#ifme">What would you do if you were me?</a><a href="#friends">Meet people</a></p>`;
+  <p class="mlinks"><a class="allbtn" href="#all">See everything in the app</a><a href="#ifme">What would you do if you were me?</a></p>`;
   $('homeSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('hq').value.trim(); if (!q) return; if (CODE_RE.test(q)) return go('class/' + codeSlug(q)); go('search/' + encodeURIComponent(q)); });
   $('drHome')?.addEventListener('submit', e => { e.preventDefault(); const q = $('drHq').value.trim(); go(q ? 'dream/' + encodeURIComponent('say=' + q) : 'dream'); });
   WEL.wire(); TOUR.wire(); attachSuggest($('hq')); $('v-home').onclick = e => { const t2 = e.target.closest('[data-to]'); if (t2) go(t2.dataset.to); };
