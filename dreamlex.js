@@ -116,6 +116,98 @@ lost|Still figuring it out||don't know what i want,dont know what i want,don't k
   const fix = t => { if (VS.has(t) || VS.has(t.replace(/s$/, '')) || DICT.has(t) || DICT.has(t.replace(/s$/, ''))) return t; if (memo[t]) return memo[t]; const lim = t.length >= 9 ? 2 : 1; let b = t, bd = lim + 1; for (const w of VOC) { if (w[0] !== t[0] || Math.abs(w.length - t.length) > lim) continue; const d = dist(t, w); if (d < bd) { bd = d; b = w; } } return memo[t] = b; };
   // not theirs, or not anymore: "my dad is a doctor", "not a lawyer", "I used to want to be"
   const NOT = /(\b(not|never|no longer|isn'?t|aren'?t|instead of|rather than|quit|hate|hated|tired of|stop being|besides|don'?t (really )?(want|wanna) (to )?(be|become|do)( an?)?|used to (want to )?be|over)( being| doing)?|\b(my|his|her|their|our|a|the) (\w+ )?(dad|mom|mother|father|parents?|brother|sister|uncle|aunt|cousin|friends?|roommates?|girlfriend|boyfriend|partner|boss|teacher|family)( both)? (is|are|was|were|wants? me to be(come)?|says? .{0,12}|thinks? .{0,14}|works? as|want me to be(come)?)|\b(studying|study|majoring in|major in|switched from|took|taking|minoring in|work(ed|ing)? part.?time as)( an?| the)?)( an?| the)?\s*$/i;
+  /* Second look, only when no phrase matched: add up the clue words in the whole sentence. A clear winner is used. A close call becomes a question. Too little to go on stays "tell me more" */
+  const CLUE = `screen act acting audition auditions role roles camera netflix hbo marvel movie movies show shows scene sitcom drama cast casting agent hollywood screen
+theater stage musical musicals play broadway curtain audition theater theatre sing
+voice voice voices cartoon cartoons dub narrate anime character audiobook mic
+comedian jokes joke standup comedy funny laugh snl improv sketch comic roast
+dancer dance dancing choreography ballet hiphop studio moves
+artist sing singing singer rap rapping freestyle lyrics song songs album albums band guitar bass drums piano vocals verse verses mic concert concerts tour grammy spotify soundcloud melody fans choir church hook mixtape ep billboard
+producer beat beats produce producing fl studio ableton logic sample samples 808 rappers instrumental
+dj dj mix mixes club clubs party parties turntables decks set rave edm festival
+audio sound mix mixing mastering record recording studio speakers mic acoustics
+composer score scores orchestra symphony soundtrack compose notation strings
+musicbiz label artists manage royalties touring signing booking bands
+filmmaker film films movie movies documentary documentaries direct directing iphone festival sundance shoot scene story features short
+dp camera lens lenses shoot shooting lighting set video videos cinematic
+editor edit editing premiere cut footage clips color effects capcut davinci
+photographer photo photos photograph photographs pictures camera portraits magazine magazines shoot gallery lens weddings covers
+screenwriter script scripts screenplay pilot episode dialogue write writing tv
+model model modeling runway agency vogue catwalk castings height measurements pose posing
+fashion clothes sew sewing fabric designer virgil gucci dress dresses runway sneakers shoe shoes collection pattern garments
+stylist style styling outfits outfit wardrobe celebrities closet
+beauty hair makeup nails lashes salon braids braid barber fade fades skin skincare
+brand hoodies hoodie shirts tshirts merch streetwear brand drop drops clothing sell supreme
+artistv paint painting paintings draw drawing drawings sculpture sculpt murals mural tattoos tattoo gallery canvas clay art comics comic illustrations illustrate
+animator animate animation anime pixar cartoon cartoons storyboard blender disney ghibli 3d characters
+graphic logo logos posters poster covers typography branding photoshop illustrator design
+ux apps app interface figma usability users prototype design websites
+architect buildings building houses housing homes interiors interior spaces blueprints design rooms
+creator youtube tiktok instagram twitch stream streaming followers subscribers channel viral content videos podcast vlog vlogs monetize reels
+host anchor broadcast espn radio interview interviews commentary announcer live news
+writer novel novels book books story stories poems poem poetry publish published fantasy write writing read readers fiction memoir author
+journalist news newspaper reporting report reporter stories investigate press interview magazine articles article
+bball league draft drafted pro team nba nfl wnba mls overseas athlete championship olympics tennis soccer football baseball basketball
+coach coach coaching team players kids youth ball practice high school college
+sportsbiz stats statistics front office team teams scouting contracts ticket franchise warriors giants lakers 49ers sports
+referee ref whistle officiate fouls games umpire
+trainer gym clients workout workouts strength train training yoga lifting personal certification
+esports compete competitive tournament tournaments evo ranked league valorant smash fortnite fighter fighting game games play csgo overwatch
+gamedev game games unity unreal godot zelda stardew nintendo indie roblox mechanics levels pixel make develop
+swe code coding programming software app apps engineer google spotify stripe startup backend frontend developer website websites leetcode java python tech computer
+pm product roadmap features users launch manage apm
+aiml ai data model models machine learning neural chatgpt openai predict algorithm algorithms statistics python
+cyber hack hacking security hackers breaches malware phishing passwords vulnerabilities
+engineer build building robots robot design machines machine circuits mechanical electrical rockets rocket prosthetic prosthetics cars bridges hardware nasa aerospace gadgets engine engines drones
+astronaut space mars moon artemis nasa orbit rocket iss station astronaut
+pilot fly flying plane planes delta united airline airlines jet jets cockpit helicopter helicopters airport
+doctor patients patient medicine medical surgery hospital clinic disease mcat cancer doctor oncologist physician heal treat oncology pediatric trauma diagnose
+nurse nurse patients hospital pa er bedside icu babies deliver midwife care
+healthpro teeth dental vet pets dogs cats pharmacy eyes vision braces animals dentist
+rehab injuries injured recover recovery therapy movement speech stroke athletes prosthetic walk
+firstresp fire fires wildfire wildfires rescue ambulance emergency emergencies firefighter cpr 911 paramedic
+pubhealth health community outbreak outbreaks pandemic nutrition policy vaccines prevention insurance epidemics
+medres cure disease diseases lab vaccine vaccines cancer alzheimer alzheimers genes dna brain research trials drug drugs
+scientist discover planet planets telescope experiment experiments physics chemistry cern particles volcanoes volcano earthquakes galaxies universe theory lab research stars math black holes
+ocean ocean sea otters otter whales whale dolphins dolphin sharks shark coral reef reefs marine fish kelp tide dive diving seals turtles
+wild redwoods forest forests wildlife animals wolves bears trees yosemite trails climate nature birds species parks park environment planet pollution conservation
+farmer farm farming crops garden gardens vineyard wine soil organic harvest bees beekeeping land chickens plants flowers grow
+therapist therapy trauma mental counsel listen feelings anxiety depression clients kids teens couples healing
+social foster youth families case shelter welfare children system homeless abuse
+teacher teach teaching classroom grade grades kids students school schools bilingual elementary kindergarten lesson reading
+professor university tenure lecture lectures academia history philosophy dissertation scholar
+lawyer law court justice defend rights legal trial case cases immigration deported innocent attorney sue contracts judge
+leader mayor congress senate vote votes elected election campaign office policy government laws city council hometown president
+diplomat un refugee refugees countries embassy international foreign policy peace treaty abroad
+detective crime crimes solve murder murders cases fbi cia undercover evidence police criminals investigate
+military army navy marines serve deployed enlist air force officer uniform troops rotc
+world community people families farmworkers farmworker immigrants shelter homeless justice fight nonprofit help neighborhood volunteer underserved poor change hunger equality rights undocumented
+startup business company hustle startup founder customers investors sell shop store boss own ceo product entrepreneur launch invest
+finance stocks stock bank banks banking trading invest investing investments hedge wall street money markets portfolio crypto
+acct taxes tax books audit accounting numbers cpa bookkeeping spreadsheets
+biz consulting strategy clients corporate operations companies mckinsey deloitte efficiency business
+marketer ads ad advertising campaigns campaign brands marketing social audience commercials slogans promote
+realtor houses house apartments apartment property properties buildings land rent tenants sell real estate homes
+chef cook cooking food restaurant kitchen recipes recipe bake baking pastry menu ethiopian cuisine dishes bread boba cafe chef
+events weddings wedding parties party festival festivals concerts plan event events venue decorate birthdays
+travel travel countries hotel hotels flights resort tourists world passport islands backpack
+lang languages language translate translating interpret interpreter sign spanish japanese korean fluent bilingual linguistics accents
+museum museum museums history artifacts artifact fossils dinosaurs archive archives smithsonian exhibits library ancient dig digs ruins
+trades hands wood furniture electrician plumbing fix fixing repair build cars welding tools engines construction apprentice
+faith church god faith mosque temple ministry pray prayer spiritual congregation
+parent father mother dad mom kids husband wife family raise son daughter home
+free rent money bills debt parents apartment afford loans rich wealth salary paycheck broke savings house retire struggle comfortable
+confident shy nervous speak speaking talk class shaking confident confidence awkward presentations presentation voice scared
+healthy gym healthy shape weight sleep habits disciplined calm calmer stress discipline eat anxious mindset routine energy
+friends friends friend lonely alone people social hang group
+grad masters phd graduate program funded research dissertation mba
+gpa grades gpa grade classes study studying fail failing pass midterm finals
+abroad abroad japan korea europe paris london spain italy country move live
+lost dream purpose clue know lost figure passion meaning unsure idea
+job job jobs hired career stable salary graduation offer
+intern internship internships experience summer resume`; let CW = null;
+  const SKIP = new Set('people work make play know want world live home help school class house change own'.split(' '));
+  function clues(t) { if (!CW) { CW = {}; CLUE.split('\n').forEach(l => { const [id, ...w] = l.split(' '); new Set(w).forEach(x => { (CW[x] = CW[x] || []).push(id); }); }); } const sc = {}, n = {}; new Set(t.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/)).forEach(x => { const l = CW[x] || CW[x.replace(/s$/, '')]; if (l) l.forEach(id => { sc[id] = (sc[id] || 0) + (SKIP.has(x) ? .25 : 1) * (l.length === 1 ? 1.6 : l.length === 2 ? 1 : l.length === 3 ? .75 : .5); n[id] = (n[id] || 0) + 1; }); }); return Object.entries(sc).sort((a, b) => b[1] - a[1]).map(([id, v]) => ({ id, v, n: n[id] })); }
   function read(text) { up();
     let s = ' ' + String(text || '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim() + ' '; const raw = s, hits = [], neg = []; let low = s.toLowerCase().replace(/doctor'?s? (note|appointment|office)|see a doctor|need a doctor|dr\.? (note|appointment)/g, m => '_'.repeat(m.length));
     low = low.replace(/[a-z]{6,}/g, t => fix(t));
@@ -129,11 +221,13 @@ lost|Still figuring it out||don't know what i want,dont know what i want,don't k
     // leftovers that could be two things
     const rest = low.replace(/_+/g, ' '); let ask = null; const broad = /^(art|music|film|tv|design|write|play|direct|perform|produce|tech|science|law|food|health|space|sports|dance|games|business|fashion|research|engineering|engineer|technology|animals|animal|writing|movies)$/;
     for (const a of AMB) { const w = a.w.find(w => new RegExp('(^|[^a-z])' + w + '(?![a-z])', 'i').test(rest)); if (!w || a.ids.some(i => ids.includes(i)) || NOT.test(rest.slice(0, rest.search(new RegExp('(^|[^a-z])' + w, 'i')) + 1))) continue; if (spec.length && broad.test(w)) continue; ask = { q: a.q, ids: a.ids, w }; break; }
+    const dreamy = /\b(want|wanna|dream|become|be|hope|wish|goal|someday|one day|rather|need|love|make|get|help|fight|protect|first|half|finish|turn|own|work|build|do|learn|teach|save)\b/i.test(raw); let guess = false;
+    if (!ids.length && !neg.length && dreamy && raw.trim().split(' ').length >= 3 && (!ask || ask.w.length)) { const c = clues(low.replace(/_+/g, ' ').replace(ask ? new RegExp('\\b' + ask.w + 's?\\b', 'gi') : /$^/, ' ')), a = c[0], b = c[1]; if (a && ask) { const in1 = c.find(x => ask.ids.includes(x.id)), rest = c.filter(x => ask.ids.includes(x.id) && x !== in1)[0]; if (in1 && in1.v >= 1.4 && (!rest || in1.v >= rest.v * 1.5)) { ids = [in1.id]; ask = null; guess = true; } else if (a.v >= 1.6 && a.v >= (b ? b.v : 0) * 1.5 && !ask.ids.includes(a.id)) { ids = [a.id]; ask = null; guess = true; } } else if (a && a.v >= 1.5 && (!b || a.v >= b.v * 1.35)) { ids = [a.id]; guess = true; } else if (a && a.v >= .75 && !/^(be|become) /i.test('')) { const l = c.filter(x => x.v >= a.v * .6).slice(0, 4).map(x => x.id); ask = { q: 'Which one sounds closest?', ids: l, w: '', soft: 1 }; } }
     // something we have no plan for keeps its own name
-    let own = ''; if (!ids.length && !ask && !neg.length) { const m = raw.match(/\b(?:be|become|being|becoming|work as|working as|make it as|dream of being|job as)\s+(?:an?\s+|the\s+|like\s+)?([a-z][a-z'& -]{2,44}?)(?=\s*(?:[.,;!?]|$|\b(?:and|but|because|when|after|one day|someday|professionally|for a living|in the future|so|while|at|for)\b))/i); own = m ? m[1].trim() : raw.trim().split(' ').length <= 3 && !/[?]|\b(to|need|help|where|when|is|are|my|find|how|can|free|closest|near|open|i|me)\b/i.test(raw) ? raw.trim().replace(/^(an?|the) /i, '') : ''; if (/^(able|there|here|better|good|great|more|less|it|that|this|me|myself|like|with|in|on|at|ok|okay|alive|dead|left alone|honest|like (him|her|them)|hungry|sad|homeless|safe|home|sick|tired|free)\b/i.test(own)) own = ''; }
+    let own = ''; if (!ids.length && (!ask || ask.soft) && !neg.length) { const m = raw.match(/\b(?:be|become|being|becoming|work as|working as|make it as|dream of being|job as)\s+(?:an?\s+|the\s+|like\s+)?([a-z][a-z'& -]{2,44}?)(?=\s*(?:[.,;!?]|$|\b(?:and|but|because|when|after|one day|someday|professionally|for a living|in the future|so|while|at|for)\b))/i); own = m ? m[1].trim() : raw.trim().split(' ').length <= 3 && !/[?]|\b(to|need|help|where|when|is|are|my|find|how|can|free|closest|near|open|i|me)\b/i.test(raw) ? raw.trim().replace(/^(an?|the) /i, '') : ''; if (/^(able|there|here|better|good|great|more|less|it|that|this|me|myself|like|with|in|on|at|ok|okay|alive|dead|left alone|honest|like (him|her|them)|hungry|sad|homeless|safe|home|sick|tired|free)\b/i.test(own)) own = ''; if (own && ask) { if (/\b(be|become|becoming) (an?|the) /i.test(raw) && own.split(' ').length <= 3) ask = null; else own = ''; } }
     const yr = /\b(first.?year|freshman|frosh)\b/i.test(raw) ? 1 : /\b(sophomore|second.?year|2nd year)\b/i.test(raw) ? 2 : /\b(junior|third.?year|3rd year)\b/i.test(raw) ? 3 : /\b(senior|fourth.?year|4th year|graduating)\b/i.test(raw) ? 4 : 0, g = (raw.match(/\b([0-4]\.\d{1,2})\b(?=.{0,12}gpa)|gpa.{0,12}?\b([0-4]\.\d{1,2})\b/i) || []).slice(1).find(Boolean) || '';
     const pro = /\b(signed|full.?time already|(\d{2,}|hundreds?|thousands?|[1-9]\d*k|a million) (k |thousand |monthly )?(streams|listeners|followers|subscribers|fans|customers|users)|years? (as|of (professional )?experience)|sold out|paying customers|got drafted)\b/i.test(raw), some = /\b(already|released|i'?ve (been|done|made|had|released|played|acted|worked|built|published|interned)|have (songs|music|a band|a reel|an agent|internships?|\w+ (songs|internships?|projects|videos)) |my (ep|album|songs|reel|portfolio|channel|last internship|startup|company)|i (currently|play|produce|act|make|run) |done (two|three|\d) internships?|used to)\b/i.test(raw);
-    return { ids: ids.slice(0, 8), ask, own, neg: [...new Set(neg.map(x => x.id))], yr, gpa: g, lv: pro ? 2 : some ? 1 : 0, genre: has('artist') || (ask && ask.w === 'music') ? (GENRE.find(([, r]) => r.test(raw)) || [''])[0] : '', none: /no (internships?|experience)|never (had|done|tried)|zero experience|from (zero|scratch|nothing)/i.test(raw), tight: /broke|can'?t afford|struggling financ|no money|financial hardship|low.?income|money is tight/i.test(raw), many: hits.length };
+    return { ids: ids.slice(0, 8), ask, own, neg: [...new Set(neg.map(x => x.id))], yr, gpa: g, lv: pro ? 2 : some ? 1 : 0, guess, genre: has('artist') || (ask && ask.w === 'music') ? (GENRE.find(([, r]) => r.test(raw)) || [''])[0] : '', none: /no (internships?|experience)|never (had|done|tried)|zero experience|from (zero|scratch|nothing)/i.test(raw), tight: /broke|can'?t afford|struggling financ|no money|financial hardship|low.?income|money is tight/i.test(raw), many: hits.length };
   }
   // is this a wish about who to be, and not a question about campus?
   const wish = q => /\b(i (really |just |always |secretly |honestly )?(want|wanna|wish|hope|plan|aspire|need)( to)? (to )?(be|become|work (as|at|for|in|with)|play|make|start|own|get into|go pro|act|write|design|build|direct|produce)|wanna be|my (biggest |real |secret )?dream|dream (is|of|job)|how (do|can|to|does (one|someone)) (i |you )?(become|be|get (to be|into)|make it|go pro|start (out )?as|break into)|become an?|becoming an?|when i grow up|aspiring|future (career )?as|make it as)\b|^be(come)? an? /i.test(q) || (m => !!m && !!exact(m[1]))(String(q).match(/^(?:i )?(?:really |just )?(?:want|wanna|hope|dream|would love|plan)(?: to| of)? (.+?)[.!]*$/i));

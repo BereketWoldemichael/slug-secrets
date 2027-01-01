@@ -1,0 +1,62 @@
+# Third set, messy sentences. Written after the clue layer. Scored once, never tuned on.
+artist|i write songs in my dorm at 2am and want strangers to know the words;want to headline a festival with my own songs;i play violin and want to perform with an orchestra for a living
+producer|i make instrumentals in ableton and want rappers to buy them
+screen|i want to play a superhero in a marvel movie;i want to audition for tv shows after i graduate
+theater|i want to sing and act in a broadway show
+comedian|i make my friends laugh and want to get on stage and tell jokes
+dancer|ive danced since i was 5 and want to be in music videos as a dancer
+filmmaker|i have a story about my family i want to turn into a film;i want to go to sundance with something i directed
+editor|i cut footage for my friends and want to get paid to edit
+photographer|i always have my camera and want to shoot portraits for a living
+writer|i have half a novel written and want it in bookstores;i want to write books kids remember
+journalist|i want to investigate corrupt politicians and write about it in a newspaper
+creator|i have 2000 followers on tiktok and want to do it full time
+swe|i want to write code at a company people have heard of;i want to build websites for a living
+aiml|i want to build machine learning models that help people
+gamedev|i want to design levels for games like hollow knight;i have a game idea and want to build it in unity
+esports|i'm top 500 in overwatch and want to compete
+cyber|i want to find security holes in companies before hackers do
+engineer|i want to design rocket engines;i want to build robots that help old people
+astronaut|i want to live on the space station one day
+pilot|i want to fly helicopters
+doctor|i want to do surgery on kids hearts;i want to be the doctor my family never had
+nurse|i want to help deliver babies in a hospital
+therapist|i want to help teens with anxiety;i want people to have someone to talk to, like a counselor
+rehab|i want to help injured athletes get back to playing
+pubhealth|i want to stop the next pandemic
+medres|i want to work on a cure for cancer in a lab
+scientist|i want to run experiments on particles;i want to look through telescopes at other galaxies
+ocean|i want to study whales on a boat;i want to bring coral reefs back
+wild|i want to work in yosemite with wildlife
+farmer|i want to have a small farm with chickens and sell vegetables
+lawyer|i want to help immigrants in court;i want to argue in front of a judge
+leader|i want to run for city council back home
+teacher|i want to have my own classroom with second graders
+world|i want to help families like mine in my neighborhood;i want to start a food nonprofit
+startup|i want to run a company with my best friend;i have a product idea and want customers
+brand|i want my own line of hoodies and sneakers
+fashion|i sew dresses and want them on a runway
+beauty|i do braids in my dorm and want my own salon
+chef|i want to cook my grandma's recipes in my own restaurant;i want to bake for a living
+architect|i want to design buildings people love
+finance|i want to manage a hedge fund
+realtor|i want to buy apartments and rent them out
+trades|i want to fix cars in my own garage
+firstresp|i want to ride in an ambulance and save people
+detective|i want to solve murders
+coach|i want to coach my old high school team
+sportsbiz|i want to work for the warriors in the front office
+bball|i want to hear my name called at the nba draft
+museum|i want to dig up ancient ruins
+lang|i want to translate for people at the hospital
+travel|i want to work on cruise ships and see the world
+parent|i want to be there for my kids
+free|i want to pay off my mom's debt and my loans
+confident|i want to stop being scared to speak
+healthy|i want to fix my sleep and stop stressing
+friends|i want people to hang out with on weekends
+swe+artist|i want to code during the day and rap at night
+doctor+writer|i want to be a doctor who writes novels
+teacher+artistv|i want to teach kids and sell my paintings
+bball+free|i want to play in the nba and buy my mom a house
+own|i want to become a falconer;i want to be a professional whistler;i want to be a lighthouse keeper
