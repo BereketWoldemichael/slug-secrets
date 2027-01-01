@@ -1394,3 +1394,4 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 .gan{font:700 30px/1.2 var(--display);margin:14px 0 6px;color:light-dark(#1f6b45,#8fd3ae)}.gan.neg{color:light-dark(#a02c1c,#ffb3a3)}.gac{display:flex;gap:10px;align-items:center;min-height:44px}
 .seg.drseg a{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.seg.drseg a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .drcat summary,.drmore summary{overflow-wrap:anywhere}.drcat .chip{max-width:100%;white-space:normal;text-align:left;height:auto;min-height:40px}
+#drAq,#drO{scroll-margin-top:170px}

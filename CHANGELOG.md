@@ -1,5 +1,8 @@
 # Changelog
 
+## 31.0.2 (December 31, 2026)
+- After you type a dream, the question or plan no longer hides behind the header.
+
 ## 31.0.1 (December 31, 2026)
 - The tour list has its own way straight to Help. The live check follows the new tour.
 
