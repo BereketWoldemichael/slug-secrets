@@ -14,6 +14,24 @@ December 31, 2026. Made-up questions and scenarios, not real students.
 | Update from v29 and v30, saves kept, offline | Passed | Passed |
 | Tours | One | Nine, every stop checked on phone and desktop |
 
+## v32 (December 31, 2026)
+
+| Check | Result |
+|---|---|
+| Automated tests | 159 of 159 |
+| 1,792 real-browser scenarios | 1,776 passed on the first full run. Of the 16 misses, 2 were a real bug (fixed and rerun), 2 now open a better page than the test expected, 12 are the same arguable answers as v31 |
+| Emergency scenarios | 66 of 66 |
+| Crisis phrases | 57 of 57 after a fix. "i dont see a reason to keep going" had opened a wildlife map. Ten more ways to say it now go to help |
+| Held-out search, 128 phrases written before the new rules | v31: 105. v32: 108 (84%). That's the honest score. After seeing the misses I fixed some, and it now gets 122, but that isn't held out anymore |
+| Older search sets | 193 of 201, same as v31 |
+| Accessibility scan (axe) | 0 issues on 140 page views: 35 pages, phone light and dark, narrow phone, computer |
+| Every feature opened on a phone | 134 of 134 |
+| First visit | 678 KB. Main picture in 1.7 s on fast 4G, 5.0 s on a slow phone. New code loads only when opened |
+| Returning visitors | Updated from v31 on the next visit, kept everything saved, worked offline |
+| Links | 69 new ones checked. Three UCSC admissions pages block robots and were opened by hand |
+
+The search phrases were written by Claude, not students. None of this is testing by real students.
+
 ## Understanding dreams and questions: 1,411 in all
 | Set | First run | Now |
 |---|---|---|
