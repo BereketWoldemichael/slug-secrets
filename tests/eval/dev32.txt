@@ -1,0 +1,33 @@
+# V32 development phrases, used while writing the rules
+letters|how do i ask for a letter of recommendation
+letters|i dont know any professors who can write me a letter
+letters|my professor didnt respond about my letter
+letters|can my ta write my rec letter
+letters|should i waive my right to see my letter
+transfer|can i transfer to sjsu
+transfer|how do i transfer into ucsc
+gradschool|nursing school after a psych degree
+gradschool|compare grad school offers
+gradschool|track my grad applications
+comeback|sos|i failed organic chemistry and need it for my major
+comeback|sos|my financial aid got taken away
+comeback|sos|i got accused of using chatgpt
+comeback|life|im about to graduate and i dont have a job
+comeback|sos|i got denied from my major
+qualify|what scholarships do i qualify for
+qualify|opps|what can i apply for as a sophomore
+next|give me one thing to do today
+next|i have 15 minutes what should i do
+weekplan|help me plan my week
+weekplan|how do i balance school work and music
+crew|looking for a producer to work with
+crew|i need a cofounder
+crew|people to practice leetcode with
+crew|friends|i want friends but i dont party
+crew|explore|beginner friendly clubs
+life|network|how do referrals work
+life|how do i get published
+life|how do i start a club
+life|network|say|how do i write a cold email
+life|moving to la after graduation
+life|do i need renters insurance
