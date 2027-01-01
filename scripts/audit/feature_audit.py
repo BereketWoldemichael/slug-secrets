@@ -8,7 +8,7 @@ U='http://127.0.0.1:8124/index.html'
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--no-sandbox']); c=b.new_context(viewport={'width':375,'height':760},has_touch=True,is_mobile=True)
     pg=c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)[:160])); pg.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url else r.abort())
-    pg.goto(U); pg.wait_for_timeout(900)
+    pg.goto(U); pg.wait_for_timeout(900); pg.add_script_tag(url='mean.js'); pg.wait_for_timeout(500)
     L=pg.evaluate("SS_F.list"); cats=dict((a,b) for a,b,_ in pg.evaluate("SS_F.cats")); home=pg.evaluate("[...document.querySelectorAll('#v-home a[href^=\"#\"], .bnav a')].map(a=>a.getAttribute('href').slice(1))")
     out=[]
     for f in L:

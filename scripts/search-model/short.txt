@@ -1,0 +1,128 @@
+foodnow|Free food
+calfresh|CalFresh
+dining|Places to eat
+mealplan|My meal plan
+emergencymoney|Money for an emergency
+aid|Financial aid
+scholarships|Scholarships
+bill|My tuition bill
+projectmoney|Money for a project
+campusjob|A campus job
+earnmoney|Making money
+paycheck|My paycheck
+workproblem|A problem at work
+taxes|Taxes
+budget|Budgeting
+discounts|Student discounts
+software|Free software
+borrowtech|Borrowing tech
+print|Printing
+makerspace|Building something
+studio|Recording or filming
+practice|Playing music
+artsfun|Art and shows
+studyspot|A place to study
+library|The library
+textbooks|Cheaper books
+tutoring|Help with a class
+failing|Failing a class
+behindwork|Catching up
+extension|More time on work
+missedexam|A missed exam
+finalcalc|Grade math
+passnopass|P/NP and W grades
+dropclass|Dropping a class
+addclass|Getting into a class
+chooseclass|Picking classes
+major|My major
+probation|Academic notice
+cheating|A cheating accusation
+gradedispute|An unfair grade
+advisor|Advising
+graduateplan|When I can graduate
+ceremony|Graduation
+leavecollege|Time away from school
+transferout|Transferring out
+transferin|New transfer
+abroad|Studying away
+accommodations|Accommodations
+injury|Getting around hurt
+sick|Seeing a doctor
+insurance|Health insurance
+dental|Teeth and eyes
+prescription|Medicine
+sexualhealth|Sexual health
+counseling|Counseling
+stressed|Stress
+sad|Feeling down
+lonely|Feeling alone
+makefriends|Meeting people
+impostor|Feeling like I don’t belong
+friendhelp|Helping a friend
+assault|Someone hurt me
+discrimination|Discrimination
+substance|Drinking or drugs
+unsafe|Feeling unsafe
+findhousing|Finding a place
+rentcost|Paying rent
+lease|My lease or landlord
+rentscam|A possible scam
+dorm|Living on campus
+dormproblem|A dorm problem
+roommate|My roommate
+homeless|Somewhere to sleep
+moveout|Moving and storage
+bus|The bus
+parking|Parking
+ticket|A parking ticket
+ride|A ride
+bike|Biking
+cartrouble|Car trouble
+campusfind|Finding a place on campus
+hiddenspots|Hidden spots
+nature|The outdoors
+gym|The gym and sports
+thingstodo|Something to do
+clubs|Clubs
+volunteer|Volunteering
+internship|Internships
+noexperience|Getting experience
+resume|My resume
+interview|Interviews
+noresponse|No replies to applications
+offer|A job offer
+network|Meeting people in my field
+careerchoice|What to do with my life
+afterjob|Life after graduating
+gradschool|Grad school
+prehealth|Health careers
+prelaw|Law school
+research|Research
+recletter|A rec letter
+professor|Talking to a professor
+startup|Starting a business
+creativecareer|A creative career
+techcareer|A tech career
+undocumented|Undocumented support
+international|International students
+parent|Student parents
+veteranfoster|Veterans, foster youth, returning students
+lgbtq|LGBTQ+ support
+culture|My culture or faith
+lostitem|Something I lost
+account|Logging in
+wifi|Wi-Fi
+mail|Mail
+transcript|Transcripts and proof
+idcard|My student ID
+familyemergency|A family emergency
+pets|Pets
+legal|Legal help
+voting|Voting
+newstudent|Being new here
+motivation|A plan for me
+deadlines|Dates
+sleep|Sleep
+hygiene|Free toiletries and showers
+report|Reporting a problem
+appquestion|About this app

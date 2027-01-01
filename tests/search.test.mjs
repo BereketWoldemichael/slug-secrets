@@ -1,4 +1,5 @@
 // 143 real student searches. Each must put a correct "best answer" first. Guards against search regressions.
+import { mean } from './mean.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -7,7 +8,7 @@ const CASES = createRequire(import.meta.url)('./search-cases.cjs');
 test('search: best answer is right for 143 realistic queries', async () => {
   const vc = new VirtualConsole();
   const dom = await JSDOM.fromFile(new URL('../index.html', import.meta.url).pathname, { runScripts: 'dangerously', resources: 'usable', virtualConsole: vc, pretendToBeVisual: true, beforeParse(w) { w.matchMedia = () => ({ matches: false }); } });
-  const w = dom.window; await new Promise(r => setTimeout(r, 600));
+  const w = dom.window; await new Promise(r => setTimeout(r, 600)); await mean(dom.window);
   const misses = [];
   for (const [q, re] of CASES) {
     w.location.hash = '#search/' + encodeURIComponent(q); w.dispatchEvent(new w.HashChangeEvent('hashchange'));
@@ -23,7 +24,7 @@ const SC = createRequire(import.meta.url)('./scenarios.cjs');
 test(`search: ${SC.length} plain-language questions, typos and vague asks get a useful first answer`, async () => {
   const kept = {}; // records every write the app makes
   const dom = await JSDOM.fromFile(new URL('../index.html', import.meta.url).pathname, { runScripts: 'dangerously', resources: 'usable', virtualConsole: new VirtualConsole(), pretendToBeVisual: true, beforeParse(w) { w.matchMedia = () => ({ matches: false }); Object.defineProperty(w, 'localStorage', { value: { getItem: k => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); }, removeItem: k => { delete kept[k]; } } }); } });
-  const w = dom.window; await new Promise(r => setTimeout(r, 600)); const misses = [];
+  const w = dom.window; await new Promise(r => setTimeout(r, 600)); await mean(dom.window); const misses = [];
   for (const [q, re] of SC) {
     w.location.hash = '#search/' + encodeURIComponent(q); w.dispatchEvent(new w.HashChangeEvent('hashchange')); const b = w.document.querySelector('.best');
     const got = b ? b.querySelector('h2').textContent + ' ' + [...b.querySelectorAll('a')].map(a => a.getAttribute('href')).join(' ') : '(none)'; if (!re.test(got)) misses.push(`${q} -> ${got}`);

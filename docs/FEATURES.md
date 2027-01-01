@@ -1,6 +1,6 @@
-# Feature audit (December 31, 2026)
+# Feature audit (January 1, 2027)
 
-139 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
+140 features. Made by opening every one in Chrome at phone size (375 px) and searching for it by name: `python3 scripts/audit/feature_audit.py`.
 "Works on a phone screen" means it loaded, had no script errors and nothing ran off the side. It was not tested on a physical phone.
 "Taps" counts from the home page. Two-tap features go through **See everything**. How fresh the facts behind each one are is in FRESHNESS.md.
 
@@ -62,6 +62,7 @@
 | Use your major to make something | Career and professional growth (`#use`) | 2 | Yes | Yes |
 | Money on the table | Money and financial help (`#savings`) | 2 | Yes | Yes |
 | The year you graduate | Career and professional growth (`#graduating`) | 2 | Yes | Yes |
+| Five-minute test | Student tools and calculators (`#test`) | 2 | Yes | Yes |
 | Put the next Slug on | Friends and community (`#share`) | 2 | Yes | Yes |
 | My next move | Career and professional growth (`#next`) | 2 | Yes | Yes |
 | What do I qualify for? | Money and financial help (`#qualify`) | 2 | Yes | Yes |

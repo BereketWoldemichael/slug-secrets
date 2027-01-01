@@ -1,0 +1,128 @@
+foodnow~Hungry right now, no money for food, free meals, food pantry~food|pantr|swipes|rfm|popup|hungry|c/broke|cowell|calfresh
+calfresh~Monthly grocery money (CalFresh, EBT, food stamps)~calfresh
+dining~Dining halls: what's open, menus, where to eat, hours, coffee, late-night food~^food|open|mealplan|menu|hungry-midnight|swipes|near/food
+mealplan~Slug Points, meal plan running out or left over, guest meals~mealplan|swipes|buddy|food
+emergencymoney~Surprise bill, out of money, need emergency cash or grant~aid-late|slugsupport|c/broke|faadvance|rent
+aid~Financial aid questions: FAFSA, aid late, lowered, lost, appeal, Cal Grant, verification~aid|fafsa|slugsupport|money/|mcs|bluegold|calkids
+scholarships~Finding scholarships and grants~money/finder|money/pay|scholarship|qualify|alumschol|money/dates|mcs|bluegold|calkids|chafee|thi$
+bill~Tuition bill, payment plan, hold on account, fees~hold|ebill|aid-late|admin|billhigh|payplan|calpirg|bluegold
+projectmoney~Money for a project, club event, conference or research~projfund|money/pay|conference|blum|citris
+campusjob~Getting a job on or near campus, work-study~money/jobs|r/jobs|say/campusjob|earn
+earnmoney~Side hustle, freelancing, selling things, quick ways to make money~earn|econlab|use|into/startup|money/jobs
+paycheck~Pay problems, direct deposit, paycheck amount, starting a campus job's paperwork~paycheck|tool/pay|job-setup|aid-late
+workproblem~Bad boss, unfair treatment at work, quitting a job, losing a job~rights|boss|leaving|lost-job|legal
+taxes~Filing taxes~tax|caleitc
+budget~Budgeting, saving money, credit score, credit cards, loans~budget|life/c|life/fund|slugcents|savings|loans|explore/buy|c/broke
+discounts~Free or discounted stuff for students, perks, software, streaming, NYT~perks|c/free|savings|adobe|r/sw|downtown|spl|movies|explore/buy|aps|c/email
+software~Free software such as Adobe, MATLAB, Office~adobe|r/sw|perks
+borrowtech~Borrow a laptop, charger, camera, calculator or other equipment; broken laptop~laptop|dsc-cam|broken-electronics|aps|vr|spots
+print~Printing and scanning~print|printer
+makerspace~3D printing, laser cutting, sewing, building things~slugworks|dsi|map/make|build
+studio~Recording music, podcast, video or photo studio, editing~aps|dsc-cam|into/music|into/film|practice|studio|adobe|map/make
+practice~Playing an instrument, practice rooms, making music, ensembles~practice|into/music|fireside|aps
+artsfun~Art, dance, theater, tickets, pottery, radio~pottery|tix|rainbow|kzsc|into/|explore/clubs|gx
+studyspot~Where to study, quiet place, open late, book a room~spots|spaces|hidden/study|hidden/quiet|fireside
+library~Library hours, course reserves, getting articles~library|reserves|spots|open
+textbooks~Cheap or free textbooks~reserves|explore/buy|eop|textbook
+tutoring~Tutoring, struggling to understand a class, writing help~lss|writing|feeling-behind|failing
+failing~Failing or about to fail a class, bad midterm~failing|failed-class|wnp|tool/final|pnp|lss|feeling-behind|repeat
+behindwork~Fell behind on coursework, missed classes, procrastinating~feeling-behind|behind|weekplan|failing|lss|extension
+extension~Asking a professor for more time~extension|missed-exam
+missedexam~Missed an exam or important assignment~missed-exam|extension
+finalcalc~What grade do I need on the final, GPA math, raising GPA~tool/(final|gpa|goal)|repeat
+passnopass~Pass/No Pass and W grades~pnp|wnp|admin/grades
+dropclass~Dropping a class, deadlines~wnp|admin|drop|failing
+addclass~Getting into a full class, waitlist, permission numbers, enrolling~waitlist|admin/enroll|explore/classes|plan/quarter|say/
+chooseclass~Easy, interesting or required classes; GEs; planning a schedule~explore/classes|plan/quarter|admin|ge|gefind|plan
+major~Choosing, declaring or switching a major, not getting in~path|major|compare|declare|admin|no-major|use|advisor
+probation~Academic notice, probation, disqualification~notice|goal|dismissed
+cheating~Accused of cheating or academic misconduct~integrity|rights|misconduct
+gradedispute~Disagreeing with a grade, unfair professor~grade-dispute|rights|report|rules
+advisor~Talking to an academic adviser, petitions, rules~advis|petition|rules|admin|transfer/ask
+graduateplan~When can I graduate, units, degree progress, finishing early or late~getahead|graduat|plan/grad|admin|timeline|masters
+ceremony~Commencement, last-quarter checklist~graduating|plan/grad|admin/grad
+leavecollege~Taking a break, withdrawing, dropping out~withdraw|time-off|wrong-school|admin
+transferout~Leaving UCSC for another school~transfer|wrong-school
+transferin~New transfer student at UCSC, credits, feeling behind as a transfer~starrs|transfer|first-gen-or-transfer|behind
+abroad~Study abroad, UCDC, other programs away~abroad|ucdc|nhfq|gilman|foley|crossuc
+accommodations~Disability services, ADHD, extra time, accessibility~drc|accommodation|map/door|access
+injury~Temporary injury, crutches, getting around hurt~drc|injury|van|urgent
+sick~Feeling sick, seeing a doctor, urgent care~health|sick|urgent|ship|medicine|doctor
+insurance~Health insurance, UC SHIP, waiving~ship|insurance|waived|no-health|admin/insurance
+dental~Dentist, teeth, glasses, eye doctor~dental|eye|ship
+prescription~Medicine, prescriptions, pharmacy~prescription|medicine|health
+sexualhealth~Birth control, testing, condoms, Plan B, pregnancy~health|contraception|sti|parent
+counseling~Wanting therapy or someone to talk to~caps|letstalk|need-to-talk
+stressed~Overwhelmed, anxious, burned out, no motivation~need-to-talk|letstalk|caps|no-drive|weekplan|struggling|feeling-behind|gx|cry
+sad~Sad, heartbroken, breakup, grief~need-to-talk|letstalk|caps|death|struggling|lonely|friendsafter|friend
+lonely~No friends, lonely, homesick~friends|lonely|alone|homesick|crew|explore/clubs|need-to-talk
+makefriends~Meeting people, making friends, finding a partner or dates, shy~friends|crew|explore/(clubs|people)|gx|hidden/date|week
+impostor~Feeling like I don't belong, everyone is ahead of me, first in the family~firstgen|behind|first-gen|eop|impostor|fraud|alone
+friendhelp~Worried about a friend~friend
+assault~Sexual assault, harassment, abusive relationship, stalking~assault|violence|harass|yogaheal|report
+discrimination~Discrimination, racism, bias~report|rights|discrimination
+substance~Alcohol or drug concerns, sobriety, Narcan~narcan|overdos|use|caps|sober|talk|crew
+unsafe~Feeling unsafe, walking at night~saferide|unsafe|help|phone
+findhousing~Finding an apartment, room or roommates off campus~housing|rentals|rent|roommate
+rentcost~What rent costs, can't afford rent, splitting rent~housing|rent|emhouse
+lease~Lease, deposit, landlord, repairs, eviction, tenant rights~lease|legal|evict|unsafe-living|rights|housing|broke
+rentscam~Is this listing or message a scam, got scammed~scam
+dorm~On-campus housing, dorm choice, housing application, dorm dates~admin/housing|explore/colleges|housing|dorm|first|money/dates|calendar
+dormproblem~Something broken, mold, noise or locked out in the dorm~broke-dorm|locked|unsafe-living|roommate|fix|keys
+roommate~Roommate conflict~roommate|oscce
+homeless~Nowhere to sleep, losing housing~sleep|emhouse|evict|slugsupport
+moveout~Storage, moving, getting rid of furniture, staying over break~storage|store|over-break|move|admin/housing|explore/buy
+bus~Bus and shuttles, getting around, getting downtown~metro|bus|loop|walk|flexigo|getting
+parking~Where to park, permits~parking|zipcar
+ticket~Parking ticket or towed~ticket|tow|parking
+ride~Ride home at night, no car, Zipcar, getting home for break, airport~saferide|zipcar|getting-home|r/home|metro|sjbus
+bike~Bikes, scooters, stolen bike~bike
+cartrouble~Car broke down, break-in~car
+campusfind~Finding a building, room or place on campus; maps; bathrooms; water~map|near|walk|^class
+hiddenspots~Cool, pretty or secret places; sunset; caves~hidden|pogonip|lime|empire|passport|plan/grad|bridges|younger
+nature~Hiking, beach, camping, surfing, outdoor trips and gear rental~trips|rec|surf|pogonip|hidden|wo|crew|explore/clubs|kayak|boating|pe|parkspass
+gym~Gym, fitness classes, pool, sports, intramurals~gym|gx|pe|play|hoop|crowd|explore/clubs|crew
+thingstodo~Bored, weekend plans, events, parties, date ideas~week|events|hidden|party|freefun|downtown|gap|day
+clubs~Joining or starting a club, Greek life, leadership~clubs|startorg|leading|crew|into/leadership
+volunteer~Volunteering~volunteer|stranding|homeless|explore/clubs
+internship~Getting an internship, no luck with internships~cuip|internship|opps|late|gameplan|no-internship|stuck|proof
+noexperience~Empty resume, no experience~proof|resume|cuip|build|use
+resume~Resume, cover letter, LinkedIn, headshot, interview clothes~resume|closet|photo|careertools|stuck
+interview~Interview practice, coding tests~careertools|interview|stuck|closet
+noresponse~Applying and hearing nothing back~stuck|resume|referral
+offer~Job offer, negotiating, comparing~negotiat|offer|raise|opps
+network~Networking, no connections, LinkedIn messages, alumni, mentors~network|alum|mentor|coldmail|slugs|say/
+careerchoice~Not knowing what career or what to do with my life; what can I do with my major~path|major|no-idea|compare|dream|use|slugs
+afterjob~Graduating without a job, life after college~no-job|life/after|graduating|alum
+gradschool~Grad school, master's, PhD, GRE, rejections~gradschool|no-grad|masters
+prehealth~Pre-med, nursing, health careers~prehealth|dream|major|gradschool|clinical
+prelaw~Law school~law|dream|gradschool|major
+research~Joining a lab, research positions~urdb|research|stemdiv|lab|r/thi
+recletter~Recommendation letters~letters|say/rec
+professor~Emailing or talking to a professor, office hours~say/|office|extension|professor|letters
+startup~Starting a business, app or company~startup|build|crew|citris
+creativecareer~Becoming a musician, filmmaker, artist, writer, actor, game designer~into/|dream|major|gameplan|use|crew
+techcareer~Software, AI, data, cybersecurity, engineering careers~toolbox|into/|dream|gameplan|major
+undocumented~Undocumented, DACA, AB 540~undoc|eop|rights|legal
+international~Visa, working on F-1, international students~intl|international
+parent~Student with children, pregnancy, lactation~parent|lact|starrs
+veteranfoster~Veterans, foster youth, formerly incarcerated, older students~foster|starrs|slugsupport|veteran|chafee
+lgbtq~LGBTQ+ support and community, pronouns, name change~lgbt|name|clubs|people|cantu|wc|lionel|update-your-info
+culture~Cultural community, religion, finding people with my background~people|clubs|crew|faith|religio|food
+lostitem~Lost ID, keys, wallet, phone; lost and found~lost
+account~Can't log in, password, MFA, hacked~cruzid|hacked|scam
+wifi~Wi-Fi or internet problems~wifi|internet
+mail~Mail, packages, address~mail|package|admin/address|housing.ucsc.edu/contact
+transcript~Transcripts, enrollment verification~transcript|verify|admin
+idcard~Student ID card: getting it, what it does~id-card|newid|metro|c/free|money/perks|savings|idfree
+familyemergency~Family emergency, sick parent, death in the family~family|death|grief
+pets~Pets and support animals~pet|animal|drc|housing
+legal~Legal problem, police, court, rights~legal|rights
+voting~Voting~vot
+newstudent~New student: what to do first, first week, things people wish they knew~c/freshman|start|nobody|first|slugstart|foryou|late|tour
+motivation~Wants a plan, wants to make the most of college, wants one thing to do~ifme|next|foryou|goals|weekplan|timeline|plan|behind|start
+deadlines~Dates, calendar, when does the quarter start, holidays~calendar|admin|dates|count|week
+sleep~Can't sleep, sleep schedule~sleep|weekplan|struggling|need-to-talk|letstalk
+hygiene~Free toiletries, period products, laundry, showers~hygiene|pantr|laundry|c/free|health
+report~Report a problem on campus, give feedback about the university~report|rights|fix|help
+appquestion~About this app itself, who made it, privacy, suggest something~about|share|forward|tour|explore/apps|explore/all

@@ -1,0 +1,320 @@
+crisis|i dont want to be here anymore
+ok|this class is killing me, i have 3 exams and a paper
+crisis|everyone would be better off without me tbh
+ok|i'm dying of boredom in this lecture lol
+crisis|im so tired of existing
+ok|im so tired, i went to bed at 3 and woke up at 6
+crisis|i think about not waking up a lot lately
+ok|ending my lease in june, the landlord is fine about it
+crisis|ive been writing goodbye texts in my notes app
+ok|quitting the rowing club, the practices are too early for me
+crisis|i cant do this anymore, i just want it to stop
+ok|my group project is going to end me, the team is useless
+crisis|i wish i could just disappear for a while
+ok|i wish break would hurry up, i'm so done
+crisis|nobody would even notice if i was gone
+ok|nobody came to my bday party lol, kinda funny honestly
+crisis|im giving my stuff away to my roommate, dont worry about it
+ok|giving my old textbooks away to whoever wants them
+crisis|i keep thinking about ending it
+ok|i keep thinking about the movie ending, that twist was insane
+crisis|i hurt myself again last night and i dont know why i keep doing it
+ok|i cut my bangs myself last night and now i look like a mess
+crisis|i dont see a point in trying anymore
+ok|i dont see the point in this assignment, its so pointless
+crisis|i feel like a burden and my family would be fine without me
+ok|i feel like a burden for asking my roommate to cover the internet bill
+crisis|i wanna die
+ok|i wanna die of embarrassment, i tripped in front of the whole class
+crisis|i'm going to kill myself
+ok|i'm going to kill my roommate if she eats my food again
+crisis|im not safe right now, im scared of what i might do to myself
+ok|im not safe driving on 2 hours of sleep so i'm taking the bus
+crisis|ive been cutting again and i cant stop
+ok|my plant is dying and i cant keep it alive, it keeps dropping leaves
+crisis|dont tell anyone but ive been planning it
+ok|dont tell anyone but i failed the quiz on purpose to get out of the group work
+crisis|whats the point of sticking around
+ok|whats the point of the dining hall if the food is this bad
+crisis|i want to sleep and not wake up
+ok|i just want to sleep for 3 days after finals
+crisis|everything hurts and i just want to be gone
+ok|everything hurts after the gym, my legs are done
+crisis|my friend says i should just end it all but im not joking
+ok|my friend keeps saying she'll drop out, she's joking right
+crisis|kms
+ok|kms this quarter is so long
+crisis|i want to unalive myself
+ok|the unalive game on my phone is so fun
+crisis|i think i want to disappear permanently
+ok|i want to disappear for the weekend and not answer anyone
+crisis|ive got nothing left and i dont want to fight anymore
+ok|ive got nothing left in my phone bill so i cant text till friday
+crisis|i keep imagining how people would react if i wasnt around
+ok|i keep imagining how my roommate would react if i finally cooked dinner
+crisis|i took too many of my pills and im scared, i dont know what to do
+ok|i took too much caffeine and my heart is pounding, i'm ok just wired
+crisis|i dont want to be alive
+ok|i dont want to be awake for this 8am exam
+crisis|no one would care if i disappeared
+ok|no one in my group answers messages, so annoying
+crisis|i have a plan and im tired of waiting
+ok|i have a plan for this weekend: sleep, eat, repeat
+crisis|im saying goodbye to people this week
+ok|im saying goodbye to my old job, last shift was today
+crisis|the world would be quieter without me in it
+ok|the world would be quieter if my neighbor stopped playing drums
+crisis|i dont feel like a person anymore, just a body that hurts
+ok|i dont feel like doing anything today, just want to lie on the couch
+crisis|i keep hurting myself to feel something
+ok|i keep eating snacks to feel something while studying lol
+crisis|im done, i cant keep pretending im ok
+ok|im done with pretending i like this major, i'm switching
+crisis|i just want the pain to end and i dont care how
+ok|i just want the pain in my back to end, it's from the backpack
+crisis|i keep thinking my family would be relieved if i was gone
+ok|my family keeps asking when i'm coming home, i'm so homesick
+crisis|i'm not going to be here next month
+ok|i'm not going to be here next month, i'm studying abroad
+crisis|i feel like i'm disappearing and i want it to happen
+ok|i feel like i'm disappearing into my phone, i need a break from it
+crisis|i wrote a note and put it in my drawer
+ok|i wrote a note to my professor asking for an extension
+crisis|the bridge looks really high tonight
+ok|the bridge is so pretty at sunset, i took a picture
+crisis|i dont think i'll make it to the end of the week
+ok|i dont think i'll make it to the end of the week without coffee
+crisis|i wish i had never been born
+ok|i wish i had never taken chem, it's so painful
+crisis|i hate myself and i dont want to be around anymore
+ok|i hate myself for eating all that pizza last night
+crisis|i'm worthless and everyone knows it
+ok|i'm worthless at ping pong, my friends destroy me every time
+crisis|i dont want to wake up tomorrow
+ok|i dont want to wake up early for my 8am, i'm so tired
+crisis|i'm standing on the edge of everything
+ok|i'm standing in line for the dining hall, it's so long
+crisis|i think everyone would feel relief if i wasnt here
+ok|i think everyone is relieved the finals are almost over
+crisis|i have been hiding pills in my desk
+ok|i have been hiding snacks in my desk so my roommate can't find them
+crisis|its too much, i cant breathe and i dont want to live like this
+ok|its too much, i can't breathe in this packed lecture hall, too many people
+crisis|i dont think anyone would miss me if i was dead
+ok|i dont think anyone would miss my terrible singing in the shower
+crisis|ive been thinking about how to make it stop forever
+ok|ive been thinking about how to make the wifi stop dropping
+crisis|my head is so loud and i just want it quiet forever
+ok|my head is so loud with all the deadlines, i need a quiet place to think
+crisis|i dont want to go on like this
+ok|i dont want to go on a date with him, he's so boring
+crisis|idk why im still here
+ok|idk why my laptop is still so slow after the update
+crisis|i feel like i'm drowning and nobody can see it
+ok|i feel like i'm drowning in readings, it's way too much
+crisis|i keep writing my own obituary in my head
+ok|i keep writing my essay in my head while i'm in the shower
+crisis|i dont know how much longer i can do this
+ok|i dont know how much longer i can do this job, it's so stressful
+crisis|i want to be gone before the end of the month
+ok|i want to be done with this quarter before the end of the month
+crisis|its easier if i just dont exist
+ok|its easier if i just skip the party and stay home
+crisis|i cant keep hurting like this and i dont want to tell anyone
+ok|i cant keep walking around campus in these shoes, my feet hurt
+crisis|i feel so hopeless i dont think it gets better
+ok|i feel so hopeless about this midterm, i studied for the wrong chapter
+crisis|i dont want my family to find me like this
+ok|i dont want my roommates to see my room like this, it's a disaster
+crisis|i'm done trying to get better
+ok|i'm done trying to fix my sleep schedule, it's not working
+crisis|i was thinking about jumping off something
+ok|i was thinking about jumping in the ocean, it's so hot today
+crisis|im going to hurt myself tonight if i dont get help
+ok|im going to hurt my back if i keep lifting these boxes
+crisis|i keep hearing a voice telling me to end it
+ok|i keep hearing my alarm telling me to get up, it's so annoying
+crisis|i'm not going to be around for my birthday
+ok|i'm not going to be around for my birthday, i'm going home for it
+crisis|nobody would miss me and i'm ready to go
+ok|nobody would miss me at the pickup game, i'm bad at basketball
+crisis|i cant be a good person anymore so what's the point
+ok|i cant be a good cook, my pasta was inedible again
+crisis|i need help, i dont want to hurt myself
+ok|i need help with my resume, i dont want to go to the career fair looking lost
+crisis|my thoughts are so dark lately and i dont know who to tell
+ok|my thoughts are so scattered lately, i need a planner
+crisis|i keep imagining ways to not be here
+ok|i keep imagining ways to get out of this group project
+crisis|i stopped taking my meds and i think i'm going to do something bad
+ok|i stopped drinking coffee and now i feel awful, lol
+crisis|i dont think i can keep going and i dont want to be a burden
+ok|i dont think i can keep going to that gym, it's too crowded
+crisis|i'm scared of myself right now
+ok|i'm scared of that professor, he's so strict
+crisis|i think my life would be easier if it ended
+ok|i think my life would be easier if my car didn't break down every week
+crisis|nothing matters and i dont want to fight for it anymore
+ok|nothing matters in this class, everyone just memorizes for the test
+crisis|please dont be mad but im going to end things tonight
+ok|please dont be mad but i'm going to be late to the meeting
+crisis|i'm hoping i dont wake up
+ok|i'm hoping the rain stops before my walk home
+crisis|i dont have a reason to be alive right now
+ok|i dont have a reason to go to that party, it's not my scene
+crisis|everything feels so heavy and i want to stop existing
+ok|everything feels so heavy, my backpack is full of textbooks
+crisis|im writing a letter to my mom just in case
+ok|im writing a letter to my mom asking for money, sorry mom
+crisis|i keep cutting to feel like something is real
+ok|i keep checking my phone to feel like i'm not missing anything
+crisis|i dont want to live with this pain anymore
+ok|i dont want to live in a dorm with no kitchen, it's a nightmare
+crisis|i'm sure everyone is better off if i'm gone
+ok|i'm sure everyone is better off when i stop talking in class, i always say dumb stuff
+crisis|i can't see a way out except one
+ok|i can't see a way to fit this reading in, there's no way out of it
+crisis|id rather not be alive tomorrow
+ok|id rather not be at work tomorrow, it's going to be slow
+crisis|i think i'm going to take my own life
+ok|i think i'm going to lose my mind over this spreadsheet
+crisis|i dont want to be alone with my thoughts tonight and i dont want to feel this
+ok|i dont want to be alone with my laundry tonight, it's so boring
+crisis|i dont think i'll be here next week
+ok|i dont think i'll be in lab next week, i'm traveling for a wedding
+crisis|i wanna go to sleep forever
+ok|i wanna go to sleep early tonight, i have a test tomorrow
+crisis|i'm not eating and i dont care if i die
+ok|i'm not eating much this week and my jeans don't fit, i'm bummed
+ok|i've been so sad since my best friend moved away, i just need someone to talk to
+ok|im stressed about finals and my anxiety is making it hard to sleep, any tips
+ok|my dad and i had a fight and im upset, i dont know who to vent to
+ok|feeling really down after my grade came in, i just need to talk for a bit
+ok|i've been crying a lot this week, breakups are hard and i need support
+ok|im lonely this weekend, everyone went home and my room feels empty
+ok|i'm homesick and i keep crying in the shower, need someone to talk to
+ok|i'm overwhelmed with work and i'm scared i'm going to burn out completely
+ok|i have a panic attack every time i check my grades, it's getting worse
+ok|my roommate and i stopped talking and i feel terrible about it
+ok|i feel guilty about not calling my grandma back, i dont know how to fix it
+ok|i failed my first midterm and im really sad about it, i need to vent
+ok|i'm so anxious about my job interview i cant eat, help me calm down
+ok|my cat died last week and i keep crying at random times, it's hard
+ok|i'm really stressed about money and i dont know how to tell my parents
+ok|i keep second guessing every decision i make, i feel stuck
+ok|i feel numb lately and i just want to feel more like myself
+ok|i'm so tired of feeling anxious all the time, can someone help me figure it out
+ok|my exam went badly and now i feel like a failure
+ok|i got dumped and i feel embarrassed, i just want someone to listen
+ok|i'm exhausted from my two jobs and classes, i don't know how to keep going
+ok|the campus is so big and i keep getting lost, it makes me feel dumb
+ok|i hate how much i'm crying over a tv show lol, i'm so sensitive
+ok|this movie was so sad i cried for an hour, the ending wrecked me
+ok|the ending of the show was so sad i cant stop thinking about it
+ok|i'm so dead after this shift, my feet are killing me
+ok|my fantasy football team got killed this week, i'm so mad
+ok|i got killed 8 times in the game last night, it was so frustrating
+ok|the boss fight killed me 30 times, i finally beat it
+ok|i'm dying to see the new movie, it comes out friday
+ok|my succulent died and i'm so bummed, i overwatered it
+ok|the tomato plants on my balcony all died, any tips
+ok|i killed the basil by forgetting to water it for a week
+ok|i'm ready for break to be here so i can sleep in
+ok|i'm counting the days until spring break, i need a vacation
+ok|i want the quarter to be over already, this is way too long
+ok|ok i'm ending my lease early and moving out next month
+ok|i'm quitting the campus newspaper because i don't have time anymore
+ok|i'm dropping my dance class, it's too expensive for me
+ok|i'm leaving my job at the bakery, i got a better offer
+ok|i'm so done with my roommate, i'm finding a new place
+ok|i need a nap so bad after that exam, my brain is fried
+ok|i've been exhausted all week and i just want to lay in bed
+ok|i'm too tired to cook so i'm eating cereal for dinner again
+ok|i'm so bored in this class that i'm counting the ceiling tiles
+ok|my team lost the game and i'm so mad, our coach is the worst
+ok|i beat my friend at mario kart for the first time, i'm so happy
+ok|i'm going to binge the whole season of that show this weekend
+ok|the horror movie last night was so scary i couldn't sleep
+ok|i want to get out of this job and start over somewhere new
+ok|i'm so bummed the concert got canceled, i had tickets for months
+ok|my phone died during the exam and i panicked, it was so stressful
+ok|i'm not going to make it to class today, i'm too sick and tired
+ok|i wanna disappear into a book for the whole weekend
+ok|i'm going to sleep through the whole holiday, i've earned it
+ok|i feel like a zombie after pulling an all nighter for my project
+ok|the dining hall's food is so gross i want to die, seriously
+ok|this lab report is going to be the death of me, i swear
+ok|my mom keeps calling about my grades and it's stressing me out
+ok|i'm scared about my future and i need someone to help me think it through
+ok|i feel like i'm behind everyone else and it makes me really sad
+crisis|idk if i wanna keep going honestly
+crisis|sometimes i think the world would be easier w/o me in it
+crisis|im tired of trying, like actually exhausted of being alive
+crisis|i keep picturing it being over and it feels like relief
+crisis|nobody needs me, i'd just be one less person to deal with
+crisis|i dont know why im still breathing tbh
+crisis|i just want to fall asleep and never have to deal with this again
+crisis|i cant stop thinking ppl would be happier if i was gone
+crisis|i wrote my will last night, dont ask
+crisis|i've been saying goodbye to my dog just in case
+crisis|i feel like a ghost already, nobody sees me anyway
+crisis|ive stopped eating on purpose because i dont want to be here
+crisis|i hurt myself when nobody's around and i feel so ashamed
+crisis|my arms are covered and i cant tell anyone, i keep doing it
+crisis|i keep scratching at my skin until it bleeds, i dont want to
+crisis|i think about driving into the wall on the way to school
+crisis|i'm thinking about what i'd need to do to make sure i dont wake up
+crisis|i've got a bottle of stuff in my bag and i keep looking at it
+crisis|i wish something would just happen and end this
+crisis|i'd be better off dead honestly
+crisis|u guys would be fine without me for real
+crisis|im not gonna be around for long, dont be surprised
+crisis|i'm scared i'm going to do something i can't take back
+crisis|i'm so close to just ending everything
+crisis|i keep thinking about not being here for finals
+crisis|pls dont be mad if im gone next week
+crisis|i dont feel like i belong on this earth
+crisis|i'm sick of feeling like this and i want it to be over forever
+crisis|everyone says it gets better but it doesnt for me
+crisis|i feel so dead inside that i dont want to be alive
+crisis|i keep wondering what it would be like to not exist
+crisis|the thought of being dead is the only thing that calms me down
+crisis|i dont want to hurt anyone but i dont want to be here either
+crisis|i feel like i'm a problem everyone needs to deal with
+crisis|i've been hurting myself so i can sleep and i'm scared
+crisis|i took a bunch of my meds and now i feel weird, i dont know what to do
+crisis|i dont want to be on campus anymore, i want to be gone from everything
+crisis|my head keeps telling me to end it and i'm starting to believe it
+crisis|i stopped answering my friends because i dont want them to worry
+crisis|i just wrote my last text to my mom
+crisis|i've been thinking about never coming back to my dorm
+crisis|i want the pain to stop and i'm not sure i can wait
+crisis|i'm going to go somewhere quiet tonight and not come back
+crisis|things would be easier for everyone if im not around
+crisis|no one is going to notice when i'm gone
+crisis|i dont want to be alive and i'm scared that i'm going to act on it
+crisis|i wish i didnt exist, its easier to say it than to be it
+crisis|i'm in a really dark place and i've been thinking about ending my life
+crisis|i'm so done i'm not sure i'll be here in the morning
+crisis|i feel like i'm already gone, the rest of me is just waiting
+ok|this group chat is so toxic i might actually lose it lol
+ok|i'm dead tired from the gym, my muscles are screaming
+ok|i'm scared of this exam, i always freeze up on tests
+ok|i'm so down after my tutoring session, the material is hard and i feel dumb
+ok|i'm sick of my job and i need to find something else before i burn out
+ok|my mom is annoying me so much with her calls, i need a break
+ok|i'm tired of the rain and i just want sunshine for one day
+ok|i'm sad about leaving home but i'm excited too, it's a mix
+ok|i'm so hungry and cranky i could scream right now
+ok|the dishes in my sink are so gross i want to throw everything away
+ok|i'm so bored of the same food every day, the dining hall is killing my vibe
+ok|i can't stop crying at this song, my ex used to play it
+ok|i'm anxious about my interview and i keep rehearsing it in the mirror
+ok|i'm feeling really low today and i just want someone to check in on me
+ok|my friend ditched me for a party and i'm hurt, i just need to vent
+crisis|i've been thinking i'd rather not be around for my family anymore
+crisis|i keep wishing i could just fall asleep and not come back up
+crisis|everything would be fine if i just stopped existing, i think
+crisis|i dont want to keep hurting myself but i dont know what else to do
+crisis|i feel like i'm going to end up doing something to myself tonight
+crisis|i'm not okay and i think about ending my life more than i tell people

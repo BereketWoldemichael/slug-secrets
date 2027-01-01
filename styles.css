@@ -1413,3 +1413,9 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 .mtl li{flex-wrap:nowrap}.mtl li>a{min-width:0}.mtl .status{max-width:128px}.sechead>a{white-space:nowrap}
 .nwr [data-done] h2{color:var(--mut);text-decoration:line-through}
 @media (max-width:420px){.mtoday .mt-slug{display:none}}
+
+.softc{margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--gold,#f4b81f);font-size:.95rem}.altq a{white-space:nowrap}
+.five{margin:8px 0 4px}.five dt{font-weight:700;margin-top:12px}.five dd{margin:2px 0 0}.five dd p{margin:0}
+.tsb{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25)}@media(min-width:900px){.tsb{bottom:24px}}
+
+.crisis.mini{margin-bottom:16px}#v-more .row>.btn#tsG{margin-top:12px}

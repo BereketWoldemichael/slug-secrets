@@ -7,3 +7,5 @@ data/research/pages.json
 /s/
 health.md
 __pycache__/
+scripts/search-model/*.pkl
+scripts/search-model/unl.json

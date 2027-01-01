@@ -2,6 +2,13 @@
 
 Three sizes. Start with the small one.
 
+## The link to send
+Text this to five friends:
+
+> hey can you try something for me? takes 5 min and you can't get it wrong, I'm testing the site not you. open this, do the five things, then paste what it gives you back to me. be mean https://bereketwoldemichael.github.io/slug-secrets/#test
+
+It gives them five small tasks, times each one on their own phone, and writes up their notes. Nothing is sent to anyone but you. Put what comes back in one doc. If two people get stuck in the same place, that's the next thing to fix.
+
 ## Five minutes, in line for food
 Hand them your phone on the home page. Say: "Find something here you didn't know you had." Then be quiet.
 Write down: what they tapped first, what they found, and whether they said "wait, really?" Ask: "Who would you send this to?"

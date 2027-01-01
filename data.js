@@ -14961,6 +14961,12 @@ window.SS={
   }
  ],
  "resNeeds": {
+  "calkids": ["tuition", "books", "rent"],
+  "mcs": ["tuition"],
+  "bluegold": ["tuition"],
+  "caleitc": ["emergency", "food"],
+  "chafee": ["rent", "food", "tuition"],
+  "thi": ["research"],
   "slugsupport": [
    "emergency",
    "rent",
@@ -15104,6 +15110,13 @@ window.SS={
   ]
  },
  "planb": {
+  "calkids": {"c": "finaid", "ask": "Is there any state or campus money I qualify for that I haven’t claimed?", "alt": ["mcs", "bluegold", "calfresh"]},
+  "mcs": {"c": "finaid", "ask": "Was I considered for the Middle Class Scholarship, and if not, why?", "alt": ["bluegold", "alumschol", "calkids"]},
+  "bluegold": {"c": "finaid", "ask": "My family makes under $100,000. Can you check if Blue and Gold is covering my tuition?", "alt": ["mcs", "calkids", "faadvance"]},
+  "caleitc": {"c": "finaid", "ask": "I read about this online. Do I qualify, and what should I do first?", "alt": ["tax", "calkids", "calfresh"]},
+  "chafee": {"c": "finaid", "ask": "I was in foster care. What else can I get here?", "alt": ["starrs", "slugsupport", "calkids"]},
+  "parkspass": {"c": "library", "ask": "I read about this online. Do I qualify, and what should I do first?", "alt": ["spl", "bridges", "trips"]},
+  "thi": {"c": "finaid", "ask": "I read about this online. Do I qualify, and what should I do first?", "alt": ["research", "projfund", "blum"]},
   "dsc-cam": {
    "c": "library",
    "ask": "Is this available another day, and can I get on a waitlist or reserve it?",
@@ -15169,12 +15182,8 @@ window.SS={
   },
   "laptop": {
    "c": "lss",
-   "ask": "I need help with [class or problem]. What else can I use this quarter?",
-   "alt": [
-    "lss",
-    "spaces",
-    "writing"
-   ]
+   "ask": "The kiosk is empty or my ID won’t scan. Do you have a loaner I can check out at the desk?",
+   "alt": ["spaces", "sw"]
   },
   "lss": {
    "c": "lss",
@@ -15187,7 +15196,7 @@ window.SS={
   },
   "spaces": {
    "c": "lss",
-   "ask": "I need help with [class or problem]. What else can I use this quarter?",
+   "ask": "It’s full or closed. Is there another room I can use today?",
    "alt": [
     "laptop",
     "lss",
@@ -15205,7 +15214,7 @@ window.SS={
   },
   "bike": {
    "c": "taps",
-   "ask": "Is there another way to get to [place] at [time]?",
+   "ask": "It’s booked or I don’t qualify. When’s the next opening, or what else can I rent?",
    "alt": [
     "metro",
     "rentals",
@@ -15214,7 +15223,7 @@ window.SS={
   },
   "rec": {
    "c": "taps",
-   "ask": "Is there another way to get to [place] at [time]?",
+   "ask": "It’s booked or I don’t qualify. When’s the next opening, or what else can I rent?",
    "alt": [
     "metro",
     "bike",
@@ -15223,7 +15232,7 @@ window.SS={
   },
   "kayak": {
    "c": "taps",
-   "ask": "Is there another way to get to [place] at [time]?",
+   "ask": "It’s booked or I don’t qualify. When’s the next opening, or what else can I rent?",
    "alt": [
     "metro",
     "bike",
@@ -15241,7 +15250,7 @@ window.SS={
   },
   "photo": {
    "c": "career",
-   "ask": "Can you help me find something similar that I qualify for right now?",
+   "ask": "I couldn’t get a time. When’s the next drop-in?",
    "alt": [
     "closet",
     "resume",
@@ -15250,7 +15259,7 @@ window.SS={
   },
   "resume": {
    "c": "career",
-   "ask": "Can you help me find something similar that I qualify for right now?",
+   "ask": "I couldn’t get a time. When’s the next drop-in?",
    "alt": [
     "closet",
     "photo",
@@ -15259,7 +15268,7 @@ window.SS={
   },
   "alum": {
    "c": "career",
-   "ask": "Can you help me find something similar that I qualify for right now?",
+   "ask": "I couldn’t get a time. When’s the next drop-in?",
    "alt": [
     "closet",
     "photo",
@@ -15295,7 +15304,7 @@ window.SS={
   },
   "farm": {
    "c": "basicneeds",
-   "ask": "I’m short on [food / money] this week. What can I get today?",
+   "ask": "What’s the next date, and does it take CalFresh?",
    "alt": [
     "cowell",
     "rfm",
@@ -15367,7 +15376,7 @@ window.SS={
   },
   "movies": {
    "c": "lss",
-   "ask": "I need help with [class or problem]. What else can I use this quarter?",
+   "ask": "I can’t find the one I need. Can you get it another way?",
    "alt": [
     "laptop",
     "lss",
@@ -15430,7 +15439,7 @@ window.SS={
   },
   "reserves": {
    "c": "lss",
-   "ask": "I need help with [class or problem]. What else can I use this quarter?",
+   "ask": "I can’t find the one I need. Can you get it another way?",
    "alt": [
     "laptop",
     "lss",
@@ -15457,12 +15466,8 @@ window.SS={
   },
   "tax": {
    "c": "basicneeds",
-   "ask": "I’m short on [food / money] this week. What can I get today?",
-   "alt": [
-    "cowell",
-    "rfm",
-    "calfresh"
-   ]
+   "ask": "I can’t make those hours. Is there another day, or a site online?",
+   "alt": ["caleitc", "slugcents"]
   },
   "rentals": {
    "c": "housing",
@@ -15655,7 +15660,7 @@ window.SS={
   },
   "fireside": {
    "c": "lss",
-   "ask": "I need help with [class or problem]. What else can I use this quarter?",
+   "ask": "It’s full or closed. Is there another room I can use today?",
    "alt": [
     "laptop",
     "lss",
@@ -15696,7 +15701,7 @@ window.SS={
   },
   "zipcar": {
    "c": "taps",
-   "ask": "Is there another way to get to [place] at [time]?",
+   "ask": "It’s booked or I don’t qualify. When’s the next opening, or what else can I rent?",
    "alt": [
     "metro",
     "bike",
@@ -15840,7 +15845,7 @@ window.SS={
   },
   "jobs": {
    "c": "career",
-   "ask": "Can you help me find something similar that I qualify for right now?",
+   "ask": "I couldn’t get a time. When’s the next drop-in?",
    "alt": [
     "closet",
     "photo",
@@ -15930,7 +15935,7 @@ window.SS={
   },
   "gamelab": {
    "c": "lss",
-   "ask": "I need help with [class or problem]. What else can I use this quarter?",
+   "ask": "It’s full or closed. Is there another room I can use today?",
    "alt": [
     "laptop",
     "lss",
@@ -15984,7 +15989,7 @@ window.SS={
   },
   "upick": {
    "c": "basicneeds",
-   "ask": "I’m short on [food / money] this week. What can I get today?",
+   "ask": "What’s the next date, and does it take CalFresh?",
    "alt": [
     "cowell",
     "rfm",
@@ -18186,6 +18191,158 @@ window.SS={
   }
  ],
  "resources": [
+  {
+   "id": "calkids",
+   "nw": "2027-01-01",
+   "c": "Food & money",
+   "t": "Up to $1,500 California may already be holding for you (CalKIDS)",
+   "d": "If you were in a California public school in grades 1 to 12 in fall 2021, and were marked low-income or an English learner, the state put $500 in an account with your name on it. Foster youth and students who were homeless got $500 more for each. Most people never claim it.",
+   "h": "Find your 10-digit state student number (SSID) on an old transcript or CaliforniaColleges.edu. Go to calkids.org with that, your birthday and the county of your school. Claim it, then tap Request Distribution and pick UCSC. Use it before you turn 26.",
+   "u": "https://calkids.org/",
+   "w": [
+    "firstgen",
+    "budget"
+   ],
+   "k": [],
+   "$": "free",
+   "m": {
+    "amt": "$500 to $1,500",
+    "kind": "Free money",
+    "who": "California public school students in fall 2021",
+    "when": "Any time before 26"
+   },
+   "ck": "2027-01-01",
+   "f": true
+  },
+  {
+   "id": "mcs",
+   "nw": "2027-01-01",
+   "c": "Food & money",
+   "t": "The Middle Class Scholarship: money even if your parents “make too much”",
+   "d": "A California grant for UC students whose family makes up to $250,000 (the 2026–27 limit, with a limit on savings too). You don’t pay it back. UC says the average was about $2,000 this year.",
+   "h": "There’s no separate form. File the FAFSA or Dream Act application by March 2, 2027 and you’re considered. Next year’s income limit isn’t out yet.",
+   "u": "https://www.csac.ca.gov/middle-class-scholarship",
+   "w": [
+    "budget"
+   ],
+   "k": [],
+   "$": "competitive",
+   "m": {
+    "amt": "Varies. About $2,000 on average",
+    "kind": "Grant",
+    "who": "California residents and AB 540 students",
+    "when": "File by March 2, 2027"
+   },
+   "ck": "2027-01-01",
+   "f": true
+  },
+  {
+   "id": "bluegold",
+   "nw": "2027-01-01",
+   "c": "Food & money",
+   "t": "Family makes under $100,000? UC’s Blue and Gold covers tuition",
+   "d": "If you’re a California resident who qualifies for financial aid and your family makes up to $100,000, you could get enough grants to cover UC tuition. It doesn’t cover rent, food or campus fees.",
+   "h": "It’s automatic if you file the FAFSA or Dream Act application by March 2 every year. Already filed and still charged tuition? Ask Financial Aid, 831-459-2963, why.",
+   "u": "https://admission.universityofcalifornia.edu/tuition-financial-aid/types-of-aid/blue-and-gold-opportunity-plan.html",
+   "w": [
+    "firstgen",
+    "budget"
+   ],
+   "k": [],
+   "$": "free",
+   "m": {
+    "amt": "UC tuition",
+    "kind": "Grant",
+    "who": "California residents with need, up to $100,000 income",
+    "when": "File by March 2 every year"
+   },
+   "ck": "2027-01-01",
+   "f": true
+  },
+  {
+   "id": "caleitc",
+   "nw": "2027-01-01",
+   "c": "Food & money",
+   "t": "Worked last year? California may owe you up to $313",
+   "d": "CalEITC pays cash back to people 18 and up who earned between $1 and $34,050 in 2026. It works with an SSN or an ITIN. The catch: nobody else can claim you as a dependent. If you were in California foster care at 13 or older, a second credit was worth up to $1,189 last year.",
+   "h": "Ask your parents if they claim you. If not, file a California return even if you don’t have to. Free tax help on campus will do it with you.",
+   "u": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+   "w": [
+    "budget"
+   ],
+   "k": [],
+   "$": "free",
+   "m": {
+    "amt": "Up to $313",
+    "kind": "Tax refund",
+    "who": "18+, earned $1 to $34,050, not a dependent",
+    "when": "File by April 15, 2027"
+   },
+   "ck": "2027-01-01",
+   "f": true
+  },
+  {
+   "id": "chafee",
+   "nw": "2027-01-01",
+   "c": "Food & money",
+   "t": "Were you in foster care? Up to $5,000 a year (Chafee Grant)",
+   "d": "For current and former foster youth who were in care between 16 and 18 and aren’t 26 yet on July 1. It can go toward rent, food and child care. UC Merced lists $4,500 for this year.",
+   "h": "Fill out the short Chafee form and the FAFSA or Dream Act application. The state checks your foster care record for you. Then meet STARRS, because there’s more help where that came from.",
+   "u": "https://chafee.csac.ca.gov",
+   "w": [
+    "budget"
+   ],
+   "k": [],
+   "$": "competitive",
+   "m": {
+    "amt": "Up to $5,000 a year",
+    "kind": "Grant",
+    "who": "In foster care between 16 and 18, under 26",
+    "when": "Open all year, until money runs out"
+   },
+   "ck": "2027-01-01"
+  },
+  {
+   "id": "parkspass",
+   "nw": "2027-01-01",
+   "c": "Explore",
+   "t": "Park free at state beaches with a library card",
+   "d": "Public libraries lend a California State Parks pass. Hang it in the car and day-use parking is free at over 200 parks. One car, up to nine people. Santa Cruz libraries have also lent “Get Out & Explore” kits with a day pass inside.",
+   "h": "Get a free library card, then ask any branch for the State Library Parks Pass or an explore kit. They go fast on sunny weekends, so place a hold midweek.",
+   "u": "https://www.parks.ca.gov/?page_id=30813",
+   "w": [
+    "budget"
+   ],
+   "k": [],
+   "$": "free",
+   "m": {
+    "amt": "Day-use parking",
+    "kind": "Borrow",
+    "who": "Library card holders",
+    "when": "Any time one’s in"
+   },
+   "ck": "2027-01-01"
+  },
+  {
+   "id": "thi",
+   "c": "Study",
+   "t": "$1,000 for a humanities project, any major",
+   "d": "The Humanities Institute gives up to 10 awards of $1,000 a year for student research that touches the humanities. You can spend it on anything. The best one gets $1,000 more.",
+   "h": "This year’s closed November 16, 2026. Pick an idea this spring, ask a professor to back it, and watch the page in fall.",
+   "u": "https://thi.ucsc.edu/cfa-thi-undergraduate-research-fellowships-2026-2027/",
+   "w": [
+    "budget"
+   ],
+   "k": [],
+   "$": "competitive",
+   "m": {
+    "amt": "$1,000",
+    "kind": "Research",
+    "who": "Any UCSC undergrad with a humanities project",
+    "when": "Closed for this year. Opens in fall"
+   },
+   "ck": "2027-01-01"
+  },
   {
    "id": "dsc-cam",
    "top": 1,
