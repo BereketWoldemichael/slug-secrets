@@ -1,5 +1,8 @@
 # Changelog
 
+## 31.0.1 (December 31, 2026)
+- The tour list has its own way straight to Help. The live check follows the new tour.
+
 ## 31.0.0 (December 31, 2026)
 - Dreams: 93 of them (was 35), each with its own plan. "Movie star" is an actor now, not a filmmaker. Rapper, singer and band all open Music artist, with steps for the kind of music.
 - A word with two meanings gets a question. A dream I don't know keeps its own name and gets honest first steps.

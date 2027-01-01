@@ -13,7 +13,7 @@ December 31, 2026. Made-up questions and scenarios, not real students.
 | Update from v29 and v30, saves kept, offline | Passed | Passed |
 | Tours | One | Nine, every stop checked on phone and desktop |
 
-## Understanding dreams and questions: 1,410 in all
+## Understanding dreams and questions: 1,411 in all
 | Set | First run | Now |
 |---|---|---|
 | The live v30 on the 909 that name a dream | 257 right, 172 sent to an unrelated dream, 480 no plan | |

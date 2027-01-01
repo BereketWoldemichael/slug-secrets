@@ -27,10 +27,11 @@ for (const [name, width, height, colorScheme] of [['phone', 390, 844, 'light'], 
   }
   await p.evaluate(() => { location.hash = 'search/' + encodeURIComponent('my friend cant breathe'); }); await wait(600); // the one answer that can never break
   if (!/Call 911/.test(await p.evaluate(() => document.querySelector('#exBody .best')?.innerText || '')) ) bad.push(name + ': 911 is not the first answer in an emergency');
-  await p.evaluate(() => { location.hash = 'tour'; }); await wait(1500); // the tour opens, never covers Help, and Help still works from inside it
+  await p.evaluate(() => { location.hash = 'tour'; }); await wait(900); if (!await p.evaluate(() => { const h = document.getElementById('trH'); if (!h) return false; h.click(); return true; })) bad.push(name + ': no way to Help from the tour list'); await wait(400); if (!/^#help/.test(await p.evaluate(() => location.hash))) bad.push(name + ': tour list did not go to Help');
+  await p.evaluate(() => { location.hash = 'tour/quick'; }); await wait(1500); // the tour opens, never covers Help, and Help still works from inside it
   const tr = await p.evaluate(() => { const h = [...document.querySelectorAll('[data-nav=help]')].find(x => x.getClientRects().length), r = h.getBoundingClientRect(); return [!!document.querySelector('.tr-b'), !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('[data-nav=help]')]; });
   if (!tr[0]) bad.push(name + ': tour did not open'); if (!tr[1]) bad.push(name + ': tour covers Help'); await p.keyboard.press('Escape'); await wait(200); if (await p.locator('.tour').count()) bad.push(name + ': tour did not close');
-  { const q = await c.newPage(); await q.addInitScript(() => { window.requestAnimationFrame = () => 0; }); await q.goto(URL_ + '#tour', { waitUntil: 'load' }); await wait(1500); // the same with drawing paused, like a background tab
+  { const q = await c.newPage(); await q.addInitScript(() => { window.requestAnimationFrame = () => 0; }); await q.goto(URL_ + '#tour/quick', { waitUntil: 'load' }); await wait(1500); // the same with drawing paused, like a background tab
     if (!await q.evaluate(() => { const r = [...document.querySelectorAll('[data-nav=help]')].find(x => x.getClientRects().length).getBoundingClientRect(); return document.querySelector('.tr-b') && !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('[data-nav=help]'); })) bad.push(name + ': paused tour covers Help'); await q.close(); }
   if (name === 'phone') { // coming back later, with no signal
     await p.evaluate(() => Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(r, 15000))]).then(() => 1)); await wait(1500);

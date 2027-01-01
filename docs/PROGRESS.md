@@ -1,6 +1,6 @@
 # Checklist and where to pick up
 
-Updated December 31, 2026. Live: v31.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v31`. Start here.
+Updated December 31, 2026. Live: v31.0.1. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v31`. Start here.
 
 ## v31: Dreams as said, and Get ahead
 | Part of the requests | Status | Where |
