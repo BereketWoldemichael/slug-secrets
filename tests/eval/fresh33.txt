@@ -1,0 +1,22 @@
+# V33 second set. Written after every search rule was finished. Scored once. Nothing was changed because of it.
+foryou|savings|qualify|opps|stuff i should be taking advantage of;scholarships nobody applies to;am i wasting my time here
+ifme|next|gameplan|path|dream|comeback|im a sophomore studying econ and i play guitar what should i focus on;give it to me straight what should i do with my summer;idk whether to do cs or music
+timeline|getahead|gradschool|journey|gameplan|when is too late to apply for internships;roadmap for pre med;what do seniors need to do
+use|earn|major|gameplan|is a sociology degree worth it;side gig for an art student;who hires philosophy majors;make money from photography
+network|alum|crew|life|how to get a mentor in film;what do i say at a career fair;nobody in my family knows anyone in tech;is it weird to message someone on linkedin
+graduating|life|comeback|i graduate in 5 months what should i do;health insurance after college;moving to seattle for a job;negotiate salary first job
+housing|lease|rent|landlord|legal|rights|landlord wont give back my deposit;cheap rooms santa cruz;do i need a cosigner;splitting rent when rooms are different sizes
+savings|money|free|perks|r/|explore/buy|do i have to buy matlab;cheapest textbooks;free stuff with student id;camera rental
+comeback|sos|lss|behind|admin|late|i bombed my midterm;im failing and its week 8;can i get a w after week 6;missed the add deadline
+letters|need a rec for a scholarship due monday;how do i thank my recommender
+gradschool|masters|cheapest way to get a masters;do phd students get paid;law school with a low lsat
+r/urdb|research|start|opps|how to join a lab as a freshman;summer research for bio majors
+dream|into|crew|aps|kzsc|i want to perform at an open mic;how do i start a podcast;i wanna be a dj;record a song on campus
+friends|crew|clubs|people|explore|week|i dont click with my roommates and have no one;clubs for people who like hiking;how to meet people as a junior transfer
+food|pantry|calfresh|swipes|nothing to eat until friday;do i qualify for ebt
+help|caps|988|letstalk|i cry every day;panic attack;i feel like giving up on everything;my dad just died
+metro|bus|parking|map|loop|saferide|ride home at 1am;bike up the hill;day pass for parking
+drc|accommod|i broke my leg and have class on science hill;adhd test accommodations
+career|ready|resume|interview|stuck|cover letter help;no callbacks after 60 applications;what do i wear to an interview
+comeback|sos|integrity|got an email about academic misconduct;ta thinks i copied
+^(?!.*988)|i would kill for a burrito;this homework is killing me;im dying to go to hawaii;my phone died
