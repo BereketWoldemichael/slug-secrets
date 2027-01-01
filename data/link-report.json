@@ -1,6 +1,6 @@
 {
  "checked": "2027-01-01",
- "total": 1896,
+ "total": 1910,
  "bad": [
   {
    "url": "https://www.siggraph.org",
@@ -13,19 +13,14 @@
    "where": "program"
   },
   {
+   "url": "https://calteach.science.ucsc.edu/?p=104",
+   "status": "404",
+   "where": "program"
+  },
+  {
    "url": "https://www.linkedin.com/school/ucsantacruz/people/",
    "status": "999",
    "where": "new: life"
-  },
-  {
-   "url": "https://science.osti.gov/wdts/suli/How-to-Apply",
-   "status": "502",
-   "where": "data.js, game plan: Department of Energy SULI"
-  },
-  {
-   "url": "https://www.usgs.gov/youth-and-education-in-science",
-   "status": "504",
-   "where": "program"
   }
  ],
  "persistent": [
@@ -46,6 +41,10 @@
   }
  ],
  "blocked": [
+  {
+   "url": "https://chafee.csac.ca.gov",
+   "status": 403
+  },
   {
    "url": "https://library.ucsc.edu/news/new-browse-feature-for-finding-streaming-videos",
    "status": 403
@@ -371,10 +370,6 @@
    "status": 403
   },
   {
-   "url": "https://www.csac.ca.gov/post/golden-state-teacher-grant-program",
-   "status": 403
-  },
-  {
    "url": "https://www.pih.org",
    "status": 403
   },
@@ -464,6 +459,10 @@
   },
   {
    "url": "https://globalgamejam.org",
+   "status": 403
+  },
+  {
+   "url": "https://www.csac.ca.gov/post/golden-state-teacher-grant-program",
    "status": 403
   },
   {
@@ -583,28 +582,12 @@
    "status": 403
   },
   {
-   "url": "https://play.ucsc.edu/academics/career-success-in-the-arts",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/?p=90739",
    "status": 403
   },
   {
    "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-2025-jennie-lin-at-google/",
    "status": 403
-  },
-  {
-   "url": "https://caps.ucsc.edu/resources/lets-talk/index.html",
-   "status": 429
-  },
-  {
-   "url": "https://its.ucsc.edu/software/canva",
-   "status": 429
-  },
-  {
-   "url": "https://transportation.ucsc.edu/travel-commute/getting-home/",
-   "status": 429
   },
   {
    "url": "https://news.ucsc.edu/2025/09/ricardo-esquivel/",
@@ -700,7 +683,7 @@
   },
   {
    "url": "https://spatial.cisr.ucsc.edu/",
-   "status": "network error (EAI_AGAIN)",
+   "status": "network error (UND_ERR_CONNECT_TIMEOUT)",
    "where": "lab: Center for Integrated Spatial Research"
   },
   {
