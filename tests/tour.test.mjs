@@ -10,6 +10,7 @@ const visit = async (kept, hash = '') => {
   const w = dom.window, d = w.document; await new Promise(r => d.readyState === 'complete' ? r() : w.addEventListener('load', r)); await wait(1000);
   return { w, d, errs, $: s => d.querySelector(s), tap: s => { const e = d.querySelector(s); assert.ok(e, 'missing ' + s); e.click(); }, go: async h => { w.location.hash = h; await wait(150); }, end() { assert.deepEqual(errs, []); w.close(); } };
 };
+const gone = async v => { for (let i = 0; i < 20 && (v.$('.tour') || v.$('.tr-chip')); i++) await wait(50); await wait(300); assert.ok(!v.$('.tour') && !v.$('.tr-chip'), 'and it stays gone'); }; // slow machines need a moment to let go
 const run = (name, f) => test(name, { timeout: 60000 }, f), OLD = { ss_ob: '{"s":"done"}', ss_saved: '{"metro":1}', ss_favs: '["map","food"]', ss_profile: '{"year":"junior","goals":["job"],"flags":[]}' };
 
 run('new visitor: offered once after the welcome, seven stops, then never again', async () => {
@@ -25,7 +26,8 @@ run('someone already here gets one card, once, and keeps everything', async () =
 });
 run('help always wins: no offer on the way to help, and the tour lets go', async () => {
   const v = await visit({}); v.tap('#wlH'); await wait(600); assert.ok(v.$('#onboard').hidden && !v.$('.tour')); v.end();
-  const b = await visit({ ...OLD }, '#tour/quick'); assert.ok(b.$('.tour')); await b.go('#help'); assert.ok(!b.$('.tour') && !b.$('.tr-chip')); await b.go('#tour/quick'); await wait(100); await b.go('#search/my%20friend%20cant%20breathe'); assert.match(b.$('.best').textContent, /Call 911/); assert.ok(!b.$('.tour') && !b.$('.tr-chip')); b.end();
+  const b = await visit({ ...OLD }, '#tour/quick'); assert.ok(b.$('.tour')); await b.go('#help'); await gone(b); assert.ok(!b.$('.tour') && !b.$('.tr-chip')); await b.go('#tour/quick'); await wait(100); await b.go('#search/my%20friend%20cant%20breathe'); assert.match(b.$('.best').textContent, /Call 911/); await gone(b); assert.ok(!b.$('.tour') && !b.$('.tr-chip'));
+  for (const ms of [0, 60, 130, 190]) { b.w.location.hash = '#tour/quick'; await wait(ms); b.w.location.hash = '#help'; await wait(500); assert.ok(!b.$('.tour') && !b.$('.tr-chip') && !b.$('#trGo'), 'never lands on top of help, ' + ms); } b.end();
 });
 run('looking around mid-tour leaves a way back, and Escape always ends it', async () => {
   const v = await visit({ ...OLD }, '#tour/quick'); v.tap('#trN'); await v.go('#money'); assert.match(v.$('.tr-chip').textContent, /Back to the tour \(3 of 7\)/); v.tap('.tr-chip .btn'); await wait(250); assert.equal(v.$('#trT').textContent, 'Your shortcuts');

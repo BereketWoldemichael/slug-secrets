@@ -116,7 +116,8 @@ window.SSTour = X => {
   const urgent = () => HELPISH.test(location.hash.slice(1)) || [...document.querySelectorAll('.view:not([hidden]) .crisis,.view:not([hidden]) a[href="tel:911"],.view:not([hidden]) a[href^="tel:988"]')].length > 0;
   function moved() {
     if (on) { if (root(location.hash) === on.page) return; const o = on; end(null, true); if (o.mini) return; const next = o.i + 1; save('skip', o.kind, Math.min(next, o.steps.length - 1)); if (urgent()) return; if (next >= o.steps.length) { save('done'); return; }
-      const d = document.createElement('div'); d.className = 'tr-chip'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Tour paused'); d.innerHTML = `<button type="button" class="btn gold small">Back to the tour (${next + 1} of ${o.steps.length})</button><button type="button" class="iconbtn sm" aria-label="End the tour">${ic('x')}</button>`; document.body.appendChild(d); chip = { el: d, n: 0 };
+      const d = document.createElement('div'); d.className = 'tr-chip'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Tour paused'); d.innerHTML = `<button type="button" class="btn gold small">Back to the tour (${next + 1} of ${o.steps.length})</button><button type="button" class="iconbtn sm" aria-label="End the tour">${ic('x')}</button>`; document.body.appendChild(d); const mo = new MutationObserver(() => { if (!chip || chip.el !== d) return mo.disconnect(); if (urgent()) { mo.disconnect(); unchip(); } }); mo.observe(document.querySelector('main'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); chip = { el: d, n: 0 }; if (urgent()) unchip(); // search answers can arrive a moment later, and help always wins
+     
       d.children[0].onclick = () => start(next, o.kind); d.children[1].onclick = unchip; return; }
     if (chip && (urgent() || ++chip.n > 3)) unchip(); // looked around on their own, so let them
   }
@@ -129,7 +130,7 @@ window.SSTour = X => {
     const l = [...el.querySelectorAll('button'), ...(t ? (t.matches(f) ? [t] : [...t.querySelectorAll(f)]) : [])].filter(can); if (!l.length) return; const at = l.indexOf(document.activeElement); e.preventDefault(); l[(at + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus({ preventScroll: true });
   }, true);
 
-  function start(i = 0, k = 'quick') { const t = TOURS[k] || TOURS.quick, u = t[2][i][3] || 'home', here = (location.hash.slice(1) || 'home') === u; if (!here) go(u); setTimeout(() => begin(t[2], i, false, 'home', k), here ? 0 : 80); }
+  function start(i = 0, k = 'quick') { const t = TOURS[k] || TOURS.quick, u = t[2][i][3] || 'home', here = (location.hash.slice(1) || 'home') === u; if (!here) go(u); setTimeout(() => { if (!urgent() && (here || (location.hash.slice(1) || 'home') === u)) begin(t[2], i, false, 'home', k); }, here ? 0 : 80); } // they may have gone for help in the meantime
   /* pick a tour, or pick up where you left off. Opens from Home, My UCSC, About, See everything and search */
   function choose() {
     const s = st(), left = s && s.k && TOURS[s.k] && s.i > 0 && s.i < TOURS[s.k][2].length ? s : null;
@@ -155,7 +156,7 @@ window.SSTour = X => {
     box.innerHTML = `${slug('slug tour-mini')}<p>${esc(hit[1][2])}</p><span class="tr-tipb"><button type="button" class="btn small gold">Show me how</button><button type="button" class="btn small ghost">Got it</button></span>`; box.hidden = false; const [a, b] = box.querySelectorAll('button'); a.onclick = () => { box.hidden = true; mini(hit[0]); }; b.onclick = () => { box.hidden = true; }; return true;
   }
   /* #tour and #tour/parking open it from a link, from search and from See everything. Returns the page to show underneath. */
-  function route(h) { const m = /^#tour(?:\/([a-z]+))?$/.exec(h); if (!m) return null; const k = MINI[m[1]] ? m[1] : null, t = TOURS[m[1]] ? m[1] : null; setTimeout(() => k ? mini(k) : t ? start(0, t) : choose(), 120); return '#' + (k ? MINI[k][0] : t ? TOURS[t][2][0][3] || 'home' : 'home'); }
+  function route(h) { const m = /^#tour(?:\/([a-z]+))?$/.exec(h); if (!m) return null; const k = MINI[m[1]] ? m[1] : null, t = TOURS[m[1]] ? m[1] : null; const to = '#' + (k ? MINI[k][0] : t ? TOURS[t][2][0][3] || 'home' : 'home'); setTimeout(() => { if (urgent() || ![to, h].includes(location.hash || '#home')) return; k ? mini(k) : t ? start(0, t) : choose(); }, 120); return '#' + (k ? MINI[k][0] : t ? TOURS[t][2][0][3] || 'home' : 'home'); }
 
   /* ---------- finding it by search, typos included ---------- */
   const SAY = ['onboarding', 'onboard', 'tutorial', 'walkthrough', 'walk through', 'walkthru', 'tours', 'getting started', 'get started', 'show me around', 'how to use', 'guided tour', 'take a tour', 'take the tour', 'site tour', 'website tour', 'app tour', 'tour', 'quick tour', 'how does this work', 'how this works', 'how do i use this', 'how to use this', 'how to use slug secrets', 'how to use this app', 'how to use the app', 'how to use this website', 'how to use the website', 'how it works', 'instructions', 'user guide', 'walk me through', 'give me a tour', 'tour guide'];
