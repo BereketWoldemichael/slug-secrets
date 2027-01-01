@@ -8,7 +8,7 @@ for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']
     const pre = `${name}: welcome`; if (!await p.locator('#wlN').isVisible().catch(() => false)) bad.push(pre + ' did not open'); else {
       await p.locator('#wlN').click(); await p.locator('[data-who=frosh]').click(); await p.locator('#wlN').click(); await p.locator('[data-want=people]').click(); await p.locator('[data-want=free]').click(); await p.locator('#wlN').click();
       const n = await p.locator('.wl-p a').count(); if (n < 3 || n > 5) bad.push(`${pre} gave ${n} picks`); await p.locator('#wlN').click(); await p.reload({ waitUntil: 'load' }); await wait(2000);
-      if (await p.locator('.wl').isVisible().catch(() => false)) bad.push(pre + ' came back'); if (!/Picked for you/.test(await p.locator('#v-home').innerText())) bad.push(pre + ' answers not kept'); }
+      if (await p.locator('.wl').isVisible().catch(() => false)) bad.push(pre + ' came back'); if (!await p.evaluate(() => { const x = JSON.parse(localStorage.ss_profile || '{}'); return (x.goals || []).includes('people') && (x.goals || []).includes('free'); }) || await p.locator('.pmo a').count() < 3) bad.push(pre + ' answers not kept'); }
   }
   { // the suggestions under the home search must sit on top of everything (a friend found them hidden behind the page, Dec 27 2026). Animations stay on here on purpose.
     await p.locator('#hq').click(); await wait(600);
