@@ -14945,7 +14945,7 @@ window.SS={
    "id": "sap-standards",
    "area": "Financial aid",
    "rule": "To keep aid: cumulative UCSC GPA of 2.0, pass at least 12 credits per quarter if full-time, and stay under 225 attempted credits.",
-   "src": "https://financialaid.ucsc.edu/financial-aid-policies/undergraduate-sap.html",
+   "src": "https://financialaid.ucsc.edu/aid-resources/satisfactory-academic-progress/",
    "checked": "2026-12-26",
    "conf": "verified",
    "note": "Policy PDF labeled Rev. 11.30.26. Measured yearly; reviewed each quarter before aid release."

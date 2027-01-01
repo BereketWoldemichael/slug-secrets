@@ -169,3 +169,10 @@ Then run `npm test`. When you add real questions from testers, put them in a new
 - Add a dream: one line in `T` in `dreamlex.js`, one block in `R` in `dream.js`, one line in `CLUE`. `tests/v31.test.mjs` says what's missing.
 - Every July: prices and rules at the top of `getahead.js` (`RULE`, `CREDIT`, `MOVES`). Every fall: declaration deadlines in `MOVES`.
 - Every release: `NEWS` in `tour.js`, then `node tests/eval/dreams31.mjs all` and `node tests/eval/phrases.mjs tests/eval/safety31.txt`.
+
+## Doing things (v32)
+
+- A rule changed? Edit `BACK` in `move.js` and `CK` at the top. Recheck every August and when a student says it's wrong.
+- New opportunity: add it to `opps.js`. `#qualify`, `#next` and Help me start pick it up. If it's for one group, say so in `who`, and `match()` flags it.
+- New club: add it to `data.js`. `#crew` finds clubs by name, so check `CREW` if a name doesn't match.
+- Grad and transfer rules: `nextschool.js`, every August.

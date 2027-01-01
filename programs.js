@@ -42,7 +42,7 @@ film~NBCUniversal internships~https://www.nbcunicareers.com~Film, TV, news and s
 film art~Titmouse mentorship~https://titmouse.net~An animation studio that mentors new artists~Free~Opened for 2027 on November 2. End date not confirmed~~1
 film~Duke’s creative industry job roundup~https://careerhub.students.duke.edu~A free weekly-ish list of film, TV and design internships. You don’t need to go to Duke~Free~Active~~1
 film~Staff Me Up~https://staffmeup.com~Crew jobs in film and TV~Free to look~Active~~1
-film~Mandy~https://www.mandy.com~Cast and crew calls~Free to look~Not checked this year~~
+film~Mandy~https://www.mandy.com~Cast and crew calls~Free to look~Active~~1
 film~FilmFreeway~https://filmfreeway.com~Where you send your short to festivals~Fees per festival, some free~Active~~1
 film~Film Independent~https://www.filmindependent.org~Workshops, volunteering and the Spirit Awards crowd~Some free~Active~~1
 film soc hum~California Humanities~https://calhum.org~Grants for documentary and community story projects~Free~Active~~1

@@ -1372,7 +1372,7 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 .seg.hoseg{overflow-x:auto!important;max-width:100%}#v-more .drf textarea{min-height:84px;height:84px}.drmore{margin:4px 0 14px}
 .needh{font:700 clamp(21px,3.4vw,26px)/1.2 var(--display);margin:26px 0 10px}.drtm{max-width:240px;margin:10px 0 4px}
 /* maps: quieter streets so the pins stand out. Dark mode flips the same free tiles */
-.leaflet-tile-pane{filter:saturate(.42) brightness(1.06) contrast(.92)}[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.35) brightness(.82) contrast(.88)}
+.leaflet-tile-pane{filter:saturate(.42) brightness(1.06) contrast(.92)}[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.45) brightness(1.15) contrast(.82)}
 .clus span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1f5a45;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;border:3px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.35)}.clus.hm span{width:92px;height:32px;border-radius:16px;font-size:13px;border-width:2px}.clus:focus-visible{outline:3px solid #f7c531;outline-offset:2px;border-radius:50%}
 .pname.leaflet-tooltip{display:none;background:none;border:0;box-shadow:none;padding:0 2px;margin:0;color:#1d2a3a;font:600 12.5px/1.2 Inter,system-ui,sans-serif;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}.pname.leaflet-tooltip::before{display:none}.named .pname.leaflet-tooltip{display:block}[data-theme=dark] .pname.leaflet-tooltip{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000}
 .mapme{position:absolute;right:10px;bottom:34px;z-index:1000;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer}.mapmine{margin:6px 0 0}
@@ -1406,3 +1406,4 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 .chkrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px;margin:6px 0}
 .mtoday>.mlinks{position:relative;z-index:1}.mtoday>.mlinks a{color:#fff}.saybox{white-space:pre-line}
 @media print{body:has(#lpT) :is(header,nav,footer,.pagehead,#lpF,.row,.mut,h2){display:none!important}#lpT{border:0;font-size:12pt}}
+.gres.two{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.gres.two li:first-child{border-top:1px solid var(--line)}
