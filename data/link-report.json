@@ -1,6 +1,6 @@
 {
  "checked": "2027-01-01",
- "total": 1820,
+ "total": 1826,
  "bad": [
   {
    "url": "https://www.siggraph.org",
@@ -28,6 +28,11 @@
    "url": "https://www.siggraph.org",
    "status": "307",
    "where": "data.js"
+  },
+  {
+   "url": "https://www.cityyear.org",
+   "status": "307",
+   "where": "program"
   },
   {
    "url": "https://humanities.ucsc.edu/?p=4794",
@@ -438,6 +443,10 @@
    "status": 403
   },
   {
+   "url": "https://admissions.ucsc.edu/transfer-admission-requirements",
+   "status": 403
+  },
+  {
    "url": "https://www.canva.com/newsroom/news/all-new-affinity/",
    "status": 403
   },
@@ -490,6 +499,10 @@
    "status": 403
   },
   {
+   "url": "https://admissions.ucsc.edu/transfer-admission-guarantee-tag",
+   "status": 403
+  },
+  {
    "url": "https://www.loc.gov/item/internships/loci-program",
    "status": 403
   },
@@ -506,6 +519,10 @@
    "status": 403
   },
   {
+   "url": "https://admissions.ucsc.edu/posts/screening-major-selection-criteria",
+   "status": 403
+  },
+  {
    "url": "https://www.ucsc.edu/",
    "status": 403
   },
@@ -518,35 +535,19 @@
    "status": 403
   },
   {
+   "url": "https://graduate.ucsc.edu/student-life/",
+   "status": 429
+  },
+  {
    "url": "https://news.ucsc.edu/2026/01/five-student-projects-funded-by-2025-26-citris-tech-for-social-good-program/",
    "status": 403
-  },
-  {
-   "url": "https://caps.ucsc.edu/services/",
-   "status": 429
-  },
-  {
-   "url": "https://belong.ucsc.edu/events/ignite/",
-   "status": 429
-  },
-  {
-   "url": "https://classrooms.ucsc.edu/music-249-computer-lab/",
-   "status": 429
-  },
-  {
-   "url": "https://graduate.ucsc.edu/academics/graduate-handbook/",
-   "status": 429
   },
   {
    "url": "https://news.ucsc.edu/2026/12/new-campus-privacy-pods",
    "status": 403
   },
   {
-   "url": "https://careers.ucsc.edu/jobs/",
-   "status": 429
-  },
-  {
-   "url": "https://basicneeds.ucsc.edu/health/",
+   "url": "https://transportation.ucsc.edu/biking-walking/bike-safety-licensing",
    "status": 429
   },
   {
@@ -554,7 +555,19 @@
    "status": 403
   },
   {
-   "url": "https://registrar.ucsc.edu/records-grades-graduation/order-transcripts/",
+   "url": "https://caps.ucsc.edu/groups-and-workshops/groups.html",
+   "status": 429
+  },
+  {
+   "url": "https://housing.ucsc.edu/living/mail-packages/",
+   "status": 429
+  },
+  {
+   "url": "https://sbs.ucsc.edu/for-students/students-how-to-sign-up-for-direct-deposit/",
+   "status": 429
+  },
+  {
+   "url": "https://basicneeds.ucsc.edu/food-security/off-campus/",
    "status": 429
   },
   {
@@ -566,19 +579,23 @@
    "status": 403
   },
   {
-   "url": "https://undergradresearch.ucsc.edu/discover-opportunities/presentation-opportunities/",
-   "status": 429
-  },
-  {
    "url": "https://health.ucsc.edu/resources/kiosk/",
    "status": 429
   },
   {
-   "url": "https://caps.ucsc.edu/resources/lets-talk/index.html",
+   "url": "https://housing.ucsc.edu/living/maintenance-request/",
    "status": 429
   },
   {
-   "url": "https://basicneeds.ucsc.edu/contact/",
+   "url": "https://dining.ucsc.edu/locations-hours/banana-joes/",
+   "status": 429
+  },
+  {
+   "url": "https://its.ucsc.edu/software/canva",
+   "status": 429
+  },
+  {
+   "url": "https://globallearning.ucsc.edu/programs/uceap/",
    "status": 429
   },
   {
@@ -586,11 +603,19 @@
    "status": 403
   },
   {
-   "url": "https://housing.ucsc.edu/dates-deadlines/move-in/what-to-bring/",
+   "url": "https://classrooms.ucsc.edu/ss1-135-computer-lab/",
    "status": 429
   },
   {
-   "url": "https://dining.ucsc.edu/locations-hours/oakes-cafe/",
+   "url": "https://its.ucsc.edu/computer-labs/",
+   "status": 429
+  },
+  {
+   "url": "https://careers.ucsc.edu/grad-school/medical-health/",
+   "status": 429
+  },
+  {
+   "url": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/final-exam-calendar/",
    "status": 429
   },
   {
@@ -598,19 +623,11 @@
    "status": 403
   },
   {
-   "url": "https://belong.ucsc.edu/diverse-pathways/undocumented/",
-   "status": 429
-  },
-  {
-   "url": "https://dining.ucsc.edu/locations-hours/global-village/",
-   "status": 429
-  },
-  {
    "url": "https://its.ucsc.edu/about/jobs/",
    "status": 429
   },
   {
-   "url": "https://careers.ucsc.edu/grad-school/law-school/",
+   "url": "https://transportation.ucsc.edu/buses-shuttles/campus-shuttles/",
    "status": 429
   },
   {
@@ -618,15 +635,15 @@
    "status": 403
   },
   {
+   "url": "https://housing.ucsc.edu/dates-deadlines/",
+   "status": 429
+  },
+  {
+   "url": "https://spaces.ucsc.edu/namaste-lounge/",
+   "status": 429
+  },
+  {
    "url": "https://careers.ucsc.edu/jobs/onboarding/",
-   "status": 429
-  },
-  {
-   "url": "https://registrar.ucsc.edu/requirements-planning/undergraduate-degree-requirements/",
-   "status": 429
-  },
-  {
-   "url": "https://advising.ucsc.edu/support-success/honors-awards/",
    "status": 429
   },
   {
@@ -634,7 +651,19 @@
    "status": 403
   },
   {
-   "url": "https://spaces.ucsc.edu/oakes-guzman-room/",
+   "url": "https://financialaid.ucsc.edu/managing-aid/step-by-step-guide/",
+   "status": 429
+  },
+  {
+   "url": "https://housing.ucsc.edu/start-here/continuing/timeline/",
+   "status": 429
+  },
+  {
+   "url": "https://dining.ucsc.edu/locations-hours/ucen-cafe/",
+   "status": 429
+  },
+  {
+   "url": "https://its.ucsc.edu/services/teaching-and-learning/ed-discussion",
    "status": 429
   },
   {
@@ -642,11 +671,23 @@
    "status": 403
   },
   {
+   "url": "https://transportation.ucsc.edu/?p=976",
+   "status": 429
+  },
+  {
    "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-serena-ramirez-at-pivotal-and-northeastern-university/",
    "status": 403
   },
   {
-   "url": "https://spaces.ucsc.edu/cowell-conference-room-132/",
+   "url": "https://health.ucsc.edu/appointments/",
+   "status": 429
+  },
+  {
+   "url": "https://its.ucsc.edu/software/mathematics-and-statistics/matlab/",
+   "status": 429
+  },
+  {
+   "url": "https://advising.ucsc.edu/navigate-a-change-of-plans/barment-appeals/",
    "status": 429
   },
   {
@@ -654,11 +695,7 @@
    "status": 403
   },
   {
-   "url": "https://housing.ucsc.edu/living/disability/",
-   "status": 429
-  },
-  {
-   "url": "https://careers.ucsc.edu/jobs/start-your-search/",
+   "url": "https://dining.ucsc.edu/locations-hours/porter-market/",
    "status": 429
   },
   {
@@ -670,24 +707,24 @@
    "status": 429
   },
   {
-   "url": "https://careers.ucsc.edu/about/contact/",
-   "status": 429
-  },
-  {
-   "url": "https://advising.ucsc.edu/plan-your-academics/taking-courses-at-a-community-college/",
-   "status": 429
-  },
-  {
    "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-maddison-brodeur-at-girl-scouts-heart-of-central-california-and-maddisons-communitea/",
    "status": 403
   },
   {
-   "url": "https://registrar.ucsc.edu/enrollment/part-time-program",
+   "url": "https://spaces.ucsc.edu/cowell-courtyard/",
+   "status": 429
+  },
+  {
+   "url": "https://careers.ucsc.edu/jobs/search/",
    "status": 429
   },
   {
    "url": "https://news.ucsc.edu/tags/lbr/",
    "status": 403
+  },
+  {
+   "url": "https://careers.ucsc.edu/jobs/handshake/",
+   "status": 429
   },
   {
    "url": "https://news.ucsc.edu/2026/08/life-beyond-the-redwoods-brock-hrehor-at-the-capitol-forum/",
@@ -732,14 +769,13 @@
   {
    "url": "https://its.ucsc.edu/services/communication-and-collaboration/campus-notifications-cruzalert-slugsafe",
    "status": 429
+  },
+  {
+   "url": "https://its.ucsc.edu/google/google-services-alumni.html",
+   "status": 429
   }
  ],
  "unreachable": [
-  {
-   "url": "https://www.focus2career.com/Portal/Register.cfm?SID=1720",
-   "status": "network error (UND_ERR_CONNECT_TIMEOUT)",
-   "where": "perk: FOCUS 2 career assessment (UCSC Career Success)"
-  },
   {
    "url": "https://nutrition.sa.ucsc.edu/",
    "status": "network error (UNABLE_TO_VERIFY_LEAF_SIGNATURE)",
@@ -749,6 +785,11 @@
    "url": "https://ucsc-advocate.symplicity.com/care_report/index.php/pid429061?",
    "status": "network error",
    "where": "data.js"
+  },
+  {
+   "url": "https://science.osti.gov/wdts/suli/How-to-Apply",
+   "status": "timeout",
+   "where": "data.js, game plan: Department of Energy SULI"
   },
   {
    "url": "https://www.lsadc.org/careers",
