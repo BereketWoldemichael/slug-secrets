@@ -238,7 +238,7 @@ earth eco anth~Scientists in Parks~https://www.scientistsinparks.org~Paid scienc
 earth~NASA DEVELOP~https://appliedsciences.nasa.gov/get-involved/training/develop~Use satellite data on real problems~Free, pays you~Three terms a year~~1
 earth~American Geosciences Institute careers~https://www.americangeosciences.org~Jobs, scholarships and webinars~Free~Active~~1
 earth~State Geologist licensing (California)~https://www.bpelsg.ca.gov~What you need to be a licensed geologist here~Free to read~Active~~1
-earth eco~USGS student jobs~https://www.usgs.gov/youth-and-education-in-science~Water, rocks, wildlife. There’s an office in Santa Cruz~Free, pays you~Active~~1
+earth eco~USGS student jobs~https://www.usgs.gov/studentopportunities~Water, rocks, wildlife. There’s an office in Santa Cruz~Free, pays you~Active~~1
 eco earth econ~Yale Conservation Scholars~https://conservationscholars.yale.edu~A paid summer plus an internship~Free, pays you~This year’s info session has passed or is close. Check the date now~~1
 eco earth soc~Green Corps~https://greencorps.org~A paid year learning to run campaigns~Free, pays you~Several deadlines a year~~1
 eco~Conservation Job Board~https://www.conservationjobboard.com~Field jobs by state~Free~Active~~1

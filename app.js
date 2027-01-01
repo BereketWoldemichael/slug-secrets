@@ -1636,7 +1636,7 @@ let lastResults = [];
 /* Reading by meaning (mean.js). It loads the first time someone touches search, runs on this device and sends nothing.
    Exact rules still go first when they agree. When they don't, the meaning wins if it's sure. */
 const CRON = .45, SOFT0 = .12, MEANON = .3, MEANSET = .45; let meanWait = null; const loadMean = () => window.SSMean ? Promise.resolve() : meanWait = meanWait || loadScript('mean.js').catch(() => { meanWait = null; });
-const KEEP = /^(call911|stranded|friendhelp|commuter|misseddate|n-empire|n-warm|overdose|friendcrisis|followed|alcohol|walk|word|b-word|dm-|n-drm|n-dreamq|tour|b-hoop|b-lastbus|b-ride|b-libhours|b-waitlist|b-drop|b-pnp|b-touched|b-eatworry|b-heavy|b-use|b-rentscam|b-fellthru)/;
+const KEEP = /^(call911|stranded|friendhelp|commuter|misseddate|n-empire|n-warm|n-k17|n-klap|n-kmov|n-klow|overdose|friendcrisis|followed|alcohol|walk|word|b-word|dm-|n-drm|n-dreamq|tour|b-hoop|b-lastbus|b-ride|b-libhours|b-waitlist|b-drop|b-pnp|b-touched|b-eatworry|b-heavy|b-use|b-rentscam|b-fellthru)/;
 function byMeaning(q, ans, others) {
   const m = window.SSMean && window.SSMean.read(q); if (!m || !m.top.length) return null; const [x, y] = m.top, links = (ans ? ans.a.slice(0, 3).map(l => l[1]) : []).concat(others || []);
   const agree = links.some(u => window.SSMean.fits(x.id, u) || (y.p > .15 && window.SSMean.fits(y.id, u))); return { m, x, y, agree, alts: m.top.filter(t => t.id !== x.id && t.p > .1).slice(0, 2) };
