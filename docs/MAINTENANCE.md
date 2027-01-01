@@ -7,6 +7,8 @@
 | What | How often | Time | Who tells you |
 |---|---|---|---|
 | Glance at `status.html` | Monthly | 2 min | Nobody. It's just there. |
+| Work through FRESHNESS.md from the top (`node scripts/register.mjs`) | Monthly | 20–40 min once entries start aging in spring 2027 | `status.html` |
+| Update career dates when new rounds open | September and January | 2 hours each | FRESHNESS.md, “Ended” |
 | Fix links broken two weeks in a row | When an issue opens | 5–20 min | A GitHub issue (only if needed) |
 | Re-check info older than 6 months (open the source, confirm, update `checked`) | About twice a year, in batches | 1–2 hours per batch | Monthly upkeep issue |
 | Re-check dining hall hours (they change by quarter) | Each quarter | 10 min | Stale label after 180 days |
@@ -14,7 +16,7 @@
 | Delete expired offers and ended class listings | When convenient (they're already hidden) | 5 min | Upkeep issue |
 | Moderate class Discords, advice and stories | Only if you turn these on | 15–30 min a week during the quarter | Your private form's sheet |
 
-**Realistic total with moderation off: about 1 to 2 hours a month on average, mostly in two or three short sessions a year.** If you turn on moderated submissions, add 15 to 30 minutes a week during the quarter, or hand that job to a club or campus office.
+**Realistic total with moderation off: about 2 to 3 hours a month on average (an estimate, nobody has run it for a year yet). 857 entries each need a look once or twice a year at 1 to 2 minutes each, plus two career sessions.** If you turn on moderated submissions, add 15 to 30 minutes a week during the quarter, or hand that job to a club or campus office.
 
 **What runs by itself:**
 - Live data (menus, library hours, weather, events, alerts) refreshes several times a day. One issue opens only if a feed is down 2+ days. See docs/LIVE-DATA.md.

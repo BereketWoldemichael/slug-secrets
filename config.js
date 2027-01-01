@@ -24,6 +24,7 @@ window.SS_CONFIG = {
   impactMinCount: 20,
   communitySubmissions: false, // true = allow public GitHub issue forms for class groups and advice (only when someone moderates)
   // Private feedback (docs/FEEDBACK.md). Empty = the feedback button stays hidden.
+  shareUrl: '', // the #share form (tools/make-feedback-form.gs, makeShareForm). Empty = drafts stay on the student's device. Read docs/MODERATION.md before turning it on
   feedback: { url: '', kindField: '', pageField: '' },
   // Slug Pickup (docs/PICKUP.md). Off. 'preview' = this device only. 'live' = needs url and key, and the database must be open too.
   pickup: { on: false, mode: 'preview', url: '', key: '' },

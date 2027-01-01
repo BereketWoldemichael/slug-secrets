@@ -1,6 +1,25 @@
 # Checklist and where to pick up
 
-Updated December 31, 2026. Live: v32.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v32`. Start here.
+Updated December 31, 2026. Live: v33.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v33`. Start here.
+
+## v33: One engine
+Details and open items: `docs/V33-AUDIT.md`.
+
+| Part of the request | Status | Where |
+|---|---|---|
+| Audit, 34 weaknesses, ten ideas | Complete | `docs/V33-AUDIT.md` |
+| Every major on its own | 75 written. Nobody in any field has reviewed them | `majors.js`, `docs/COVERAGE.md` |
+| You might be missing out, If you were me, timeline, use my major, savings, graduating | Complete | `forme.js` |
+| No connections | 15 steps | `life.js` `NET` |
+| Alumni stories | 2 added. Most majors still have none | `gameplan.js` `PATHS` |
+| Housing | UC's own-room estimate added. Compare, checklists and manual entry were already there | `housing.js` |
+| 23 photos | Still open. Nobody contacted | `docs/PHOTO-PERMISSIONS.md` |
+| Contributions | Draft page live, sending off | `#share`, `docs/MODERATION.md` |
+| Freshness register | Complete | `scripts/register.mjs`, `status.html`, `docs/FRESHNESS.md` |
+| Search | Unseen questions 72% to 75%. Crisis phrases 64 of 64 | `tests/eval/fresh33.txt` was scored once before its misses were fixed |
+| Seven blocked links | Still open. Needs a real browser | |
+| Older guides | Scanned all, rewrote the weak lines | |
+| Real students | None yet | `docs/USABILITY-TEST.md` |
 
 ## v32: From finding it to doing it
 | Part of the request | Status | Where |
