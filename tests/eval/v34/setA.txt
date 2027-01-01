@@ -1,0 +1,250 @@
+foodnow|havent eaten since yesterday and my account is at $0
+mealplan,foodnow|zero slugpoints left and its only week 7
+calfresh,foodnow|how do i get those food stamps as a student
+calfresh|my friend gets like 200 a month for groceries from the state, can i get that too
+calfresh,budget|groceries are killing me every month
+dining|is college nine still serving rn
+dining,studyspot|where can i get coffee after 9pm
+dining|im vegetarian which dining hall actually has stuff i can eat
+mealplan|i have so many slug points left and the quarter is almost over
+sad,stressed|got dumped yesterday and i cant focus on anything
+emergencymoney|my car insurance and phone bill hit the same week and i literally cant
+emergencymoney,familyemergency|need $600 for a flight home bc my grandpa is in the hospital
+aid|my fafsa says verification what do they want from me
+aid,emergencymoney|aid still hasnt dropped and rent is due friday
+aid|they took away half my cal grant?? can i fight it
+aid,familyemergency|my mom got laid off and idk if i can come back next quarter
+scholarships,aid|free money for school where do i look
+scholarships,transferin|scholarship for transfer student
+bill|why is there a hold on my account i cant register
+bill,aid|can i pay tuition in chunks
+projectmoney,research|funding to present my poster at a conference in chicago
+projectmoney,clubs|our club needs money for an event who do we ask
+campusjob|i need a job on campus that works around classes
+campusjob,aid|what does work study even mean how do i use it
+earnmoney|side hustle ideas for someone with no car
+earnmoney,moveout|wanna sell my old textbooks and mini fridge for cash
+earnmoney,techcareer|can i make money making websites for small businesses
+paycheck|i worked 3 weeks and still no check
+paycheck|what papers do i bring to start my job at the bookstore
+paycheck,budget|how do i set up direct deposit
+workproblem|my manager keeps scheduling me during class and gets mad when i say no
+workproblem|got fired today lol what do i even do
+workproblem,discrimination|my boss makes weird comments about my accent
+taxes|do i need to file taxes if i only made 4k
+taxes,international|first time doing taxes and im on a student visa
+discounts,software|do we get spotify or nyt for free
+discounts|student discounts worth it in santa cruz
+discounts,software|is there free adobe or do i gotta pay
+software|need matlab on my own laptop
+budget|never had a credit card, how do i start credit
+borrowtech|my laptop died and i have a paper due thursday
+borrowtech,studio|can i borrow a camera for a class video
+borrowtech|forgot my charger anywhere i can get one for the day
+print|where tf can i print
+makerspace|i wanna 3d print a part for my robot
+makerspace|is there a sewing machine i can use
+studio,practice|where can i record vocals that isnt my dorm closet
+studio,borrowtech|editing room for my film project
+practice|i miss playing piano is there one i can use
+practice,artsfun|can non music majors join the orchestra
+artsfun|how do i get tickets to the student play
+artsfun|pottery class or anything with clay
+studyspot|roomates are loud where can i go at 2am
+studyspot,library|how to reserve a study room for group project
+library|what time does mchenry close on sunday
+library,textbooks|is the textbook on reserve somewhere
+library,research|cant get past the paywall on this journal article
+textbooks|textbook is $180 no way
+textbooks,discounts|free pdf of the book legally pls
+tutoring|i dont get anything in calc 2
+tutoring|someone to look over my essay before i turn it in
+tutoring,failing|chem is cooking me and office hours dont help
+failing|got a 34 on the midterm
+failing,dropclass|im gonna fail cse 12 what are my options
+failing,stressed|everything sucks rn and i have a midterm
+behindwork|i havent been to lecture in like 3 weeks
+behindwork,stressed|keep putting everything off until 11:59
+behindwork,extension|im so behind i dont even know where to start
+extension|how do i ask my prof for more time without sounding fake
+extension,sick|had the flu all week, can i turn the lab in late
+missedexam|slept thru my final what do i do
+missedexam,sick|missed midterm bc i was throwing up
+finalcalc|i have 72 rn and final is 40% what do i need for a b
+finalcalc|how do i raise a 2.4 gpa
+passnopass|should i p/np this ge
+passnopass,dropclass|does a W look bad on my transcript
+dropclass,aid|if i drop to 2 classes do i lose aid
+addclass|class is full and im 14th on waitlist
+addclass|prof said ill give u a code what do i do with it
+chooseclass|need an easy ge for spring
+chooseclass,advisor|what should i take next quarter idk
+major|i want to switch from bio to econ
+major,chooseclass|didnt get into the cs major now what
+major|how and when do i declare
+probation|got an email saying im on academic probation im freaking out
+probation,aid|disqualified?? am i kicked out
+cheating|prof thinks i used chatgpt on my essay but i didnt
+cheating|got an academic misconduct email
+gradedispute|my ta graded me way harsher than everyone else
+gradedispute,professor|prof wont explain why i got a c
+advisor|who do i talk to about a petition
+advisor,graduateplan|need someone to check my degree requirements
+graduateplan|can i graduate a quarter early
+graduateplan,aid|5th year because of one class, is that allowed
+ceremony|do i need to sign up to walk in june
+ceremony,graduateplan|senior checklist before i leave
+leavecollege|thinking about taking next quarter off
+leavecollege,stressed|i kinda want to drop out ngl
+transferout|how do i transfer to a uc closer to home
+transferout,transcript|applying to other schools, what do i need from here
+transferin|just transferred from cabrillo and half my credits arent showing
+transferin,makefriends|everyone already has friend groups and i just got here as a junior
+abroad|study abroad in japan how much
+abroad,internship|whats the dc program thing
+accommodations|i have adhd how do i get extra time on tests
+accommodations|stairs are hard for me, any help with accessibility
+injury|broke my ankle how do i get up the hill to class
+injury,accommodations|sprained wrist cant type for finals
+sick,insurance|where is urgent care if health center closed
+insurance|can i waive ship if im on my parents plan
+insurance|does my school insurance work back in LA
+dental|tooth ache so bad
+dental,insurance|lost my glasses need a new perscription for eyes
+prescription|how do i refill my meds here
+prescription,insurance|can i pick up medicine on campus
+sexualhealth|where to get plan b asap
+sexualhealth|free std testing?
+counseling|i think i need a therapist
+counseling,sad|can i talk to someone this week not in a month
+stressed|so burnt out i cant even open canvas
+stressed,counseling|anxiety is so bad before every exam
+sad,familyemergency|my dog back home died
+lonely|i eat alone every single day
+lonely,transferin|homesick so bad
+makefriends,clubs|im really shy but i wanna meet people
+impostor|everyone in my section already knows how to code and i feel dumb
+impostor,culture|first in my fam to go to college and i feel like i dont belong
+friendhelp|my roommate hasnt left bed in a week im worried
+friendhelp,substance|friend keeps drinking till blackout what do i do
+assault|a guy keeps following me after class
+assault,counseling|something happened at a party and i didnt consent
+discrimination|a prof said something racist in class and i want to report it
+substance|i think i smoke too much
+substance|where to get narcan
+unsafe|walking back from library at night scares me
+findhousing|need a place off campus for fall
+findhousing,roommate|looking for someone to split a 2 bedroom
+rentcost|is 1400 for a shared room normal here
+rentcost,emergencymoney|cant make rent this month
+lease|landlord wont give back my deposit
+lease|mold in apartment and owner ignoring us
+rentscam|guy wants deposit before i see the room, legit?
+dorm|when is housing app due
+dorm,newstudent|which college dorms are best for a quiet person
+dormproblem|locked out in my towel help
+dormproblem|heater in dorm not working
+roommate|my roommate brings their partner over every night
+roommate,dorm|can i switch rooms
+homeless|sleeping in my car rn
+homeless,findhousing|lease ends and i have nowhere to go for 2 weeks
+moveout|where to keep my stuff over summer
+bus|which bus goes downtown from science hill
+bus|is the loop shuttle running this weekend
+parking|how much is a permit
+parking,ticket|where can i park for one day without getting fined
+ticket|got towed from the west remote lot
+ride|how to get to sjc for thanksgiving without a car
+ride,unsafe|late lab need a ride home
+bike|someone stole my bike
+bike,bus|can i put my bike on the bus
+cartrouble|window smashed and my bag is gone
+cartrouble|car wont start in the lot
+campusfind|where is thimann lab 3
+campusfind|nearest bathroom and water fountain from quarry
+hiddenspots|best place to watch sunset
+hiddenspots|secret spots on campus
+nature|can i rent a surfboard thru school
+nature,thingstodo|good hikes near campus
+gym,makefriends|intramural soccer signups
+thingstodo|bored this weekend
+thingstodo,makefriends|date ideas that dont cost much
+clubs|how to start a new club
+clubs,makefriends|frats or sororities here?
+volunteer|need volunteer hours for an application
+volunteer,prehealth|want to help out at a clinic
+internship|applied to 80 internships got nothing
+noexperience|my resume is literally empty
+noexperience,internship|never had a job, how am i supposed to get one
+resume|where to get a free headshot and a suit
+interview|i have a coding interview in 3 days im cooked
+noresponse|ghosted by every company
+offer|got an offer but the pay is low can i ask for more
+offer|two offers and i need to pick by monday
+network|i dont know anyone in the industry
+network|what do i say to an alum on linkedin
+careerchoice|idk what i want to do with my life
+careerchoice|what jobs can you even get with a sociology degree
+afterjob|graduating in june with no job lined up
+gradschool|got rejected from every phd program
+gradschool|do i need the gre
+prehealth|premed here how do i get clinical hours
+prelaw|how to prep for lsat as a junior
+research|how to get into a lab as a freshman
+recletter|need 3 letters and no prof knows me
+professor|scared to go to office hours what do i even say
+startup|i have an app idea how do i start a company
+creativecareer|i wanna make music for a living
+techcareer|how to get into cybersecurity
+undocumented|i have daca can i still get aid and work
+international|how many hours can i work on f1
+parent|where can i pump on campus
+veteranfoster|im a former foster kid is there support
+lgbtq|how do i change my name on canvas
+culture|is there a mosque or place to pray near campus
+lostitem|lost my wallet somewhere on the 20 bus
+account|duo is on my old phone and i cant log in
+wifi|eduroam keeps dropping
+mail|where do i pick up my package
+transcript|need proof of enrollment for my insurance
+idcard|how to get my student id
+familyemergency|dad had a stroke and i need to leave mid quarter
+pets|can i have an emotional support cat in the dorm
+legal|got a citation from campus police, need a lawyer
+voting|how do i register to vote with my dorm address
+newstudent|just got here, what should i do first week
+motivation|i wanna actually make the most of college give me one thing to do
+deadlines|when does spring quarter start
+sleep|its 4am again i cant fall asleep
+report|broken elevator, who do i tell
+appquestion|who made this and does it save what i type
+rentscam|craigslist room seems too cheap and they wont video call
+afterjob,careerchoice|graduated friends are all back home with no job, dont wanna be that
+prelaw,advisor|thinking about law, who helps with applications
+recletter,professor|will a ta letter count or do i ask the professor
+startup|is there any help for student entrepreneurs
+creativecareer|how do actors even get started from here
+undocumented|my parents dont have papers, can i fill out aid stuff safely
+parent|i have a 2 year old and classes, help
+veteranfoster|just got out of the army and starting here
+lgbtq|im trans and wanna find community
+lostitem|left my airpods in a lecture hall
+account|forgot my gold password
+wifi|wifi not working in my room since yesterday
+mail|can i get mail sent to my dorm
+idcard|does my id get me on the bus
+pets|looking for someone to watch my snake or can it live with me
+legal|i got a court letter and idk what it means
+voting|can i vote here if im from out of state
+motivation|im a sophomore and feel like im wasting it, where do i start
+deadlines|when do classes start after winter break
+sleep|can only fall asleep at 6am and miss class
+hygiene|where can i shower if i live in my van
+report|want to give feedback about how crowded the buses are
+appquestion|are you a real person
+print|printer in the library jammed and ate my money, where else is there
+gym|what times can i swim laps
+resume|does linkedin matter, mine looks bad
+interview|technical interview tmrw and i dont know recursion
+noresponse,internship|submitted so many apps and not even a rejection back
+hygiene|ran out of shampoo and cant afford more til friday

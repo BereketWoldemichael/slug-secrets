@@ -1,11 +1,12 @@
 // Walks every journey in journeys.cjs through the real app: home page, search, the button they'd tap, the page they land on.
+import { mean } from './mean.mjs';
 import test from 'node:test'; import assert from 'node:assert/strict'; import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
 const req = createRequire(import.meta.url), { JSDOM, VirtualConsole, ResourceLoader } = req('jsdom'), J = req('./journeys.cjs'); const P = f => fileURLToPath(new URL('../' + f, import.meta.url));
 test('realistic student journeys end where they should', { timeout: 120000 }, async () => {
   const errs = [], vc = new VirtualConsole(); vc.on('jsdomError', e => { if (!/scrollTo|Not impl/.test(e.message)) errs.push(e.message); });
   class Ld extends ResourceLoader { fetch(u, o) { return u.startsWith('file:') ? super.fetch(u, o) : Promise.resolve(Buffer.from('')); } }
   const d = await JSDOM.fromFile(P('index.html'), { runScripts: 'dangerously', resources: new Ld(), virtualConsole: vc, pretendToBeVisual: true, beforeParse(w) { w.matchMedia = () => ({ matches: false, addEventListener() {} }); w.fetch = u => /walk\.json/.test(u) ? Promise.resolve({ ok: true, json: async () => JSON.parse(readFileSync(P('walk.json'), 'utf8')) }) : Promise.reject(new Error('offline')); w.scrollTo = () => {}; } });
-  const w = d.window, $ = s => w.document.querySelector(s), wait = ms => new Promise(r => setTimeout(r, ms)), go = h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); }; await wait(500);
+  const w = d.window, $ = s => w.document.querySelector(s), wait = ms => new Promise(r => setTimeout(r, ms)), go = h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); }; await wait(500); await mean(w);
   const fails = []; let n = 0;
   for (const [who, list] of Object.entries(J)) for (const [q, best, tap, must] of list) {
     n++; const bad = m => fails.push(`${who}: "${q}" ${m}`);

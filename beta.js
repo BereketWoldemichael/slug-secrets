@@ -5,7 +5,7 @@ window.SSBeta = (() => {
   /* ---------- feedback ---------- */
   // Connected only with a real Google Form address and the field that holds the kind of feedback. Anything else counts as not connected.
   const connected = c => !!(c && /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]{20,}\/viewform$/.test(c.url || '') && /^entry\.\d+$/.test(c.kindField || ''));
-  const PRIVATE = /^(help|sos|lost|friend|search|me|ifi|ifme|foryou|timeline|savings|graduating|share|use|missing|next|start|qualify|weekplan|letters|comeback|crew|transfer|behind|getahead|gradschool|money|housing|dream|say|tool|day|class|c\/broke|first\/|plan)/; // pages that could hint at someone's situation or schedule
+  const PRIVATE = /^(help|sos|lost|friend|search|me|ifi|ifme|foryou|timeline|savings|graduating|share|test|use|missing|next|start|qualify|weekplan|letters|comeback|crew|transfer|behind|getahead|gradschool|money|housing|dream|say|tool|day|class|c\/broke|first\/|plan)/; // pages that could hint at someone's situation or schedule
   const pageName = hash => { const h = String(hash || '').replace(/^#/, '') || 'home'; return PRIVATE.test(h) ? 'not included, to protect your privacy' : h.slice(0, 80); };
   const link = (c, kind, hash, version) => { const q = new URLSearchParams({ usp: 'pp_url', [c.kindField]: kind }); if (/^entry\.\d+$/.test(c.pageField || '')) q.set(c.pageField, `${pageName(hash)} (v${version})`); return c.url + '?' + q; };
 

@@ -1,3 +1,4 @@
+import { mean } from './mean.mjs';
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { JSDOM, VirtualConsole } from 'jsdom'; import { fileURLToPath } from 'node:url';
 const R = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 globalThis.window = globalThis; globalThis.document ??= { addEventListener() {} };

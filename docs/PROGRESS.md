@@ -1,6 +1,6 @@
 # Checklist and where to pick up
 
-Updated December 31, 2026. Live: v33.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v33`. Start here.
+Updated December 31, 2026. Live: v34.0.0. BK's standing rule (Dec 31): finished, tested updates go straight to the regular link so friends see them. Still a private beta: no announcing, no search engines. Roll back to `before-v34`. Start here.
 
 ## v33: One engine
 Details and open items: `docs/V33-AUDIT.md`.

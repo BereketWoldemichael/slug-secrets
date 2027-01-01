@@ -1,0 +1,138 @@
+emergencymoney|my electricity got shut off;two bills came at once and i only have enough for one;i have to pick between rent and food;my card got declined at safeway;my paycheck doesnt come till the 15th and rent is the 1st;car repair is 900 and i need it for work;got robbed and lost all my cash;i need help paying my phone bill
+aid|my parents make too much on paper but dont help me;my mom lost her job can they give me more aid;they want tax forms my dad wont give me;i didnt fill out fafsa is it too late;my award letter doesnt make sense;they took away my grant;stepdad income counts on fafsa?;aid office asked for more documents
+leavecollege|my family needs me to work so i might not come back;i cant afford next quarter;thinking of not enrolling in spring;i kinda wanna quit school;drop out of college ngl;dropping out
+dropclass|get rid of this class;want to get out of chem before it tanks my gpa;if i drop one class do i lose aid;drop a lab but keep the lecture
+friendhelp|my roommate wont get out of bed and im worried about her;my housemate has been really down lately;my friend keeps canceling and sounds sad;scared for my friend;my roommate isnt eating and i dont know what to say;he says hes fine but hes not
+roommate|my roommates are so loud i cant sleep;roommate never does dishes;my roommate has her boyfriend over every night
+studyspot|its loud at my place where can i go study;somewhere open at 2am to work;need a place to work while my roommates party
+borrowtech|laptop broke and i have a paper due;my computer wont turn on and i have a midterm tomorrow;left my charger at home can i borrow one;need a laptop for a week;phone charger to use in the library
+lostitem|i cant find my charger i think i left it somewhere;left my bag on the bus;who do i ask if i dropped my keys
+insurance|my parents insurance is an hmo back home can i use it here;got a bill from the health center;kicked off my moms insurance
+cartrouble|my car died on highway 17;tow truck is expensive;how do i get my car fixed cheap
+paycheck|what do i bring on my first day of work forms;they need two forms of id for my job;hired at the bookstore what papers do i need;w4 what do i put;onboarding for my campus job
+textbooks|rent books for class cheap;is the textbook required
+earnmoney|sell my stuff for cash;sell my old books and fridge;make websites for local businesses for money;dog sitting;get paid to take surveys;donate plasma for money
+startup|resources for student entrepreneurs;pitch my idea to someone;want to turn my side thing into a real company;need a business license?
+gradedispute|ta graded me harder than everyone;my prof wont tell me why i got a c;i think they added my points wrong;grade dropped and nobody explained it;got marked down for no reason
+impostor|feel like a fraud;im the dumbest person in every room;my parents dont understand why im always studying;like i tricked everyone to get here
+graduateplan|im a fifth year over one class;can i take a 5th year;one class left to graduate;do they let you stay an extra quarter;will summer school let me finish sooner
+ceremony|do i have to sign up to walk;how do i walk in june;graduation tickets for my family;where do i buy a gown
+chooseclass|what should i take next quarter;idk what classes to sign up for;need one more class to fill my schedule;something easy to balance out orgo
+addclass|professor said hell give me a code;how do i use a permission code;number 4 on the waitlist what are my chances;they gave me an add code
+abroad|that program where you go to dc;live in washington for a quarter;can i go abroad if im on financial aid;quarter away from campus
+accommodations|i have trouble with stairs;need help getting around my body hurts;i process things slower on tests;i get migraines and miss class;my adhd makes deadlines impossible;extra breaks during exams
+parent|i have a toddler and classes;my kid is two;who watches my kid while im in class;where can i pump between classes;studying with a newborn;im a mom and a student
+veteranfoster|just got out of the navy;used my gi bill late;i aged out of foster care;i was in the army before this;no parents to put on fafsa because i was in foster care;im 40 and starting over in college;got out of prison and im in school now
+undocumented|my parents dont have papers is it safe to fill out aid;i dont have a social;scared to put my familys info on a form;will they tell immigration;mixed status family
+dormproblem|locked out of my dorm in a towel;locked out at 3am;my door wont lock;heater is out and its freezing in my room;hot water is gone in our building
+account|locked out of my school email;duo wont send me a code;canvas says wrong password
+substance|i smoke too much;i think i have a drinking problem;i need weed to sleep now;drinking every night;worried about how much i vape;want to stop but cant
+homeless|lease ends and i have nowhere for two weeks;in between places rn;staying on a friends floor;been sleeping in my car;evicted and no where to go
+hygiene|where can i shower i live in my van;ran out of shampoo and toothpaste;cant afford laundry this week;need tampons now;hot shower on campus
+legal|got a letter from a court;summoned to court;i got a ticket for weed;jury duty during finals;someone is suing me;got charged with something
+familyemergency|dad had a stroke;my mom had surgery and i have to go home;grandma is dying and i have finals;something happened at home i need to leave tonight;my brother died
+pets|who can watch my cat;can my snake live in the dorm;roommate got a dog without asking;can i keep a hamster
+appquestion|are you a bot;are you a real person;who am i talking to;is this chatgpt;how accurate is this;who runs this site
+nature|rent a surfboard through school;rent camping gear;where do people surf;go see the otters;hike that isnt too hard
+gym|when can i swim laps;lap swim times;is there a sauna;place to box;climbing gym on campus;somewhere to play pickup;pool hours
+calfresh|my friend gets 200 a month from the state for groceries;that card that pays for food;groceries eat up my whole paycheck every month can i get help;state help for groceries
+dining|is college nine still serving;is the dining hall open rn;whats open late to eat;is crown open today;where do i get breakfast
+mealplan|zero slug points left;only week 7 and my points are gone;points run out before the quarter ends
+lonely|just transferred and everyone has their friends;everyone here already knows each other;havent made one friend
+makefriends|new here as a junior how do i meet people;want friends who like the same stuff;find my people
+workproblem|got fired today;my manager cut my shifts;boss makes me stay late without pay
+failing|everything sucks and i have a midterm tomorrow;midterm tomorrow and i know nothing;i have a 41 in the class;failed two midterms
+stressed|everything sucks rn;i cant keep up with anything;im exhausted and its only week 4;i feel like im drowning in work
+research|get into a lab as a freshman;how do undergrads get in a lab;work with a professor on something
+findhousing|someone to split a 2 bedroom with;looking for housemates;need to find a room by march;place for me and two friends
+rentcost|is 1400 for a shared room normal;1100 for a shared room is that a lot;how much do people pay here;what do most students pay
+rentscam|room looks too cheap and they wont video call;they say theyre out of the country and want a deposit;landlord only texts and wants venmo;is this room too good to be true
+parking|park for one day;where can i leave my car without a fine;how much is the permit;my parents are visiting where do they park
+volunteer|help out at a clinic;work with kids for free;i want to do something good for the community
+thingstodo|cheap date ideas;what to do with my girlfriend this weekend;take someone out without spending a lot
+creativecareer|how do actors start from here;how do people get into film jobs;can i really make a living drawing
+motivation|im a sophomore and i feel like im wasting it;where do i even start with everything;what should i have done by now;i want to do more with college
+scholarships|free money for school where do i look;where do people find money for college;need someone to help pay for next year
+bus|does the bus come on sundays;how do i get to the mall;how do i get to the beach
+tutoring|someone to look over my essay before i turn it in;can anybody read my paper;i dont get the homework at all
+extension|can i get two more days;my paper wont be done by tonight
+professor|what do i even say at office hours;email my prof without sounding weird
+sick|i think i have food poisoning;puking since last night;bad cold and i have work;my fever is 102
+gradschool|4+1 program gpa;bs/ms;what gpa do i need for 4+1;finish early and get a masters;combined bachelors and masters
+abroad|take a class at another uc;cross campus enrollment;uc online class from another campus
+chooseclass|ways to earn credit;get credit for an internship;challenge a course by exam;easy ge for spring;independent study units
+research|how do i get published;publish my paper;undergrad journal
+newstudent|what should every freshman know about;what do most students find out too late;what are people sleeping on here;what do i not know about that i should
+recletter|need a rec for a scholarship due monday;who else can write me one besides a professor
+afterjob|what do i need to do before i graduate;health insurance after college;senior with no plan and no money
+failing|can i still do cs if i failed the intro class
+discounts|what am i paying for that i dont use;stuff my fees already cover
+sleep|how do i not wake up late for class;i never wake up on time
+creativecareer|im hungry and i want to be an actor
+undocumented|im undocumented can i get aid;daca work on campus
+bill|part time student tuition;do i pay less if i take fewer units;reduced fee part time
+startup|what business can i start with no money
+emergencymoney|extra money before rent is due
+motivation|what would you do if you were a junior with no internship;am i wasting my time here
+paycheck|when do student workers get paid;do i need a social security number to work here;payday for campus jobs;how often do we get paid
+aid|when does my refund come;refund not here yet;will i lose my aid if i fail classes;aid money hasnt hit my bank
+budget|how do student loans work after i graduate;subsidized vs unsubsidized;when do i start paying loans back;interest on my loans
+borrowtech|need a hotspot for my apartment;wifi hotspot to take home
+library|how do i cite sources;find sources for a research paper;need scholarly articles;apa or mla help;librarian help with my paper
+failing|what happens if i get two no passes;got 2 NPs this quarter;failed twice same class
+behindwork|cant make myself do hw;i just stare at my homework;keep avoiding my assignments
+major|cs or computer engineering;which is better econ or business;difference between two majors
+probation|how to get off probation;probaton;raise my gpa before they kick me out;letter says subject to dismissal
+cheating|proctor said i was looking at my phone;they think i used notes on the exam;got flagged on a test
+stressed|i cant breathe between work and school;no time for anything;working two jobs and school is killing me
+sad|she left me;we broke up and i feel empty;i miss my ex
+lonely|miss my moms cooking;miss home;i miss home food
+discrimination|someone wrote slurs on our whiteboard;slur on my door;racist stuff in our hall
+roommate|i cant live with this person anymore;need out of this room;cant stand who i live with
+cartrouble|someone hit my parked car;dent in my car from the lot;scratched my car and left
+clubs|leadership stuff for my resume;be president of a club;get involved in something
+internship|when do i start applying for summer;when do summer applications open;is it too early to apply
+network|are career fairs worth it;do career fairs lead to anything;what do i do at a career fair
+careerchoice|lost about my future;no idea what comes next for me;what am i even gonna do with my life
+gradschool|masters or go straight to work;is a masters worth it
+undocumented|ab540 how do i apply;ab 540 form;affidavit for tuition
+parent|im a student dad;dad in college with two kids;need help as a mom
+veteranfoster|im 31 and back in school;older than everyone in my class;oldest person in lecture
+professor|what do i put in an email to a lecturer;how do i start an email to my professor;what do i call my lecturer
+lgbtq|update my pronouns in the system;preferred name on my id
+mail|where do packages go;my package got sent back
+emergencymoney|does the school give money when stuff goes wrong;my hours got cut and i cant cover this month;got let go and i need that money
+budget|build credit without messing up;start building credit;first credit card
+discounts|do we get free new york times;free news subscription
+extension|ask for more time without sounding like im making excuses
+passnopass|does a w look bad for med school;do grad schools care about a p
+dropclass|if i go down to 10 units what happens to my money;fall below full time
+chooseclass|what should a first year bio major take in spring;what classes first for my major
+gradedispute|professor wont explain why i got a c minus
+advisor|someone to check if my plan works;is my class plan right
+abroad|study in japan and still graduate on time
+sexualhealth|get tested without my parents finding out;will my parents see the bill for std test
+lonely|been a whole quarter and i dont know anyone
+substance|drinking alone a lot and want to cut back
+unsafe|walking back to my dorm at 1am freaks me out
+dormproblem|people upstairs blast music at 3am;neighbors above us stomp all night
+roommate|bring up dishes without starting a war;talk about chores nicely
+bike|ebikes i can rent for the hill;rent a scooter
+campusfind|where is earth and marine b206;where is room 152
+interview|got a hackerrank due in 2 days;take home coding test
+startup|pitch competitions with prize money
+lgbtq|change my name on canvas not legally changed yet
+mail|whats my mailing address in the dorms
+report|streetlight has been out for weeks who do i tell;report a broken light on the path
+foodnow|im hungrey;im hungy
+textbooks|how do i pay for books;books cost too much this quarter;no money for books
+addclass|missed the add deadline;spring enrollment dates
+emergencymoney|hospital bill i cant pay;cant pay my rent;cheap warm clothes
+studyspot|quiet place for a therapy call;private room for a therapy call;telehealth appointment space
+accommodations|i got diagnosed mid quarter
+network|career fair tips
+hiddenspots|is empire cave open
+bus|i missed the last bus from downtown
+studio|make a short film
+newstudent|stuff i wish i knew
+software|github student pack

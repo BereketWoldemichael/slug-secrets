@@ -1,0 +1,250 @@
+foodnow|starving and payday is not till next friday
+calfresh|ebt application got denied can i try again
+calfresh,campusjob|do i have to work 20 hrs to get calfresh
+dining|anywhere still open for food at midnight
+dining,mealplan|how much is it to eat at the dining hall w no plan
+mealplan|do leftover meals roll over or do i lose them
+mealplan,dining|which meal plan should i get im off campus
+emergencymoney|got hit with a $400 er bill i have like 30 bucks
+emergencymoney,foodnow|literally $2 in my bank until the 15th
+aid|why did my package go down this year
+aid,probation|i failed 2 classes will i lose my finacial aid
+aid,emergencymoney|refund not here yet when does it come
+scholarships,prehealth|money for nursing school applicants
+scholarships|deadline for uc scholarship stuff
+bill,deadlines|when is tuition due for winter
+bill,emergencymoney|they gonna drop my classes bc i cant pay
+projectmoney|grant for my senior art project supplies
+projectmoney,research|need money to buy sensors for an independent project
+campusjob|how do i apply to work at the dining hall
+campusjob,transferin|new transfer looking for part time on campus
+campusjob,research|are there paid jobs in the science departments
+earnmoney|can i tutor people for money
+earnmoney,creativecareer|how to charge for photo shoots
+paycheck|my pay is way less than the hours i did
+paycheck|when is payday for student employees
+paycheck,international|i need a social security number to get paid?
+workproblem|coworker gets all the shifts and im being pushed out
+workproblem|want to quit but idk how to tell my supervisor
+workproblem,emergencymoney|hours got cut to zero
+taxes|what is a 1098-t
+taxes|free help filing my return
+budget|credit card debt is piling up
+budget,aid|how do student loans work when i graduate
+discounts|free stuff i get just for being a student
+discounts|cheap movie or museum deals w student id
+software|can i get office on my ipad for free
+software,techcareer|free github or cloud credits for students
+borrowtech|do they lend graphing calculators
+borrowtech|spilled water on my macbook
+borrowtech,wifi|need a hotspot for my apartment
+print,library|can i print from my phone
+makerspace|laser cutter access?
+makerspace,techcareer|place to solder and build electronics
+studio|where do i film a podcast
+studio|green screen anywhere
+practice|can i practice drums somewhere without ppl hating me
+practice|looking for a choir or band to sing in
+artsfun|i wanna be on the campus radio
+artsfun,thingstodo|any dance shows or theater this month
+studyspot|where to lock in for finals
+studyspot|study spot with outlets and not freezing
+library|is science and engineering library open 24 hours
+library|how do i cite and find sources for research paper
+textbooks,borrowtech|cant afford the access code and book
+tutoring|is there free tutoring for physics
+tutoring|english is my second language and my writing gets marked down
+tutoring,behindwork|lectures go too fast i understand nothing
+failing|bombed my stats midterm bad
+failing|i have an f right now and its week 8
+failing,probation|what happens if i get 2 NPs
+behindwork|missed 2 weeks for family stuff how do i catch up
+behindwork|lowkey havent started the project due in 2 days
+behindwork,motivation|cant make myself do hw anymore
+extension|professor extention email help
+extension,familyemergency|funeral is same day my paper is due
+missedexam|set the wrong alarm and missed the quiz worth 20%
+missedexam|forgot to submit the final project
+finalcalc|what score on final to pass with C
+finalcalc|how does gpa work if i retake a class
+passnopass|can i change to pass fail after week 7
+passnopass,gradschool|do grad schools care about pass no pass
+dropclass|how do i drop without it showing
+dropclass,failing|too late to withdraw from one class?
+addclass,graduateplan|i need this class to graduate and it filled up
+addclass|when is my enrollment time
+chooseclass|help me plan 4 quarters of ges
+major|computer science or computer engineering which one
+major|got rejected from the psych major can i appeal
+major,careerchoice|undeclared and clueless
+probation|academic notice what does it mean
+probation,advisor|how to get off probaton
+cheating|my friend copied my code and now were both reported
+cheating|proctor said i was looking at my phone but i wasnt
+gradedispute|the final grade is wrong i think
+gradedispute|how to file a complaint about unfair grading
+advisor|can i get an exception to a requirement
+graduateplan|how many units do i need to graduate
+graduateplan|am i on track
+ceremony|where to order cap and gown
+ceremony|how many guests can come to my graduation
+leavecollege|how to withdraw for medical reasons
+leavecollege,familyemergency|need to go home and help my family for a year
+transferout|will my credits move to a csu
+transferin|igetc didnt count what do i do
+transferin,impostor|junior transfer and i feel so behind everyone
+abroad|can i go abroad and still graduate on time
+abroad,aid|does financial aid cover a semester in spain
+accommodations|need note taking help bc of my hearing
+accommodations|how to register a disability, just got diagnosed
+injury|on crutches for 6 weeks how do i get around
+injury,ride|knee surgery next week and my classes are far apart
+insurance|what does ship actually cover
+insurance,aid|charged for health insurance i already have
+dental|need a cleaning is it covered
+dental|wisdom tooth coming in
+prescription|out of my inhaler
+prescription|transfer my adderall perscription to santa cruz
+sexualhealth|i think i might be pregnant
+sexualhealth|how to get on birth control
+counseling|is therapy free for students
+counseling,lonely|got nobody to talk to and need to vent to a real person
+stressed|too much going on i cant breathe between work and school
+stressed|zero motivation and everything feels like too much
+sad|my grandma passed and i cant stop crying
+sad|she left me and i feel empty
+sick|keep throwing up since last night
+lonely|miss my mom and home food
+makefriends|commuter here and i never meet anyone
+impostor|i think they admitted me by mistake
+impostor|everyone has internships and im just here
+friendhelp|my friend stopped eating and replying im scared for them
+friendhelp,assault|friend told me their partner hits them how can i help
+assault|my ex wont stop texting me and showing up
+assault,discrimination|ta keeps making sexual comments
+discrimination|getting treated differently bc of my hijab
+discrimination,report|someone wrote slurs on our hall whiteboard
+substance|trying to stay sober, any groups
+substance|roommate took something and i wanna be ready next time, narcan?
+unsafe|weird man hanging around the dorm entrance
+unsafe|escort to my car at night?
+findhousing|got no housing for fall and im panicking
+rentcost|how much should i budget for rent off campus
+rentcost|utilities split 5 ways is this fair
+lease|can landlord raise rent mid lease
+lease|got an eviction notice
+rentscam|sent money on zelle and the listing disappeared
+rentscam|text offering $500 a week dog walking job is it real
+dorm|guaranteed housing for sophomores?
+dorm|when do dorms open in january
+dormproblem|black stuff growing on my dorm ceiling
+dormproblem|neighbors blasting music past quiet hours
+roommate,dorm|i cant live with this person anymore
+homeless|kicked out by parents have nowhere tonight
+homeless|couch surfing since the quarter started
+moveout|free way to get rid of my couch
+moveout|storage for 3 months
+bus|how late do buses run
+parking|can freshmen have a car on campus
+parking|visitor parking for my parents
+ticket|how to appeal a parking ticket
+ticket,parking|my car isnt where i left it did they tow it
+ride|rideshare to bay area for break
+ride|do we have zipcar
+bike|rent a bike or scooter on campus
+bike|where to fix a flat tire on my bike
+cartrouble|battery dead need a jump
+cartrouble|someone hit my parked car
+campusfind|how do i get to the baskin engineering building
+campusfind,newstudent|is there a campus map that shows classrooms
+hiddenspots,nature|are there actually caves here
+nature|rent camping gear
+nature|beach closest to campus
+gym|yoga or workout classes
+thingstodo|any parties or events friday
+thingstodo|parents visiting what should we do
+clubs|robotics or engineering clubs to join
+clubs|want leadership stuff for my resume
+volunteer|where can i volunteer on weekends
+volunteer|animal shelter or beach cleanup
+internship|sophomore any programs that take us
+internship|when do i start applying for summer
+noexperience|job apps want experience i dont have
+noexperience,research|2nd year with nothing to put on linkedin
+resume|how to write a cover letter
+resume|nothing to wear for career fair
+interview|practice leetcode with someone
+interview|i freeze up when they ask tell me about yourself
+noresponse|sent 50 applications and heard crickets
+noresponse|been 3 weeks since interview should i email
+offer|want to reneg on an offer is that bad
+network|how to find a mentor
+network,internship|do career fairs actually lead to anything
+careerchoice|what can i do with marine bio besides academia
+careerchoice|lost about my future ngl
+afterjob|im a senior and scared about after college
+afterjob,insurance|do i keep anything after i graduate like health stuff
+gradschool|masters vs going straight to work
+gradschool,recletter|applying phd in fall where do i start
+prehealth|gap year before med school?
+prelaw|what major is good for law school
+research|email a professor to join their lab
+recletter|how to ask for a letter of rec
+professor|never talked to my prof and need to
+startup|looking for a cofounder
+creativecareer|how do i get into game design as a career
+techcareer|roadmap for being a data scientist
+undocumented|ab540 how do i apply
+undocumented,legal|worried about immigration status who can i talk to confidentially
+international|my visa expires soon what do i do
+international|cpt for internship as international student
+parent|childcare while im in class
+parent|im a student dad is there any help
+veteranfoster|gi bill how to use it here
+veteranfoster|im 31 and back in school feel out of place
+lgbtq|queer student groups
+culture|looking for other filipino students
+lostitem|lost my student id and keys
+account|someone hacked my school email
+wifi|internet in my dorm is garbage
+mail|what address do i use for amazon on campus
+transcript|how to order official transcript
+idcard|what can i use my id card for
+familyemergency|family emergency and i have finals next week
+pets|are dogs allowed in campus apartments
+legal|got a DUI what now
+voting|where is the polling place near campus
+newstudent|stuff u wish u knew as a freshman
+motivation|make me a plan to get my life together this quarter
+deadlines|is there class on mlk day
+sleep|my sleep schedule is completely flipped
+hygiene|no quarters for laundry and out of soap
+report|where do i complain about how the school handled this
+appquestion|can i suggest something to add to this app
+prelaw|are there pre law clubs or advising
+professor|what do i put in an email to a lecturer
+startup|where can i pitch my business idea
+lgbtq|how to update my pronouns in the system
+culture|muslim student here, anywhere for ramadan meals or prayer
+lostitem|where is lost and found
+account|locked out of my ucsc email
+mail|package says delivered but i dont have it
+transcript|need verification im full time for my car insurance
+idcard|where do i replace a broken id card
+pets|can i keep a fish in my dorm
+voting|election coming up how do i get registered here
+sleep|cant stop waking up at 3am
+hygiene|where can i get free pads
+appquestion|is what i search private
+chooseclass|which writing class is least painful
+transferout|thinking of applying to ucla instead, is that a thing
+sick|fever wont go down what should i do
+roommate|awkward convo w my roomate about cleaning, how
+bus|missed the last metro, when is next one
+hiddenspots|somewhere cool to show my friend visiting
+gym|climbing wall or weight room hours
+offer|they want me to sign the offer by friday, can i ask for more time
+print|do i get free printing pages each quarter
+textbooks|anyone know where to get used books for my classes
+makefriends|how do i stop spending every friday by myself and find my people
+findhousing|sublet for summer session near westside
