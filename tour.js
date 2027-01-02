@@ -44,7 +44,7 @@ window.SSTour = X => {
     opps: ['opps', /^opps$/, 'Scholarships, research, jobs and programs in one list. You can track the ones you want.', [
       ['.kform', 'Make it about you', 'Pick your year, or search a word like “travel”.'], ['#v-more .chips', 'Pick a type', 'Money, research, jobs, study away. Your tracker is in here too.'], ['#kol .kopp', 'Open one', 'See who can get it and how to apply. Set a status to track it.']]],
     passport: ['passport', /^passport$/, 'Do something small, then check it off. It’s just for you.', [
-      ['.passg', 'Pick an adventure', 'Open one that sounds fun and check off what you’ve done.'], ['.passtop', 'Watch it grow', 'Your stamps add up here. Nobody else can see them.']]],
+      ['.passg', 'Pick an adventure', 'Open one that sounds fun and check off what you’ve done.'], ['.passn', 'Watch it grow', 'Your stamps add up here. Nobody else can see them.']]],
     day: ['day', /^day$/, 'Add your classes once. Then this page shows your day, your walks and where to eat.', [
       ['#dyE', 'Add your classes', 'Do this once. It stays on this device.'], ['.daygrid', 'Then just check in', 'Classes, deadlines, food and one good find, every day.']]],
     tools: ['tool/gpa', /^tool(\/|$)|^plan\/tools$/, 'Quick answers for grades, rent and paychecks. Nothing you type is saved.', [
