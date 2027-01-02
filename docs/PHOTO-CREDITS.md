@@ -322,8 +322,8 @@ Made by `python3 scripts/photos.py build`. 444 different photographs. Drawings, 
 | crown-sky | c-crown | Kevin Wong | CC BY 2.0 |  | https://www.flickr.com/photos/-marlith-/2768979911/ |
 | discgolf-dlv-1 | d-friends | Scott Schiller | CC BY-SA 2.0 |  | https://www.flickr.com/photos/schill/4806922843/ |
 | discgolf-dlv-2 | d-friends | Scott Schiller | CC BY-SA 2.0 |  | https://www.flickr.com/photos/schill/19249934/ |
-| dead-archive-1 | deadcentral, speccoll | ALittleClass | CC0 | 2025-08-11 14:06:4 | https://commons.wikimedia.org/wiki/File:Grateful_Dead_Archive_Banner.jpg |
-| dead-archive-2 | deadcentral, speccoll | ALittleClass | CC0 | 2025-08-11 14:07:0 | https://commons.wikimedia.org/wiki/File:Grateful_Dead_Archive_Interior.jpg |
+| dead-archive-1 | deadcentral | ALittleClass | CC0 | 2025-08-11 14:06:4 | https://commons.wikimedia.org/wiki/File:Grateful_Dead_Archive_Banner.jpg |
+| dead-archive-2 | deadcentral | ALittleClass | CC0 | 2025-08-11 14:07:0 | https://commons.wikimedia.org/wiki/File:Grateful_Dead_Archive_Interior.jpg |
 | cowell-trail-1 | henrycowell | Alexander Hatley | CC BY 2.0 | 2023-05-23 12:44:3 | https://commons.wikimedia.org/wiki/File:USA_-_California_-_Henry_Cowell_Redwoods_State_Park_-_53010760823.jpg |
 | cowell-trail-2 | henrycowell | Alexander Hatley | CC BY 2.0 | 2023-05-23 12:56:1 | https://commons.wikimedia.org/wiki/File:USA_-_California_-_Henry_Cowell_Redwoods_State_Park_-_53010663020.jpg |
 | kresge-bridge | bridgeswalk, c-kresge | Ponderosapine210 | CC BY-SA 4.0 | 2018-05-02 13:24:0 | https://commons.wikimedia.org/wiki/File:Kresge_Bridge.jpg |
@@ -456,10 +456,11 @@ Made by `python3 scripts/photos.py build`. 444 different photographs. Drawings, 
 | seals | wilder | Don DeBold | CC BY 2.0 | 2014-07-19 10:37 | https://commons.wikimedia.org/wiki/File:Harbor_Seals_at_Wilder_Ranch_State_Park_(14725296343).jpg |
 | wilder-3 | wilder | Stanislav Sedov | CC BY-SA 2.0 | 2016-02-14 18:00 | https://commons.wikimedia.org/wiki/File:Wilder_Ranch_State_Park_(25027045552).jpg |
 
-## Hidden UCSC places with no photo yet (21)
+## Hidden UCSC places with no photo yet (22)
 Nothing openly licensed turned up. They show as text, never a drawing standing in for the place.
 
 - The labyrinth under the redwoods (`labyrinth`)
+- Special Collections reading room (`speccoll`)
 - Mary Porter Sesnon Art Gallery (`sesnon`)
 - Eloise Pickard Smith Gallery (`smithgallery`)
 - Coeleen Kiebert Sculpture Patio (`kiebert`)

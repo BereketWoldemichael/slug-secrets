@@ -19,7 +19,7 @@ run('new visitor: four screens, 3 to 5 picks, and answers that last', async () =
     v.tap('#wlN'); assert.equal(v.d.querySelectorAll('[data-who]').length, 8); v.tap('[data-who=transfer]'); v.tap('#wlN');
     assert.equal(v.d.querySelectorAll('[data-want]').length, 14); v.tap('[data-want=fund]'); v.tap('[data-want=create]'); v.tap('#wlB'); assert.equal(v.d.querySelector('[data-who=transfer]').getAttribute('aria-pressed'), 'true', 'Back keeps answers'); v.tap('#wlN'); v.tap('#wlN');
     assert.equal(v.title(), 'You’re all set!'); const n = v.d.querySelectorAll('.wl-p a').length; assert.ok(n >= 3 && n <= 5);
-    v.tap('#wlN'); await wait(50); assert.ok(!v.open()); assert.notDeepEqual(v.favs(), plain); assert.equal(v.favs().length, 8); assert.ok(v.favs().includes('#help')); assert.equal(v.d.querySelectorAll('.pmo .frow').length, 3);
+    v.tap('#wlN'); await wait(50); assert.ok(!v.open()); assert.notDeepEqual(v.favs(), plain); assert.equal(v.favs().length, 8); assert.ok(v.favs().includes('#help')); assert.equal(v.d.querySelectorAll('.pmo li').length, 3);
     v.end(); const again = await visit(kept); assert.ok(!again.open(), 'does not come back'); assert.deepEqual(JSON.parse(kept.ss_profile).goals, ['fund', 'create']); assert.equal(again.d.getElementById('wlCard'), null);
     again.w.location.hash = '#me'; await wait(200); assert.match(again.d.getElementById('forMe').textContent, /Transfer student, Find scholarships/); again.tap('#meWel'); assert.equal(again.d.querySelector('[data-who=transfer]').getAttribute('aria-pressed'), 'true'); again.end();
   } finally { v.w.close(); }

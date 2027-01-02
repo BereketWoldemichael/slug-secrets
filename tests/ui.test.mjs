@@ -15,7 +15,7 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   const w = dom.window, $ = s => w.document.querySelector(s), $$ = s => w.document.querySelectorAll(s);
   try {
   const go = h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); };
-  assert.ok($$('.sc6').length === 8 && $$('.pmo .frow').length === 3 && $$('.lgrid .lb').length === 4 && $('#liveBox') && $('.allbtn[href="#all"]'), 'Home: one search, eight shortcuts, Live at UCSC, three things to discover, See everything');
+  assert.ok($$('.sc6').length === 8 && $$('.pmo li').length === 3 && $$('.lgrid .lb').length === 4 && $('#liveBox') && $('.allbtn[href="#all"]'), 'Home: one search, eight shortcuts, Live at UCSC, three things to discover, See everything');
   // since V36 Home is photo-led: each section does one job, and there's a ceiling so it can't grow back into a directory
   assert.ok($$('#v-home section').length <= 9 && [...$$('#v-home a, #v-home button')].filter(x => !x.closest('details')).length <= 46, 'Home stays simple');
   assert.equal($('.hero3 .h3-sub').textContent, 'You shouldn’t have to know the right people to make your dreams a reality.'); assert.equal($('.h3-hint'), null, 'one line under the title, not two');
