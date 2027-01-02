@@ -404,6 +404,10 @@ o|acm
 c|kaggle
 f|Clean up and chart a small nonprofit’s spreadsheet for a flat price.
 m|Showing only the model that worked. Say where it fails.
+q|Do I need a PhD?|Only for research jobs at big labs. Most data and ML engineering jobs want a degree, strong code and projects.|major
+q|Is the math as bad as people say?|You need linear algebra, probability and some calculus. You don’t need to love proofs. Start with the class that scares you least.|learn/data
+q|My project is the same as everyone’s. Now what?|Use data about something you actually know, like surf, sneakers or bus times. Then write where your model gets it wrong.|build/research
+q|How do I get into a lab here?|Read one professor’s newest paper, then ask one question about it. Offer a few hours a week.|cheat/research
 @doctor
 d|As a resident: rounds at 6, twelve patients, a family meeting, notes until 8. As a pre-med: lab, a two-hour shift at a clinic, and organic chemistry flashcards on the bus.
 r|It’s four years of medical school plus at least three of residency, often with large debt. Most people who start as pre-med choose something else, and many are happier for it.
@@ -422,6 +426,10 @@ l|lawhub khan
 o|lsac aba
 f|Work at a law office front desk or as a paralegal assistant.
 m|Going because you’re not sure what else to do.
+q|What should I major in?|Anything you’ll get good grades in and can write about. There’s no required major.|major
+q|When do I take the LSAT?|Many people take it the spring or summer before they apply. Practice for months, not weeks. Free practice comes first.|masters
+q|How do I know I’d like it before I pay for it?|Work at a law office front desk, watch a day of court, and talk to two lawyers who do different kinds of work.|network
+q|How do people pay for law school?|Scholarships from the school matter most, so apply early and to more than one. Ask each school what its graduates earn and owe.|money/pay
 @startup
 d|Six customer calls, and two were helpful. Fix the thing that broke. Do the books badly. Pitch someone who says “keep me posted,” which means no.
 r|Most new companies don’t make it, and founders often earn nothing for a long time. Learn on a small one first.
@@ -641,7 +649,7 @@ l|khan learning mitocw
 f|Once you’re good at a class, tutor it. It pays and it locks it in.
 m|Rereading and highlighting. It feels like studying and does little.
 q|What works best?|Testing yourself, spread over days. Painful and short beats comfortable and long.|getahead
-q|Should I drop it?|See an adviser before the deadline. Ask how it changes your aid and your units.|r/regdates
+q|Should I drop it?|See an adviser before the deadline. Ask how it changes your aid and your units.|money/dates
 q|How do I use office hours?|Bring one problem you tried and say where you got stuck.|first/office-hours
 q|I read and nothing sticks.|That can be sleep, stress, or something like ADHD. You can ask about support without a diagnosis.|help
 @major

@@ -17,7 +17,7 @@ test('page boots and the five sections render', { skip: !JSDOM && 'jsdom not ins
   const go = h => { w.location.hash = h; w.dispatchEvent(new w.HashChangeEvent('hashchange')); };
   assert.ok($$('.sc6').length === 8 && $$('.pmo li').length === 3 && $$('.lgrid .lb').length === 4 && $('#liveBox') && $('.allbtn[href="#all"]'), 'Home: one search, eight shortcuts, Live at UCSC, three things to discover, See everything');
   // since V36 Home is photo-led: each section does one job, and there's a ceiling so it can't grow back into a directory
-  assert.ok($$('#v-home section').length <= 9 && [...$$('#v-home a, #v-home button')].filter(x => !x.closest('details')).length <= 46, 'Home stays simple');
+  assert.ok($$('#v-home section').length <= 10 && [...$$('#v-home a, #v-home button')].filter(x => !x.closest('details') && x.tabIndex >= 0).length <= 58, 'Home stays simple') /* v37 added three photo sections on purpose: what you already have, one place to stand, one idea for you. Photos that repeat a link aren't counted */;
   assert.equal($('.hero3 .h3-sub').textContent, 'You shouldn’t have to know the right people to make your dreams a reality.'); assert.equal($('.h3-hint'), null, 'one line under the title, not two');
   assert.deepEqual([...$$('#bottomnav a')].map(a => a.textContent.trim()), ['Home', 'Explore', 'Money', 'My UCSC', 'Help']);
   for (const h of ['#explore', '#money']) { go(h); const v = $('.view:not([hidden])'); assert.ok(v.querySelectorAll('.irow,.tile,.ps,.ps-l li').length >= 7 && v.querySelectorAll('a,button').length <= 26, h + ' is a short hub'); }

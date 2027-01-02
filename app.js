@@ -2381,7 +2381,7 @@ function renderWrapped() {
 }
 
 /* ---------- About, privacy, roadmap ---------- */
-const CHANGELOG = [['35.0', 'Plans for what’s going on, straight answers about campus, what you can afford, and a Home you can use in about a second.'], 
+const CHANGELOG = [['37.0', '302 new real photos. Every one of the 93 dreams has an honest guide now. New: the cheat code, build something, learn anything, a day in their life, the radar, the first $1,000, the UCSC experience and a private scrapbook.'], ['35.0', 'Plans for what’s going on, straight answers about campus, what you can afford, and a Home you can use in about a second.'], 
   ['v31 (December 2026)', 'I understand 93 kinds of dreams now, ask when a word means two things, and skip what you’ve already done. Get ahead is new: when you could graduate, ways to earn credit, and what most people find out too late. You can pick the tour that fits you.'],
   ['v23 (December 2026)', 'Every major has a career playbook now, all 75 of them. The interests page grew from 20 to 34, with how to show your work and make your first money from it. Clubs are easier to browse too.'],
   ['v22 (December 2026)', 'Scholarships and programs now say if they’re open, and I hide the ones you can’t apply for. My Day has five picks for today. There’s also a career checklist with messages you can copy, and a list of small things worth doing before you graduate.'],
