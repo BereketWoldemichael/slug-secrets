@@ -17,7 +17,7 @@ run('new visitor: offered once after the welcome, seven stops, then never again'
   const kept = {}, v = await visit(kept); assert.equal(v.$('#trCard'), null, 'no second invitation behind the welcome'); v.tap('#wlGo'); v.tap('#wlB'); v.tap('#wlS'); await wait(500);
   assert.match(v.$('#onboard').textContent, /Hey, welcome to Slug Secrets\. Think of me as that older Slug who wants to put you on/); assert.equal(v.$('#trGo').textContent, 'Show me around'); assert.equal(v.$('#trNo').textContent, 'I’ll explore myself'); v.tap('#trGo'); await wait(50);
   const seen = []; for (let i = 0; i < 7; i++) { seen.push(v.$('#trT').textContent); assert.ok(v.$('#trP').textContent.split(' ').length <= 18, 'short: ' + seen.at(-1)); assert.equal(v.$('#trB').hidden, i === 0); assert.equal(v.$('#trN').textContent, i === 6 ? 'Finish' : 'Next'); assert.equal(v.$('#trD').getAttribute('aria-label'), `Step ${i + 1} of 7`); v.tap('#trN'); }
-  assert.deepEqual(seen, ['Ask Slug', 'Say the dream out loud', 'Your shortcuts', 'You might be missing out', 'My UCSC', 'Help', 'See everything']); assert.equal(v.$('.tour'), null); assert.equal(JSON.parse(kept.ss_tour).s, 'done'); v.end();
+  assert.deepEqual(seen, ['Ask Slug', 'This is Slug', 'Say the dream out loud', 'Your shortcuts', 'Let me put you on', 'My UCSC', 'Help', 'See everything']); assert.equal(v.$('.tour'), null); assert.equal(JSON.parse(kept.ss_tour).s, 'done'); v.end();
   const b = await visit(kept); await wait(500); assert.ok(!b.$('.tour') && !b.$('#trCard') && b.$('#onboard').hidden); assert.ok(b.$('#trLink'), 'still findable'); b.end();
 });
 run('someone already here gets one card, once, and keeps everything', async () => {

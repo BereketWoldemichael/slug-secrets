@@ -2,7 +2,7 @@
    and everything it does is built from those two things. It only moves while you can see it, it never covers anything, and it holds still if you ask. */
 window.SSSlug = X => {
   const { store, esc } = X, $ = id => document.getElementById(id), PI = Math.PI, sin = Math.sin, clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2, f = n => Math.round(n * 10) / 10;
-  const still = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || !!store.get('still', 0) || !!(navigator.connection && navigator.connection.saveData); } catch (e) { return true; } };
+  const still = () => { if (!window.requestAnimationFrame) return true; try { return matchMedia('(prefers-reduced-motion: reduce)').matches || !!store.get('still', 0) || !!(navigator.connection && navigator.connection.saveData); } catch (e) { return true; } };
   /* ---------- the rig ---------- */
   const BODY = 'M18 98C10 98 8 90 16 86C30 80 52 82 70 80C84 78 92 70 96 58C100 44 112 34 126 36C140 38 148 50 146 64C144 80 134 92 118 97C100 102 60 100 18 98Z', FOOT = 'M22 97C60 99 98 100 118 96', MANT = 'M98 56C104 46 114 41 124 42C134 43 140 50 140 58', SPOTS = [[48, 88], [66, 86], [34, 91]];
   const warp = (d, D) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => { const p = D(+x, +y); return f(p[0]) + ' ' + f(p[1]); });
@@ -65,7 +65,7 @@ window.SSSlug = X => {
     if (sleepy()) { if (!s.shut) { setProp(R, ''); go(A.doze()); } nextAt = now + 6000; return; }
     if (s.shut) { go(A.wake()); nextAt = now + 2500; return; }
     if (rain) setProp(R, 'umbrella'); else if (s.prop === 'umbrella') setProp(R, '');
-    if (document.activeElement && document.activeElement.id === 'hq' || !$('slgB').hidden) { go(A.blink()); nextAt = now + 4000; return; }
+    if (document.activeElement && document.activeElement.id === 'hq' || !$('slgB').hidden || document.querySelector('.tour')) { go(A.blink()); nextAt = now + 4000; return; }
     if (r < .42) go(A.blink()); else if (r < .62) go([...A.look(r < .52 ? 1 : -1, r < .57 ? -.5 : .4), ...A.blink()]); else if (r < .84 || moved < 1) { const m = range(), to = s.x > m * .5 ? Math.random() * m * .35 : m * (.55 + Math.random() * .45); moved++; go([...A.look(to > s.x ? 1 : -1, 0, 300), ...A.crawl(to)]); } else if (r < .93 && !rain) { setProp(R, 'phones'); go([...A.nod(), ...A.blink(), act(1500, () => {}, () => setProp(R, ''))]); } else go(A.yawn());
     nextAt = now + 3200 + Math.random() * 6500;
   }

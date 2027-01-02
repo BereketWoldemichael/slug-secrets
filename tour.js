@@ -8,9 +8,10 @@ window.SSTour = X => {
   const pg = '#v-more .pagehead', TOURS = {
     quick: ['The 30-second tour', 'The few things you’ll use every week', [
       ['#homeSearch', 'Ask Slug', 'Ask anything about UCSC in your own words. Typos are fine.'],
+      ['#slgBtn', 'This is Slug', 'Tap it whenever you’ve got a minute. It always knows something you don’t.'],
       ['#v-home .dreamh', 'Say the dream out loud', 'Any dream, any major. I’ll show you how to start it here.'],
       ['#v-home .trail', 'Your shortcuts', 'Your everyday stuff, one tap away. You can swap these in My UCSC.'],
-      ['#v-home .puton', 'You might be missing out', () => X.personal() ? 'Good finds based on what you told me you want.' : 'Good finds to start with. Tell me your interests and these become yours.'],
+      ['#v-home .finds', 'Let me put you on', () => X.personal() ? 'Good finds based on what you told me you want.' : 'Good finds to start with. Tell me your interests and these become yours.'],
       [nav('me'), 'My UCSC', 'What needs you today, your goals and everything you saved. Only on this device.'],
       [nav('help'), 'Help', 'When something goes wrong, start here. In an emergency, call 911.'],
       ['#v-home .allbtn', 'See everything', () => `All ${count()} features in one organized list. Come back whenever you’re curious.`]]],
