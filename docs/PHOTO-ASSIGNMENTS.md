@@ -1,5 +1,7 @@
 # Photos to take: 22 places, one walk
 
+Checked again January 1, 2027 (Wikimedia Commons, about 445 files looked through by name): still nothing accurate that's free to use. The closest was a 2005 picture titled "Barn, UCSC," taken before the Hay Barn was rebuilt and not clear about which barn it is, so it isn't used. Until you take one, each of these pages shows an original drawing that says it's a drawing. Adding a photo replaces the drawing by itself.
+
 These places still have no photo in the app. Twelve of them link to real photos on an official or public page. Ten have neither (marked **none**).
 
 Take the photos yourself. Ask people before they're in one. Stay out of anything closed or reserved. Two per place is plenty: one from the door, one of the thing that makes it special. Hold the phone sideways. Add them with `python3 scripts/photos.py add`.

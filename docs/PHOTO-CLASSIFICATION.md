@@ -28,3 +28,6 @@ Special Collections reading room, Amah Mutsun Relearning Program, Page Smith Lib
 | Has a real photo | 1 | Dead Central |
 | Links to real photos | 12 | See 2 |
 | Neither | 10 | See 5 |
+
+## Since v38
+All 22 show an original drawing from `stamps.js` with the line "This is a drawing of what it's for, not what it looks like." The drawings don't copy any artwork, logo or photo. The Porter Squiggle and "Take Five" stamps are deliberately not pictures of the sculptures.

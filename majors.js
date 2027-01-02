@@ -18,7 +18,7 @@ tapia~Tapia Conference~https://tapiaconference.cmd-it.org/~A computing conferenc
 outreachy~Outreachy~https://www.outreachy.org/~Paid, remote, three months on open source. Coding isn’t the only kind of work~People who face bias in tech. Students can apply for some rounds~Free, paid~program~Two rounds a year~1
 gsoc~Google Summer of Code~https://summerofcode.withgoogle.com/~Get paid to work on open source with a mentor~Anyone 18 or older who’s new to open source~Free, paid~program~Apply in spring~1
 ncl~National Cyber League~https://nationalcyberleague.org/~A hacking competition that gives you a report employers understand~Any U.S. student~Entry fee~contest~Fall and spring~1
-pico~picoCTF~https://picoctf.org/~Learn security by solving puzzles~Anyone~Free~learn~Practice all year~0
+pico~CyLab Security Academy (was picoCTF)~https://picoctf.org/~Learn security by solving puzzles~Anyone~Free~learn~Practice all year~0
 sfs~CyberCorps Scholarship for Service~https://sfs.opm.gov/~Tuition and pay, then a government security job~U.S. citizens and residents at a school that takes part. Check if UCSC does~Free, with a work commitment~money~~1
 aoc~Advent of Code~https://adventofcode.com/~A small coding puzzle every day in December. Old years stay open~Anyone~Free~contest~December~1
 tiny~Tiny Tapeout~https://tinytapeout.com/~Design a real chip and have it made~Anyone. Beginners welcome~Free to design, you pay to get the chip~learn~A few rounds a year~1
