@@ -86,7 +86,7 @@ t|Learn a one-minute monologue tonight and film it once tomorrow. Watch it with 
 l|backstage
 o|actorsequity backstage
 f|Paid student films, children’s theater, or simulated-patient work, where you act out symptoms for medical students.
-m|Paying for “guaranteed” auditions or a talent agency. Real agents take a share after you’re paid.
+m|Paying for auditions that promise a part or a talent agency. Real agents take a share after you’re paid.
 q|Do I have to be a theater major?|No. Auditions for many shows are open. Check with Theater Arts at the start of each quarter.|
 q|How do I get over nerves?|Do it badly in front of five people this week. Nerves shrink with repeats, and they rarely go all the way.|
 q|What about backstage work?|It’s a real career with steadier hours. Stage managers and technicians are always needed on student shows.|dream/events
@@ -702,7 +702,7 @@ m|Going where all your friends go and only meeting them.
 q|How do I pay?|Your UC aid usually goes with you to UCEAP. Add Gilman if you have a Pell Grant.|r/gilman
 q|Will I graduate late?|Not if you plan the classes first. Bring two options to your adviser.|first/adviser
 q|I can’t speak the language.|Lots of programs teach in English. Learn 50 words before you land anyway.|learn
-q|I’ve never left the country.|Start with the passport, since it can take weeks. Then the health and safety page for that place.|r/passport-grant
+q|I’ve never left the country.|Start with the passport, since it can take weeks. Then the health and safety page for that place.|search/passport grant
 @early
 d|Sunday: check the one-page plan. Once a quarter: see an adviser. Once a year: look at summer.
 r|You might give up a quarter abroad, a second major, or sleep. Finishing a quarter early saves real money and nobody will ask why you took four years.
@@ -1547,7 +1547,7 @@ ocean|Asili|Student Environmental Center|Campus Sustainability Council
 wild|Pre-Veterinary Club|Student Environmental Center|CALPIRG|Asili
 farmer|Campus Sustainability Council|Student Environmental Center|Education for Sustainable Living Program|Botanical Medicine & Phytotherapy Club
 doctor|American Medical Student Association|Student Doctor Alliance|Pre-Med Advisory Program|Emergency Medical Slugs|MEDLIFE|SOMOS Latinx en Medicina
-nurse|Emergency Medical Slugs|American Red Cross Association (ARCA)|MEDLIFE|Alpha Psi|CMDA
+nurse|Emergency Medical Slugs|American Red Cross Association (ARCA)|MEDLIFE|Kappa Gamma Delta|CMDA
 healthpro|Aspiring Physician Assistant's Association|Pre-Optometry Society|Pre-Pharmacy Student Association|Pre-Dental Society|Queer Meds|Operation Smile
 therapist|Soluna at UCSC|Undergraduate Neuroscience Club|Applied Psychology & Social Sciences|MENt to Talk|Cognitive Science Student Association
 rehab|American Medical Student Association|Friends of Medicine|Women's Wellness Club
@@ -1572,7 +1572,7 @@ marketer|Alpha Kappa Psi|Delta Sigma Pi|Women in Business|Student Cable Televisi
 realtor|Alpha Kappa Psi|Delta Sigma Pi|Business Economics Academia
 events|TEDx @ UC Santa Cruz|The Slug Collective|Alpha Phi Omega|Student Organization Leadership Council
 travel|SlugMUN|Japanese Student Association|Korean American Student Association|South American Student Association
-chef|Campus Sustainability Council|Student Environmental Center|Society of Cosmetic Chemists
+chef|Campus Sustainability Council|Student Environmental Center|Education for Sustainable Living Program
 lang|Banana Wugs Linguistics Club|Slavic Student Association|Japanese Student Association|Korean American Student Association|South American Student Association
 museum|D'ART History|Historical Society|Crafty Slugs
 trades|Sustainable Architecture Club|Pupcycled at UCSC
