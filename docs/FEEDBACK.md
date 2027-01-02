@@ -14,3 +14,6 @@ The form asks for the kind of feedback, what happened, the page, and an optional
 **What it needs:** only a Google account (use a personal Gmail, since a school account may force sign-in). No server and no cost. Answers live in your Google Drive. The form script hasn't been run yet, so send yourself one test of each path before trusting it.
 
 The site never sends the page name from help, search, My UCSC, My Day or class pages. Delete responses you no longer need at the end of each quarter.
+
+## What works today, with nothing connected
+`#feedback` ("Tell me what to fix", in the footer) has six choices: wrong info, a broken link, couldn't find it, an idea, a hidden spot, this helped. Nothing leaves the page by itself. Students copy it, share it from their phone, or post it on GitHub where anyone can read it. It tells them to leave out names and ID numbers, stops once if it sees a phone number or email, and shows CAPS, 988 and 911 if the words sound like a crisis. Help, search and personal pages never fill in the page name.

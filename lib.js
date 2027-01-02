@@ -52,11 +52,13 @@
   const toMin = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
   const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   /**
-   * item: {always?, rules:[{days:[0-6], open:'HH:MM', close:'HH:MM'}], closed:[{from,to,why}], inQuarterOnly?}
+   * item: {through?, special:[{d, open, close}], always?, rules:[{days:[0-6], open:'HH:MM', close:'HH:MM'}], closed:[{from,to,why}], inQuarterOnly?}
    * ctx: {inQuarter:boolean}. Returns {state:'open'|'closed'|'paused'|'unknown', why, until}
    */
   function hoursStatus(item, now, ctx) {
     const day = ymd(now);
+    if (item.through && day > item.through) return { state: 'unknown' }; // the posted schedule ran out. Never guess past it
+    const odd = (item.special || []).find(x => x.d === day); if (odd) { const m = now.getHours() * 60 + now.getMinutes(); return m >= toMin(odd.open) && m < toMin(odd.close) ? { state: 'open', until: odd.close } : { state: 'closed', why: 'Short hours today' }; }
     for (const c of item.closed || []) if (day >= c.from && day <= c.to) return { state: 'paused', why: c.why };
     if (item.inQuarterOnly && ctx && ctx.inQuarter === false) return { state: 'paused', why: 'Runs only during the quarter' };
     if (item.always) return { state: 'open', why: '24/7' };
@@ -185,7 +187,7 @@
     const course = COURSE_CUES.test(q);
     return {
       urgent: /\b(suicid(?!\w* prevention (club|week|walk|event|group|training|volunteer))|kill myself|want to die|end my life|self.?harm|overdos(?!\w* (of|on) (homework|coffee|caffeine|sugar|boba|reading))|assault|rape|danger|unsafe|abuse|911|crisis)\w*/i.test(q),
-      selfharm: /\b(suicid(?!\w* prevention (club|week|walk|event|group|training|volunteer))|kill(ing)? (myself|my self)|(want|wanna|wish|ready) (to |i was |i were )?(die|dead)|better off dead|end (my life|it all)|want to end it|(dont|don't|don’t) (want|wanna) (to )?(be (here|alive)|live|exist|wake up)( anymore)?|self.?harm|(hurt|hurting|cut|cutting|harm|harming) myself(?! (some|a break|off|shaving|cooking|short|on a|at (the )?(gym|work)))|overdos(?!\w* (of|on) (the )?(homework|work|coffee|caffeine|sugar|boba|reading|studying|school|cute|fun)))\w*/i.test(q) || DARK.test(q) && !/\b(with|between) (my(?! (life|self|head))|him|her|them|the|this)\b|game|movie|show|essay|book|song|character/i.test(q),
+      selfharm: /\b(have|got|holding|looking at|staring at|counting) (the |my |all (the|my) |a bunch of |enough )?(pills|meds|razor|rope|gun)\b.{0,20}(right here|in (my|front)|ready|next to me|out|now|hand)|\benough pills\b|(say(s|ing)?|said|told me|going to|gonna) .{0,16}\b(do it|end it)\b (tonight|today|now|soon)/i.test(q) && !/homework|essay|assignment|laundry|project|prescription|refill|pharmacy/i.test(q) || /\b(i |i just |just )?cut (myself )?(too|so|really|way too) deep\b(?!.{0,16}(finger|cook|onion|knife slipp|wood|paper))/i.test(q) || /\b(suicid(?!\w* prevention (club|week|walk|event|group|training|volunteer))|kill(ing)? (myself|my self)|(want|wanna|wish|ready) (to |i was |i were )?(die|dead)|better off dead|end (my life|it all)|want to end it|(dont|don't|don’t) (want|wanna) (to )?(be (here|alive)|live|exist|wake up)( anymore)?|self.?harm|(hurt|hurting|cut|cutting|harm|harming) myself(?! (some|a break|off|shaving|cooking|short|on a|at (the )?(gym|work)))|overdos(?!\w* (of|on) (the )?(homework|work|coffee|caffeine|sugar|boba|reading|studying|school|cute|fun)))\w*/i.test(q) || DARK.test(q) && !/\b(with|between) (my(?! (life|self|head))|him|her|them|the|this)\b|game|movie|show|essay|book|song|character/i.test(q),
       food: foodHit && !course, foodCourse: foodHit && course, course,
       job: /\b(job|jobs|work study|work-study|hiring|employment|part.?time|paid position|handshake|internship)s?\b/i.test(q),
       money: /\b(money|broke|afford|pay for|scholarship|grant|fafsa|financial aid|loan|rent|tuition|bill)s?\b/i.test(q),

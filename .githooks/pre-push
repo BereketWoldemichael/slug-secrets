@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Code goes to main through `npm run release`. Words in docs/ and data/ can go straight there. Turn this on once: git config core.hooksPath .githooks
+while read -r _ sha ref old; do
+  [ "$ref" = refs/heads/main ] || continue
+  [ "${RELEASE_SHA:-}" = "$sha" ] && continue
+  git diff --quiet "$old" "$sha" -- . ':!docs' ':!data' ':!*.md' 2>/dev/null && continue
+  echo "Stopped: this changes the app. Run: npm run release"; exit 1
+done

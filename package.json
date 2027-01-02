@@ -1,6 +1,6 @@
 {
   "name": "slug-secrets",
-  "version": "38.0.0",
+  "version": "39.0.0",
   "private": true,
   "description": "A student-made guide to everything UC Santa Cruz offers that students miss.",
   "scripts": {
@@ -14,13 +14,16 @@
     "serve": "node scripts/serve-build.mjs",
     "check:site": "node scripts/live-check.mjs",
     "check:browsers": "node scripts/browser-check.mjs",
-    "preflight": "bash scripts/ci/preflight.sh"
+    "preflight": "bash scripts/ci/preflight.sh",
+    "release": "bash scripts/ci/release.sh",
+    "test:dates": "bash scripts/ci/dates.sh"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
+    "esbuild": "^0.25.12",
     "gtfs-realtime-bindings": "^1.1.1",
     "jsdom": "^25.0.0",
     "playwright-core": "^1.66.1",

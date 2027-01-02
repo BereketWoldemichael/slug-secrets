@@ -12,5 +12,8 @@ git clone -q --shared . "$d/repo"; cd "$d/repo"; git checkout -q "$(git -C "$her
 npm ci --silent; npm test; npm run validate; npm run build
 node scripts/serve-build.mjs _site 4199 & srv=$!; sleep 1
 SITE=http://127.0.0.1:4199/slug-secrets/ EXPECT_SHA=$(git rev-parse HEAD) node scripts/live-check.mjs
-ONLY=Chrome SITE=http://127.0.0.1:4199/slug-secrets/ node scripts/browser-check.mjs # the same taps GitHub makes in Safari and Firefox
+S=http://127.0.0.1:4199/slug-secrets/; ONLY=Chrome SITE=$S node scripts/browser-check.mjs
+# Safari's engine and Firefox, the same taps GitHub makes. How to get them: scripts/webdriver-page.mjs
+if [ -n "${LOCAL_WEBKIT:-}" ]; then for n in iPhone iPad Mac; do ONLY=$n SITE=$S node scripts/browser-check.mjs; done; else echo "WARNING: Safari's engine was not checked here. Set LOCAL_WEBKIT."; fi
+if [ -n "${LOCAL_FIREFOX:-}" ]; then ONLY=Firefox SITE=$S node scripts/browser-check.mjs; else echo "WARNING: Firefox was not checked here. Set LOCAL_FIREFOX."; fi
 echo "Preflight passed for $(git rev-parse --short HEAD)"

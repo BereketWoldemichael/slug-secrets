@@ -29,7 +29,7 @@ window.SSDiscover = X => {
   const savedP = () => store.get('hsave', []), saveP = id => { const s = savedP(), on = !s.includes(id); store.set('hsave', on ? [...s, id] : s.filter(x => x !== id)); return on; };
   const heart = id => { const on = savedP().includes(id); return `<button type="button" class="hrt" data-hs="${id}" aria-pressed="${on}" aria-label="Save this place">${ic('heart')}</button>`; };
   let tag = null, view = 'gallery', hmap = null, more = 0; const ST = () => window.SSStamps, withArt = again => { if (ST()) return; const h = location.hash; X.art().then(() => { if (location.hash === h) again(); }).catch(() => {}); };
-  const pcard = (p, big) => { const f = PH.list(p.id)[0]; return `<article class="pcard2${big ? ' lead' : ''}"><a href="#hidden/${p.id}">${PH.img(f, big ? '(min-width:900px) 1100px, 100vw' : '(min-width:1000px) 350px, (min-width:640px) 46vw, 92vw', { eager: big })}<h2>${esc(p.n)}</h2><p>${esc(first(p.d))}</p><small>${esc(p.cost)}${p.cat === 'Off campus' ? ' · Off campus' : ''}${done('p:' + p.id) ? ' · You’ve been' : ''}</small></a>${heart(p.id)}</article>`; };
+  const pcard = (p, big) => { const f = PH.list(p.id)[0]; return `<article class="pcard2${big ? ' lead' : ''}"><a href="#hidden/${p.id}">${PH.img(f, big ? '(min-width:900px) 1100px, 100vw' : '(min-width:1000px) 350px, (min-width:640px) 46vw, 64vw', { eager: big })}<h2>${esc(p.n)}</h2><p>${esc(first(p.d))}</p><small>${esc(p.cost)}${p.cat === 'Off campus' ? ' · Off campus' : ''}${done('p:' + p.id) ? ' · You’ve been' : ''}</small></a>${heart(p.id)}</article>`; };
   function hidden(id) {
     if (hmap) { hmap.remove(); hmap = null; }
     if (id && byP[id]) return one(byP[id]);

@@ -1,6 +1,7 @@
 // Opens a build in Safari's engine (WebKit) and Firefox, before it goes live. ONLY=iPhone runs one of them, so they can run side by side.
 // Run: npx playwright-core install --with-deps webkit firefox, then npm run build, npm run serve, SITE=http://127.0.0.1:4173/slug-secrets/ node scripts/browser-check.mjs
-import { webkit, firefox, chromium, devices } from 'playwright-core';
+import * as PW from 'playwright-core'; import { localEngine } from './webdriver-page.mjs';
+const { chromium, devices } = PW, webkit = process.env.LOCAL_WEBKIT ? localEngine('webkit') : PW.webkit, firefox = process.env.LOCAL_FIREFOX ? localEngine('firefox') : PW.firefox;
 const U = process.env.SITE || 'https://bereketwoldemichael.github.io/slug-secrets/', bad = [], wait = ms => new Promise(r => setTimeout(r, ms));
 const until = async (f, ms = 15000) => { const end = Date.now() + ms; for (;;) { const v = await f().catch(() => null); if (v) return v; if (Date.now() > end) return null; await wait(120); } };
 let ran = 0;
@@ -20,8 +21,9 @@ for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']
     if (hid) bad.push(`${name}: search suggestions covered (${hid})`); await p.evaluate(() => document.activeElement?.blur());
   }
   { // the guided tour: the bubble stays on screen, the lit thing and the Help tab still take taps, and it doesn't come back
-    for (const [tour, stops] of [['quick', 8], ['ahead', 5]]) { // one that stays on Home, one that moves between pages
+    for (const tour of ['quick', 'ahead']) { // one that stays on Home, one that moves between pages
     const pre = `${name}: ${tour} tour`; await p.evaluate(t => { location.hash = 'tour/' + t; }, tour); await calm(2200);
+    const stops = await p.evaluate(() => +(/ of (\d+)/.exec(document.getElementById('trD')?.getAttribute('aria-label') || '') || [])[1] || 0); if (stops < 4) bad.push(`${pre} has ${stops} stops`); // the page says how many, so a new stop can't make this check wrong
     for (let i = 0; i < stops; i++) {
       const v = await p.evaluate(() => { const e = document.querySelector('.tr-b'), g = document.querySelector('.tr-ring'); if (!e) return 'closed'; const b = e.getBoundingClientRect(), r = g.getBoundingClientRect(), h = [...document.querySelectorAll('[data-nav=help]')].find(x => x.getClientRects().length).getBoundingClientRect(), at = (x, y) => document.elementFromPoint(x, y);
         return [b.left < 0 || b.top < 0 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1 ? 'bubble off screen' : '', at(r.left + r.width / 2, r.top + Math.min(r.height / 2, 20))?.closest('.tour') ? 'lit part blocked' : '', at(h.left + h.width / 2, h.top + h.height / 2)?.closest('[data-nav=help]') ? '' : 'Help blocked'].filter(Boolean).join(', '); });

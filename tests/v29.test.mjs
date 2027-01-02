@@ -18,7 +18,7 @@ test('housing: rents are dated, sourced and expire, and nothing invents one', ()
 });
 test('service worker: photos keep their own cache, every script is cached with this version', () => {
   const sw = R('sw.js'), html = R('index.html'), v = /const V = '([^']+)'/.exec(sw)[1]; assert.ok(sw.includes("'ss-photos'") && sw.includes('k !== PHOTOS')); assert.ok(!/photos\/.*webp/.test(sw));
-  for (const m of html.matchAll(/<script src="([\w]+\.js)\?v=([^"]+)"/g)) { assert.equal(m[2], v); assert.ok(sw.includes(`'${m[1]}'`), m[1]); } ['housemap.js', 'housing.js', 'ahead.js'].forEach(f => assert.ok(sw.includes(`'${f}'`)));
+  for (const m of html.matchAll(/<script(?: fetchpriority="low")? src="([\w]+\.js)\?v=([^"]+)"/g)) { assert.equal(m[2], v); assert.ok(sw.includes(`'${m[1]}'`), m[1]); } ['housemap.js', 'housing.js', 'ahead.js'].forEach(f => assert.ok(sw.includes(`'${f}'`)));
 });
 test('in the page: gallery, filters, saving, a place with no photo, the photo viewer and the housing list', async t => {
   const errs = [], vc = new VirtualConsole(); vc.on('jsdomError', e => { if (!/Not implemented|Could not load/.test(e.message)) errs.push(e.message); });
@@ -28,6 +28,7 @@ test('in the page: gallery, filters, saving, a place with no photo, the photo vi
   $$('[data-tg=sunset]')[0].click(); assert.ok($$('.pcard2').length > 5); $$('.pcard2 [data-hs]')[0].click(); assert.equal(JSON.parse(x.localStorage.getItem('ss_hsave')).length, 1);
   await go('hidden/labyrinth'); assert.match(x.document.querySelector('#v-more').textContent, /See actual photos/); assert.equal($$('#v-more img').length <= 3, true);
   await go('hidden/squiggle'); assert.match(x.document.querySelector('.gal').textContent, /CC BY/); $$('.shotb')[0].click(); assert.match(x.document.querySelector('#lbx').textContent, /1 of 4/);
-  await go('housing/map', 700); assert.equal($$('.hmli').length, x.SS_HM.H.length); const f = x.document.getElementById('hmF'); f.elements.namedItem('b').value = '1800'; f.dispatchEvent(new x.Event('input', { bubbles: true })); $$('[data-h=landing]')[0].click(); assert.match(x.document.querySelector('.hmd').textContent, /3,409/); assert.equal(x.localStorage.getItem('ss_hprefs'), null, 'nothing kept without a yes');
+  await go('housing/map', 700); assert.equal($$('.hmli').length, x.SS_HM.H.length); const f = x.document.getElementById('hmF'); f.elements.namedItem('b').value = '1800'; f.dispatchEvent(new x.Event('input', { bubbles: true })); $$('[data-h=landing]')[0].click(); { const g = w.SS_HM.H.find(h => h.id === 'landing'), now = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); assert.match(x.document.querySelector('.hmd').textContent, w.SS_HM.fresh(g, now) ? /3,409/ : /Rent: ask them/); } // an old rent hides itself, on purpose
+ assert.equal(x.localStorage.getItem('ss_hprefs'), null, 'nothing kept without a yes');
   await go('photos'); assert.match(x.document.querySelector('#v-more').textContent, /isn’t open yet/); assert.deepEqual(errs, []);
 });

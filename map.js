@@ -239,7 +239,10 @@
     list.forEach(({ l, r }) => { const s = ST[r.status]; const open = () => lotSheet(l); L.polygon(l.g, { color: s[2], weight: 2, fillColor: s[2], fillOpacity: .45 }).on('click', open).addTo(players); if (r.status !== 'no' || pmap.getZoom() >= 16) L.marker([l.y, l.x], { icon: L.divIcon({ className: 'lpin', html: `<span style="--c:${s[2]}">${esc(l.id)}<em>${s[3]}</em></span>`, iconSize: [46, 26], iconAnchor: [23, 13] }), title: `Lot ${l.id}, ${s[0]}`, alt: `Lot ${l.id} ${l.n}: ${s[0]}`, keyboard: true }).on('click', open).addTo(players); });
     const o = Q.near || here; if (Q.near) L.marker([Q.near.y, Q.near.x], { icon: L.divIcon({ className: 'mpin focus', html: `<span>${ic('pin')}</span>`, iconSize: [44, 44], iconAnchor: [22, 40] }), alt: Q.near.n, title: Q.near.n }).addTo(players); showMe(L, pmap);
     if (fit && o) { const n = list.filter(x => x.r.status === 'free' || x.r.status === 'paid' || x.r.status === 'mine').slice(0, 4).map(x => [x.l.y, x.l.x]); pmap.fitBounds([[o.y, o.x], ...n], { padding: [40, 40], maxZoom: 17 }); } else if (fit) pmap.fitBounds([[36.977, -122.0695], [37.0038, -122.0495]], { padding: [4, 4] });
+    if (!pmap._thin) { pmap._thin = 1; pmap.on('zoomend', thin); } thin();
   }
+  // two lots on top of each other? Show one until you zoom in. The shape and the list still open both
+  function thin() { if (!players || !pmap) return; const up = []; players.eachLayer(m => { const e = m.getElement && m.getElement(); if (!e || !m.getLatLng || !e.classList.contains('lpin')) return; const a = pmap.latLngToLayerPoint(m.getLatLng()), hit = up.some(b => Math.abs(a.x - b.x) < 48 && Math.abs(a.y - b.y) < 28); e.style.display = hit ? 'none' : ''; if (!hit) up.push(a); }); }
   const hoursText = l => l.h24 ? 'Every day, 24 hours' : `${l.days === 'all' ? 'Every day' : 'Monday to Friday'}, ${P.fmtT(l.o)} to ${P.fmtT(l.c)}`;
   function lotSheet(l) {
     const t = now(), o = opts(), n = P.at(l, t.date, t.min, o), key = n.s === 'permit' ? 'no' : n.s, s = ST[key], nx = P.nextChange(l, t, o); const out = l.h24 ? null : l.days === 'mf';

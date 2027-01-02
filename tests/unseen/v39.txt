@@ -1,0 +1,302 @@
+# 300 situations written January 2, 2027, before looking at any answer. Kept apart from tests/audit: nothing here is used to tune search.
+# group | what the student types | what a right first answer has to mention (any of these)
+firstgen|nobody in my family went to college and idk what a syllabus is|syllabus|first.?gen|class|office hours|week
+firstgen|what even is a prerequisite|prereq|class|enroll|advis
+firstgen|my parents dont get why i cant come home every weekend|famil|parent|talk|home|caps
+firstgen|is there a program for first gen kids here|first.?gen|eop
+firstgen|whats the difference between a subsidized and unsubsidized loan|subsid|loan|interest
+firstgen|how do i talk to a professor without sounding dumb|office hours|professor|email|say
+firstgen|what is a unit and how many do i need|unit|credit|180|graduat
+firstgen|do i have to buy all the textbooks before class starts|textbook|reserve|free|library|book
+firstgen|what does w on transcript mean|withdraw|transcript|\bw\b|grade
+firstgen|everyone else seems to already know how this works|first.?gen|know|belong|start|guide|figure|new
+firstgen|can my mom see my grades|grade|ferpa|privacy|parent|record
+firstgen|who do i ask when i dont know who to ask|ask|advis|slug support|help|slug
+firstgen|eop counselor how do i get one|eop|counselor
+firstgen|what is a major declaration and when is it due|declar|major|deadline
+firstgen|how to read my financial aid letter|aid|grant|loan|letter
+firstgen|i feel like they let me in by mistake|belong|impostor|imposter|caps|not alone|talk
+firstgen|what are office hours actually for|office hours|professor|ta
+firstgen|can i get my application fees back or waived for grad school|waiver|grad|fee
+firstgen|what is work study|work.?study|job
+firstgen|my dad lost his job and hes the one helping me pay|appeal|aid|income|slug support|changed
+firstgen|how do i build credit|credit
+firstgen|my family needs me to send money home|money|job|aid|support|emergency|basic needs|slug support|talk
+firstgen|does ucsc have mentors|mentor|peer
+firstgen|what is a ged requirement or GE|ge\b|general ed|requirement|class
+firstgen|i dont have a printer at home how do i print stuff|print
+firstgen|what should i do my first week|week|first|class|start
+firstgen|how do i get reference letters if no one knows me|letter|recommend|office hours|professor
+transfer|i transferred from de anza whats different here|transfer|quarter
+transfer|which of my community college credits counted|credit|transfer|articulat|assist|advis
+transfer|i only have 2 years is that enough to do research|research|transfer|two
+transfer|is there a place for transfer students to hang out|transfer|stars|lounge|center
+transfer|how do i get into upper div classes as a transfer|class|enroll|prereq|upper|transfer|waitlist
+transfer|transfer housing guarantee how long|hous|guarantee|transfer
+transfer|semester to quarter units conversion|unit|1\.5|quarter|semester
+transfer|im 27 and everyone is 19|re-?entry|transfer|older|friend|stars|nontraditional|people
+transfer|went from a 3.9 at cc to a 2.4 here|grade|transfer|tutor|advis|gpa|shock
+transfer|does igetc cover everything|igetc|ge|requirement|transfer
+transfer|can i still study abroad if i transferred|abroad|transfer
+transfer|when do i have to declare my major as a transfer|declar|transfer|major
+transfer|need to make friends but everybody already has their group|friend|people|club|meet
+transfer|commuting from salinas as a transfer|bus|metro|commut|park|49|drive
+transfer|transfer student internship timeline|intern|transfer|timeline|apply
+transfer|veteran transfer student benefits|veteran|gi bill|vets
+transfer|my old college hasnt sent my transcript|transcript|admission|registrar|hold|send
+transfer|are there scholarships just for transfers|scholarship|transfer
+transfer|do transfers get priority enrollment|enroll|priority|transfer|appointment
+transfer|i missed transfer orientation what now|orientation|transfer|advis|start
+transfer|can i minor in something or is it too late|minor|advis|late|declar
+transfer|spring admit how do i catch up|spring|advis|catch|plan|class|transfer
+transfer|how many units can i transfer in max|unit|transfer|credit|max
+transfer|cabrillo cross enrollment while at ucsc|cross|cabrillo|enroll|community college
+transfer|stars center|stars|transfer
+transfer|re entry student resources|re-?entry|stars|transfer|parent
+transfer|i feel behind everyone in my cs classes i just transferred|tutor|transfer|lss|help|class|behind|cse
+intl|i am on f1 visa can i work off campus|cpt|opt|f-?1|off.?campus|isss|international
+intl|how many hours can i work on campus with f1|20|f-?1|hours|international|isss
+intl|my i20 expires soon|i-?20|isss|international
+intl|where do i get a social security number|social security|ssn|isss|international
+intl|what is opt and when do i apply|opt|f-?1|international|isss
+intl|i cant open a bank account|bank|account
+intl|drop below 12 units international student|international|f-?1|isss|reduced|units|full.?time
+intl|i dont understand my professors accent and im falling behind|tutor|office hours|record|notes|lss|help|class|professor
+intl|english is my second language need help with essays|writing|tutor|essay|english
+intl|do international students get financial aid|aid|international|scholarship
+intl|traveling home over break will i get back in|i-?20|travel|signature|visa|isss|international|home
+intl|does ship insurance cover the er|ship|insurance|emergency|er\b
+intl|im so homesick i miss my moms food|home|food|friend|people|talk|cook|culture|caps
+intl|stay in dorms during winter break international|break|hous|stay|international
+intl|need a letter to prove im enrolled|enrollment verif|verif|letter|registrar|enrolled
+intl|taxes for international students form 8843|tax|8843|international
+intl|can i drive with my license from korea|license|dmv|drive
+intl|curricular practical training|cpt|practical|intern|international|isss
+intl|halal food near campus|halal|food|dining
+intl|how do i send money home cheap|money|send|transfer|bank|wire
+intl|my visa got denied renewal and school starts monday|visa|isss|international|global|help
+intl|make american friends|friend|people|club|meet|international
+intl|what is tipping|tip|15|20|restaurant|don.t have a page
+intl|is santa cruz safe at night for me|safe|ride|night|walk|escort
+intl|international coffee hour|international|coffee|event|global|meet
+intl|internship on f-1 that is paid|cpt|intern|f-?1|international|isss
+intl|my english is bad for interviews|interview|practice|career|mock
+money|my card declined at safeway|food|pantry|calfresh|money|slug support|broke|free
+money|i have 11 dollars until the 15th|food|pantry|calfresh|money|slug support|week
+money|phone bill or groceries cant do both|calfresh|pantry|food|bill|slug support|basic needs|phone
+money|ucsc says i have a hold bc of money|hold|balance|aid|account|student business|bill|pay
+money|how do i get an emergency loan|emergency|loan|aid|slug support
+money|aid got cut this year no idea why|aid|appeal|financial
+money|can i get food stamps with a meal plan|calfresh|meal plan|food
+money|need 200 bucks by friday|emergency|loan|slug support|money|job|aid|today
+money|my grant didnt show up|aid|grant|refund|disburse|financial
+money|cant afford my calc book|textbook|book|reserve|free|library
+money|laundry money|laundry|free|slug support|pantry|money
+money|is there free stuff for broke students|free|broke|pantry|money
+money|im working 30 hours and still short|aid|calfresh|hours|job|money|slug support|help
+money|late fee on tuition|late|fee|tuition|waive|bill|pay
+money|payment plan for winter|payment|plan|defer|tuition|tps
+money|need a laptop cant afford|laptop|borrow|loan
+money|how to get fafsa reconsidered|appeal|aid|fafsa|reconsider|income
+money|parents wont fill out fafsa|parent|depend|fafsa|aid|appeal
+money|cheapest way to eat here|food|cheap|free|pantry|calfresh|meal
+money|got scammed on venmo|scam|bank|report|police|fraud
+money|sell my stuff fast for cash|sell|money|buy|reverb|craigslist|facebook|free|cash|job
+money|should i take out a private loan|loan|private|federal|aid
+money|what happens if i dont pay my tuition by the deadline|tuition|drop|late|fee|deadline|pay|plan
+money|free winter jacket|jacket|coat|cloth|free|closet|pantry
+money|credit card debt is eating me alive|debt|credit|budget|money|talk
+money|can i use ebt on campus|ebt|calfresh|food
+money|i skipped dinner again|food|pantry|eat|calfresh|hungry|tonight
+acad|got a 31 on my chem midterm|tutor|midterm|office hours|grade|drop|lss|chem
+acad|what happens if my gpa goes under 2.0|probation|gpa|2\.0|standing|advis
+acad|subject to disqualification email|disqualif|probation|standing|advis|appeal
+acad|can i take a class pass no pass|p/?np|pass
+acad|last day to drop without a w|drop|deadline|\bw\b
+acad|i stopped going to class and its week 6|class|advis|withdraw|drop|talk|week|slug support|back
+acad|professor wont respond to my emails|professor|email|ta|office hours|department|advis
+acad|accused of cheating and i didnt|integrity|misconduct|accus|report|advis|ombuds
+acad|how do i get an incomplete|incomplete
+acad|waitlisted for 3 classes starts monday|waitlist|enroll|class
+acad|retake a class i got a D in|repeat|retake|class|grade|d\b
+acad|cant focus at all when i study|focus|study|caps|drc|adhd|tutor
+acad|essay due tonight nothing written|essay|writing|extension|start|tonight|now
+acad|i hate my major|major|switch|chang
+acad|math 11b tutor|tutor|lss|math
+acad|study room open right now|room|library|study|book
+acad|whos my academic advisor|advis|college|major
+acad|too many units this quarter im drowning|drop|unit|advis|overwhelm|talk|class|quarter
+acad|final exam conflict two at same time|final|exam|conflict|professor
+acad|how do curved grades work|grade|curve|class|don.t have a page
+acad|need to take a quarter off|leave|withdraw|quarter off|break|off
+acad|grade dispute my ta graded wrong|grade|dispute|griev|ta|professor|appeal
+acad|best place to study with no noise|quiet|study|library
+acad|enrollment appointment already passed|enroll|appointment|class|waitlist
+acad|group project partner ghosted me|group|partner|professor|ta|project
+acad|i want to drop out|leave|drop|talk|advis|break|withdraw|option
+acad|can i get notes someone else took|notes|note|drc|share|class
+acad|lecture recordings webcast|record|webcast|lecture|canvas|class
+housing|sleeping in my car this week|slug support|shelter|emergency|hous|tonight|safe
+housing|landlord kicking us out in 3 days|evict|tenant|landlord|legal|notice|rights
+housing|my housing fell through and classes start monday|hous|emergency|slug support|tonight|room
+housing|couch surfing since november|slug support|hous|emergency|shelter|basic
+housing|black mold in my room making me sick|mold|landlord|repair|hous|report|habitab
+housing|moved out a month ago still no deposit back|deposit|landlord|21|small claims|tenant
+housing|no heat in our apartment|heat|repair|landlord|habitab|hous
+housing|roommate moved out and now rent doubled|rent|roommate|lease|hous|help
+housing|craigslist room asks for wire transfer|scam|wire|never|room
+housing|got a housing offer should i take it|hous|offer|accept|cost|contract
+housing|cancel my dorm contract|contract|cancel|hous
+housing|whats the cheapest way to live here|cheap|rent|hous|room|cost
+housing|need to get out of my house its not safe with my parents|safe|care|talk|hous|911|emergency|slug support
+housing|off campus housing under 900|rent|hous|room|cheap
+housing|roommate brings people over at 3am|roommate|ra\b|mediat|talk|room
+housing|what do i need to sign a lease|lease|sign|deposit|credit|cosign
+housing|no cosigner|cosign|guarantor|lease|rent|hous|sign
+housing|where do i shower if i dont have a place|shower|gym|slug support|rec|athletic|hous
+housing|can they raise my rent mid lease|rent|lease|raise|increase|tenant
+housing|section 8 student|section 8|voucher|hous|low|afford
+housing|family student housing waitlist|famil|hous|waitlist
+housing|locked out of dorm|lock|hous|ra\b|key|csc|police
+housing|pest problem roaches|pest|roach|landlord|repair|hous|fix
+housing|is living in a van legal here|van|rv|park|safe|hous|vehicle|legal
+housing|housing for summer only|summer|hous|sublet
+housing|dorm vs apartment cost|cost|dorm|apartment|rent|hous
+housing|utilities are 300 a month|utilit|bill|pg|care|cost|budget|rent|power
+disab|i think i have adhd how do i get tested|adhd|test|drc|caps|health|evaluat
+disab|extra time on exams|drc|accommodat|extra time|exam
+disab|im deaf need interpreter for lecture|drc|interpret|deaf|accommodat
+disab|elevator broken in my building and i use a wheelchair|elevator|drc|access|repair|report|wheelchair
+disab|professor refused my accommodation letter|drc|accommodat|professor|ada|report
+disab|broke my leg how do i get around campus|drc|ride|cart|shuttle|disab|transport|access
+disab|accessible routes with no stairs|access|route|stairs|map|drc
+disab|emotional support animal in dorm|animal|esa|drc|hous
+disab|chronic pain keeps making me miss class|drc|accommodat|miss|class|health
+disab|note taker accommodation|drc|note
+disab|i have dyslexia and textbooks kill me|drc|dyslex|audio|textbook|alternat|read
+disab|autism support group|autis|neurodiv|drc|caps|group
+disab|disability parking permit on campus|park|disab|placard|permit
+disab|my meds make me sleep through morning class|drc|class|medic|health|sleep|accommodat
+disab|does drc cost money|drc|free|cost|disab
+disab|reduced course load because of health|reduced|drc|unit|load|part.?time|aid|health
+disab|i use a screen reader and canvas isnt working|screen reader|drc|access|canvas|its
+disab|depression counts as a disability right|drc|depress|disab|caps|yes|mental
+disab|where to get crutches|crutch|health|student health|borrow|wheelchair|drc
+disab|concussion cant look at screens|concussion|health|drc|doctor|screen|accommodat
+disab|priority registration for disabled students|drc|priority|enroll
+disab|quiet place when im overstimulated|quiet|calm|room|reflect|sensory|place
+disab|temporary injury accommodations|drc|accommodat|temporary|injur
+disab|service dog in class|service|dog|animal|drc
+disab|low vision large print exams|drc|large|vision|exam|accommodat
+disab|anxiety so bad i cant present in front of class|anxi|drc|caps|present|speak|professor
+disab|scholarship for disabled students|scholarship|disab|drc
+intern|i have zero experience and need a summer internship|intern|experience|project|resume|apply
+intern|got a recruiter email is it real|scam|recruit|real|check|never
+intern|interview tomorrow im panicking|interview|practice|tomorrow|career
+intern|psych major internships|intern|psych|career|handshake
+intern|career fair is friday and i only own hoodies|wear|cloth|closet|career|fair
+intern|is it too late to apply for summer 2027|summer|late|apply|intern|deadline
+intern|rejected from 40 internships|reject|intern|resume|apply|career|try|one thing
+intern|how do i write a cover letter|cover letter|career|resume
+intern|where do cs majors find internships|intern|cse|cs|career|handshake|software
+intern|on campus job that lets me study|job|campus|desk|handshake|study
+intern|linkedin with nothing on it|linkedin|profile|resume
+intern|negotiate my offer|offer|negotiat|salary|pay
+intern|unpaid internship worth it|unpaid|paid|intern|credit|fund
+intern|biology research for undergrads paid|research|paid|bio|lab|urop|fund
+intern|reference for a job who do i put|reference|recommend|professor|boss|ask
+intern|do i need a portfolio for ux|portfolio|ux|design|project
+intern|get credit for internship|credit|intern|course
+intern|handshake not loading my account|handshake|career|account|login
+intern|internship in another city how do i pay rent|rent|intern|fund|hous|stipend|cost
+intern|marine bio internship monterey|marine|ocean|aquarium|intern|monterey|bay
+intern|i want to work in film but dont know anyone|film|people|alumni|crew|network
+intern|resume for first job ever|resume
+intern|government internships dc|dc|government|washington|ucdc|intern
+intern|teaching job after graduation|teach|credential|school
+intern|how to ask alumni for advice|alumni|message|ask|network|talk
+intern|boss isnt paying me|wage|pay|labor|legal|boss|report
+intern|summer jobs in santa cruz|summer|job|santa cruz|boardwalk|work
+lonely|i eat alone every single day|friend|people|alone|lonel|eat|club|talk
+lonely|its week 8 and i dont know a single person|friend|people|meet|club|week
+lonely|my best friend stopped talking to me|friend|talk|caps|listen|people
+lonely|roommates all hang out without me|roommate|friend|people|talk|club
+lonely|breakup and i cant get out of bed|talk|caps|listen|break|counsel|988
+lonely|im the only black student in all my classes|black|african|community|people|club|center|belong
+lonely|queer and not out yet|lgbt|queer|lionel|cantu|center|talk
+lonely|where do shy people make friends|friend|people|club|shy|quiet
+lonely|nobody at this school is like me|people|club|communit|belong|friend|center|find
+lonely|weekends are the worst i just stay in my room|weekend|friend|people|do|event|talk|alone
+lonely|i miss my dog|dog|pet|animal|home|friend|talk
+lonely|grandma died and i have finals|grie|loss|slug support|professor|final|talk|caps|sorry
+lonely|dont drink how do i meet people|people|friend|club|sober|meet|recover
+lonely|anyone play smash|smash|game|gaming|club|esport
+lonely|muslim students on campus|muslim|msa|club
+lonely|social anxiety at clubs|anxi|club|people|friend|caps|small
+lonely|looking for a pickup soccer game|soccer|intramural|pickup|rec|sport
+lonely|i moved off campus and never see anyone|friend|people|club|meet|commut|campus
+lonely|church near ucsc|church|christian|faith|worship|spirit
+lonely|feel invisible here|alone|talk|caps|friend|people|belong|lonel|988
+lonely|somewhere to just be around people without talking|study|cafe|library|lounge|people|place|alone
+lonely|latino student orgs|latin|chican|club|el centro|hispanic
+lonely|i think i picked the wrong school|transfer|talk|belong|advis|friend|leave|not alone|option
+lonely|no one came to my birthday|friend|talk|people|alone|sorry|lonel|caps|celebrat
+lonely|gaming club|gam|esport|club
+lonely|want to join a band|band|music|people|crew|play
+lonely|older student nobody my age|re-?entry|transfer|older|people|friend|stars|age
+emerg|my roommate took a whole bottle of pills|911
+emerg|friend isnt breathing right after drinking|911
+emerg|i keep thinking everyone would be better off without me|988|caps
+emerg|guy has been following me from the bus|911|police|safe
+emerg|i got roofied last night i think|911|care|hospital|health|advocate
+emerg|smell gas in my apartment|gas|911|leave|pg
+emerg|chest hurts and my arm is numb|911
+emerg|someone is trying to get in my door|911
+emerg|i was raped|care|advocate|911|hotline
+emerg|my ex has my address and says hes coming|911|police|care|safe
+emerg|allergic reaction throat closing|911
+emerg|i hurt myself and its bleeding a lot|911|988
+emerg|dont want to wake up tomorrow|988
+emerg|car accident on highway 1 what do i do|911|accident|insur|police
+emerg|friend posted a goodbye message on instagram|988|911
+emerg|fire in the kitchen|911|out
+emerg|hit my head and keep throwing up|911|health|er\b|emergency
+emerg|ice agents on campus|rights|undocu|immig|legal|lawyer|police
+emerg|my boyfriend choked me|911|care|violence|hotline|safe
+emerg|power out whole neighborhood|outage|power|pg|alert
+emerg|earthquake just happened|earthquake|drop|safe|alert|cover|aftershock
+emerg|i took too much adderall heart racing|911|poison
+emerg|friend cant stop shaking and is seeing things|911|988|crisis
+emerg|someone stole my backpack with everything in it|stolen|police|theft|report|bag|lost
+emerg|lost my wallet with my id and cards|lost|id\b|card|bank|wallet
+emerg|stuck downtown phone at 3 percent its late|ride|bus|safe|night|home
+emerg|i might be pregnant and im scared|pregnan|health|test|talk|option
+slang|no cap i might flunk bio|tutor|grade|drop|class|bio|lss|fail
+slang|yo wheres the free food at|food|pantry|free
+slang|im cooked for finals fr|final|study|tutor|plan
+slang|finna drop this class|drop|class|deadline
+slang|hw do i gt a prkng prmit|park|permit
+slang|calfesh aplication|calfresh
+slang|wifi trash in my dorm|wi-?fi|eduroam|resnet|its|internet|network
+slang|need a fit for interview asap|cloth|closet|interview|wear
+slang|lowkey depressed ngl|caps|talk|988|counsel|depress
+slang|bro my landlord wilding|landlord|tenant|rent|hous|legal
+slang|whats the move tonight|tonight|do|event|free|happening|spin|something
+slang|dinning hall hrs|dining|hours|open|food
+slang|tryna get buff|gym|rec|fitness|work.?out|lift|strength
+slang|fin aid office numbr|aid|831|call|financial
+slang|ts pmo nobody answers the phone at advising|advis|email|drop.?in|appointment|department
+slang|where can i smash a burrito|food|burrito|eat|taco|don.t have a page
+slang|gimme easy GEs|ge\b|class|easy|requirement
+slang|bruh i overslept my midterm|midterm|professor|email|miss|exam
+slang|prof is mid should i switch|class|switch|drop|professor|section|enroll
+slang|need bread|money|job|calfresh|food|cash|broke|paid|pantry
+slang|deadass homeless rn|slug support|shelter|hous|tonight|emergency
+slang|libary open late?|library|open|hours|mchenry|closed
+slang|skool starts monday n im not enrolled|enroll|class|hold|regist|advis
+slang|aint got no ride home|ride|bus|home|metro|safe
+slang|my shi got towed|tow|car
+slang|idk bro just tired of everything|talk|caps|988|tired|listen
+slang|recs for hikes|hike|trail|walk|pogonip|wilder|redwood
+firstgen|what happens at a college career center|career|resume|success|interview
+slang|can u help me|help|what|tell|ask

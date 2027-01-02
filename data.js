@@ -17622,6 +17622,9 @@ window.SS={
    "ck": "2026-12-27",
    "note": "Hours aren’t published. Music students get priority. Check with the Music Department before you go."
   },
+  {"t":"Gym (East Field House)","where":"Hagar Drive, east side","rules":[{"days":[1,2,3,4,5],"open":"06:00","close":"23:00"},{"days":[0,6],"open":"08:00","close":"20:00"}],"special":[{"d":"2027-01-03","open":"12:00","close":"20:00"},{"d":"2027-01-15","open":"06:00","close":"17:00"},{"d":"2027-03-19","open":"06:00","close":"17:00"},{"d":"2027-03-28","open":"12:00","close":"20:00"}],"closed":[{"from":"2026-12-12","to":"2027-01-02","why":"Closed for winter break. Back January 3, noon to 8pm."},{"from":"2027-01-17","to":"2027-01-18","why":"Closed for MLK Day, January 17 and 18."},{"from":"2027-02-13","to":"2027-02-15","why":"Closed for Presidents’ Day, February 13 to 15."},{"from":"2027-03-20","to":"2027-03-27","why":"Closed for spring break. Back March 28, noon to 8pm."},{"from":"2027-05-29","to":"2027-05-31","why":"Closed for Memorial Day."},{"from":"2027-06-11","to":"2027-06-20","why":"Closed for commencement."}],"through":"2027-06-20","id":"gym","u":"https://goslugs.com/sports/2026/7/30/facility-hours-2627","note":"Weekdays 6am to 11pm, weekends 8am to 8pm. Closed January 17 and 18, February 13 to 15, and over spring break.","ck":"2027-01-02"},
+  {"t":"50-meter pool","where":"East Field House","rules":[{"days":[1,3],"open":"06:00","close":"07:00"},{"days":[1,3],"open":"09:00","close":"13:30"},{"days":[2,4,5],"open":"06:00","close":"13:30"},{"days":[1,2,3,4,5],"open":"16:00","close":"20:00"},{"days":[6],"open":"11:00","close":"15:30"},{"days":[0],"open":"08:30","close":"15:30"}],"closed":[{"from":"2026-12-12","to":"2027-01-03","why":"Closed for winter break."},{"from":"2027-01-17","to":"2027-01-18","why":"Closed for MLK Day, January 17 and 18."},{"from":"2027-02-13","to":"2027-02-15","why":"Closed for Presidents’ Day, February 13 to 15."},{"from":"2027-03-19","to":"2027-03-27","why":"Closed for spring break."},{"from":"2027-05-29","to":"2027-05-31","why":"Closed for Memorial Day."},{"from":"2027-06-11","to":"2027-06-20","why":"Closed for commencement."}],"through":"2027-06-20","id":"gym","u":"https://goslugs.com/sports/2026/7/30/facility-hours-2627","note":"Closes from 1:30 to 4pm on weekdays, and 7 to 9am Mondays and Wednesdays.","ck":"2027-01-02"},
+  {"t":"McHenry Library","where":"Center of campus","rules":[{"days":[1,2,3,4],"open":"07:30","close":"23:30"},{"days":[5],"open":"07:30","close":"20:00"},{"days":[6],"open":"12:00","close":"20:00"},{"days":[0],"open":"10:00","close":"23:30"}],"closed":[{"from":"2026-12-12","to":"2027-01-03","why":"Closed for winter break. Opens Monday, January 4 at 7:30am."},{"from":"2027-01-18","to":"2027-01-18","why":"Closed for MLK Day."}],"through":"2027-01-31","id":"spaces","u":"https://guides.library.ucsc.edu/libraryhours/calendar","note":"January hours: Monday to Thursday 7:30am to 11:30pm, Friday until 8pm, Saturday noon to 8pm, Sunday 10am to 11:30pm.","ck":"2027-01-02"},
   {
    "t": "Stevenson Fireside Lounge",
    "where": "Stevenson College, Room 177",
@@ -17665,7 +17668,7 @@ window.SS={
    ],
    "id": "arb",
    "u": "https://arboretum.ucsc.edu/visit/",
-   "note": "Gardens open daily 9am–5pm. Free for current UCSC students. Closes for winter holidays (in 2024: Dec 24–Jan 2), so check before you go.",
+   "note": "Gardens open daily 9am–5pm. Free for current UCSC students. It closes over winter holidays, so check then.",
    "ck": "2026-12-27"
   },
   {
@@ -17740,7 +17743,7 @@ window.SS={
    "id": "saferide",
    "u": "https://transportation.ucsc.edu/buses-shuttles/safe-ride/",
    "ck": "2026-12-27",
-   "note": "7pm–midnight, seven days a week while classes are in session. On winter-break hiatus Dec 11, 2026–Jan 2, 2027."
+   "note": "7pm to midnight, seven days a week while classes are in session. Holidays and finals week can be different."
   },
   {
    "t": "KZSC 88.1 FM office",
@@ -17779,25 +17782,16 @@ window.SS={
    "inQuarterOnly": true,
    "id": "popup",
    "u": "https://basicneeds.ucsc.edu/food-security/on-campus/",
-   "note": "Wed 11am–3pm at McHenry Library, Fri 11am–3pm at Science & Engineering Library. Closed winter break; winter quarter starts Friday, Jan 8.",
+   "note": "Wed 11am–3pm at McHenry Library, Fri 11am–3pm at Science & Engineering Library. Runs during the quarter. The first one of winter is Friday, January 8.",
    "ck": "2026-12-27"
   },
   {
    "t": "Community Boating Center",
    "where": "Santa Cruz Harbor",
-   "rules": [
-    {
-     "days": [
-      0,
-      6
-     ],
-     "open": "12:00",
-     "close": "17:00"
-    }
-   ],
+   "rules": [],
    "id": "boating",
    "u": "https://goslugs.com/sports/2026/2/4/about-us",
-   "note": "Open year-round, Saturdays and Sundays noon–5pm. Non-members can go out as guests ($10 student guest fee, once a month).",
+   "note": "UCSC’s own pages disagree on the hours (weekends noon to 5, or every day noon to 6), so check before you go. Non-members can go out as guests ($10 student guest fee, once a month).",
    "ck": "2026-12-27"
   }
  ],
@@ -21506,10 +21500,42 @@ window.SS={
   },
   {
    "d": "2027-01-27",
-   "t": "STEM Career & Internship Fair (late January)",
-   "x": "In 2026 it was Jan 28 at Stevenson Event Center. Register on Handshake.",
+   "t": "Winter career fair: STEM, business and public service",
+   "x": "Stevenson Event Center. UCSC’s employer page also lists an all-majors fair the next day, January 28. Check Handshake for times.",
    "u": "https://careers.ucsc.edu/",
    "a": 1,
+   "id": null
+  },
+  {
+   "d": "2027-01-18",
+   "t": "No class: MLK Day",
+   "x": "McHenry Library is closed. The gym and pool are closed January 17 and 18.",
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
+   "id": null
+  },
+  {
+   "d": "2027-01-20",
+   "t": "Free resume workshop, a week before the career fair",
+   "x": "Career Success Student Lounge, 125 Hahn.",
+   "u": "https://careers.ucsc.edu/",
+   "a": 0,
+   "id": "resume"
+  },
+  {
+   "d": "2027-02-05",
+   "t": "Last day to declare or change a major this quarter",
+   "x": "Same day for the winter graduation application.",
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
+   "id": null
+  },
+  {
+   "d": "2027-02-15",
+   "t": "No class: Presidents’ Day",
+   "x": "The gym and pool are closed February 13 to 15.",
+   "u": "https://registrar.ucsc.edu/calendars-resources/academic-calendar/",
+   "a": 0,
    "id": null
   },
   {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 39.0.0 (January 2, 2027)
+- Nothing reaches main until GitHub has passed every check on that exact commit (`npm run release`).
+- Shared links show their own page first. Smaller code. Photos load before code.
+- Search: 90 new topics, a retrained meaning model, asks “Which is closest?” when unsure, wider emergency phrases.
+- Gym, pool and library hours with closures that expire by themselves. Winter fairs and holidays.
+- Feedback page that sends nothing by itself. Founder page in Bereket’s words.
+
 ## 38.0.0 (January 2, 2027)
 
 - **Slug is alive.** It crawls, blinks, waves with an eye stalk, yawns, listens to music, sleeps from 11 pm to 7 am, and brings an umbrella when the weather service says rain. Tap it for a resource, an open opportunity, a fact, a place, a tip or a deadline. Everything it says was already in the app.

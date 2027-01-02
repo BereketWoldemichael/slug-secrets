@@ -164,3 +164,112 @@ leavecollege|school is too much and im thinking about stopping for a while;take 
 aid|if i drop my hardest class do i lose my aid;dropping below 12 units and financial aid
 foodnow|i run out of cash before the month ends and just eat cereal;eating once a day to save money
 dropclass|thinking about dropping my hardest class but scared what it does
+homeless|been staying on different couches;im out of places to crash;i got nowhere to put my stuff or sleep;showering at the gym because i have no apartment;living out of my trunk;my sublet ended and i have nothing lined up;i cant go back to my parents house its dangerous;got kicked out by my mom;parents said dont come back;slept in the library again
+findhousing|section 8 apartments;income based housing;housing voucher;rooms for under 1000;married student apartments;apartments that take kids;need a place for july;spring sublet;is this listing real before i apply;room for rent near mission street;anywhere cheap left
+rentscam|they want the deposit before i can see the place;landlord is out of the country and wants a wire;room seems too cheap;zelle the first month to hold it;he wont facetime me from the apartment;listing asks for gift cards
+dorm|should i take my housing offer;break my dorm contract;how do i get out of campus housing;room selection time;what happens if i decline housing;difference in price between apartment and dorm
+account|canvas wont load;locked out of myucsc;duo push not coming;handshake login problem;my ucsc email stopped working;portal says error
+accommodations|need my textbooks as audio;screen reader wont read the pdf;i have a vision disability;my ta wont give me my extra time;can i get a notetaker;fewer classes because of my illness;i am hard of hearing;captioning for lecture;testing for a learning disability;where can i be evaluated for adhd;autistic students group;flare ups make me miss class;migraines keep me home;can my dog come to lecture shes a service animal;priority enrollment through drc
+injury|sprained my ankle how do i get to class;on crutches and my class is uphill;wrist in a cast cant type;just had surgery;concussion and have midterms;ride to class with a broken foot
+sick|threw up all night;fever wont go down;weird rash;think i have strep;do i need stitches;my ear hurts bad
+sexualhealth|i think im pregnant what do i do;took a test and its positive;abortion options;my period is two weeks late;scared i might be pregnant
+international|can i get paid on a student visa;ssn for my campus job;off campus work permission;my i20 has the wrong date;travel signature;can i do uber on f1;do i file taxes if im international;cpt paperwork for my internship;when to apply for opt;visa stamp expired can i still stay;bringing my visa documents home for break;am i allowed to take less classes on a visa;no fafsa because im international;scholarships if im not a citizen;my country license can i use it here
+aid|my mom stopped working;dad got laid off last month;our income is half what the fafsa says;explain my award package;what does accept or decline mean on my aid;disbursement hasnt hit;why is my aid less than my roommates;parents refuse to do the fafsa;how do i ask for more money from financial aid
+emergencymoney|need 150 dollars by tomorrow;rent and car broke same week;phone getting shut off;cant do groceries and gas;work doesnt pay me till next week and i have 6 dollars
+budget|supporting my family and myself;i send half my check to my parents;never have money left at the end of the month;how do people afford to live here;bank account with no fees for students;what bank should i use;first time having a bank account
+bill|what if i miss the tuition due date;they charged me a late fee;can i pay in pieces;dropped for nonpayment;balance i cant cover
+earnmoney|sell my old clothes;get rid of stuff for cash;fast cash this weekend;where can i sell my guitar
+campusjob|summer job near the beach;work that lets me do homework;quiet desk job;jobs on campus that arent food
+workproblem|my manager owes me for two shifts;boss keeps cutting my hours;they wont give me breaks;not getting my tips
+internship|how do i pay for housing at my internship;relocation for summer internship;is unpaid ok;marine science internships;last minute summer internship;psych internships that pay;capitol hill internship
+noexperience|what goes in a portfolio;do i need projects to get hired;nothing on my linkedin;what do i put on my first resume;learn by making something real
+noresponse|40 applications zero interviews;keep getting rejected;ghosted after the interview;no callbacks at all
+resume|cover letter help;who reads cover letters;first resume ever;linkedin headline;what does career success do
+interview|interview is tomorrow and im freaking out;nothing nice to wear to my interview;what do people wear to the fair;i only have sneakers and hoodies for the interview;practice interview in english
+afterjob|i want to teach kids after i graduate;teaching credential;graduate in june with no plan;entry level jobs after college
+recletter|need two letters and dont know any professors;who can be my reference;how do you ask for a recommendation
+professor|ta is ignoring my email;what do i call my professor;how to sound normal in an email to a professor;scared of office hours;what happens at office hours
+gradedispute|is 62 passing if its curved;my grade is wrong in canvas;how does the curve work;ta took off points for no reason
+failing|got a 40 on the first test;i might get a d;take the class over;redo a class i failed;grade replacement;am i allowed to repeat this
+behindwork|five assignments behind;havent opened canvas in two weeks;essay due in four hours;i start everything the night before;too many classes this quarter and im sinking;drowning in homework
+missedexam|slept through my final;two finals in the same slot;was sick for the quiz;missed the midterm because of my car
+addclass|im not in any classes and school starts tomorrow;forgot to enroll;every class is full;my enrollment time passed;on three waitlists
+chooseclass|easiest ge;class with no final;recordings of lecture;where are the lecture videos;class taught at night
+advisor|advising never picks up;cant get an advising appointment;who tells me what classes to take;i need a human to look at my plan
+graduateplan|is 15 units normal;how many credits to finish;units from cc that count;semester credits to quarter credits;can i finish in three years;minor with one year left
+transferin|the transfer center;starrs lounge;how is the quarter system different from semesters;transfer gpa shock;transferred and everything moves so fast;do all my igetc classes count;send transcript from my old school;orientation for transfers;im 31 and back in school;transfer students who are older
+impostor|everybody here went to better high schools;i got in by luck;feel dumb in my cs class;other students already know all this;im not smart enough for this major
+lonely|my weekends are just me and my phone;nobody remembered my birthday;roommates never ask me to go;i sit alone at the dining hall;miss my grandma cooking;invisible in every class;i just want somebody to text
+makefriends|who wants to play smash;people to go to the gym with;everyone made friends week one and i missed it;friends who dont party;how to talk to people in my class;commuter with no friends
+culture|church with a college group;mosque nearby;place to pray between classes;jewish life;black students on campus;asian american groups;latinx center;only person who looks like me
+gym|trying to gain muscle;want to start lifting;workout plan for beginners;open swim;gym open tonight
+dining|when does breakfast end;dining hall times today;whats open to eat late;is the dining hall open on a holiday
+studyspot|quiet with other people around;somewhere i can sit for hours;i want background noise not silence;late night spot with outlets
+friendhelp|my friend isnt making sense;my roommate hasnt eaten in days;worried about how much he drinks;friend said something scary
+familyemergency|my brother is in the hospital;need to fly home tonight;dad had a stroke and i have class;funeral next week
+counseling|see a therapist on campus;first time getting counseling;cant stop worrying;who can i vent to;panic in front of people;tired of everything
+sleep|up till 5 every night;meds make me so tired;cant wake up for my 8am;sleep schedule destroyed
+newstudent|tips for my first quarter;what do i do before classes start;idk anything about this school;day one of college;where do i even start here;can you help me
+print|print my essay before class;printer near science hill;scan a document
+textbooks|professor wants a 200 dollar book;access code costs more than food;pdf of the textbook;older edition ok
+legal|got a ticket and a court date;need a free lawyer;immigration officers came to my house;know your rights card
+lostitem|left my water bottle in lecture;someone took my airpods;my bag is gone;wallet stolen
+ride|late downtown and my phone is dying;last bus left;how do i get back to campus at 2am;no car and need to get to the airport
+unsafe|walking back alone at 1am;weird guy keeps showing up to my work;dont feel safe in my building;getting creepy messages
+professor|whats the point of office hours;do students actually show up to office hours;nervous to ask my professor anything;professor said come see me
+tutoring|recursion isnt clicking;i dont get limits;organic chem is brutal;lecture went over my head;who can explain this proof;cse 30 is so hard;the class moves too fast for me;been staring at this problem for three hours;need somebody to sit with me and do physics;discussion section doesnt help
+aid|when do refunds come out;school owes me money back;what happens to my aid if i go part time;difference between grants and scholarships;my fafsa says selected for verification
+bill|why did my tuition go up;weird charge on my student account;what is this campus fee;who do i pay my bill to
+behindwork|cant concentrate on reading;my brain just wont work on this paper;i read and nothing sticks;procrastinating since sunday;staring at a blank page
+newstudent|what should i have done by now;first year checklist;when do we pick classes;how does this school work;feel lost on campus and its week 2
+counseling|my mind wont slow down;keep having panic attacks;need somebody to talk to about my parents divorce;grief counseling
+dining|craving korean food;asian food near downtown;good cheap tacos;ramen place;whats good to eat around here
+foodnow|living off ramen;eating once a day to save money;nothing in the fridge;i had chips for dinner again
+calfresh|help paying for groceries every month;where do i shop with my benefits
+culture|south asian clubs;indian students association;filipino group on campus;where are the other asians;ethiopian community;native students;celebrate lunar new year
+lonely|the cat is my only friend;havent talked to anyone all week;i was so different back home;everyone laughs at stuff i dont get;went whole weekend without speaking
+makefriends|ask a classmate to get lunch;somebody to go surfing with;new friends as a junior;my roommate and i arent really friends;clubs are intimidating alone
+sad|she broke up with me over text;my relationship is ending;long distance is killing me;cant stop crying about him;got cheated on
+international|passport renewal;part time status on f1;on campus job limit for visa;delivery driver on a visa;my parents need a letter for a visitor visa;internship in the city with a visa;sevis
+accommodations|does anxiety qualify for the drc;presentations terrify me because of my stutter;need a room alone for medical reasons;professor refuses my accommodation;hard of hearing in a big lecture;wheelchair access to thimann;cant climb the stairs to class;ptsd;bad knees and lots of hills
+prescription|my meds ran out and the pharmacy is closed;need my inhaler tonight;transfer my prescription here;out of antidepressants
+sick|tired all the time for months;mono;long covid symptoms;been sick for three weeks
+ticket|fight a parking citation;ticket is too expensive;cant afford this parking ticket
+cartrouble|failed smog;need new tires and im broke;weird noise from my engine;car wont turn over
+report|someone stole from my car;my car window got smashed;package stolen off my porch;file a police report
+danger|a guy tried to grab me;he pulled me toward his truck;her lips are blue;he wont wake up after drinking;tongue is swelling;shelf fell on my roommate;man with a knife in the parking lot;brush fire by campus;kid swallowed something
+disaster|the whole building shook;everything fell off my shelves;roads are flooded;no power since last night
+chooseclass|what should i take next quarter;which professor is better;when do classes fill;how many units should a freshman take;19 units too much
+addclass|professor wont give me a permission code;need this class or i dont graduate;class opened then closed;number 14 on the waitlist
+major|dont want to do engineering anymore but my parents do;can i do two majors;is it dumb to switch junior year;environmental studies jobs;can i double major in two years
+leavecollege|taking spring off for family;need to go home and take care of my mom;pause school for a bit
+graduateplan|core requirement for transfers;petition a requirement;myucsc says im missing a ge;am i on track
+homeless|nowhere to go over break;dorm closes and i have no home to go to;can i stay on campus for the holidays
+dormproblem|neighbors blasting music in the dorm;window wont open;heater is stuck on;bathroom on our floor is gross
+roommate|she never cleans;we have nothing in common;he eats my food;passive aggressive notes
+renterrights|owner lets himself in;utilities turned off by the landlord;can i sublet if my lease says no;landlord wont let me have guests
+rentcost|is 1200 a lot for a room;what do people pay for rent;how much are utilities
+lease|whats a cosigner;what is a guarantor;who signs for me if my parents cant
+offer|they asked how much i want to make;start date is before finals;two offers at once;what number do i say
+workproblem|how to give two weeks notice;boss screams at me;quit without drama
+internship|paid summer programs for first years;opportunities for freshmen;when do companies hire for summer;aquarium internship
+research|lab wants me to work for free;how do undergrads get into labs;is it normal to volunteer in a lab first;junior with no lab experience
+resume|does my fast food job go on a resume;does gpa go on my resume;do employers look at grades;retail experience
+interview|what happens in a coding interview;whiteboard interview;nervous about a phone interview
+careerchoice|is my major useless;what jobs can i get with this degree;is this major worth it
+ride|going home to san jose every weekend;gas is so expensive;commute over 17
+studyspot|couch to rest on between classes;where can commuters hang out;lounge with outlets
+discounts|cheap phone bill for students;student haircut deals;cheap eats;what comes free with my id
+earnmoney|paid same day;quick gigs;get paid today;plasma
+failing|that class cooked me;im cooked;got destroyed on the midterm;cse 101 ended me
+passnopass|if i switch to p/np does it count for my major;should i p/np this
+sleep|i havent slept since monday;tired every single day no matter what
+parent|my kid is sick and i have class;childcare during lecture
+motivation|i dont care about school anymore;whats the point of this degree;cant make myself start
+familyemergency|family stuff is happening and i have to miss school;my dads surgery is tuesday
+cheating|used ai on my essay and got caught;turnitin flagged me;professor thinks i copied
+impostor|feels like im the only one lost in lecture;everyone raised their hand but me
+gym|is the gym busy;when is the gym empty;need a gym partner
+foodnow|broke and hungry;need food today no money
+budget|how do i stop being broke;down bad with money;money management help
+startup|my friend and i have an app idea;how do i sell stickers

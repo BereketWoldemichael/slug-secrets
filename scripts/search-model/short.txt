@@ -126,3 +126,10 @@ sleep|Sleep
 hygiene|Free toiletries and showers
 report|Reporting a problem
 appquestion|About this app
+loans|Student loans
+collegewords|What a word means
+proof|Proof you’re a student
+renterfix|Something broken where you rent
+renterrights|Your rights as a renter
+danger|An emergency
+disaster|Storm, outage or earthquake

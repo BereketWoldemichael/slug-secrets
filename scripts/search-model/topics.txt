@@ -126,3 +126,10 @@ sleep~Can't sleep, sleep schedule~sleep|weekplan|struggling|need-to-talk|letstal
 hygiene~Free toiletries, period products, laundry, showers~hygiene|pantr|laundry|c/free|health
 report~Report a problem on campus, give feedback about the university~report|rights|fix|help
 appquestion~About this app itself, who made it, privacy, suggest something~about|share|forward|tour|explore/apps|explore/all
+loans~Student loans: subsidized, unsubsidized, private, parent plus, interest, accept or decline~loans?|money/finder|lost-financial
+collegewords~What a college word means: syllabus, unit, prerequisite, W, GE, transcript, section, quarter~sheet/words|adviser|wnp|first-gen
+proof~Proof of enrollment, student status letter, degree verification, other official paperwork~enrollment-degree-verification|order-transcripts|^sheet
+renterfix~Renting off campus and something is broken, unsafe, moldy, infested, or the landlord won’t fix it~unsafe-living|r/legal|maintenance
+renterrights~Renter rights: deposit not returned, eviction, rent increase, landlord entering, breaking a lease, roommate left~r/legal|eviction|life/lease|renting
+danger~Emergency happening now: fire, break-in, attack, someone hurt, threat, earthquake~tel:911|^help|831459
+disaster~Earthquake, wildfire smoke, evacuation, storm, power outage, road closed, campus closed~campus-closure|cruzalert|nowhere

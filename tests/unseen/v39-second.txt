@@ -1,0 +1,122 @@
+# 120 situations written January 2, 2027, after search was changed and frozen, and scored once. Same rules as v39.txt.
+firstgen|im the first one in my house to do this and every email from school confuses me|first.?gen|eop|adviser|dictionary|word
+firstgen|what does it mean to be on a waitlist|waitlist
+firstgen|do people really go to those professor meeting hours|office hours
+firstgen|my mom keeps asking when i will have a real job|famil|job|career|talk
+firstgen|how come my bill is more than they said|bill|aid|fee|charge|pay
+firstgen|whats the difference between a grant and a loan|grant|loan
+firstgen|how do i know if im doing ok in my classes|grade|gpa|adviser|tutor|class
+firstgen|nobody told me i had to sign up for classes early|enroll|class|waitlist
+firstgen|is there money for books if youre eop|book|eop
+firstgen|what is a provost|provost|adviser|dictionary|college
+firstgen|i dont know how to cook anything|food|cook|calfresh|pantry|meal
+transfer|im from foothill and the quarter feels like a sprint|transfer|starrs|quarter|tutor
+transfer|did my english class from cabrillo count|transfer|credit|count|articul
+transfer|do i have to take core if im a transfer|core|transfer|adviser
+transfer|how late can i switch majors as a junior transfer|major|declar|adviser
+transfer|need a place to nap between classes i commute|lounge|commut|quiet|spot
+transfer|my counselor at cc said i was done with ges but myucsc says no|ge|transfer|credit|adviser|advis|petition
+transfer|too old for dorm parties too young for faculty|people|friend|starrs|age|club
+transfer|getting into a lab as a junior with zero experience|research|lab|professor|email
+transfer|is two years enough time for a double major|major|adviser|plan|finish|graduat
+transfer|driving over the hill from san jose every day|17|bus|commut|park|highway
+intl|can i do doordash on a student visa|visa|work|international|adviser
+intl|my passport expires before i graduate|visa|international|i-?20|adviser|passport
+intl|nobody gets my jokes here and im tired of translating|friend|people|missing|home|international|culture|talk
+intl|got an internship in sf but im on f1|cpt|approv|visa|international|adviser
+intl|where can i buy korean groceries|grocer|food|downtown|store|market|bus
+intl|doctor bill came for 400 and i dont understand insurance here|insurance|bill|ship|health|831-502
+intl|is it rude to say no when americans invite you|friend|people|talk|meet
+intl|can my parents come visit for graduation visa|graduat|visa|ceremony|international
+intl|how do i write like an academic in english|writing|tutor|essay
+intl|need to drop to 10 units am i in trouble with my visa|visa|international|adviser|units
+money|ate ramen for nine days straight|food|pantry|calfresh|eat
+money|my bank account is negative 43 dollars|money|emergency|slug support|food|budget
+money|refund from school when does it hit|refund|aid|disburs|late|financial
+money|can i get my parking ticket lowered im broke|ticket|reduc|contest|appeal|fee
+money|glasses broke and i cant see the board|glasses|eye|vision|optom
+money|my car wont pass smog and i need it for work|car|smog|repair|bus
+money|cheapest phone plan|phone|plan|discount|cheap|money
+money|do i get charged if i drop below full time|units|full.?time|aid|drop|charge|part
+money|there goes my last 20 on gas|gas|bus|metro|food|money|slug support
+money|is there anything that pays the same day|earn|paid|stud|money|job|work|emergency
+money|cant pay my half of rent this month|rent|emergency|slug support
+acad|i keep reading the same page and nothing goes in|focus|study|tutor|one thing|drc|circle
+acad|my lab ta hates me|ta|professor|talk|grade|ombuds|rude|report
+acad|what do i do if i miss lab|lab|miss|email|ta|professor
+acad|can i take 22 units|units|adviser|limit|advis|cap
+acad|ochem is eating me alive|tutor|chem|lss|class
+acad|i used chatgpt and now theres an email from my professor|cheat|integrity|accus|misconduct|save|honest
+acad|when do we find out our finals schedule|final|exam|date|schedule
+acad|which classes fill up first|class|enroll|waitlist
+acad|the proof in 103 made zero sense|tutor|math|office hours|lss|class
+acad|i want to quit engineering but my dad will kill me|major|switch|chang|adviser
+acad|feels like im the only one who doesnt understand recursion|tutor|cse|behind|office hours|lss
+acad|got put on academic notice|probation|notice|standing|adviser|come back
+acad|i need this class to graduate and its full|waitlist|permission|class|full|professor
+housing|roommate never washes dishes and its disgusting|roommate|talk|mediat|ra
+housing|rats in the garage of our rental|landlord|repair|legal|pest|photos
+housing|our lease says no subletting but i have to leave in march|lease|legal|sublet
+housing|landlord wants to come in while im in class|landlord|legal|right|notice|renter
+housing|is 1400 normal for a single room|rent|room|cost|normal|average
+housing|i got nowhere to go for thanksgiving break|break|hous|dorm|stay
+housing|how do people find roommates they dont know|roommate
+housing|the upstairs neighbors party every night|noise|neighbor|roommate|ra|landlord|sleep|talk
+housing|they cut our water off|water|landlord|legal|bill|unsafe|repair|emergency
+housing|whats a guarantor|guarantor|cosign|lease|sign|income
+housing|dorm room has no window that opens|dorm|fix|housing|room|cruzfix|request
+disab|my anxiety meds ran out and its sunday|medic|prescription|pharm|nurse|refill
+disab|i stutter and have an oral presentation|drc|accommodat|professor|present
+disab|walking up to science hill wrecks my knees|drc|van|bus|loop|shuttle|access
+disab|i need a single room for medical reasons|drc|hous|accommodat|medical
+disab|lecture hall is too loud for my hearing aids|drc|accommodat|hear|access
+disab|prof said my accommodations are unfair to others|drc|accommodat|professor|follow
+disab|cant write with my hand in a cast|drc|injur|accommodat|temporary
+disab|long covid and i sleep 14 hours|drc|health|doctor|sick|accommodat|illness
+disab|does ptsd count for the drc|drc|ptsd|yes|disab|accommodat
+disab|ramps near thimann|access|ramp|map|route|entrance|step
+intern|whats a technical interview like|interview|practice|code|leetcode
+intern|who pays freshmen in the summer|intern|paid|summer|job|first
+intern|been at walmart for 3 years does that count on a resume|resume|count|yes|experience
+intern|i got the job but it starts during finals|offer|start|date|ask|final|email
+intern|how do i quit my job nicely|quit|leave|notice|boss
+intern|recruiter asked my salary expectation|salary|number|range|offer|negotiat
+intern|is environmental studies employable|job|career|major|environment
+intern|i want to work at the aquarium someday|aquarium|marine|ocean|volunteer|intern
+intern|lab wants me to volunteer 20 hours free|paid|credit|lab|research|unpaid|volunteer
+intern|do companies care about gpa|gpa|resume|project|experience|grade
+lonely|i talk to my cat more than people|people|friend|alone|talk|lonel
+lonely|every club fair everyone came with friends|alone|club|friend|first
+lonely|my roommate is nice but we have nothing in common|roommate|friend|people|club
+lonely|i used to be funny in high school|friend|people|talk|alone|home|lonel|sad|belong
+lonely|want to find other trans people|trans|lgbt|queer|lionel|cantu|people
+lonely|any punjabi clubs|punjabi|sikh|south asian|indian|club|culture
+lonely|people to surf with|surf
+lonely|haven't spoken out loud since friday|talk|people|friend|caps|alone|lonel
+lonely|my long distance girlfriend wants a break|breakup|break|talk|hurt|relationship|sorry
+lonely|how do i make the first move with a classmate to hang out|friend|ask|talk|people|say|class
+emerg|she drank so much shes snoring weird and cold|911
+emerg|hes got a knife and hes yelling|911
+emerg|my friend texted goodbye and wont pick up|911|988|caps
+emerg|i cant stop thinking about jumping|988|911|caps
+emerg|took my whole bottle of sleeping pills|911
+emerg|some dude tried to pull me into his car|911|police
+emerg|kitchen full of smoke|911|out
+emerg|my tongue is swelling after i ate shrimp|911
+emerg|hes been choking me when he gets mad|911|care|violence
+emerg|there is a fire by the meadow|911
+emerg|my friend had a seizure in lecture|911
+emerg|the ground moved and a shelf fell on me|911|earthquake|cover
+emerg|i cut too deep|911|988
+emerg|my baby cousin swallowed a battery|911|poison
+emerg|someone broke into my car while i was in class|police|report|831|stolen|car
+slang|bro im down bad financially|money|food|emergency|budget|slug support|help
+slang|is the gym packed rn|gym|crowd|busy|occup|pack
+slang|my prof is lowkey racist|report|discriminat|bias
+slang|cs115 cooked me|tutor|class|fail|cse|grade
+slang|where the baddies at|don.t have a page|people|event|party|friend|do
+slang|hmu with a cheap eats list|food|eat|cheap|free
+slang|i aint sleep in 2 days|sleep|caps|night
+slang|gotta dip this quarter family stuff|family|leave|withdraw|adviser|professor
+slang|wats good for stats tutoring|tutor|lss|stat
+slang|fam i need a haircut|hair|cut|cheap|downtown|don.t have a page

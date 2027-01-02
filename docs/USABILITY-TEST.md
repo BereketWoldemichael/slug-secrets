@@ -45,6 +45,25 @@ Ask at the end: "What would make you open this again?" and "What felt like too m
 
 Fix anything two people trip on. Good enough to launch: everyone finishes 2 and 6, and four of five finish the rest.
 
+## The 10 to 20 student round (use this one before sharing wider)
+**Who:** 3 first-years, 3 transfers, 2 commuters, 2 international students, 2 first-gen, 2 outside STEM, 1 who uses large text or a screen reader, 1 who's working a lot of hours. One person can count twice. Ask people you already know first. Nobody needs to tell you why they fit.
+
+**Week 1, five people, in person, 15 minutes each.** Their own phone. Ask before taking notes. No recording, no names.
+1. "What is this for?" Five seconds, then hide it.
+2. "Type something you actually needed help with this quarter. Keep it to yourself if you want." Did the first answer help? Yes, kind of, no. **This is the most important task.** Search was only tested on made-up questions.
+3. "You have $12 until Friday."
+4. "You want a paid summer. What would you do tonight?"
+5. "Find somewhere on campus you've never been."
+6. "Something here is wrong. Tell me." (Do they find **Tell me what to fix**?)
+
+Fix what two people trip on. Then **week 2, five more**, and **week 3, the rest**, with the link and `#test` by text.
+
+**Write down for each task:** did it, seconds, first tap, and their words. For task 2, ask if they'd let you write down the question, without their name. Those go in `scripts/search-model/train3.txt`.
+
+**Stop and fix before continuing if** anyone gets wrong emergency help, a wrong deadline, or a dead phone number.
+
+**Ready to share wider when** 8 of 10 people say their own question got a useful first answer, everyone finishes task 3, and nobody hits a wrong fact.
+
 ## Seven days later
 
 Send one message: "Did you open it again? For what? Did it help you actually do anything?" Count only real actions: applied, emailed, went, booked, got an answer. Three of eight doing one real thing is a good first result. Nobody has run this test yet. Browser simulations don't count as students.

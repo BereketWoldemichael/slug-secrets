@@ -1,0 +1,47 @@
+name: Release check
+# The dress rehearsal. `npm run release` pushes here first. main only moves after every job below is green for that exact commit,
+# so a broken change never reaches main and never stops a deploy. Nothing on this page touches the site.
+on: { push: { branches: [candidate] } }
+permissions: { contents: read }
+concurrency: { group: candidate, cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { part: [1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm test -- --test-shard=${{ matrix.part }}/3
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run build
+      - name: Open the finished build in Chrome, with the accessibility check
+        run: |
+          node scripts/serve-build.mjs _site 4173 & sleep 1
+          SITE=http://127.0.0.1:4173/slug-secrets/ EXPECT_SHA=${{ github.sha }} node scripts/live-check.mjs
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy: { fail-fast: false, matrix: { include: [{ name: iPhone, engine: webkit }, { name: iPad, engine: webkit }, { name: Mac, engine: webkit }, { name: Firefox, engine: firefox }] } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - uses: actions/cache@v6
+        with: { path: ~/.cache/ms-playwright, key: "pw-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}" }
+      - run: bash scripts/ci/get-browser.sh ${{ matrix.engine }}
+      - run: npm run build
+      - run: |
+          node scripts/serve-build.mjs _site 4173 & sleep 1
+          ONLY=${{ matrix.name }} SITE=http://127.0.0.1:4173/slug-secrets/ node scripts/browser-check.mjs

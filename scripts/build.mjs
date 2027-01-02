@@ -12,6 +12,10 @@ rmSync(out, { recursive: true, force: true }); for (const f of files) { const t 
 execFileSync('node', [join(root, 'scripts/make-share.mjs')], { cwd: root }); cpSync(join(root, 's'), join(out, 's'), { recursive: true }); rmSync(join(root, 's'), { recursive: true, force: true });
 const stamp = (f, re, to) => { const p = join(out, f), t = readFileSync(p, 'utf8'), n = t.replaceAll(re, to); if (n === t) throw new Error('could not stamp ' + f); writeFileSync(p, n); };
 stamp('index.html', `?v=${base}`, `?v=${version}`); stamp('index.html', `name="app-version" content="${base}"`, `name="app-version" content="${version}"`); stamp('sw.js', `const V = '${base}'`, `const V = '${version}'`);
+// smaller code, and written so phones from 2020 can read it. Names other files use stay the same
+const esb = await import('esbuild'); let was = 0, now = 0;
+for (const f of readdirSync(out).filter(f => /\.(js|css)$/.test(f))) { const p = join(out, f), t = readFileSync(p, 'utf8'), r = await esb.transform(t, { loader: f.endsWith('.css') ? 'css' : 'js', minify: true, charset: 'utf8', target: ['safari14', 'chrome87', 'firefox84'], legalComments: 'none' }); was += t.length; now += r.code.length; writeFileSync(p, r.code); }
+console.log(`code ${(was / 1e6).toFixed(2)} MB, now ${(now / 1e6).toFixed(2)} MB`);
 // everything the page or the offline copy asks for has to be in the folder
 const html = readFileSync(join(out, 'index.html'), 'utf8'), sw = readFileSync(join(out, 'sw.js'), 'utf8'), want = [...html.matchAll(/(?:src|href)="([^"#:?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).concat([...sw.matchAll(/'([\w./-]+\.(?:js|css|json|html|svg|png|woff2|webmanifest))'/g)].map(m => m[1])), gone = [...new Set(want)].filter(f => !existsSync(join(out, f)));
 if (gone.length) throw new Error('missing from the build: ' + gone.join(', ')); if (!/noindex/.test(html)) throw new Error('noindex is missing');

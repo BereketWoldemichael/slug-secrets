@@ -5,7 +5,7 @@ window.SSPhoto = (() => {
   const all = d.p.map(([f, w, h, alt, b, l, page, yr, at, kind]) => ({ f, w, h, alt, kind, by: d.by[b], lic: d.lic[l][0], licUrl: d.lic[l][1], page, yr, at: at.split(' ') })), by = {}, byF = {};
   all.forEach(p => { byF[p.f] = p; p.at.forEach(k => (by[k] = by[k] || []).push(p)); });
   const list = k => by[k] || [], has = k => !!by[k], sm = p => `photos/${p.f}-s.webp`, lg = p => `photos/${p.f}.webp`;
-  const img = (p, sizes = '(min-width:900px) 420px, 92vw', o = {}) => `<img src="${sm(p)}" srcset="${sm(p)} ${Math.round(p.w > p.h ? 520 : 520 * p.w / p.h)}w, ${lg(p)} ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${o.plain ? '' : esc(p.alt)}" loading="${o.eager ? 'eager' : 'lazy'}" decoding="async">`;
+  const img = (p, sizes = '(min-width:900px) 420px, 64vw', o = {}) => `<img src="${sm(p)}" srcset="${sm(p)} ${Math.round(p.w > p.h ? 520 : 520 * p.w / p.h)}w, ${lg(p)} ${p.w}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${o.plain ? '' : esc(p.alt)}" loading="${o.eager ? 'eager' : 'lazy'}" decoding="async">`;
   const credit = p => `Photo: ${p.page ? `<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.by)}</a>` : esc(p.by)}${p.yr ? ', ' + p.yr : ''}. ${p.licUrl ? `<a href="${esc(p.licUrl)}" target="_blank" rel="noopener">${esc(p.lic)}</a>` : esc(p.lic)}`;
   // one picture that isn't a link, for the top of a page
   const cap = (p, c) => `<figcaption>${c ? `<b>${esc(p.alt)}.</b> ` : ''}${credit(p)}</figcaption>`;

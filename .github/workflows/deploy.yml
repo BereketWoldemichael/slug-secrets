@@ -12,7 +12,7 @@ on:
     workflows: ['Live at UCSC (data sync)', 'Class schedule sync (off by default)', 'Weekly link check', 'Watchdog (looks after the other jobs)']
     types: [completed]
     branches: [main]
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
 # One deploy at a time. A running one always finishes, and the newest waits its turn.
 concurrency: { group: pages, cancel-in-progress: false }
 env: { SITE: 'https://bereketwoldemichael.github.io/slug-secrets/' }
@@ -20,16 +20,16 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    outputs: { sha: '${{ steps.p.outputs.sha }}', go: '${{ steps.p.outputs.go }}', code: '${{ steps.p.outputs.code }}' }
+    outputs: { sha: '${{ steps.p.outputs.sha }}', go: '${{ steps.p.outputs.go }}', code: '${{ steps.p.outputs.code }}', tested: '${{ steps.p.outputs.tested }}' }
     steps:
       - uses: actions/checkout@v5
         with: { ref: main, fetch-depth: 200 }
       - id: p
-        env: { FORCE: "${{ github.event_name == 'workflow_dispatch' }}" }
+        env: { FORCE: "${{ github.event_name == 'workflow_dispatch' }}", GH_TOKEN: '${{ github.token }}' }
         run: bash scripts/ci/plan.sh
   test:
     needs: plan
-    if: needs.plan.outputs.go == 'true'
+    if: needs.plan.outputs.go == 'true' && needs.plan.outputs.tested != 'true' # "Release check" already ran these on the same commit
     runs-on: ubuntu-latest
     timeout-minutes: 12 # a stuck test must never hold up the site
     strategy: { fail-fast: false, matrix: { part: [1, 2, 3] } } # every test still runs, split over three machines
@@ -62,9 +62,9 @@ jobs:
   browsers:
     # Safari's engine and Firefox. After code changes, not after every data refresh.
     needs: plan
-    if: needs.plan.outputs.go == 'true' && needs.plan.outputs.code == 'true'
+    if: needs.plan.outputs.go == 'true' && needs.plan.outputs.code == 'true' && needs.plan.outputs.tested != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     strategy: { fail-fast: false, matrix: { include: [{ name: iPhone, engine: webkit }, { name: iPad, engine: webkit }, { name: Mac, engine: webkit }, { name: Firefox, engine: firefox }] } }
     steps:
       - uses: actions/checkout@v5
@@ -74,14 +74,14 @@ jobs:
       - run: npm ci
       - uses: actions/cache@v6
         with: { path: ~/.cache/ms-playwright, key: "pw-${{ matrix.engine }}-${{ hashFiles('package-lock.json') }}" }
-      - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - run: bash scripts/ci/get-browser.sh ${{ matrix.engine }}
       - run: npm run build
       - run: |
           node scripts/serve-build.mjs _site 4173 & sleep 1
           ONLY=${{ matrix.name }} SITE=http://127.0.0.1:4173/slug-secrets/ node scripts/browser-check.mjs
   deploy:
     needs: [plan, test, build, browsers]
-    if: "!cancelled() && needs.test.result == 'success' && needs.build.result == 'success' && (needs.browsers.result == 'success' || (needs.browsers.result == 'skipped' && needs.plan.outputs.code == 'false'))"
+    if: "!cancelled() && needs.build.result == 'success' && (needs.plan.outputs.tested == 'true' || (needs.test.result == 'success' && (needs.browsers.result == 'success' || (needs.browsers.result == 'skipped' && needs.plan.outputs.code == 'false'))))"
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions: { pages: write, id-token: write }

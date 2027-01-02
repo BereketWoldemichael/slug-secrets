@@ -1,5 +1,16 @@
 # Deploying Slug Secrets (about 20 minutes, free)
 
+## The short version
+```
+git checkout -b my-change        # never work on main
+npm run release                  # checks here, then on GitHub, then main, then the live site
+```
+Once per computer: `git config core.hooksPath .githooks`. Then pushing code straight to main is refused.
+1. Every check on this computer: tests, Chrome, Safari's engine and Firefox if they're installed, accessibility.
+2. The same commit goes to the `candidate` branch. "Release check" runs everything again. A failure here never touches the site.
+3. main moves to that commit. The deploy sees it already passed, builds, puts it up and opens the live site.
+4. Open `build.json` on the live site and compare the commit. Always.
+
 Nothing is public until you do step 3.
 
 1. **Create the repository.** On GitHub, make a new repository (e.g. `slug-secrets`). Upload everything in this folder, or push it with git. Leave `node_modules/` out; `.gitignore` already does this.

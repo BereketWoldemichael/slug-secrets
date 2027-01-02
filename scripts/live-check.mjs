@@ -9,7 +9,7 @@ const SHA = process.env.EXPECT_SHA || '', bad = [], info = [], wait = ms => new 
 let now = {}; for (let i = 0; i < 40; i++) { // Pages can take a few minutes to show the new copy everywhere
   now = await fetch(URL_ + 'build.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})); if (now.commit && (!SHA || now.commit === SHA)) break; if (i === 39) bad.push(`the site shows commit ${String(now.commit).slice(0, 7)}, not ${SHA.slice(0, 7)}`); await wait(live ? 9000 : 500); }
 const want = now.version || '?', idx = await fetch(URL_ + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).catch(() => ''), sw = await fetch(URL_ + 'sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).catch(() => '');
-if (!idx.includes('app.js?v=' + want) || !sw.includes(`'${want}'`)) bad.push('page, offline copy and build.json are not the same version');
+if (!idx.includes('app.js?v=' + want) || !new RegExp(`['"]${want.replace(/\./g, '\\.')}['"]`).test(sw)) bad.push('page, offline copy and build.json are not the same version');
 const AXE = ['home', 'me', 'help', 'explore', 'do/broke', 'afford', 'dream', 'food', 'parking', 'getahead', 'search/' + encodeURIComponent('im broke and dont know what to do'), 'hidden/arboretum'];
 // until(f): asks again until it's true, so a slow machine is slow and not wrong
 const until = async (f, ms = 15000) => { const end = Date.now() + ms; for (;;) { const v = await f().catch(() => null); if (v) return v; if (Date.now() > end) return null; await wait(120); } };
