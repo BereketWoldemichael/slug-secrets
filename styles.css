@@ -1506,7 +1506,8 @@ header.top .badge-indie{display:none}header.top nav a{white-space:nowrap}
 
 /* ==== v38: the slug, the air, and a shorter Home ==== */
 .sl-lid,.sl-oh,.sl-z{opacity:0}.shut .sl-lid{opacity:1!important;animation:none!important}.yawn .sl-oh{opacity:1}.yawn .sl-mouth{opacity:0}
-.slgbtn{position:absolute;z-index:3;left:12px;bottom:3px;width:98px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;will-change:transform}
+.hero3 .h3-in{pointer-events:none}.hero3 .h3-in>*{pointer-events:auto}
+.slgbtn{position:absolute;z-index:1;left:12px;bottom:3px;width:98px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;will-change:transform}
 .slgbtn svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}.slgbtn::before{content:"";position:absolute;inset:-4px}.slgbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:14px}
 @media(min-width:641px){.slgbtn{left:52%;width:124px;bottom:5px}}@media(min-width:1061px){.slgbtn{left:56%;width:136px}}
 .sl-prop.in{animation:prin .3s ease-out}@keyframes prin{from{opacity:0}}
