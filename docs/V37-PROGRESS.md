@@ -47,3 +47,12 @@ Exact asks go to the new pages (`sig` in `features.js`), only after the crisis c
 - Accessibility is unconfirmed for most hidden places, and the pages say so.
 - Black Academy dates still need a UCSC sign-in to confirm.
 - Older pages were scanned for stiff words, not re-read line by line.
+
+## Checked before and after going live
+- Preflight passed on a clean copy, then all GitHub jobs: three test groups, build, iPhone, iPad and Mac Safari's engine, Firefox, deploy, live check. Run 53250905680. The live `build.json` said commit 80d211c, read from outside GitHub.
+- 104 accessibility views of 26 pages (phone, dark phone, small phone, desktop): 0 problems from axe. One page was too wide on a small phone and was fixed.
+- A script opened 938 links from the new pages. Six were dead and were fixed.
+- Two ceilings in the tests went up on purpose: Home (10 sections, 58 links) and Explore (38 links), because the spec asked for more on both. The reason is written next to each.
+- Speed on a slowed-down phone, before and after: Home 1.30 s and 1.31 s. A dream opened straight from a link 5.4 s and 5.9 s. Explore opened straight from a link 6.8 s and 5.4 s. First Home visit 917 KB and 955 KB. Lab numbers, three runs each.
+- The 1,792 simulated situations from V36 were **not** rerun.
+- The private preview carries the new photos in three packs (small size only). The live site has the real files.

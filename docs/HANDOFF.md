@@ -1,5 +1,7 @@
 # Taking over Slug Secrets
 
+The newest record of what is done and what is not: `docs/V37-PROGRESS.md`.
+
 For whoever looks after this next. You need basic JavaScript and a GitHub account. No server, no database, no bills.
 
 ## The five-minute picture
