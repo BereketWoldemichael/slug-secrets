@@ -164,7 +164,7 @@ m|Chasing camera specs. Light, lenses and where you stand change the picture mor
 q|What camera should I learn on?|Whatever the library will lend you this week. Learn exposure, focus and white balance on it, and you can walk up to any camera.|r/dsc-cam
 q|How do I build a reel?|Sixty to ninety seconds of your best shots, nothing you have to apologize for.|proof
 q|How do I get on real sets?|Start as a production assistant or camera assistant. Be early, label things, and stay off your phone.|
-q|Which classes?|Look at Film and Digital Media production classes, and ask what they’ll let non-majors take.|majors
+q|Which classes?|Look at Film and Digital Media production classes, and ask what they’ll let non-majors take.|major
 @editor
 d|Watch everything once without touching it. Pick the best takes. Build a rough cut by 4. Spend the evening making a pause two frames shorter.
 r|You’ll sit alone for hours and get notes from six people who disagree. Short online video pays the most beginners now.
@@ -281,7 +281,7 @@ l|figma nng googlecerts
 o|ixda nng
 f|Test a local shop’s website with five people and sell them a two-page report.
 m|Pretty screens with no story about who it was for.
-q|What major is best for it?|Cognitive science, psychology, design, computer science and art all work. Your projects matter more than the name.|majors
+q|What major is best for it?|Cognitive science, psychology, design, computer science and art all work. Your projects matter more than the name.|major
 q|What goes in a portfolio?|Three projects. For each: the problem, what you saw people do, what you changed, what happened.|proof
 q|Do I need to code?|You don’t have to. Knowing enough HTML and CSS to talk with engineers makes you easier to hire.|learn
 q|How do I find users to test with?|Five classmates is enough for a first round. Most big problems show up that fast.|
@@ -296,7 +296,7 @@ f|Drafting or 3D models for a contractor or interior designer, paid by the drawi
 m|Picking a graduate program that isn’t accredited. Check the NAAB list first.
 q|UCSC has no architecture major. Now what?|Plenty of people study something else first. A master’s for non-majors usually runs about three years.|gradschool
 q|What do I need to apply?|A portfolio of creative work, letters and a statement. It doesn’t have to be buildings. Drawings, sculpture, photos and furniture count.|letters
-q|What should I take here?|Drawing, art history, physics, calculus, environmental studies. Ask each program you like for its list.|majors
+q|What should I take here?|Drawing, art history, physics, calculus, environmental studies. Ask each program you like for its list.|major
 q|How do I know I’d like it?|Spend a day at a local office. Email three and ask for an hour.|network
 @fashion
 d|Morning: pin a toile on a form. Noon: a fabric rep who doesn’t have the green. Afternoon: fix the sleeve, again. Night: photograph it before the light goes.
@@ -469,7 +469,7 @@ o|ctc cateach
 f|Tutor. Campus tutoring jobs pay and train you.
 m|Talking for the whole lesson.
 q|What do I need to teach in California?|A bachelor’s, a credential program, and state requirements. The state’s teacher career site lists them, and some financial help.|gradschool
-q|Can I try it while I’m here?|Yes. Look at CalTeach for math and science, Education classes, and after-school programs.|majors
+q|Can I try it while I’m here?|Yes. Look at CalTeach for math and science, Education classes, and after-school programs.|major
 q|What if I’m shy?|Plenty of good teachers are. You get used to one class at a time, and routines help.|dream/confident
 q|How do I get letters?|Tutor the same class for two quarters and the professor will have something to write.|letters
 @therapist
@@ -482,7 +482,7 @@ o|bbs apa nasw
 f|Paid peer educator, residential counselor or crisis line jobs. Ask how they train and supervise you.
 m|Becoming everyone’s therapist at home.
 q|Which degree should I get?|LMFT and LPCC are two to three year master’s degrees. An MSW also opens hospitals and agencies. A PhD or PsyD is for testing, research and teaching.|gradschool
-q|Do I have to major in psychology?|No, though many programs want a few psychology classes. Check three programs before you plan around it.|majors
+q|Do I have to major in psychology?|No, though many programs want a few psychology classes. Check three programs before you plan around it.|major
 q|How do I get experience?|Peer programs, crisis lines, after-school jobs, shelters. Steady hours matter.|explore/clubs
 q|What if my own stuff comes up?|It will. Good programs expect it, and lots of therapists see one themselves.|talk
 @gamedev
@@ -533,7 +533,7 @@ o|nsbe shpe swe_org ieee
 c|nasa
 f|3D print, solder or repair things for people on campus at a set price.
 m|Designing forever in CAD without cutting anything.
-q|Which kind of engineering does UCSC have?|Check the Baskin Engineering list: computer, electrical, robotics, biomolecular and more. If you want civil or mechanical, ask an adviser about transfer or a related master’s.|majors
+q|Which kind of engineering does UCSC have?|Check the Baskin Engineering list: computer, electrical, robotics, biomolecular and more. If you want civil or mechanical, ask an adviser about transfer or a related master’s.|major
 q|Where can I build things?|Slugworks and the DSI makerspace. Do the training in week two before it fills.|r/slugworks
 q|How do I get on a project team?|Show up to two build nights and do the boring job well.|explore/clubs
 q|What if I’m failing calculus?|A lot of engineers did. Get tutoring this week and talk to your adviser before the drop deadline.|dream/gpa
@@ -547,7 +547,7 @@ o|cfa seo
 c|cfa
 f|Do bookkeeping for a student group or small shop.
 m|Trading with rent money. Calling a lucky month skill.
-q|Do I need a finance major?|No. Economics, math and business economics all work. Learn accounting and spreadsheets on your own.|majors
+q|Do I need a finance major?|No. Economics, math and business economics all work. Learn accounting and spreadsheets on your own.|major
 q|When do I apply?|Very early. Big bank internships can open more than a year ahead, so check in your first and second year.|ahead
 q|How do I get in without connections?|Diversity and early-insight programs, UCSC alumni, and a good one-page stock pitch.|network
 q|What license do I need?|Some jobs sponsor you for securities exams after they hire you. You don’t need to buy those now.|
@@ -561,7 +561,7 @@ o|runforsomething caladvocates
 c|truman r:ucdc caladvocates
 f|Paid campaign, legislative or student government positions.
 m|Having opinions on everything and a plan for nothing.
-q|Do I have to be a politics major?|No. Know one subject very well. People remember the person who understands housing or water.|majors
+q|Do I have to be a politics major?|No. Know one subject very well. People remember the person who understands housing or water.|major
 q|How do I get to D.C. or Sacramento?|UCDC and UC’s Sacramento program let you intern while you earn credit, and aid can apply.|r/ucdc
 q|How do I get better at speaking?|Two minutes of public comment, written down, this month.|dream/confident
 q|What if I lose?|Most people in office lost something first. Thank the people who helped and ask what they’d do differently.|comeback
@@ -653,7 +653,7 @@ l|onet coursera
 o|onet
 f|A campus job in a department you’re curious about.
 m|Picking for your parents, or only against them.
-q|What if I pick wrong?|Lots of people change. The cost is mostly time, so check requirements before you switch.|majors
+q|What if I pick wrong?|Lots of people change. The cost is mostly time, so check requirements before you switch.|major
 q|How do I tell my family?|Show them where people with that major work, with numbers. Worry is usually about money.|say
 q|Is it too late to change?|Ask an adviser for two plans on paper: one that changes and one that stays.|first/adviser
 q|What if I like everything?|Pick the one with the most doors you’d walk through, and keep the others as classes and clubs.|dream
@@ -694,7 +694,7 @@ m|Going where all your friends go and only meeting them.
 q|How do I pay?|Your UC aid usually goes with you to UCEAP. Add Gilman if you have a Pell Grant.|r/gilman
 q|Will I graduate late?|Not if you plan the classes first. Bring two options to your adviser.|first/adviser
 q|I can’t speak the language.|Lots of programs teach in English. Learn 50 words before you land anyway.|learn
-q|I’ve never left the country.|Start with the passport, since it can take weeks. Then the health and safety page for that place.|r/passport
+q|I’ve never left the country.|Start with the passport, since it can take weeks. Then the health and safety page for that place.|r/passport-grant
 @early
 d|Sunday: check the one-page plan. Once a quarter: see an adviser. Once a year: look at summer.
 r|You might give up a quarter abroad, a second major, or sleep. Finishing a quarter early saves real money and nobody will ask why you took four years.
@@ -746,7 +746,7 @@ m|Yelling the answer. Talking longer than they can stand still.
 q|I didn’t play in college. Can I coach?|Yes. Plenty didn’t. Start as a volunteer assistant and take the notes nobody wants to take.|
 q|How do I get on a college staff?|Ask about student manager or video jobs. Be there every day for a season.|r/jobs
 q|What certifications do I need?|First aid, CPR, and whatever your league or state asks. High schools list it for you.|
-q|Which classes help?|Psychology, education, anatomy if you can get it, and writing.|majors
+q|Which classes help?|Psychology, education, anatomy if you can get it, and writing.|major
 @sportsbiz
 d|Tickets didn’t scan, so you’re at the gate. Sponsor lunch. Game at 7. Sweep up at 10 with the boss, who started the same way.
 r|Lots of people want in, so entry pay is low and games are on nights and weekends.
@@ -760,7 +760,7 @@ m|Saying “I love sports” in the interview. Say what you can do.
 q|How do I get a foot in?|Sell tickets or work events. It’s the door most people used.|r/jobs
 q|What about analytics?|Learn SQL and Python, pick one question about one sport, and publish the answer.|dream/aiml
 q|Where do I get experience here?|OPERS runs athletics and intramurals with student staff. Ask in week one.|r/jobs
-q|Do I need a sports management degree?|No. Sales, statistics, writing and video get hired from any major.|majors
+q|Do I need a sports management degree?|No. Sales, statistics, writing and video get hired from any major.|major
 @referee
 d|Two youth games Saturday morning, one adult league at night. Someone’s dad has opinions. You sleep fine.
 r|You’ll get yelled at. Most officials do it part time next to another job.
@@ -811,7 +811,7 @@ f|Run a club’s website, event or launch from start to finish and write it up.
 m|Being the ideas person. The job is deciding and following through.
 q|Do I need to code?|It helps to understand how software gets built. One project in code is enough to start.|dream/swe
 q|What do interviews ask?|How you’d improve something, how you’d measure it, and a time people disagreed.|r/careertools
-q|What should I major in?|Anything that teaches you to write, count and talk to people.|majors
+q|What should I major in?|Anything that teaches you to write, count and talk to people.|major
 q|How do I get experience?|Lead a class project like a product. Talk to users, set a date, ship it.|build
 @cyber
 d|Check alerts. Most are nothing. One is someone logging in from two countries. Write it up so a tired person can follow it.
@@ -825,7 +825,7 @@ f|Help a small business set up backups, passwords and two-factor. Get written pe
 m|Testing a system you don’t own. That can be a crime, even if you meant well.
 q|How do I practice legally?|Capture the flag games and practice labs are built for it.|learn
 q|Which certification?|Security+ is a common first one. Do practice labs first, and buy it only if jobs you want ask for it.|
-q|Does UCSC have classes?|Look at Computer Science and Engineering for security and networks, and check what’s needed first.|majors
+q|Does UCSC have classes?|Look at Computer Science and Engineering for security and networks, and check what’s needed first.|major
 q|Will a mistake in my past stop me?|Some jobs need a clearance or background check. Be honest, because lying is usually the bigger problem.|
 @astronaut
 d|Engineer: two weeks on a bracket the size of your hand. Scientist: a proposal for six hours on a telescope. Astronaut: mostly meetings and training.
@@ -840,7 +840,7 @@ m|Only applying to NASA. Many employers in space require U.S. citizenship or a g
 q|What does UCSC have for this?|Astronomy and physics are strong here, and UC runs Lick Observatory from this campus.|explore/clubs
 q|What does NASA ask for?|For astronauts: U.S. citizenship, a master’s in a STEM field or a few equals, and work or flight hours. Read the current notice.|
 q|How do I get a NASA internship?|They post by term on their internship site. U.S. citizenship is usually required.|radar
-q|I’m not an engineer.|Space hires writers, lawyers, accountants, artists and doctors too.|majors
+q|I’m not an engineer.|Space hires writers, lawyers, accountants, artists and doctors too.|major
 @pilot
 d|Up at 4. Check weather and fuel. Three short flights. Sleep in a hotel near a highway.
 r|Training can cost as much as a degree, and medical rules can end a career. Get the medical exam before you spend real money.
@@ -853,7 +853,7 @@ f|Airport ramp or front desk work, which sometimes comes with cheaper flying.
 m|Paying a flight school the whole price up front.
 q|What do I need to fly for an airline?|In the U.S., an airline transport certificate, which usually takes 1,500 hours. Some degree and military routes allow fewer.|
 q|What about my eyes or a health condition?|Glasses are usually fine. Ask an aviation medical examiner before you apply for the certificate.|
-q|Does my major matter?|Not much. Airlines look at hours, record and your medical.|majors
+q|Does my major matter?|Not much. Airlines look at hours, record and your medical.|major
 q|How do people pay?|Scholarships, instructing while you build hours, the military, and loans. Compare them carefully.|money/finder
 @nurse
 d|Twelve hours on your feet. Four patients. Two IVs, one scared son, one joke that helped. Chart everything.
@@ -865,7 +865,7 @@ o|rnboard nsna ncsbn
 c|hrsa
 f|Nursing assistant or medical assistant work. Short training, steady shifts.
 m|Taking science classes without checking which ones nursing schools accept and how recent they have to be.
-q|What do I take here?|Anatomy, physiology, microbiology, chemistry and statistics are common. Check three nursing schools’ lists.|majors
+q|What do I take here?|Anatomy, physiology, microbiology, chemistry and statistics are common. Check three nursing schools’ lists.|major
 q|How long does it take after UCSC?|Accelerated programs are often 12 to 24 months. Then the NCLEX exam and a state license.|gradschool
 q|How do I know I can handle it?|Work as a nursing assistant for a few months. You’ll know.|r/jobs
 q|How do I pay?|Look at HRSA’s nurse programs, which trade help with school for work in places that need nurses.|money/finder
@@ -880,7 +880,7 @@ c|hrsa
 f|Pharmacy technician, dental assistant or front desk jobs.
 m|Choosing by salary without looking at the cost of school.
 q|How do I choose between them?|Compare years, cost, and what you’d do at 10 a.m. on a Tuesday.|possible
-q|Do I need the same classes as pre-med?|Mostly, with differences. Make one table from three programs’ websites.|majors
+q|Do I need the same classes as pre-med?|Mostly, with differences. Make one table from three programs’ websites.|major
 q|How do I find someone to shadow?|Your own dentist or pharmacist is the easiest yes.|network
 q|My science grades are rough.|Look at the trend, retake what matters, and ask programs directly.|comeback
 @rehab
@@ -894,7 +894,7 @@ f|Rehab aide jobs at a clinic or hospital.
 m|Counting hours from only one kind of clinic.
 q|PT or OT?|PT is mostly movement and strength. OT is getting people back to dressing, cooking and working.|
 q|How many hours do I need?|It varies a lot by program. Track every one with a date and a signature.|gradschool
-q|Which major?|Biology, psychology, or anything with anatomy, physiology, physics and statistics.|majors
+q|Which major?|Biology, psychology, or anything with anatomy, physiology, physics and statistics.|major
 q|Is the debt worth it?|Put the program’s cost next to what local clinics pay, and look for public schools.|money
 @firstresp
 d|A quiet morning washing the truck. A fall, a fire alarm, a real one at 3 a.m. Then breakfast with people you trust.
@@ -907,7 +907,7 @@ c|calfire
 f|EMT work, campus community service officer jobs, or event medical.
 m|Chasing the adrenaline and skipping the gym and the sleep.
 q|How do I become an EMT?|A course of a few months, often at a community college, then the national exam and a county card.|r/jobs
-q|Do I need a degree?|Usually not to start. It helps for promotion.|majors
+q|Do I need a degree?|Usually not to start. It helps for promotion.|major
 q|How do I get fit enough?|Look up the candidate physical test and train for that, especially stairs with weight.|r/gym
 q|How do people cope?|Good crews talk. Use the counseling they offer, early.|talk
 @pubhealth
@@ -921,7 +921,7 @@ c|cdc
 f|Paid health educator jobs, including campus peer health programs.
 m|Telling people what to do before asking why they don’t.
 q|Do I need an MPH?|Not to start. Work a year or two, then decide, and look for an employer who helps pay.|gradschool
-q|What should I study?|Global and community health, biology, statistics, sociology or Spanish all fit.|majors
+q|What should I study?|Global and community health, biology, statistics, sociology or Spanish all fit.|major
 q|How do I get experience here?|Peer health education on campus and county programs take students.|explore/clubs
 q|What skill gets me hired?|Being able to clean data and explain it to a neighbor.|learn
 @medres
@@ -959,7 +959,7 @@ c|sca
 f|A paid conservation corps season.
 m|Only wanting big animals. Plants, insects and maps have more work.
 q|How do I get a first season?|Apply in winter for summer. Ask about housing, because the site may be far from anything.|radar
-q|What do I learn here?|Ecology, statistics, GIS, and one group of living things you can name on sight.|majors
+q|What do I learn here?|Ecology, statistics, GIS, and one group of living things you can name on sight.|major
 q|Where do I start near campus?|The Natural Reserves and the Arboretum take students.|r/arb
 q|Do I need my own gear?|Boots and a rain shell. Ask what they lend before you buy.|r/rec
 @farmer
@@ -974,7 +974,7 @@ f|Farm stand, market or landscape work.
 m|Buying land before working three seasons.
 q|Can I learn this here?|Yes. The campus farm is one of the best known of its kind, with classes and volunteer days.|hidden/farm
 q|How do people get land?|Leasing, incubator farms, and matching programs for new farmers.|
-q|What should I study?|Agroecology, environmental studies, soil and bookkeeping.|majors
+q|What should I study?|Agroecology, environmental studies, soil and bookkeeping.|major
 q|How does it make money?|Direct sales pay more per pound than wholesale. Flowers, greens and a loyal list help.|first1000
 @social
 d|Three home visits. Two hours on hold with an agency. One kid who slept in a bed last night because of it.
@@ -987,7 +987,7 @@ c|hrsa
 f|Case aide, youth counselor or group home jobs.
 m|Promising things you can’t control.
 q|Do I need an MSW?|To be a licensed clinician, yes. For many helping jobs, no.|gradschool
-q|UCSC has no social work major.|Psychology, sociology and community studies all lead there. Community Studies has a field placement.|majors
+q|UCSC has no social work major.|Psychology, sociology and community studies all lead there. Community Studies has a field placement.|major
 q|Can I get help paying?|Some programs pay people who agree to work in child welfare or mental health. Ask each school.|money/finder
 q|How do I not carry it home?|A supervisor, a friend and one thing that’s only yours.|talk
 @professor
@@ -1000,7 +1000,7 @@ o|aaup cgs
 c|nsfgrfp
 f|Tutoring and grading jobs.
 m|Going into debt for a humanities PhD.
-q|How do I find out if I’d like it?|Do a senior thesis. If month four still interests you, that’s a sign.|majors
+q|How do I find out if I’d like it?|Do a senior thesis. If month four still interests you, that’s a sign.|major
 q|Who do I talk to?|Your section leaders. They’re honest and recent.|first/office-hours
 q|Community college or university?|Community college is mostly teaching and often needs a master’s. Universities expect research.|gradschool
 q|I’d be the first in my family.|Ask about McNair and similar programs. They exist for exactly this.|belong/firstgen
@@ -1014,7 +1014,7 @@ o|statedept un_careers peacecorps
 c|pickering boren fulbright cls
 f|Paid translation, research or international student office jobs.
 m|Learning about countries without learning a language.
-q|What should I major in?|Anything, with a region and a language you know well.|majors
+q|What should I major in?|Anything, with a region and a language you know well.|major
 q|How do I get started here?|Model UN, the language programs, and a quarter abroad.|explore/clubs
 q|Do I have to be a citizen?|For the Foreign Service, yes. The UN and nonprofits hire widely.|
 q|Is there money to train for it?|Yes. Pickering, Rangel, Boren and Critical Language scholarships pay for school or language in return for service or study.|money/finder
@@ -1028,7 +1028,7 @@ o|fbijobs usajobs acfe
 c|fbijobs
 f|Campus safety, loss prevention or records jobs.
 m|Trying drugs or lying about it. Agencies care about both.
-q|Do I need criminal justice?|No. Agencies like accounting, computer science, languages, law and science.|majors
+q|Do I need criminal justice?|No. Agencies like accounting, computer science, languages, law and science.|major
 q|What about crime labs?|That’s chemistry and biology. Look for lab technician jobs and check what your state asks for.|dream/scientist
 q|How old do I have to be?|The FBI usually hires agents from 23 to 36. Local departments start at 21 or a bit younger.|
 q|Can I intern?|Yes, and they open early because the background check takes months.|radar
@@ -1055,7 +1055,7 @@ l|khan irs investopedia
 o|aicpa calcpa acfe
 f|Bookkeeping for a student group or small shop.
 m|Guessing when you don’t know. Ask, and write down who told you.
-q|Can I do it from UCSC?|Yes. Business Management Economics has accounting classes. Check them against the state’s CPA rules.|majors
+q|Can I do it from UCSC?|Yes. Business Management Economics has accounting classes. Check them against the state’s CPA rules.|major
 q|What does a CPA take?|Rules are changing in several states, including California. Read the state board’s page before you plan units.|gradschool
 q|How do firms hire?|Big firms recruit in early fall, a year ahead. Go to the first career fair.|radar
 q|How do I get experience now?|VITA trains volunteers to do taxes for free for people who need it. It’s real work with real clients.|explore/clubs
@@ -1097,7 +1097,7 @@ m|Paying for seminars about getting rich with no money down.
 q|How do I get licensed in California?|Be 18, take the required classes, pass the state exam and a background check. The state’s Department of Real Estate lists the steps.|
 q|Can I do it during school?|You can, but clients want you on weekends and evenings. Leasing jobs fit classes better.|r/jobs
 q|How do people buy their first place?|Steady income, savings, decent credit, and often a first-time buyer program. Most take years.|dream/free
-q|What major helps?|Business economics, or anything that makes you good with people and contracts.|majors
+q|What major helps?|Business economics, or anything that makes you good with people and contracts.|major
 @events
 d|Load in at 7. The chairs are wrong. The speaker’s late. 300 people have a great time and never find out.
 r|You work when other people celebrate. The job is 90% email and lists.
@@ -1151,7 +1151,7 @@ f|Front desk, docent or archive assistant work. The campus library has student j
 m|Only wanting to be a curator. Registrars, educators and designers get hired more.
 q|What can I touch here?|Special Collections, the Grateful Dead Archive, and the campus galleries.|hidden
 q|Do I need a master’s?|For archives and curating, usually. Work in a museum first to see if you want it.|gradschool
-q|What should I study?|History, art history, anthropology, science, or a language. Add databases or design.|majors
+q|What should I study?|History, art history, anthropology, science, or a language. Add databases or design.|major
 q|How do I get in?|Volunteer for a dull job, like labels or data entry, and do it perfectly.|r/jobs
 @trades
 d|Start at 7. Crawl under a house. Fix it so nobody thinks about it again. Home by 4 with sore knees.
@@ -1493,5 +1493,89 @@ trades construction-and-extraction/electricians|Electricians, one of several tra
   const links = Object.fromEntries(L.trim().split('\n').map(l => { const [k, n, u, d] = l.split('|'); return [k, { k, n, u, d }]; }));
   const pay = Object.fromEntries(PAY.trim().split('\n').map(l => { const i = l.indexOf(' '), [s, n, m, e, g] = l.slice(i + 1).split('|'); return [l.slice(0, i), { u: 'https://www.bls.gov/ooh/' + s + '.htm', n, m, e, g }]; }));
   const by = Object.fromEntries(G.trim().split(/^@/m).filter(Boolean).map(b => { const [id, ...ls] = b.trim().split('\n'), g = { id, q: [] }; ls.forEach(x => { const k = x[0], v = x.slice(2); if (k === 'q') { const [a, c, u] = v.split('|'); g.q.push([a, c, u || '']); } else if ('loc'.includes(k)) g[k] = v.split(' ').filter(Boolean); else if (k === 'w') g.w = v.split('; '); else g[k] = v; }); return [id, g]; }));
-  window.SS_REAL = { by, links, pay };
+  // clubs picked by hand from the directory. Where nothing fits, the page says so
+  const clubs = Object.fromEntries(`
+artist|The Slug Collective|Mariachi Eterno|Taza Tal|Cloud 9 A Cappella
+producer|The Slug Collective|Slug Rhythm Game Enthusiasts
+dj|The Slug Collective|Slug Rhythm Game Enthusiasts
+audio|The Slug Collective|Student Cable Television|SlugSpeak
+composer|The Slug Collective|Mariachi Eterno|Game Design & Art Collaborations
+musicbiz|The Slug Collective|Alpha Kappa Psi|Women in Business
+filmmaker|Film Production Coalition|EyeCandy Film Journal|Student Cable Television|The Watch Party
+dp|Film Production Coalition|Shutterslug|Student Cable Television
+editor|Film Production Coalition|Student Cable Television|EyeCandy Film Journal
+animator|Slug Anime & Manga Association|Game Design & Art Collaborations|Fruitcake Magazine|Film Production Coalition
+photographer|Shutterslug|EyeCandy Film Journal|City on a Hill Press
+screenwriter|Film Production Coalition|The Watch Party|Slug Book Club|Chinquapin Literary Magazine
+creator|Student Cable Television|Shutterslug|Communication Club|Film Production Coalition
+world|Game Design & Art Collaborations|Cosplay Club|Tabletop Games Association|Fruitcake Magazine
+voice|SlugSpeak|Cloud 9 A Cappella|Acquire A Cappella|Taza Tal
+screen|Film Production Coalition|On The Spot|SlugSpeak|Human Force Five
+comedian|On The Spot|Comedy Joust|Human Force Five|Fishrap Live!
+dancer|Dance Club|Haluan Hip Hop Dance Troupe|JK Family Kazoku Gajok|Apna Virsa|Grupo Folklórico Los Mejicas|Sabrosura Latin Dance Troupe
+theater|On The Spot|Comedy Joust|Slugs in Fishnets|Human Force Five
+model|Shutterslug|Han Chinese Traditional Clothing|Fiber Arts Club
+stylist|Fiber Arts Club|Pupcycled at UCSC|Han Chinese Traditional Clothing|Cosplay Club
+beauty|Society of Cosmetic Chemists|Cosplay Club
+brand|Fiber Arts Club|Pupcycled at UCSC|Women in Business|Society of Cosmetic Chemists
+artistv|Crafty Slugs|Chinquapin Literary Magazine|D'ART History|Fruitcake Magazine|Art from the Heart
+graphic|Game Design & Art Collaborations|Fruitcake Magazine|Chinquapin Literary Magazine|TEDx @ UC Santa Cruz
+ux|Google Developer Group UCSC|Cognitive Science Student Association|Game Design & Art Collaborations
+architect|Sustainable Architecture Club
+writer|Chinquapin Literary Magazine|Matchbox Magazine|Slug Book Club|Fishrap Live!|City on a Hill Press
+journalist|City on a Hill Press|Fishrap Live!|Leviathan|Student Cable Television
+host|Student Cable Television|Communication Club|SlugSpeak|TEDx @ UC Santa Cruz
+fashion|Fiber Arts Club|Pupcycled at UCSC|Han Chinese Traditional Clothing|Cosplay Club
+swe|Google Developer Group UCSC|ACM-W|Not-So-Slow-Slugs|Game Design & Art Collaborations|National Society of Black Engineers
+aiml|Students for Responsible AI|Google Developer Group UCSC|Cognitive Science Student Association|Quantum Computing
+cyber|Google Developer Group UCSC|ACM-W|Not-So-Slow-Slugs
+gamedev|Game Design & Art Collaborations|Slug Gaming|Santa Cruz Fighting Game Community|Tabletop Games Association
+pm|Google Developer Group UCSC|Alpha Kappa Psi|Delta Sigma Pi|Gesher Group Consulting
+engineer|National Society of Black Engineers|Society of Asian Scientists and Engineers|Sustainable Architecture Club|Google Developer Group UCSC
+astronaut|Society of Physics Students|A Counter Space|Society of Asian Scientists and Engineers|National Society of Black Engineers
+scientist|Society of Physics Students|ASM Slugs|Society of Asian Scientists and Engineers|Asili|ACE Pre-PhD Club
+medres|Undergraduate Neuroscience Club|ASM Slugs|Friends of Medicine|Student Doctor Alliance
+ocean|Asili|Student Environmental Center|Campus Sustainability Council
+wild|Pre-Veterinary Club|Student Environmental Center|CALPIRG|Asili
+farmer|Campus Sustainability Council|Student Environmental Center|Education for Sustainable Living Program|Botanical Medicine & Phytotherapy Club
+doctor|American Medical Student Association|Student Doctor Alliance|Pre-Med Advisory Program|Emergency Medical Slugs|MEDLIFE|SOMOS Latinx en Medicina
+nurse|Emergency Medical Slugs|American Red Cross Association (ARCA)|MEDLIFE|Alpha Psi|CMDA
+healthpro|Aspiring Physician Assistant's Association|Pre-Optometry Society|Pre-Pharmacy Student Association|Pre-Dental Society|Queer Meds|Operation Smile
+therapist|Soluna at UCSC|Undergraduate Neuroscience Club|Applied Psychology & Social Sciences|MENt to Talk|Cognitive Science Student Association
+rehab|American Medical Student Association|Friends of Medicine|Women's Wellness Club
+firstresp|Emergency Medical Slugs|American Red Cross Association (ARCA)|End Overdose at UCSC
+pubhealth|Youth Health Focus|American Red Cross Association (ARCA)|UAEM at UCSC|End Overdose at UCSC|Project Rishi
+trainer|Women's Wellness Club|Dance Club
+coach|Circle K International|Sprout Up
+sportsbiz|Alpha Kappa Psi|Delta Sigma Pi|Communication Club
+esports|Slug Gaming|Santa Cruz Fighting Game Community|Slug Rhythm Game Enthusiasts|Yu-Gi-Oh @ UCSC
+lawyer|Legalese Club|Mock Trial at UCSC|Moot Court at UCSC|Phi Alpha Delta|Women and Allies in Law|Association of Muslims in Politics and Law
+detective|Mock Trial at UCSC|Phi Alpha Delta|Bioethics Club
+diplomat|SlugMUN|Glocal Strategy Politics
+leader|Alpha Phi Omega|Student Organization Leadership Council|TEDx @ UC Santa Cruz|SlugMUN|The Advocacy Collective
+social|Alpha Phi Omega|Circle K International|Youth Health Focus|The Advocacy Collective
+teacher|Sprout Up|Student Initiated Outreach|Kuya Ate Mentorship Program|Youth Health Focus
+professor|ACE Pre-PhD Club|Society of Physics Students|Cognitive Science Student Association|Historical Society|AWM Applied Math Chapter
+startup|Alpha Kappa Psi|Delta Sigma Pi|Women in Business|Gesher Group Consulting|180 Degrees Consulting
+finance|Investment Banking Academy|Slug Fund Investment Group|Business Economics Academia|Women in Business
+acct|Business Economics Academia|Alpha Kappa Psi|Delta Sigma Pi|Women in Business
+biz|Alpha Kappa Psi|Delta Sigma Pi|Women in Business|Business Economics Academia
+marketer|Alpha Kappa Psi|Delta Sigma Pi|Women in Business|Student Cable Television
+realtor|Alpha Kappa Psi|Delta Sigma Pi|Business Economics Academia
+events|TEDx @ UC Santa Cruz|The Slug Collective|Alpha Phi Omega|Student Organization Leadership Council
+travel|SlugMUN|Japanese Student Association|Korean American Student Association|South American Student Association
+chef|Campus Sustainability Council|Student Environmental Center|Society of Cosmetic Chemists
+lang|Banana Wugs Linguistics Club|Slavic Student Association|Japanese Student Association|Korean American Student Association|South American Student Association
+museum|D'ART History|Historical Society|Crafty Slugs
+trades|Sustainable Architecture Club|Pupcycled at UCSC
+faith|Jewish Student Union|Muslim Student Association|Sikh Student Association|Newman Catholic Club|Christians on Campus|Bhakti Yoga Club
+parent|Sprout Up|Circle K International
+confident|Communication Club|SlugMUN|Mock Trial at UCSC|TEDx @ UC Santa Cruz
+friends|Alpha Phi Omega|Crafty Slugs|Tabletop Games Association|Slug Book Club|The Watch Party|Dance Club
+healthy|Dance Club|Slug'n Boots|Women's Wellness Club|Soluna at UCSC
+grad|ACE Pre-PhD Club|Society of Asian Scientists and Engineers|Cognitive Science Student Association|Kuya Ate Mentorship Program
+abroad|SlugMUN|Glocal Strategy Politics|Japanese Student Association
+free|World System Builder
+`.trim().split('\n').map(l => { const [k, ...v] = l.split('|'); return [k, v]; }));
+  window.SS_REAL = { by, links, pay, clubs };
 })();
