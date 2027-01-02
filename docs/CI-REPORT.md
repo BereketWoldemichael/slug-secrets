@@ -17,3 +17,17 @@ No failed run ever replaced a working site with a broken one. A failed `browsers
 
 Nothing was turned off: no test removed, no error ignored, and failure emails stay on.
 
+
+## Proof it works (January 1, 2027)
+
+- Three code updates went live through the new workflow, every job green the first time, in about 3 minutes each. The last good run before the change added up to about 9.
+- Broken on purpose, on a local build: wrong commit, missing noindex, and a plans file that crashes. The check failed all three and named the problem.
+- Rollback: a practice run, then a real one. The live site went from `364465b` back to the files of `21a1548` and passed its live check, then went forward to V36.
+- The live address was also read from outside GitHub and showed the commit that was pushed.
+- The timing-sensitive tests passed on a machine with every core kept busy on purpose (one full round, 63 of 63).
+
+## Not proven
+
+- The automatic version of the rollback (live check fails twice, then it goes back by itself) hasn't fired for real. It starts the same rollback that was tested. Making it fire means putting a broken version in front of students.
+- Repository settings like branch protection can't be read from here.
+- GitHub itself can still have a bad day. A failure from now on should mean something is actually wrong.
