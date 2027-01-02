@@ -1,19 +1,27 @@
 {
- "updated": "2027-01-01T22:27:53.057Z",
+ "updated": "2027-01-02T02:40:01.373Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 51,
+  "temp": 47,
   "unit": "F",
   "short": "Slight Chance Light Rain"
  },
  "today": {
-  "name": "New Year's Day",
-  "text": "A slight chance of rain before 4pm. Mostly cloudy. High near 53, with temperatures falling to around 48 in the afternoon. North wind around 5 mph. Chance of precipitation is 20%. New rainfall amounts between a tenth and quarter of an inch possible."
+  "name": "Tonight",
+  "text": "A chance of rain. Mostly cloudy, with a low around 41. North northwest wind 3 to 14 mph, with gusts as high as 30 mph. Chance of precipitation is 40%. New rainfall amounts less than a tenth of an inch possible."
  },
  "alerts": [
   {
-   "title": "High Surf Advisory issued January 1 at 9:51AM PST until January 2 at 10:00AM PST by NWS San Francisco CA",
+   "title": "High Surf Advisory issued January 1 at 4:37PM PST until January 2 at 10:00AM PST by NWS San Francisco CA",
    "until": "2027-01-02T10:00:00-08:00"
+  },
+  {
+   "title": "Coastal Flood Advisory issued January 1 at 4:37PM PST until January 3 at 11:00AM PST by NWS San Francisco CA",
+   "until": "2027-01-03T11:00:00-08:00"
+  },
+  {
+   "title": "Beach Hazards Statement issued January 1 at 4:37PM PST until January 2 at 9:00PM PST by NWS San Francisco CA",
+   "until": "2027-01-02T21:00:00-08:00"
   }
  ]
 }
