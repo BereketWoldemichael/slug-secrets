@@ -38,7 +38,7 @@ window.SSSlug = X => {
   const setProp = (r, p) => { if (r.s.prop === p) return; r.s.prop = p; const g = r.svg.querySelector('.sl-prop'); g.innerHTML = PROPS[p] || ''; g.removeAttribute('transform'); if (p) { g.classList.remove('in'); void g.getBoundingClientRect(); g.classList.add('in'); } };
 
   /* ---------- the one on Home ---------- */
-  let R = null, btn = null, raf = 0, last = 0, seen = false, queue = [], cur = null, nextAt = 0, awakeT = 0, taps = 0, tapT = 0, io = null, ptr = null, bw = 98, moved = 0, slow = 0;
+  let hi = 0, R = null, btn = null, raf = 0, last = 0, seen = false, queue = [], cur = null, nextAt = 0, awakeT = 0, taps = 0, tapT = 0, io = null, ptr = null, bw = 98, moved = 0, slow = 0;
   const W = () => { const w = X.live('weather'), t = w && w.now && w.now.short || ''; return /rain|shower|drizzle|storm/i.test(t) ? 'rain' : /fog|haze|mist/i.test(t) ? 'fog' : ''; };
   const sleepy = () => { const m = X.min(); return (m >= 1380 || m < 420) && performance.now() > awakeT; };
   const range = () => { const h = btn.parentElement; return Math.max(0, h.clientWidth - btn.offsetWidth - (h.clientWidth > 640 ? 40 : 20)) * (h.clientWidth > 640 ? .42 : 1); };
@@ -82,7 +82,7 @@ window.SSSlug = X => {
     const b = $('slgBtn'); if (!b) { btn = null; return; } if (b === btn) return; btn = b; bw = b.offsetWidth || 98; R = rig(b); queue = []; cur = null; seen = true; R.s.x0 = 0; slow = performance.now(); nextAt = performance.now() + 1800;
     const hero = b.parentElement; hero.dataset.wx = W(); b.onclick = tap;
     if (still()) { if (W() === 'rain') setProp(R, 'umbrella'); if (sleepy()) { R.s.shut = 1; R.s.droop = 1; R.svg.classList.add('zz'); } for (let i = 0; i < 40; i++) R.draw(.03); return; }
-    if (sleepy()) { R.s.shut = R.s.droop = 1; R.svg.classList.add('zz'); } else if (!sessionStorage.getItem('ss_hi')) { try { sessionStorage.setItem('ss_hi', 1); } catch (e) {} go([...A.look(1, -.3, 200), ...A.wave(), ...A.blink()]); }
+    if (sleepy()) { R.s.shut = R.s.droop = 1; R.svg.classList.add('zz'); } else if (!hi) { hi = 1; go([...A.look(1, -.3, 200), ...A.wave(), ...A.blink()]); }
     if (io) io.disconnect(); if (window.IntersectionObserver) { io = new IntersectionObserver(l => { seen = l[0].isIntersecting; hero.classList.toggle('rest', !seen); if (seen) wake(); }); io.observe(hero); }
     hero.onpointermove = e => { if (e.pointerType === 'mouse') { ptr = [e.clientX, e.clientY]; wake(); } }; hero.onpointerleave = () => { ptr = null; }; wake();
   }

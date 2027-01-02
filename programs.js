@@ -43,7 +43,7 @@ music~MusicCareers.co~https://www.musiccareers.co~Early-career music jobs~Free~R
 music~ROSTR jobs~https://jobs.rostr.cc~Management, booking and artist services~Free~Recommended by a university career office~~1
 music~BMI~https://www.bmi.com~Collects your money when your songs are played~Free for songwriters~Active~~1
 music~The MLC~https://www.themlc.com~Pays songwriters for streams in the U.S. Sign up once your song is out~Free~Active~~1
-music~Audio Engineering Society students~https://aes2.org~Student chapters, competitions and conventions for sound people~Yearly dues~Not checked this year~~
+music~Audio Engineering Society students~https://aes.org~Student chapters, competitions and conventions for sound people~Yearly dues~Not checked this year~~
 music edu~National Association for Music Education~https://nafme.org~If you might teach music~Yearly dues~Active~~1
 music stage~American Dance Festival internships~https://americandancefestival.org~A summer working at a big dance festival~Free, pays you~Listed as due February 13, 2027~2027-02-13~1
 music~Berklee Online~https://online.berklee.edu~Free intro courses in production and theory, along with paid ones~Free to audit some~Active~~1

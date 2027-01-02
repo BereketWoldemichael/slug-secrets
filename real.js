@@ -1233,7 +1233,7 @@ acsm|ACSM|https://acsm.org/|Exercise science and certifications
 actorsequity|Actors’ Equity|https://www.actorsequity.org/|The stage actors’ union
 adea|Dental education (ADEA)|https://www.adea.org/|Applying to dental and hygiene programs
 adobelearn|Adobe Learn|https://www.adobe.com/learn|Short lessons for the apps you already get
-aes|Audio Engineering Society|https://aes2.org/|Student sections, talks and contests
+aes|Audio Engineering Society|https://aes.org/|Student sections, talks and contests
 aia|American Institute of Architects|https://www.aia.org/|Careers and student groups
 aicpa|AICPA|https://www.aicpa-cima.com/|CPA exam and student resources
 aiga|AIGA|https://www.aiga.org/|Design jobs, chapters and reviews
@@ -1339,7 +1339,7 @@ lawhub|LSAC LawHub|https://lawhub.lsac.org/|Free official LSAT practice
 learning|Learning Scientists|https://www.learningscientists.org/|How to study, from people who research it
 lsac|LSAC|https://www.lsac.org/|Applying to law school and fee waivers
 mbari|MBARI|https://www.mbari.org/|Paid ocean summer internships in Moss Landing
-merlin|Merlin Bird ID|https://merlin.allaboutbirds.org/|Names a bird from its song, free
+merlin|Merlin Bird ID|https://www.merlinbirds.org/|Names a bird from its song, free
 mitocw|MIT OpenCourseWare|https://ocw.mit.edu/|Real MIT classes, free
 mlt|MLT|https://mlt.org/|Coaching that leads to internships
 modelalliance|Model Alliance|https://www.modelalliance.org/|Your rights, and help if something’s wrong
@@ -1388,7 +1388,7 @@ paea|PA programs (PAEA)|https://paeaonline.org/|Becoming a physician assistant
 pathways|Amgen Scholars|https://amgenscholars.com/|Paid summer science research
 peacecorps|Peace Corps|https://www.peacecorps.gov/|Two years abroad, living costs covered
 pickering|Pickering Fellowship|https://pickeringfellowship.org/|Graduate school paid, then the Foreign Service
-picoctf|picoCTF|https://picoctf.org/|Free hacking game for beginners
+picoctf|CyLab Security Academy|https://picoctf.org/|Carnegie Mellon’s free hacking practice. It used to be called picoCTF
 pmi|Project Management Institute|https://www.pmi.org/|What project managers do, and student rates
 poynter|Poynter|https://www.poynter.org/|Reporting lessons, some free
 pw|Poets & Writers|https://www.pw.org/|Contests, magazines and grants, all listed
@@ -1407,7 +1407,7 @@ scl|Society of Composers & Lyricists|https://thescl.com/|For film, TV and game m
 score|SCORE|https://www.score.org/|A free mentor who’s run a business
 scriptslug|Script Slug|https://www.scriptslug.com/|Real scripts to read free
 sec|SEC EDGAR|https://www.sec.gov/|Every public company’s real reports. Look for EDGAR
-seo|SEO Career|https://www.seocareer.org/|Internship training for underserved students
+seo|SEO Career|https://career.seo-usa.org/|Internship training for underserved students
 servsafe|ServSafe|https://www.servsafe.com/|The food handler card kitchens ask for
 shpe|SHPE|https://shpe.org/|Hispanic engineers: jobs, convention, chapters
 sketchup|SketchUp Free|https://www.sketchup.com/|3D modeling in your browser

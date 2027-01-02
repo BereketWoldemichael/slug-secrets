@@ -1,5 +1,16 @@
 # Changelog
 
+## 38.0.0 (January 2, 2027)
+
+- **Slug is alive.** It crawls, blinks, waves with an eye stalk, yawns, listens to music, sleeps from 11 pm to 7 am, and brings an umbrella when the weather service says rain. Tap it for a resource, an open opportunity, a fact, a place, a tip or a deadline. Everything it says was already in the app.
+- **The hill moves:** trees, clouds, birds, fog, sea, a grazing deer, leaves, rain, a shooting star, and a faint glow in the bay at night. Real weather and Santa Cruz time decide which.
+- **Hold still:** one tap on Slug or a switch in Settings stops all of it. So does a phone set to reduce motion or save data.
+- **Slug Post:** 51 places have a stamp, from 42 original drawings. Eight small slugs are hiding.
+- **Drawings** stand in for the 22 places with no photo, and say they're drawings.
+- **Why I built this** has its own page.
+- **Shorter:** Home, dreams, Hidden UCSC, the cheat code and the UCSC experience.
+- Career links opened by hand. picoCTF is now CyLab Security Academy; three addresses moved.
+
 ## 37.0.0 (January 1, 2027)
 
 - **302 new real photos**, 444 in all. 137 show people at work outside UCSC and are labeled that way.

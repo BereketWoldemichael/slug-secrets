@@ -781,7 +781,7 @@ pm~startup,design~biz,ux~lab-be105~You’ll be the person who knows why. Any maj
 *Talk to a user every week, on the calendar.
 cyber~swe~swe~baskin~Curious people who follow the rules do well here. The rules matter.
 !Turn on two-step login everywhere, then learn how it can still be tricked.
-@Try one beginner room on TryHackMe or a picoCTF challenge.
+@Try one beginner room on TryHackMe or a CyLab Security Academy (formerly picoCTF) challenge.
 +Learn networking and Linux basics.
 +Compete in one capture-the-flag with a team. [explore/clubs]
 +Write up one thing you solved so a friend could follow it.
