@@ -1,5 +1,14 @@
 # Changelog
 
+## 37.0.0 (January 1, 2027)
+
+- **302 new real photos**, 444 in all. 137 show people at work outside UCSC and are labeled that way.
+- **All 93 dreams** have a researched guide: an example day, the honest part, ways in, something to try today, free learning, first money, a common mistake and answered questions. Pay from the Bureau of Labor Statistics on 62. Clubs are picked by hand, not by keyword.
+- **Nine new pages:** cheat code (44 combinations), build something (22 plans), learn anything (29 skills), show me what's possible, a day in their life, the radar, the first $1,000, the UCSC experience, my life at UCSC. Letters from older Slugs explains itself and stays closed.
+- **Home** has four more kinds of photo sections that change, and one suggestion that says why. Turn it off in Settings.
+- **Search** sends people to those pages, and says "I don't have a page on that" instead of guessing.
+- 12 places link to real photos on the owner's page. 10 still have neither: `docs/PHOTO-ASSIGNMENTS.md`.
+
 ## 36.0.0 (January 1, 2027)
 
 - **Home** is photo-led: three things worth finding every day, six ambitions with photos, real events, a wooden campus sign for shortcuts, and "I need someone to talk to."

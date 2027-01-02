@@ -7961,6 +7961,7 @@ window.SS={
      "amount": "Up to $1,000"
     }
    ],
+   "clubs": ["The Slug Collective", "Mariachi Eterno", "Cloud 9 A Cappella", "Acquire A Cappella", "Isang Himig", "Taza Tal"],
    "org_keywords": [
     "music",
     "producer",
@@ -8099,6 +8100,7 @@ window.SS={
      "amount": "Up to $1,000"
     }
    ],
+   "clubs": ["Film Production Coalition", "EyeCandy Film Journal", "Student Cable Television", "The Watch Party"],
    "org_keywords": [
     "film",
     "video",
@@ -8234,6 +8236,7 @@ window.SS={
      "amount": "up to $1,000"
     }
    ],
+   "clubs": ["Shutterslug", "EyeCandy Film Journal", "Chinquapin Literary Magazine"],
    "org_keywords": [
     "photography",
     "photo",
@@ -8372,6 +8375,7 @@ window.SS={
      "amount": null
     }
    ],
+   "clubs": ["Alpha Kappa Psi", "Delta Sigma Pi", "Business Economics Academia", "Gesher Group Consulting", "180 Degrees Consulting", "Women in Business"],
    "org_keywords": [
     "startup",
     "entrepreneurship",
@@ -8521,6 +8525,7 @@ window.SS={
      "amount": null
     }
    ],
+   "clubs": ["Google Developer Group UCSC", "ACM-W", "Not-So-Slow-Slugs", "Game Design & Art Collaborations", "Quantum Computing", "Students for Responsible AI"],
    "org_keywords": [
     "coding",
     "programming",
@@ -8664,6 +8669,7 @@ window.SS={
      "amount": null
     }
    ],
+   "clubs": ["Students for Responsible AI", "Google Developer Group UCSC", "Cognitive Science Student Association", "Quantum Computing"],
    "org_keywords": [
     "AI",
     "machine learning",
@@ -8808,6 +8814,7 @@ window.SS={
      "amount": null
     }
    ],
+   "clubs": ["Google Developer Group UCSC", "National Society of Black Engineers", "Society of Asian Scientists and Engineers"],
    "org_keywords": [
     "robotics",
     "engineering",
@@ -8937,6 +8944,7 @@ window.SS={
      "amount": "$700 for one quarter or $1,400 for two quarters"
     }
    ],
+   "clubs": ["ACE Pre-PhD Club", "Society of Asian Scientists and Engineers", "Cognitive Science Student Association", "Undergraduate Neuroscience Club", "Society of Physics Students", "Asili"],
    "org_keywords": [
     "research",
     "science",
@@ -9065,6 +9073,7 @@ window.SS={
     }
    ],
    "funding": [],
+   "clubs": ["Slug Gaming", "Slug'n Boots", "Dance Club"],
    "org_keywords": [
     "sports",
     "club sports",
@@ -9202,6 +9211,7 @@ window.SS={
     }
    ],
    "funding": [],
+   "clubs": ["Dance Club", "Kasama Ballroom Dance Troupe", "Slug'n Boots", "Women's Wellness Club"],
    "org_keywords": [
     "fitness",
     "gym",
@@ -9354,6 +9364,7 @@ window.SS={
      "amount": null
     }
    ],
+   "clubs": ["Crafty Slugs", "Fiber Arts Club", "D'ART History", "Chinquapin Literary Magazine", "Fruitcake Magazine", "Matchbox Magazine"],
    "org_keywords": [
     "art",
     "painting",
@@ -9503,6 +9514,7 @@ window.SS={
      "amount": "up to a $5,500 scholarship"
     }
    ],
+   "clubs": ["Sustainable Architecture Club", "Game Design & Art Collaborations", "Crafty Slugs"],
    "org_keywords": [
     "design",
     "UX",
@@ -9641,6 +9653,7 @@ window.SS={
      "amount": null
     }
    ],
+   "clubs": ["Alpha Phi Omega", "Circle K International", "TEDx @ UC Santa Cruz", "SlugMUN", "Communication Club"],
    "org_keywords": [
     "leadership",
     "student government",
@@ -9770,6 +9783,7 @@ window.SS={
      "amount": null
     }
    ],
+   "clubs": ["Alpha Phi Omega", "Circle K International", "American Red Cross Association (ARCA)", "Art from the Heart", "Pupcycled at UCSC", "Sprout Up"],
    "org_keywords": [
     "volunteer",
     "service",
@@ -9931,6 +9945,7 @@ window.SS={
      "amount": "up to a $3,000 maximum for each award"
     }
    ],
+   "clubs": ["City on a Hill Press", "Chinquapin Literary Magazine", "Fishrap Live!", "Matchbox Magazine", "Slug Book Club"],
    "org_keywords": [
     "writing",
     "journalism",
@@ -10075,6 +10090,7 @@ window.SS={
      "amount": "up to a $3,000 maximum for each award"
     }
    ],
+   "clubs": ["On The Spot", "Comedy Joust", "Human Force Five", "SlugSpeak", "Slugs in Fishnets", "Cloud 9 A Cappella"],
    "org_keywords": [
     "theater",
     "dance",
@@ -10230,6 +10246,7 @@ window.SS={
      "amount": "up to a $5,500 scholarship"
     }
    ],
+   "clubs": ["Game Design & Art Collaborations", "Slug Gaming", "Santa Cruz Fighting Game Community", "Tabletop Games Association"],
    "org_keywords": [
     "game",
     "game jam",
@@ -10379,6 +10396,7 @@ window.SS={
      "amount": null
     }
    ],
+   "clubs": ["Campus Sustainability Council", "Student Environmental Center", "Education for Sustainable Living Program", "Sprout Up", "CALPIRG", "Botanical Medicine & Phytotherapy Club"],
    "org_keywords": [
     "environment",
     "sustainability",
@@ -10505,6 +10523,7 @@ window.SS={
      "amount": "up to a $5,500 scholarship"
     }
    ],
+   "clubs": ["American Medical Student Association", "Emergency Medical Slugs", "Student Doctor Alliance", "Pre-Med Advisory Program", "MEDLIFE", "Friends of Medicine"],
    "org_keywords": [
     "pre-med",
     "pre-health",
@@ -10652,6 +10671,7 @@ window.SS={
      "amount": "$15,000"
     }
    ],
+   "clubs": ["Legalese Club", "Mock Trial at UCSC", "Moot Court at UCSC", "Phi Alpha Delta", "Women and Allies in Law"],
    "org_keywords": [
     "pre-law",
     "law",
