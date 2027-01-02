@@ -12,4 +12,5 @@ git clone -q --shared . "$d/repo"; cd "$d/repo"; git checkout -q "$(git -C "$her
 npm ci --silent; npm test; npm run validate; npm run build
 node scripts/serve-build.mjs _site 4199 & srv=$!; sleep 1
 SITE=http://127.0.0.1:4199/slug-secrets/ EXPECT_SHA=$(git rev-parse HEAD) node scripts/live-check.mjs
+ONLY=Chrome SITE=http://127.0.0.1:4199/slug-secrets/ node scripts/browser-check.mjs # the same taps GitHub makes in Safari and Firefox
 echo "Preflight passed for $(git rev-parse --short HEAD)"

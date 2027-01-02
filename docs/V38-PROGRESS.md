@@ -40,6 +40,8 @@ The 19 that never answered a script were opened in Chrome. 16 loaded. Audio Engi
 - An SVG shape animated inside a drawing makes the browser redraw the whole drawing every frame. Put anything that moves in its own small layer.
 - The first browser call without a tab number uses BK's own open tab. Make a new tab first.
 
+- The first release attempt was stopped by GitHub, as it should be: Slug sat on top of the search suggestions, and the Safari and Firefox check expected seven tour stops where there are now eight. `npm run preflight` never ran that check, so nothing here caught it. It does now, in Chrome.
+
 ## Checked
 - The same 1,792 simulated situations: 1,764 passed first time, 28 failed from 14 questions. Two came from V37 taking "Between classes" and "Start something new" off Explore; both are back. Two were my search changes ("cse 120 is kicking my ass" got "I don't have a page on that"); fixed. Now 1,770. The 22 left come from 11 questions that get a reasonable answer the old answer key doesn't list. The key wasn't changed.
 - 150 new situations, written before looking at any answers: 122 passed first time, 141 after fixes. A real bug turned up: broken glasses led to the toothache page.

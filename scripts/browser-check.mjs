@@ -1,11 +1,12 @@
 // Opens a build in Safari's engine (WebKit) and Firefox, before it goes live. ONLY=iPhone runs one of them, so they can run side by side.
 // Run: npx playwright-core install --with-deps webkit firefox, then npm run build, npm run serve, SITE=http://127.0.0.1:4173/slug-secrets/ node scripts/browser-check.mjs
-import { webkit, firefox, devices } from 'playwright-core';
+import { webkit, firefox, chromium, devices } from 'playwright-core';
 const U = process.env.SITE || 'https://bereketwoldemichael.github.io/slug-secrets/', bad = [], wait = ms => new Promise(r => setTimeout(r, ms));
 const until = async (f, ms = 15000) => { const end = Date.now() + ms; for (;;) { const v = await f().catch(() => null); if (v) return v; if (Date.now() > end) return null; await wait(120); } };
 let ran = 0;
-for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']], ['iPad (WebKit)', webkit, devices['iPad Mini']], ['Mac Safari (WebKit)', webkit, { viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }], ['Firefox', firefox, { viewport: { width: 1280, height: 800 } }]]) { if (process.env.ONLY && !name.startsWith(process.env.ONLY)) continue; ran++; const calm = async ms => { await wait(ms); await until(() => p.evaluate(() => window.SSReady && !(window.SSLoads > 0))); await wait(100); }; // wait for the page's files, not for a guess
-  const b = await eng.launch(), c = await b.newContext(opt), p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']], ['iPad (WebKit)', webkit, devices['iPad Mini']], ['Mac Safari (WebKit)', webkit, { viewport: { width: 1280, height: 800 }, colorScheme: 'dark' }], ['Firefox', firefox, { viewport: { width: 1280, height: 800 } }], ['Chrome phone', chromium, devices['Pixel 7']], ['Chrome laptop', chromium, { viewport: { width: 1280, height: 800 } }]]) { if (process.env.ONLY ? !name.startsWith(process.env.ONLY) : eng === chromium) continue; // ONLY=Chrome is what preflight runs, because Safari's engine can't be installed everywhere
+  ran++; const calm = async ms => { await wait(ms); await until(() => p.evaluate(() => window.SSReady && !(window.SSLoads > 0))); await wait(100); }; // wait for the page's files, not for a guess
+  const b = await eng.launch(eng === chromium && process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), c = await b.newContext(opt), p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
   await p.goto(U, { waitUntil: 'load' }); await calm(2500);
   { // a brand new visitor gets no pop-up, can open the welcome from its card, finish it, and keeps their answers after a reload
     const pre = `${name}: welcome`; if (await p.locator('#wlN').isVisible().catch(() => false)) bad.push(pre + ' popped up by itself'); await p.locator('#wlGo').click().catch(() => {}); await calm(300); if (!await p.locator('#wlN').isVisible().catch(() => false)) bad.push(pre + ' did not open'); else {
@@ -19,7 +20,7 @@ for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']
     if (hid) bad.push(`${name}: search suggestions covered (${hid})`); await p.evaluate(() => document.activeElement?.blur());
   }
   { // the guided tour: the bubble stays on screen, the lit thing and the Help tab still take taps, and it doesn't come back
-    for (const [tour, stops] of [['quick', 7], ['ahead', 5]]) { // one that stays on Home, one that moves between pages
+    for (const [tour, stops] of [['quick', 8], ['ahead', 5]]) { // one that stays on Home, one that moves between pages
     const pre = `${name}: ${tour} tour`; await p.evaluate(t => { location.hash = 'tour/' + t; }, tour); await calm(2200);
     for (let i = 0; i < stops; i++) {
       const v = await p.evaluate(() => { const e = document.querySelector('.tr-b'), g = document.querySelector('.tr-ring'); if (!e) return 'closed'; const b = e.getBoundingClientRect(), r = g.getBoundingClientRect(), h = [...document.querySelectorAll('[data-nav=help]')].find(x => x.getClientRects().length).getBoundingClientRect(), at = (x, y) => document.elementFromPoint(x, y);
@@ -27,6 +28,9 @@ for (const [name, eng, opt] of [['iPhone (WebKit)', webkit, devices['iPhone 13']
       if (v) bad.push(`${pre} step ${i + 1}: ${v}`); if (v === 'closed') break; await p.locator('#trN').click(); await calm(1300); }
     if (await p.locator('.tour').count()) bad.push(pre + ' did not finish'); await p.evaluate(() => { location.hash = 'home'; }); await calm(300); await p.reload({ waitUntil: 'load' }); await calm(1500); if (await p.locator('.tour,#trCard,#trGo').count()) bad.push(pre + ' came back'); }
   }
+  { // Slug: a tap opens what it says, nothing it says sits on the search box, and it closes again
+    await p.evaluate(() => { location.hash = 'home'; scrollTo(0, 0); }); await calm(500); await until(() => p.evaluate(() => !!window.SSSlugLive)); await p.locator('#slgBtn').click({ timeout: 8000 }).catch(() => bad.push(name + ': Slug can’t be tapped')); await calm(400);
+    const v = await p.evaluate(() => { const B = document.getElementById('slgB'), r = B.getBoundingClientRect(), h = document.getElementById('hq').getBoundingClientRect(); return [B.hidden ? 'said nothing' : '', r.top < h.bottom ? 'covers the search box' : '', r.left < 0 || r.right > innerWidth + 1 ? 'off screen' : ''].filter(Boolean).join(', '); }); if (v) bad.push(`${name}: Slug ${v}`); await p.keyboard.press('Escape'); if (!await p.evaluate(() => document.getElementById('slgB').hidden)) bad.push(name + ': Slug won’t close'); }
   await p.fill('#hq', 'im hungry and everything is closed'); await p.press('#hq', 'Enter'); await calm(500);
   if (!await until(async () => /pantry/i.test(await p.locator('.best').first().innerText()))) bad.push(name + ': search answer missing');
   await p.evaluate(() => { location.hash = 'search/' + encodeURIComponent('im broke and dont know what to do'); }); await p.locator('.best .doplan').first().waitFor({ timeout: 9000 }).catch(() => {}); if (!/Today/.test(await p.locator('.best .doplan').first().innerText().catch(() => ''))) bad.push(name + ': plan missing from the answer');
