@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T06:53:11.461Z",
+ "updated": "2027-01-02T19:33:39.622Z",
  "source": "https://nutrition.sa.ucsc.edu/",
  "notice": {
   "name": "Winter Break",
@@ -8,11 +8,6 @@
  },
  "missing": [],
  "days": [
-  {
-   "date": "2027-01-01",
-   "locations": [],
-   "failed": []
-  },
   {
    "date": "2027-01-02",
    "locations": [
@@ -120,6 +115,7 @@
         "Cheese Quesadilla",
         "Vegan Mushroom Spinach Quesadilla",
         "Cheese Pizza",
+        "Pepperoni Pizza",
         "Vegan Spinach and Roasted Garlic Pizza",
         "Allergen Free Halal Chicken Thigh",
         "Steamed Rice",
@@ -278,6 +274,765 @@
          "vegan"
         ],
         "Teriyaki Tofu": [
+         "vegan"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "failed": []
+  },
+  {
+   "date": "2027-01-03",
+   "locations": [
+    {
+     "id": "nine-jrl",
+     "meals": [
+      {
+       "meal": "Breakfast",
+       "items": [
+        "Cage-Free Scrambled Eggs",
+        "Congee Bar",
+        "Congee Base",
+        "Congee Toppings & Condiments",
+        "Crispy Shallots & Garlic",
+        "Five-Spice Tofu & Shiitake",
+        "Garlic Bok Choy",
+        "Ginger Poached Chicken",
+        "Hard Boiled Cage-Free Egg",
+        "Japanese Pickles",
+        "Organic Gluten-Free Oatmeal",
+        "Scallion-Ginger Oil",
+        "Soy-Marinated Eggs",
+        "Buttermilk Waffles",
+        "Steamed Rice",
+        "Old Fashioned Cake Donuts"
+       ],
+       "tags": {
+        "Cage-Free Scrambled Eggs": [
+         "veggie"
+        ],
+        "Congee Base": [
+         "vegan"
+        ],
+        "Crispy Shallots & Garlic": [
+         "vegan"
+        ],
+        "Five-Spice Tofu & Shiitake": [
+         "vegan"
+        ],
+        "Garlic Bok Choy": [
+         "vegan"
+        ],
+        "Hard Boiled Cage-Free Egg": [
+         "veggie"
+        ],
+        "Japanese Pickles": [
+         "vegan"
+        ],
+        "Organic Gluten-Free Oatmeal": [
+         "vegan"
+        ],
+        "Scallion-Ginger Oil": [
+         "vegan"
+        ],
+        "Soy-Marinated Eggs": [
+         "veggie"
+        ],
+        "Buttermilk Waffles": [
+         "veggie"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Old Fashioned Cake Donuts": [
+         "veggie"
+        ]
+       }
+      },
+      {
+       "meal": "Lunch",
+       "items": [
+        "Congee Bar",
+        "Congee Base",
+        "Congee Toppings & Condiments",
+        "Crispy Shallots & Garlic",
+        "Five-Spice Tofu & Shiitake",
+        "Garlic Bok Choy",
+        "Ginger Poached Chicken",
+        "Japanese Pickles",
+        "Scallion-Ginger Oil",
+        "Soy-Marinated Eggs",
+        "Chicken & Rice Soup",
+        "Organic Black Bean Soup",
+        "Cheese Pizza",
+        "Combination Pizza",
+        "Pepperoni Pizza",
+        "Allergen Free Halal Chicken Thigh",
+        "Steamed Rice",
+        "Tofu with Kosher Salt",
+        "Sugar Cookie",
+        "Truffle Mousse Cake",
+        "6\" Flour Tortilla",
+        "Baja Taco Bar",
+        "Battered Fried Fish",
+        "Black Bean Corn Salsa",
+        "Caramelized Chipotle Tofu",
+        "Charro Beans",
+        "Cilantro Lime Riced Cauliflower",
+        "Condiments",
+        "Mexican Rice",
+        "Yellow Corn Tortillas",
+        "Deli Bar",
+        "Salad Bar"
+       ],
+       "tags": {
+        "Congee Base": [
+         "vegan"
+        ],
+        "Crispy Shallots & Garlic": [
+         "vegan"
+        ],
+        "Five-Spice Tofu & Shiitake": [
+         "vegan"
+        ],
+        "Garlic Bok Choy": [
+         "vegan"
+        ],
+        "Japanese Pickles": [
+         "vegan"
+        ],
+        "Scallion-Ginger Oil": [
+         "vegan"
+        ],
+        "Soy-Marinated Eggs": [
+         "veggie"
+        ],
+        "Organic Black Bean Soup": [
+         "vegan"
+        ],
+        "Cheese Pizza": [
+         "veggie"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ],
+        "Sugar Cookie": [
+         "veggie"
+        ],
+        "Truffle Mousse Cake": [
+         "veggie"
+        ],
+        "6\" Flour Tortilla": [
+         "vegan"
+        ],
+        "Black Bean Corn Salsa": [
+         "vegan"
+        ],
+        "Caramelized Chipotle Tofu": [
+         "vegan"
+        ],
+        "Charro Beans": [
+         "vegan"
+        ],
+        "Cilantro Lime Riced Cauliflower": [
+         "vegan"
+        ],
+        "Mexican Rice": [
+         "vegan"
+        ],
+        "Yellow Corn Tortillas": [
+         "vegan"
+        ]
+       }
+      },
+      {
+       "meal": "Dinner",
+       "items": [
+        "Chicken & Rice Soup",
+        "Organic Black Bean Soup",
+        "Available Upon Request: Gluten Free Rotini Pasta",
+        "Lasagna Bolognese",
+        "Marinara Sauce",
+        "Penne",
+        "Sauteed Rainbow Chard with Garlic Oil",
+        "Vegan Italian White Beans",
+        "Chicken Corn Dogs",
+        "Hot Dog Bun",
+        "Vegan Hot Dog",
+        "Cheese Pizza",
+        "Combination Pizza",
+        "Pepperoni Pizza",
+        "Allergen Free Halal Chicken Thigh",
+        "Steamed Rice",
+        "Tofu with Kosher Salt",
+        "German Chocolate Cake With Nuts",
+        "Sugar Cookie",
+        "Condiments",
+        "Garlic Green Beans",
+        "Jasmine Rice",
+        "Pad See Ew",
+        "Pok Pok Chicken",
+        "Steamed Brown Rice",
+        "Thai Basil Eggplant",
+        "Thai Coconut Yam Fritters",
+        "Thai Lemongrass Salad",
+        "Thai Market Bar",
+        "Deli Bar",
+        "Salad Bar"
+       ],
+       "tags": {
+        "Organic Black Bean Soup": [
+         "vegan"
+        ],
+        "Available Upon Request: Gluten Free Rotini Pasta": [
+         "vegan"
+        ],
+        "Lasagna Bolognese": [
+         "halal"
+        ],
+        "Marinara Sauce": [
+         "vegan"
+        ],
+        "Penne": [
+         "vegan"
+        ],
+        "Sauteed Rainbow Chard with Garlic Oil": [
+         "vegan"
+        ],
+        "Vegan Italian White Beans": [
+         "vegan"
+        ],
+        "Hot Dog Bun": [
+         "vegan"
+        ],
+        "Vegan Hot Dog": [
+         "vegan"
+        ],
+        "Cheese Pizza": [
+         "veggie"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ],
+        "German Chocolate Cake With Nuts": [
+         "veggie"
+        ],
+        "Sugar Cookie": [
+         "veggie"
+        ],
+        "Garlic Green Beans": [
+         "vegan"
+        ],
+        "Jasmine Rice": [
+         "vegan"
+        ],
+        "Pad See Ew": [
+         "vegan"
+        ],
+        "Steamed Brown Rice": [
+         "vegan"
+        ],
+        "Thai Basil Eggplant": [
+         "vegan"
+        ],
+        "Thai Coconut Yam Fritters": [
+         "veggie"
+        ],
+        "Thai Lemongrass Salad": [
+         "vegan"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "cowell-stevenson",
+     "meals": [
+      {
+       "meal": "Breakfast",
+       "items": [
+        "Cage-Free Scrambled Eggs",
+        "French Toast Sticks",
+        "Hard Boiled Cage-Free Egg",
+        "Mexican Chorizo Sausage",
+        "Roasted Yukon Gold Potatoes",
+        "Tempeh, Black Bean, and Potato Hash",
+        "Organic Gluten-Free Oatmeal",
+        "Steamed Rice",
+        "Old Fashioned Cake Donuts"
+       ],
+       "tags": {
+        "Cage-Free Scrambled Eggs": [
+         "veggie"
+        ],
+        "French Toast Sticks": [
+         "vegan"
+        ],
+        "Hard Boiled Cage-Free Egg": [
+         "veggie"
+        ],
+        "Roasted Yukon Gold Potatoes": [
+         "vegan"
+        ],
+        "Tempeh, Black Bean, and Potato Hash": [
+         "vegan"
+        ],
+        "Organic Gluten-Free Oatmeal": [
+         "vegan"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Old Fashioned Cake Donuts": [
+         "veggie"
+        ]
+       }
+      },
+      {
+       "meal": "Lunch",
+       "items": [
+        "French Toast Sticks",
+        "Mexican Chorizo Sausage",
+        "Roasted Yukon Gold Potatoes",
+        "Tempeh, Black Bean, and Potato Hash",
+        "Pork Pozole",
+        "Vegan Tortilla Soup",
+        "Cheese Quesadilla",
+        "Vegan Mushroom Spinach Quesadilla",
+        "Bombay Chicken Pizza",
+        "Cheese Pizza",
+        "Allergen Free Halal Chicken Thigh",
+        "Steamed Rice",
+        "Tofu with Kosher Salt",
+        "Sugar Cookie",
+        "Truffle Mousse Cake",
+        "Chicken Katsu",
+        "Condiments",
+        "Housemade Kecap Manis",
+        "Japanese Curry",
+        "Japanese Pickles",
+        "Katsu Cabbage Slaw",
+        "Katsu Tofu",
+        "Katsu and Curry Bar",
+        "Sticky Rice",
+        "Deli Bar",
+        "Salad Bar"
+       ],
+       "tags": {
+        "French Toast Sticks": [
+         "vegan"
+        ],
+        "Roasted Yukon Gold Potatoes": [
+         "vegan"
+        ],
+        "Tempeh, Black Bean, and Potato Hash": [
+         "vegan"
+        ],
+        "Vegan Tortilla Soup": [
+         "vegan"
+        ],
+        "Cheese Quesadilla": [
+         "veggie"
+        ],
+        "Vegan Mushroom Spinach Quesadilla": [
+         "vegan"
+        ],
+        "Cheese Pizza": [
+         "veggie"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ],
+        "Sugar Cookie": [
+         "veggie"
+        ],
+        "Truffle Mousse Cake": [
+         "veggie"
+        ],
+        "Housemade Kecap Manis": [
+         "vegan"
+        ],
+        "Japanese Curry": [
+         "vegan"
+        ],
+        "Japanese Pickles": [
+         "vegan"
+        ],
+        "Katsu Cabbage Slaw": [
+         "vegan"
+        ],
+        "Katsu Tofu": [
+         "veggie"
+        ],
+        "Sticky Rice": [
+         "vegan"
+        ]
+       }
+      },
+      {
+       "meal": "Dinner",
+       "items": [
+        "Pork Pozole",
+        "Vegan Tortilla Soup",
+        "Jasmine Rice",
+        "Stir Fried Pork and Green Beans",
+        "Stir Fried Tofu and Green Beans",
+        "Chicken Corn Dogs",
+        "Hot Dog Bun",
+        "Vegan Hot Dog",
+        "Bombay Chicken Pizza",
+        "Cheese Pizza",
+        "Allergen Free Halal Chicken Thigh",
+        "Steamed Rice",
+        "Tofu with Kosher Salt",
+        "German Chocolate Cake With Nuts",
+        "Sugar Cookie",
+        "Battered Popcorn Chicken",
+        "Condiments",
+        "Creamy Mashed Yukon Golds",
+        "Mashed Potato Bowl Bar",
+        "Roasted Kale and Butternut Squash",
+        "Vegan Garlic Mashed Potatoes",
+        "Vegan Mushroom Gravy",
+        "Deli Bar",
+        "Salad Bar"
+       ],
+       "tags": {
+        "Vegan Tortilla Soup": [
+         "vegan"
+        ],
+        "Jasmine Rice": [
+         "vegan"
+        ],
+        "Stir Fried Tofu and Green Beans": [
+         "vegan"
+        ],
+        "Hot Dog Bun": [
+         "vegan"
+        ],
+        "Vegan Hot Dog": [
+         "vegan"
+        ],
+        "Cheese Pizza": [
+         "veggie"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ],
+        "German Chocolate Cake With Nuts": [
+         "veggie"
+        ],
+        "Sugar Cookie": [
+         "veggie"
+        ],
+        "Creamy Mashed Yukon Golds": [
+         "veggie"
+        ],
+        "Roasted Kale and Butternut Squash": [
+         "vegan"
+        ],
+        "Vegan Garlic Mashed Potatoes": [
+         "vegan"
+        ],
+        "Vegan Mushroom Gravy": [
+         "vegan"
+        ]
+       }
+      },
+      {
+       "meal": "Late Night",
+       "items": [
+        "Cajun Coleslaw",
+        "Memphis Chicken Wrap",
+        "Bombay Chicken Pizza",
+        "Cheese Pizza",
+        "Allergen Free Halal Chicken Thigh",
+        "Steamed Rice",
+        "Tofu with Kosher Salt",
+        "Sugar Cookie",
+        "Andean Feast Bar",
+        "Condiments",
+        "Grilled Chimichurri Tofu",
+        "Herbed Lentils",
+        "Peruvian Beef Saltado",
+        "Roasted Corn",
+        "Sauteed Onions and Peppers",
+        "Deli Bar",
+        "Salad Bar"
+       ],
+       "tags": {
+        "Cajun Coleslaw": [
+         "vegan"
+        ],
+        "Cheese Pizza": [
+         "veggie"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ],
+        "Sugar Cookie": [
+         "veggie"
+        ],
+        "Grilled Chimichurri Tofu": [
+         "vegan"
+        ],
+        "Herbed Lentils": [
+         "vegan"
+        ],
+        "Roasted Corn": [
+         "vegan"
+        ],
+        "Sauteed Onions and Peppers": [
+         "vegan"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "rcc-oakes",
+     "meals": [
+      {
+       "meal": "Breakfast",
+       "items": [
+        "French Toast Sticks",
+        "Mexican Chorizo Sausage",
+        "Roasted Yukon Gold Potatoes",
+        "Tempeh, Black Bean, and Potato Hash",
+        "Old Fashioned Cake Donuts",
+        "Cage-Free Scrambled Eggs",
+        "Hard Boiled Cage-Free Egg",
+        "Organic Gluten-Free Oatmeal",
+        "Steamed Rice"
+       ],
+       "tags": {
+        "French Toast Sticks": [
+         "vegan"
+        ],
+        "Roasted Yukon Gold Potatoes": [
+         "vegan"
+        ],
+        "Tempeh, Black Bean, and Potato Hash": [
+         "vegan"
+        ],
+        "Old Fashioned Cake Donuts": [
+         "veggie"
+        ],
+        "Cage-Free Scrambled Eggs": [
+         "veggie"
+        ],
+        "Hard Boiled Cage-Free Egg": [
+         "veggie"
+        ],
+        "Organic Gluten-Free Oatmeal": [
+         "vegan"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ]
+       }
+      },
+      {
+       "meal": "Lunch",
+       "items": [
+        "Sugar Cookie",
+        "Deli Bar",
+        "Salad Bar",
+        "Allergen Free Halal Chicken Thigh",
+        "Pork Pozole",
+        "Steamed Rice",
+        "Tofu with Kosher Salt",
+        "Vegan Tortilla Soup",
+        "French Toast Sticks",
+        "Mexican Chorizo Sausage",
+        "Roasted Yukon Gold Potatoes",
+        "Tempeh, Black Bean, and Potato Hash"
+       ],
+       "tags": {
+        "Sugar Cookie": [
+         "veggie"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ],
+        "Vegan Tortilla Soup": [
+         "vegan"
+        ],
+        "French Toast Sticks": [
+         "vegan"
+        ],
+        "Roasted Yukon Gold Potatoes": [
+         "vegan"
+        ],
+        "Tempeh, Black Bean, and Potato Hash": [
+         "vegan"
+        ]
+       }
+      },
+      {
+       "meal": "Dinner",
+       "items": [
+        "Pork Pozole",
+        "Vegan Tortilla Soup",
+        "Jasmine Rice",
+        "Stir Fried Pork and Green Beans",
+        "Stir Fried Tofu and Green Beans",
+        "Chicken Corn Dogs",
+        "Hot Dog Bun",
+        "Vegan Hot Dog",
+        "Bombay Chicken Pizza",
+        "Cheese Pizza",
+        "German Chocolate Cake With Nuts",
+        "Sugar Cookie",
+        "Battered Popcorn Chicken",
+        "Condiments",
+        "Creamy Mashed Yukon Golds",
+        "Mashed Potato Bowl Bar",
+        "Roasted Kale and Butternut Squash",
+        "Vegan Garlic Mashed Potatoes",
+        "Vegan Mushroom Gravy",
+        "Deli Bar",
+        "Salad Bar",
+        "Allergen Free Halal Chicken Thigh",
+        "Steamed Rice",
+        "Tofu with Kosher Salt"
+       ],
+       "tags": {
+        "Vegan Tortilla Soup": [
+         "vegan"
+        ],
+        "Jasmine Rice": [
+         "vegan"
+        ],
+        "Stir Fried Tofu and Green Beans": [
+         "vegan"
+        ],
+        "Hot Dog Bun": [
+         "vegan"
+        ],
+        "Vegan Hot Dog": [
+         "vegan"
+        ],
+        "Cheese Pizza": [
+         "veggie"
+        ],
+        "German Chocolate Cake With Nuts": [
+         "veggie"
+        ],
+        "Sugar Cookie": [
+         "veggie"
+        ],
+        "Creamy Mashed Yukon Golds": [
+         "veggie"
+        ],
+        "Roasted Kale and Butternut Squash": [
+         "vegan"
+        ],
+        "Vegan Garlic Mashed Potatoes": [
+         "vegan"
+        ],
+        "Vegan Mushroom Gravy": [
+         "vegan"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
+         "vegan"
+        ]
+       }
+      },
+      {
+       "meal": "Late Night",
+       "items": [
+        "Cajun Coleslaw",
+        "Memphis Chicken Wrap",
+        "Bombay Chicken Pizza",
+        "Cheese Pizza",
+        "Sugar Cookie",
+        "Andean Feast Bar",
+        "Condiments",
+        "Grilled Chimichurri Tofu",
+        "Herbed Lentils",
+        "Peruvian Beef Saltado",
+        "Roasted Corn",
+        "Sauteed Onions and Peppers",
+        "Deli Bar",
+        "Salad Bar",
+        "Allergen Free Halal Chicken Thigh",
+        "Steamed Rice",
+        "Tofu with Kosher Salt"
+       ],
+       "tags": {
+        "Cajun Coleslaw": [
+         "vegan"
+        ],
+        "Cheese Pizza": [
+         "veggie"
+        ],
+        "Sugar Cookie": [
+         "veggie"
+        ],
+        "Grilled Chimichurri Tofu": [
+         "vegan"
+        ],
+        "Herbed Lentils": [
+         "vegan"
+        ],
+        "Roasted Corn": [
+         "vegan"
+        ],
+        "Sauteed Onions and Peppers": [
+         "vegan"
+        ],
+        "Allergen Free Halal Chicken Thigh": [
+         "halal"
+        ],
+        "Steamed Rice": [
+         "vegan"
+        ],
+        "Tofu with Kosher Salt": [
          "vegan"
         ]
        }

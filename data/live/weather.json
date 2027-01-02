@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-02T18:17:25.259Z",
+ "updated": "2027-01-02T19:33:03.044Z",
  "source": "https://forecast.weather.gov/MapClick.php?lat=36.9916&lon=-122.0583",
  "now": {
-  "temp": 51,
+  "temp": 52,
   "unit": "F",
-  "short": "Mostly Sunny"
+  "short": "Sunny"
  },
  "today": {
   "name": "Today",
-  "text": "Mostly sunny. High near 54, with temperatures falling to around 50 in the afternoon. West northwest wind 5 to 9 mph, with gusts as high as 20 mph."
+  "text": "Mostly sunny. High near 54, with temperatures falling to around 51 in the afternoon. West northwest wind 5 to 9 mph, with gusts as high as 20 mph."
  },
  "alerts": [
   {
