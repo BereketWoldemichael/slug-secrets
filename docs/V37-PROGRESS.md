@@ -7,7 +7,7 @@ Start here if you're continuing this work. Rollback: branch `before-v37` and the
 - Of the 23 places with no photo: 1 has one now (Dead Central), 12 link to real photos on the owner's page, 10 have neither. Sorted in `PHOTO-CLASSIFICATION.md`; shot list and walk in `PHOTO-ASSIGNMENTS.md`.
 - Adding one: `python3 scripts/photos.py add`, `build`, then `node scripts/photo-library.mjs`.
 - Each photo has two sizes, width and height set, and loads when it's close to the screen. A photo that fails disappears with its frame.
-- Repo growth: `photos/` went from 24 MB to 56 MB. At this size there's room for about 500 more before the GitHub Pages 1 GB limit matters at all, but slow clones will bother people first. Nothing costs money.
+- Repo growth: `photos/` went from 24 MB to 56 MB. That's about 0.1 MB a photo. GitHub Pages allows 1 GB, so the limit is far off. Nothing costs money.
 
 ## Dreams
 - All 93 have ten researched parts: see `DREAM-MATRIX.md` (made by a script, checked by a test).
